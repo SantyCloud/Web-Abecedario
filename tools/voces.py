@@ -491,13 +491,15 @@ def lista(solo=None, voces=None):
     t = json.loads(FRASES.read_text())
     return [x for x in t if (not voces or x['voz'] in voces) and (not solo or re.search(solo, f"{x['voz']}/{x['pack']}/{x['id']}"))]
 
+def hecha(o, x):
+    """Ya grabada y con el mismo texto."""
+    f = Path(o.trabajo) / 'tomas' / x['voz'] / x['pack'] / f"{x['id']}.json"
+    return f.exists() and json.loads(f.read_text())['texto'] == x['texto']
+
 def graba(o):
     from concurrent.futures import ProcessPoolExecutor, as_completed
     import multiprocessing as mp, time
-    def hecha(x):       # ya grabada y con el mismo texto
-        f = Path(o.trabajo) / 'tomas' / x['voz'] / x['pack'] / f"{x['id']}.json"
-        return f.exists() and json.loads(f.read_text())['texto'] == x['texto']
-    t = [x for x in lista(o.solo, o.voz) if o.otra_vez or not hecha(x)]
+    t = [x for x in lista(o.solo, o.voz) if o.otra_vez or not hecha(o, x)]
     t0 = time.time()
     with ProcessPoolExecutor(o.procesos, mp.get_context('spawn'), _prepara, (o.modelos,)) as ex:
         for n, f in enumerate(as_completed([ex.submit(_trabaja, (x, o.trabajo, o.rondas)) for x in t]), 1):
@@ -551,7 +553,9 @@ def empaqueta(o):
     import soundfile as sf
     from concurrent.futures import ThreadPoolExecutor
     grupos = {}
-    for x in lista(): grupos.setdefault((x['voz'], x['pack']), []).append(x['id'])
+    for x in lista():       # una letra a medias no se empaqueta; en «comun» vale lo que haya
+        grupos.setdefault((x['voz'], x['pack']), []).append(x['id'] if hecha(o, x) else None)
+    grupos = {k: [i for i in v if i] for k, v in grupos.items() if any(v) and (None not in v or k[1] == 'comun')}
     def uno(vp, id):
         d = Path(o.trabajo) / 'tomas' / vp[0] / vp[1]
         k = json.loads((d / f'{id}.json').read_text())['elegida']
@@ -640,7 +644,7 @@ def verifica(o):
     w = WhisperModel(o.whisper, device='cpu', compute_type='int8', cpu_threads=1, num_workers=o.procesos)
     hay = lee_paquetes(); fich = Path(o.trabajo) / f"whisper-{o.whisper.split('/')[-1]}.json"
     ya = json.loads(fich.read_text()) if fich.exists() else {}
-    T = lista(o.solo, o.voz)
+    T = [x for x in lista(o.solo, o.voz) if (x['voz'], x['pack'], x['id']) in hay]
     def uno(x):
         import numpy as np
         b = hay[x['voz'], x['pack'], x['id']]; h = hashlib.md5(b).hexdigest(); k = f"{x['voz']}/{x['pack']}/{x['id']}"

@@ -142,7 +142,8 @@ J.audio = J.audio || {};
     const k = clave + ':' + id;
     if (bufs.has(k)) return bufs.get(k);
     await bajaPack(J.E.voz, pack);
-    const b64 = J.audio[clave]?.[id];
+    let b64 = J.audio[clave]?.[id];
+    if (!b64 && J.E.voz !== 'mx') { await bajaPack('mx', pack); b64 = J.audio['mx/' + pack]?.[id]; } // si falta en un acento, en el otro
     if (!b64) return null;
     const bin = atob(b64), u = new Uint8Array(bin.length);
     for (let i = 0; i < u.length; i++) u[i] = bin.charCodeAt(i);
