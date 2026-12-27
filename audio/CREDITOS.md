@@ -1,9 +1,9 @@
 # Voces
 
-Locuciones generadas con [Piper](https://github.com/OHF-Voice/piper1-gpl) (síntesis neuronal, sin conexión) y comprobadas con reconocimiento de voz. Se vuelven a crear con `tools/voces.py`.
-
-| Carpeta | Voz | Licencia y origen |
+| Carpeta | Voz | Origen |
 |---|---|---|
-| `mx/` | Español de Latinoamérica: `es_MX-claude-high` | Apache 2.0. [Piper TTS Spanish, HirCoir](https://huggingface.co/spaces/HirCoir/Piper-TTS-Spanish) |
+| `mx/` | Español de Latinoamérica: «Daniela - Warm, Emotional & Dynamic» | Generada con [ElevenLabs](https://elevenlabs.io), voz de su biblioteca (`2aDqA8lxxUgkAZpuP7vg`), modelo `eleven_v4` |
 
-El modelo viene de [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices).
+Es una voz sintética. Cada frase se eligió entre varias tomas con dos reconocedores de voz y se vuelve a crear con `tools/once.py`.
+
+La primera versión del juego usaba [Piper](https://github.com/OHF-Voice/piper1-gpl), que funciona sin conexión ni cuenta: `tools/voces.py todo`.

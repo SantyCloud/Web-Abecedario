@@ -582,9 +582,9 @@ def lee_paquetes():
     return todo
 
 def comprueba(o):
-    """Que estén todos los ids de frases.json en los dos acentos, y que cada clip suene."""
+    """Que estén todos los ids de frases.json en cada acento que haya en audio/, y que cada clip suene."""
     from concurrent.futures import ThreadPoolExecutor
-    quiero, hay = {(x['voz'], x['pack'], x['id']) for x in lista()}, lee_paquetes()
+    hay = lee_paquetes(); quiero = {(x['voz'], x['pack'], x['id']) for x in lista(None, o.voz or {k[0] for k in hay})}
     falta, sobra = quiero - set(hay), set(hay) - quiero
     print(f'{len(quiero)} locuciones pedidas, {len(hay)} en audio/. Faltan {len(falta)}, sobran {len(sobra)}', *sorted(falta)[:20])
     def mide(k):

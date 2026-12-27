@@ -25,7 +25,7 @@ En el celular se puede añadir a la pantalla de inicio para jugar a pantalla com
 - **Repaso espaciado:** cada día empieza con un calentamiento corto con las letras que más le cuestan. Una letra fuerte tarda más días en volver.
 - **Descanso:** a los 20 minutos Rapi propone parar. Se cambia en la zona de mayores.
 
-La **zona de mayores** (engranaje, con una multiplicación de por medio) muestra qué letras domina, cuáles confunde y cuánto juega. Ahí se ponen su nombre, el acento de la voz (Latinoamérica o España) y la música.
+La **zona de mayores** (engranaje, con una multiplicación de por medio) muestra qué letras domina, cuáles confunde y cuánto juega. Ahí se ponen su nombre, el descanso y la música.
 
 El progreso se guarda en el navegador de cada aparato; no se envía a ningún sitio.
 
@@ -41,10 +41,10 @@ El progreso se guarda en el navegador de cada aparato; no se envía a ningún si
 | `js/sonido.js` | Música y efectos (sintetizados) y voz |
 | `js/arte-*.js`, `css/arte.css` | Personajes, dinos y mundos |
 | `js/dibujos.js` | Dibujos de las palabras |
-| `audio/` | Locuciones, un archivo por letra y por acento |
+| `audio/` | Locuciones, un archivo por letra |
 | `tools/` | Lo que genera los dibujos y las voces |
 
-Para cambiar una palabra: edita `js/datos.js`, ejecuta `node tools/dibujos.mjs <icons.json>` y `node tools/frases.mjs`, y vuelve a grabar con `tools/voces.py`.
+Para cambiar una palabra: edita `js/datos.js`, ejecuta `node tools/dibujos.mjs <icons.json>` y `node tools/frases.mjs`, y vuelve a grabar con `tools/once.py` (necesita una cuenta de ElevenLabs; solo pide las frases que falten).
 
 ## Créditos
 
