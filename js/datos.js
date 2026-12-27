@@ -23,11 +23,11 @@ globalThis.J = globalThis.J || {};
     ballena: ['ballena', 'spouting-whale'], bota: ['bota', 'womans-boot'], bici: ['bici', 'bicycle'], buho: ['búho', 'owl'],
     gato: ['gato', 'cat-face'], gallo: ['gallo', 'rooster'], globo: ['globo', 'balloon'], guitarra: ['guitarra', 'guitar'],
     helado: ['helado', 'soft-ice-cream'], huevo: ['huevo', 'egg'], hormiga: ['hormiga', 'ant'], helicoptero: ['helicóptero', 'helicopter'],
-    jirafa: ['jirafa', 'giraffe'], jabon: ['jabón', 'soap'], jarra: ['jarra', 'jar'],
+    jirafa: ['jirafa', 'giraffe'], jabon: ['jabón', 'soap'], joya: ['joya', 'gem-stone'],
     nino: ['niño', 'boy'], pina: ['piña', 'pineapple'], montana: ['montaña', 'snow-capped-mountain'], arana: ['araña', 'spider'],
     vaca: ['vaca', 'cow-face'], volcan: ['volcán', 'volcano'], violin: ['violín', 'violin'], vela: ['vela', 'candle'],
     queso: ['queso', 'cheese-wedge'], mosquito: ['mosquito', 'mosquito'], paquete: ['paquete', 'package'],
-    koala: ['koala', 'koala'], kiwi: ['kiwi', 'kiwi-fruit'], kayak: ['kayak', 'canoe'], karate: ['karate', 'martial-arts-uniform'],
+    koala: ['koala', 'koala'], kiwi: ['kiwi', 'kiwi-fruit'], karate: ['karate', 'martial-arts-uniform'],
     taxi: ['taxi', 'taxi'], saxofon: ['saxofón', 'saxophone'], boxeo: ['boxeo', 'boxing-glove'],
     yoyo: ['yoyó', 'yo-yo'], yate: ['yate', 'motor-boat'], yoga: ['yoga', 'person-in-lotus-position'],
     zapato: ['zapato', 'mans-shoe'], zorro: ['zorro', 'fox'], zanahoria: ['zanahoria', 'carrot'],
@@ -62,16 +62,16 @@ globalThis.J = globalThis.J || {};
     L('b', 'B', 'b', 'be', 'Bubu', 'ba, be, bi, bo, bu', 'ballena bota bici buho'),
     L('g', 'G', 'g', 'ge', 'Gogo', 'ga, go, gu', 'gato gallo globo guitarra'),
     L('h', 'H', 'h', 'hache', 'Hugo', 'muda', 'helado huevo hormiga helicoptero', { leer: true }),
-    L('j', 'J', 'j', 'jota', 'Jojo', 'ja, je, ji, jo, ju', 'jirafa jabon jarra'),
-    L('nn', 'Ñ', 'ñ', 'eñe', 'Ñoño', 'ña, ñe, ñi, ño, ñu', 'nino pina montana arana', { modo: 'tiene', leer: true }),
+    L('j', 'J', 'j', 'jota', 'Jojo', 'ja, je, ji, jo, ju', 'jirafa jabon joya'),
+    L('nn', 'Ñ', 'ñ', 'eñe', 'Ñico', 'ña, ñe, ñi, ño, ñu', 'nino pina montana arana', { modo: 'tiene', leer: true }),
     L('v', 'V', 'v', 'uve', 'Vivi', 'va, ve, vi, vo, vu', 'vaca volcan violin vela', { leer: true }),
 
     L('q', 'Q', 'q', 'cu', 'Quique', 'que, qui', 'queso mosquito paquete', { modo: 'tiene', leer: true }),
     L('z', 'Z', 'z', 'zeta', 'Zuzu', 'za, zo, zu', 'zapato zorro zanahoria', { leer: true }),
     L('y', 'Y', 'y', 'ye', 'Yoyo', 'ya, ye, yi, yo, yu', 'yoyo yate yoga', { leer: true }),
-    L('k', 'K', 'k', 'ka', 'Kiko', 'ka, ke, ki, ko, ku', 'koala kiwi kayak karate', { leer: true }),
-    L('x', 'X', 'x', 'equis', 'Xavi', 'taxi', 'taxi saxofon boxeo', { modo: 'tiene', leer: true }),
-    L('w', 'W', 'w', 'doble uve', 'Wili', 'wa, we, wi', 'wifi kiwi sandwich', { modo: 'tiene', leer: true }),
+    L('k', 'K', 'k', 'ka', 'Kiko', 'ka, ke, ki, ko, ku', 'koala kiwi karate', { leer: true }),
+    L('x', 'X', 'x', 'equis', 'Maxi', 'taxi', 'taxi saxofon boxeo', { modo: 'tiene', leer: true }),
+    L('w', 'W', 'w', 'uve doble', 'Wili', 'wa, we, wi', 'wifi kiwi sandwich', { modo: 'tiene', leer: true }),
   ];
   J.L = Object.fromEntries(J.letras.map(l => [l.id, l]));
   J.alfabeto = 'a b c d e f g h i j k l m n nn o p q r s t u v w x y z'.split(' ');
@@ -79,9 +79,9 @@ globalThis.J = globalThis.J || {};
   /* Letras que se parecen (a la vista o al oído). Solo se usan juntas cuando
      el niño ya domina la letra; antes serían una trampa. */
   J.parecidas = {
-    a: 'o e', e: 'a c', i: 'l j', o: 'a q c', u: 'n v', m: 'n w nn', p: 'q b d', s: 'z c', l: 'i t', t: 'f l',
-    d: 'b p q', n: 'm u nn h', f: 't e', r: 'n', c: 'o e s z k', b: 'd p v', g: 'q j', h: 'n b', j: 'i g',
-    nn: 'n m', v: 'u b w y', q: 'p g k', z: 's c n', y: 'v j', k: 'x q c', x: 'k y', w: 'v m',
+    a: 'o e d g q', e: 'a c f', i: 'l j', o: 'a q c', u: 'n v', m: 'n w nn', p: 'q b d r', s: 'z c', l: 'i t', t: 'f l',
+    d: 'b p q a g', n: 'm u nn h', f: 't e', r: 'n p', c: 'o e s z k g', b: 'd p v q r', g: 'q j c a d', h: 'n b', j: 'i g',
+    nn: 'n m', v: 'u b w y', q: 'p g k o d b a', z: 's c n', y: 'v j', k: 'x q c', x: 'k y', w: 'v m',
   };
   for (const k in J.parecidas) J.parecidas[k] = J.parecidas[k].split(' ');
 

@@ -12,6 +12,8 @@ const comun = {
   hola2: '¡Qué bueno verte otra vez! ¡A correr!',
   historia: '¡Oh, no! Borrón, la mancha de tinta, se ha tragado todas las letras. ¿Me ayudas a rescatarlas?',
   elige: 'Toca el huevo que brilla.',
+  elige_jefe: '¡Es Borrón! Tócalo para quitarle las letras.',
+  elige_fin: '¡Ya están todas! Toca el dino que quieras para jugar.',
   bloqueada: '¡Todavía no! Primero rescata las letras de antes.',
   // Aciertos
   bien1: '¡Muy bien!', bien2: '¡Eso es!', bien3: '¡Genial!', bien4: '¡Fantástico!', bien5: '¡Bravo!',
@@ -87,7 +89,7 @@ for (const voz of ['mx', 'es']) {
     add(l.id, 'cual', tiene ? `¿Cuál tiene ${n}?` : `¿Cuál empieza con ${n}?`);
     add(l.id, 'esa', `Esa es la ${n}.`);
     add(l.id, 'rescate', `¡Rescataste la ${n}!`);
-    add(l.id, 'dino', tiene && l.id !== 'nn' ? `¡Nació ${l.dino}!` : `¡Nació ${l.dino}! ${l.dino} empieza con ${n}.`);
+    add(l.id, 'dino', l.id === 'x' ? `¡Nació ${l.dino}! ${l.dino} tiene ${n}.` : `¡Nació ${l.dino}! ${l.dino} empieza con ${n}.`);
     l.palabras.forEach(p => {
       const w = J.palabras[p][0];
       add(l.id, 'p_' + p, w[0].toUpperCase() + w.slice(1) + '.');

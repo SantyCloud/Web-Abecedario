@@ -68,7 +68,8 @@ J.audio = J.audio || {};
     encaja: () => { tono(330, 330, 0.07, { tipo: 'square', vol: 0.16 }); tono(660, 660, 0.16, { vol: 0.4, en: 0.06 }); },
     sube: (n = 0) => tono(hz(60 + n), hz(60 + n), 0.09, { vol: 0.2 }),
   };
-  J.fx = new Proxy(fx, { get: (o, k) => (...a) => { if (ac && ac.state === 'running') try { o[k](...a); } catch {} } });
+  const VIBRA = { bien: 18, mal: [28, 40, 28], golpe: 45, turbo: 30, encaja: 12, huevo: 15, pop: 12, fanfarria: [30, 50, 60] };
+  J.fx = new Proxy(fx, { get: (o, k) => (...a) => { if (VIBRA[k]) J.vibra?.(VIBRA[k]); if (ac && ac.state === 'running') try { o[k](...a); } catch {} } });
 
   /* ---------- Música: temas propios, por grados de la escala ----------
      mel y bajo: semicorcheas; «.» silencio, «-» se mantiene, número o letra a-e = grado (a=10). */

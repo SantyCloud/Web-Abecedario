@@ -4,7 +4,11 @@ Juego para aprender el abecedario en español, pensado para niños de 5 y 6 año
 
 ## Cómo se abre
 
-Abre `index.html` con doble clic. Funciona sin internet, en computadora, tableta o teléfono. No hay que instalar ni compilar nada.
+Está pensado primero para el celular, en vertical y con el pulgar; también funciona en horizontal, en tableta y en computadora. No hay que instalar ni compilar nada: basta con servir esta carpeta o abrir `index.html` con doble clic.
+
+Para publicarlo gratis con GitHub Pages: en el repositorio, **Settings → Pages → Deploy from a branch**, elige la rama y la carpeta `/ (root)` y guarda. En un par de minutos queda en `https://<usuario>.github.io/<repositorio>/`.
+
+En el celular se puede añadir a la pantalla de inicio para jugar a pantalla completa, como una aplicación.
 
 ## Cómo enseña
 
@@ -23,7 +27,7 @@ Abre `index.html` con doble clic. Funciona sin internet, en computadora, tableta
 
 La **zona de mayores** (engranaje, con una multiplicación de por medio) muestra qué letras domina, cuáles confunde y cuánto juega. Ahí se ponen su nombre, el acento de la voz (Latinoamérica o España) y la música.
 
-El progreso se guarda en el navegador de cada aparato.
+El progreso se guarda en el navegador de cada aparato; no se envía a ningún sitio.
 
 ## Archivos
 

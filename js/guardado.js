@@ -54,9 +54,12 @@ globalThis.J = globalThis.J || {};
   J.anota = (id, bien, otra) => {
     const f = J.ficha(id), h = J.hoy();
     if (bien) {
-      f.ok++; f.fuerza = Math.min(100, f.fuerza + 12 * (1 - f.fuerza / 130));
+      f.ok++;
       if (f.dias.at(-1) !== h) f.dias = [...f.dias, h].slice(-12);
-      f.vence = Date.now() + (f.fuerza < 40 ? 0 : f.fuerza < 60 ? 1 : f.fuerza < 80 ? 3 : 7) * DIA;
+      /* En un solo día no se aprende una letra: cada día distinto sube el tope. */
+      const tope = [0, 55, 75, 90, 100][Math.min(4, f.dias.length)];
+      f.fuerza = Math.max(f.fuerza, Math.min(tope, f.fuerza + 12 * (1 - f.fuerza / 130)));
+      f.vence = new Date().setHours(0, 0, 0, 0) + (f.fuerza < 40 ? 0 : f.fuerza < 60 ? 1 : f.fuerza < 80 ? 3 : 7) * DIA;
     } else {
       f.mal++; f.fuerza = Math.max(0, f.fuerza - 18); f.vence = 0;
       if (otra && otra !== id) f.conf[otra] = (f.conf[otra] || 0) + 1;
@@ -83,7 +86,7 @@ globalThis.J = globalThis.J || {};
     return de.map(id => [peso(id), id]).sort((a, b) => a[0] - b[0]).slice(0, n).map(x => x[1]);
   };
   /* Suenan igual: nunca compiten cuando se pregunta por el sonido. */
-  const IGUAL = ['b v w', 'c k q', 's z c', 'g j', 'i y'].map(s => s.split(' '));
+  const IGUAL = ['b v w', 'u w', 'c k q', 's z c', 'g j', 'i y'].map(s => s.split(' '));
   J.suenaIgual = (a, b) => IGUAL.some(g => g.includes(a) && g.includes(b));
   /* Letras «trampa»: primero conocidas; las parecidas solo cuando la letra ya es fuerte. */
   J.trampas = (id, n, { sonido = false, evita = [] } = {}) => {

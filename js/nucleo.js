@@ -127,6 +127,24 @@ globalThis.J = globalThis.J || {};
     setTimeout(() => J.gana(n), 600);
   };
 
+  /* ---------- Teléfono ---------- */
+  J.vertical = () => innerHeight > innerWidth;
+  J.vibra = ms => { try { if (!J.quieto) navigator.vibrate?.(ms); } catch {} };
+  /* Pantalla completa al tocar «jugar» (Android; en iPhone, «Añadir a pantalla de inicio»). */
+  J.inmersion = () => {
+    try { if (matchMedia('(pointer: coarse)').matches && !document.fullscreenElement) document.documentElement.requestFullscreen?.({ navigationUI: 'hide' })?.catch(() => {}); } catch {}
+    /* El botón «atrás» del teléfono vuelve al mapa en vez de cerrar el juego. */
+    try { if (!J.conAtras) { J.conAtras = true; history.pushState({ rapi: 1 }, ''); } } catch {}
+  };
+  addEventListener('popstate', () => {
+    if (!J.conAtras) return;
+    J.conAtras = false;
+    if (document.querySelector('#mayores').open) document.querySelector('#mayores').close();
+    else if (['mapa', 'historia', 'descanso'].includes(J.dondeEstoy)) { J.ir('titulo'); return; }
+    else if (J.dondeEstoy !== 'titulo') J.ir('mapa', { recien: true });
+    try { J.conAtras = true; history.pushState({ rapi: 1 }, ''); } catch {}
+  });
+
   /* ---------- Piezas comunes ---------- */
   J.heroe = (pose, extra = {}) => J.rapi({ pose, ...J.E.puesto, ...extra });
   J.may = id => J.L[id].may; J.min = id => J.L[id].min;

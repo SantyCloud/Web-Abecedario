@@ -71,12 +71,13 @@ globalThis.J = globalThis.J || {};
       const aPantalla = (x, y) => { const M = svg.getScreenCTM(), r = p.el.firstElementChild.getBoundingClientRect(); return [M.a * x + M.e - r.left, M.d * y + M.f - r.top, M.a]; };
       let antX = null;
       const ponRapi = (x, y) => { const [X, Y, e] = aPantalla(x, y); const t = Math.max(46, e * 34); if (antX !== null && Math.abs(x - antX) > 0.4) corredor.dataset.izq = x < antX ? 1 : 0; antX = x; corredor.style.cssText = `width:${t}px;transform:translate(${X - t / 2}px,${Y - t * 0.86}px)`; };
-      if (!k) { J.di(`${id}:traza`, 'comun:i_traza'); } else J.di(`${id}:min`);
-      let fallos = 0;
+      if (!k) { J.di(`${id}:traza`, soloUna ? '' : `${id}:may`, 'comun:i_traza'); } else J.di(`${id}:min`);
+      let fallos = 0, aqui = null; // al girar el teléfono, Rapi vuelve a su sitio en el trazo
+      p.al(window, 'resize', () => { if (aqui && corredor.isConnected) requestAnimationFrame(() => ponRapi(aqui.x, aqui.y)); });
       for (const [i, t] of ts.entries()) {
         const via = hechos[i], L = via.getTotalLength(), punto = t[0] === '.', pt = s => via.getPointAtLength(Math.min(L, Math.max(0, s)));
         const a = pt(0), b = pt(Math.min(L, 14));
-        ponRapi(a.x, a.y);
+        ponRapi(a.x, a.y); aqui = a;
         salida.setAttribute('cx', a.x); salida.setAttribute('cy', a.y);
         flecha.style.display = punto ? 'none' : '';
         if (!punto) { const f = pt(17), ang = Math.atan2(b.y - a.y, b.x - a.x) * 57.3; flecha.setAttribute('transform', `translate(${f.x} ${f.y}) rotate(${ang})`); }
@@ -99,25 +100,26 @@ globalThis.J = globalThis.J || {};
             let mejor = -1, dm = tol;
             for (let u = s; u <= Math.min(L, s + 30); u += 2) { const g = pt(u), d = Math.hypot(g.x - x, g.y - y); if (d <= dm) { dm = d; mejor = u; } }
             if (mejor > s) {
-              s = mejor; const g = pt(s); via.style.opacity = 1; via.style.strokeDashoffset = L + 1 - s; ponRapi(g.x, g.y); salida.style.opacity = 0; flecha.style.display = 'none';
+              s = mejor; const g = pt(s); via.style.opacity = 1; via.style.strokeDashoffset = L + 1 - s; ponRapi(g.x, g.y); aqui = g; salida.style.opacity = 0; flecha.style.display = 'none';
               while (cogidas < nG && pos[cogidas] <= s + 5) { gs[cogidas].classList.add('fuera'); J.fx.rayito(cogidas); J.chispasEn(gs[cogidas], { n: 5, vel: 160, colores: ['#ffd23f', '#fff'] }); cogidas++; }
               if (s >= L - 7) fin();
             }
           };
           const ab = new AbortController(), op = { signal: ab.signal };
-          let acabado = false;
+          let acabado = false, dedo = -1;
           const fin = () => { if (acabado) return; acabado = true; ab.abort(); via.style.opacity = 1; via.style.strokeDashoffset = 0; salida.style.opacity = ''; J.fx.encaja(); ok(); };
           p.alCerrar(() => ab.abort());
           const pista = p.el.firstElementChild;
           pista.addEventListener('pointerdown', e => {
-            e.preventDefault(); try { pista.setPointerCapture(e.pointerId); } catch {}
+            e.preventDefault(); if (activo && dedo !== e.pointerId) return; dedo = e.pointerId; // el segundo dedo no estorba
+            try { pista.setPointerCapture(e.pointerId); } catch {}
             const [x, y] = local(e), g = pt(s);
             activo = true;
             if (Math.hypot(x - g.x, y - g.y) > 34 && !punto) { fallos++; activo = false; if (fallos % 2 === 0) { J.di('comun:i_traza2'); } J.anima(corredor.firstElementChild, 'salta', 500); guia(); return; }
             avanza(e);
           }, op);
-          pista.addEventListener('pointermove', e => { if (!activo) return; for (const x of e.getCoalescedEvents?.() || [e]) { avanza(x); if (acabado) break; } p.rearma(); }, op);
-          for (const ev of ['pointerup', 'pointercancel']) pista.addEventListener(ev, () => { activo = false; }, op);
+          pista.addEventListener('pointermove', e => { if (!activo || e.pointerId !== dedo) return; const js = e.getCoalescedEvents?.() || []; for (const x of js.length ? js : [e]) { avanza(x); if (acabado) break; } p.rearma(); }, op);
+          for (const ev of ['pointerup', 'pointercancel']) pista.addEventListener(ev, e => { if (e.pointerId === dedo) activo = false; }, op);
         });
       }
       p.ayuda(null);
@@ -125,7 +127,7 @@ globalThis.J = globalThis.J || {};
       corredor.innerHTML = J.heroe('fiesta');
       svg.classList.add('lista'); J.fx.bien(); J.chispasEn(svg, { n: 40, vel: 560 }); J.vuelaRayitos(svg, 3);
       J.anota(id, true);
-      await p.di(k || soloUna ? J.bien() : `${id}:nombre`, k || soloUna ? `${id}:nombre` : '');
+      await p.di(k || soloUna ? J.bien() : `${id}:suena`, k || soloUna ? `${id}:nombre` : '');
       await p.espera(350);
     }
   };
@@ -139,7 +141,7 @@ globalThis.J = globalThis.J || {};
       <div class="velocidad"></div><div class="corre"><div class="giro">
       <div data-pose="correr">${J.heroe('correr')}</div><div data-pose="salto">${J.heroe('salto')}</div><div data-pose="uy">${J.heroe('uy')}</div><div data-pose="fiesta">${J.heroe('fiesta')}</div><div data-pose="bola">${J.rapiBola()}</div></div></div>
       <div class="marcador">${`<i>${J.glifo(l.may)}</i>`.repeat(meta)}</div>`;
-    const el = p.el, esc = J.pintarEscena(el.querySelector('.paisaje'), mundo, { suelo: true });
+    const el = p.el, esc = J.pintarEscena(el.querySelector('.paisaje'), mundo, { suelo: true, mueve: true });
     const cosas = el.querySelector('.cosas'), corre = el.querySelector('.corre'), giro = el.querySelector('.giro'), railes = [...el.querySelectorAll('.railes i')], marcas = [...el.querySelectorAll('.marcador i')];
     let W, H, X, S, pisos, tam;
     const mide = () => {
@@ -206,7 +208,7 @@ globalThis.J = globalThis.J || {};
     const termina = () => {
       fin = true; J.fx.fanfarria(); pose('fiesta'); poseFija = 99; J.confeti(110);
       objs.forEach(o => o.tipo === 'letra' && (o.fuera = true));
-      p.di(`${id}:nombre`, 'comun:meta').then(() => p.espera(300)).then(resolver);
+      p.di(`${id}:suena`, 'comun:meta').then(() => p.espera(300)).then(resolver);
     };
 
     const quita = o => { o.fuera = true; o.e.remove(); };
@@ -317,7 +319,7 @@ globalThis.J = globalThis.J || {};
       const b = e.target.closest('.flota'), o = os.find(q => q.e === b); if (!o || hechos >= meta) return;
       if (o.id === id) {
         o.fuera = true; J.fx.pop(); J.chispasEn(b, { n: 22, vel: 420 }); b.remove(); J.anota(id, true); marcas[hechos].classList.add('si'); hechos++; J.vuelaRayitos([e.clientX, e.clientY], 1); fallos = 0;
-        if (hechos >= meta) { parar(); os.forEach(q => { J.chispasEn(q.e, { n: 6 }); q.e.remove(); }); J.fx.fanfarria(); p.di(`${id}:nombre`, J.bien()).then(listo); }
+        if (hechos >= meta) { parar(); os.forEach(q => { J.chispasEn(q.e, { n: 6 }); q.e.remove(); }); J.fx.fanfarria(); p.di(`${id}:suena`, J.bien()).then(listo); }
         else if (hechos % 2) J.di(`${id}:nombre`);
       } else {
         fallos++; J.fx.mal(); J.anima(b, 'no', 500); b.classList.add('palido'); J.anota(id, false, o.id);
@@ -335,11 +337,13 @@ globalThis.J = globalThis.J || {};
     <g class="ojos"><ellipse cx="102" cy="88" rx="27" ry="30" fill="#fff"/><ellipse cx="198" cy="88" rx="27" ry="30" fill="#fff"/><circle cx="108" cy="94" r="15" fill="#2b1540"/><circle cx="192" cy="94" r="15" fill="#2b1540"/><circle cx="113" cy="87" r="5.5" fill="#fff"/><circle cx="197" cy="87" r="5.5" fill="#fff"/></g>
     <g class="boca"><path d="M62 146c40-18 136-18 176 0 10 60-30 100-88 100s-98-40-88-100z" fill="#5a123f"/><path d="M96 222c20-26 88-26 108 0-14 15-32 24-54 24s-40-9-54-24z" fill="#ff6f91"/><path d="m72 143 13 24 14-28zm34-6 13 24 13-26zm36-3 12 23 12-23zm34 1 13 26 13-24zm34 5 13 27 13-24z" fill="#fff"/></g></svg>`;
   const pintaMenu = (caja, id, ops, leer) => {
-    caja.innerHTML = ops.map(w => `<button class="plato" data-w="${w}" aria-label="${J.palabras[w][0]}">${J.imagen(w)}<b class="${leer ? '' : 'oculta'}">${J.palabraHTML(w, id)}</b></button>`).join('');
+    caja.innerHTML = ops.map(w => `<button class="plato" data-w="${w}" aria-label="${J.palabras[w][0]}">${J.imagen(w)}<b class="${leer ? '' : 'oculta'}">${J.esc(J.palabras[w][0])}</b></button>`).join('');
   };
+  /* Dibujos que también se llaman de otra forma, o que suenan a otra letra: no valen de trampa para ella. */
+  const OTRO = { yate: 'bl', taxi: 'c', boxeo: 'g', flor: 'g', diente: 'm', naranja: 'm', huevo: 'w', fuego: 'w' };
   const malasPalabras = (id, n, usadas = []) => {
     const l = J.L[id], nor = w => J.palabras[w][0].normalize('NFD').replace(/[\u0300-\u0302\u0304-\u036f]/g, '').normalize('NFC');
-    const sirve = w => { const t = nor(w); return !t.includes(l.min) && !J.suenaIgual(id, t[0]) && !('aeiou'.includes(id) && t[0] === 'h') && !usadas.includes(w); };
+    const sirve = w => { const t = nor(w); return !OTRO[w]?.includes(id) && !t.includes(l.min) && !J.suenaIgual(id, t[0]) && !('aeiou'.includes(id) && t[0] === 'h') && !usadas.includes(w); };
     const vistas = J.conocidas(), a = [...J.trampas(id, 10, { sonido: true }), ...J.letras.slice(0, 15).map(x => x.id)];
     const lista = [...new Set(a)].sort((x, y) => vistas.includes(y) - vistas.includes(x)).flatMap(x => J.baraja(J.L[x].palabras).filter(sirve).slice(0, 1));
     return lista.slice(0, Math.max(n, 5)).sort(() => Math.random() - 0.5).slice(0, n);
@@ -368,7 +372,7 @@ globalThis.J = globalThis.J || {};
           const b = e.target.closest('.plato'); if (!b || respondio) return;
           if (b.dataset.w === buena) {
             respondio = true; ab.abort(); p.ayuda(null); J.anota(id, true);
-            b.querySelector('b').classList.remove('oculta'); J.fx.bien(); J.chispasEn(b, { n: 18 });
+            const pie = b.querySelector('b'); pie.innerHTML = J.palabraHTML(buena, id); pie.classList.remove('oculta'); J.fx.bien(); J.chispasEn(b, { n: 18 });
             const voz = p.di(`${id}:de_${buena}`); await p.espera(750);
             const [x0, y0] = J.centroDe(b), [x1, y1] = J.centroDe(dino);
             dino.classList.add('abre');
@@ -429,8 +433,9 @@ globalThis.J = globalThis.J || {};
     for (const [r, w] of ws.entries()) {
       const html = J.palabraHTML(w, id);
       foto.innerHTML = J.imagen(w); J.anima(foto, 'late', 600);
+      letrero.style.setProperty('--n', J.palabras[w][0].length);
       letrero.innerHTML = html.replace(/<em>.*<\/em>/, '<em class="hueco"></em>');
-      const letras = J.baraja([id, ...J.trampas(id, 2, { sonido: true })]);
+      const letras = J.baraja([id, ...J.trampas(id, 2, { sonido: true, evita: id === 'h' ? ['a', 'e', 'i', 'o', 'u'] : [] })]);
       ops.innerHTML = letras.map((x, i) => J.bola(x, 'm', '', J.COLOR[(i + r * 2) % 6])).join('');
       J.preparaVoz(id, ...letras);
       const pide = () => p.di(J.vozPalabra(w), r ? '' : 'comun:i_palabra', r ? '' : J.vozPalabra(w));
@@ -468,6 +473,7 @@ globalThis.J = globalThis.J || {};
     for (const [r, w] of ws.entries()) {
       const t = [...J.palabras[w][0]], idDe = c => J.letras.find(l => l.min === c).id;
       foto.innerHTML = J.imagen(w); J.anima(foto, 'late', 600);
+      letrero.style.setProperty('--n', t.length);
       letrero.innerHTML = t.map(c => `<em class="hueco">${J.esc(c)}</em>`).join('');
       let mezcla; do mezcla = J.baraja(t.map((c, i) => i)); while (t.length > 1 && mezcla.every((x, i) => t[x] === t[i]) && new Set(t).size > 1);
       ops.innerHTML = mezcla.map((x, i) => J.bola(idDe(t[x]), 'm', '', J.COLOR[(i + r) % 6])).join('');
@@ -510,6 +516,9 @@ globalThis.J = globalThis.J || {};
     await p.di('comun:i_puente', ...recuerda(ini + pistas));
     for (let i = ini + pistas; i < hasta; i++) {
       const id = A[i]; J.preparaVoz(...A.slice(i, i + 4));
+      if (!J.E.todo && !J.rescatada(id)) { /* aún no la conoce: se pone sola y dice su nombre */
+        tablas[i - ini].classList.add('puesta'); J.fx.encaja(); ponte(i - ini); await p.di(`${id}:nombre`); await p.espera(150); continue;
+      }
       const malas = J.baraja(A.filter((x, j) => x !== id && Math.abs(j - i) <= 5 && j !== i - 1)).slice(0, 2);
       ops.innerHTML = J.baraja([id, ...malas]).map((x, k) => J.bola(x, 'M', '', J.COLOR[(k + i) % 6])).join('');
       tablas[i - ini].classList.add('espera');
@@ -532,7 +541,7 @@ globalThis.J = globalThis.J || {};
   /* ============ Preguntas sueltas: las usan el calentamiento y los jefes ============
      tipo: 'nombre' (oír y tocar) · 'dibujo' (¿con qué letra empieza?) · 'hermana' (mayúscula → minúscula) */
   J.pregunta = async (p, { id, tipo, globo, ops, orden, alFallar, n = 4 }) => {
-    const l = J.L[id]; if (tipo === 'dibujo' && l.modo === 'tiene') tipo = 'nombre';
+    const l = J.L[id]; if (tipo === 'dibujo' && (l.modo === 'tiene' || id === 'h')) tipo = 'nombre'; // la hache no se oye
     const malas = J.trampas(id, n - 1, { sonido: tipo !== 'hermana' }), forma = tipo === 'hermana' || (tipo === 'nombre' && Math.random() < 0.5) ? 'm' : 'M';
     const w = J.uno(l.palabras);
     globo.className = 'pista-g ' + tipo;

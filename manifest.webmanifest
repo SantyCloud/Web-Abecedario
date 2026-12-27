@@ -1,0 +1,14 @@
+{
+  "name": "Rapi y las letras perdidas",
+  "short_name": "Rapi",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#2b1540",
+  "theme_color": "#2b1540",
+  "icons": [
+    { "src": "icono-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

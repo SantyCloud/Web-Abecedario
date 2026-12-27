@@ -1055,67 +1055,72 @@ globalThis.J = globalThis.J || {};
   J.pista = (ALTO - PISTA) / ALTO;
 
   /* Pinta el mundo n dentro de el.
-     suelo: con o sin pista · brillo: 0 nada … 1 velo suave en el centro para que se lean las letras. */
-  J.pintarEscena = (el, n, { suelo = true, brillo = 0 } = {}) => {
+     suelo: con o sin pista · brillo: 0 nada … 1 velo suave en el centro para que se lean las letras.
+     mueve: false = fondo quieto, sin capas propias en la tarjeta gráfica; true = todo el paisaje en un
+     solo lienzo. Cinco capas gigantes moviéndose por separado agotan la memoria de un teléfono. */
+  const imagenes = new Map();
+  const imagenDe = svg => {
+    if (!imagenes.has(svg)) imagenes.set(svg, new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = fondo(svg).slice(5, -2); }));
+    return imagenes.get(svg);
+  };
+  J.pintarEscena = (el, n, { suelo = true, brillo = 0, mueve = false } = {}) => {
     const e = J.escena[n];
     if (el._escena) el._escena.quitar();
     if (['static', ''].includes(getComputedStyle(el).position)) el.style.position = 'relative';
     el.style.overflow = 'hidden';
     el.style.isolation = 'isolate';   // las capas van con z-index −1: siempre detrás de lo que ponga la página
     el.style.background = e.cielo;
-    const datos = suelo ? [...e.capas, e.suelo] : e.capas;
-    const raiz = document.createDocumentFragment(), hechas = [];
-    let velo = null;
-    datos.forEach((c, i) => {
-      if (brillo > 0 && !velo && i === e.capas.length - 1) {
-        velo = document.createElement('div');
-        velo.className = 'capa-velo';
-        velo.style.cssText = `position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:${brillo};background:radial-gradient(ellipse 72% 44% at 50% 42%, ${e.velo} 0 38%, ${e.velo}99 62%, ${e.velo}00 100%)`;
-        raiz.append(velo);
-      }
-      const d = document.createElement('div');
-      d.className = 'capa';
-      d.dataset.vel = c.vel;
-      d.setAttribute('aria-hidden', 'true');
-      d.style.cssText = `position:absolute;left:0;z-index:-1;pointer-events:none;background:0 0 repeat-x;will-change:transform`;
-      d.style.backgroundImage = fondo(c.svg);
-      raiz.append(d);
-      hechas.push({ d, c, baldosa: 1 });
-    });
-    el.prepend(raiz);
+    const datos = suelo ? [...e.capas, e.suelo] : e.capas, hechas = [];
+    let px = 0, medir, mover, vivo = true;
 
-    let px = 0;
-    const mover = (nuevo = px) => {
-      px = nuevo;
-      for (const { d, c, baldosa } of hechas) {
-        const x = ((px * c.vel) % baldosa + baldosa) % baldosa;
-        d.style.transform = `translate3d(${-x}px,0,0)`;
-      }
-    };
-    /* Se mide en píxeles reales de pantalla para que las baldosas encajen sin rendija. */
-    const medir = () => {
-      const w = el.clientWidth, h = el.clientHeight, dpr = globalThis.devicePixelRatio || 1;
-      if (!w || !h) return;
-      const exacto = v => Math.round(v * dpr) / dpr;
-      for (const q of hechas) {
-        const alto = exacto(h * q.c.alto);
-        q.baldosa = exacto(alto * ANCHO / (q.c.alto * ALTO));
-        q.d.style.height = alto + 'px';
-        q.d.style.bottom = exacto(h * q.c.base) + 'px';
-        q.d.style.width = w + q.baldosa + 'px';
-        q.d.style.backgroundSize = `${q.baldosa}px ${alto}px`;
-      }
-      mover();
-    };
-    const vigia = globalThis.ResizeObserver ? new ResizeObserver(medir) : null;
-    vigia ? vigia.observe(el) : addEventListener('resize', medir);
-    medir();
-    const quitar = () => {
-      vigia ? vigia.disconnect() : removeEventListener('resize', medir);
-      hechas.forEach(q => q.d.remove());
-      velo?.remove();
-      delete el._escena;
-    };
+    if (mueve) {
+      const c = document.createElement('canvas'), g = c.getContext('2d');
+      c.className = 'capa'; c.setAttribute('aria-hidden', 'true');
+      c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none';
+      el.prepend(c); hechas.push(c);
+      let tejas = [], turno = 0;
+      mover = (nuevo = px) => {
+        px = nuevo;
+        g.clearRect(0, 0, c.width, c.height);
+        for (const t of tejas) {
+          let x = -Math.round((((px * t.r * t.vel) % t.w) + t.w) % t.w);
+          for (; x < c.width; x += t.w) g.drawImage(t.lienzo, x, t.y);
+        }
+      };
+      medir = async () => {
+        const w = el.clientWidth, h = el.clientHeight, yo = ++turno;
+        if (!w || !h) return;
+        const r = Math.min(globalThis.devicePixelRatio || 1, w * h > 700000 ? 1.25 : 1.75), nuevas = [];
+        for (const q of datos) {
+          const img = await imagenDe(q.svg);
+          if (!vivo || yo !== turno) return;
+          if (!img) continue;
+          const alto = Math.round(h * r * q.alto), ancho = Math.round(alto * ANCHO / (q.alto * ALTO)), t = document.createElement('canvas');
+          t.width = ancho; t.height = alto; t.getContext('2d').drawImage(img, 0, 0, ancho, alto);
+          nuevas.push({ lienzo: t, w: ancho, y: Math.round(h * r * (1 - q.base)) - alto, vel: q.vel, r });
+        }
+        c.width = Math.round(w * r); c.height = Math.round(h * r); tejas = nuevas; mover();
+      };
+    } else {
+      const raiz = document.createDocumentFragment();
+      datos.forEach((q, i) => {
+        if (brillo > 0 && i === e.capas.length - 1) {
+          const velo = document.createElement('div');
+          velo.className = 'capa-velo';
+          velo.style.cssText = `position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:${brillo};background:radial-gradient(ellipse 72% 44% at 50% 42%, ${e.velo} 0 38%, ${e.velo}99 62%, ${e.velo}00 100%)`;
+          raiz.append(velo); hechas.push(velo);
+        }
+        const d = document.createElement('div');
+        d.className = 'capa'; d.setAttribute('aria-hidden', 'true');
+        d.style.cssText = `position:absolute;left:0;right:0;bottom:${q.base * 100}%;height:${q.alto * 100}%;z-index:-1;pointer-events:none;background:0 0 / auto 100% repeat-x`;
+        d.style.backgroundImage = fondo(q.svg);
+        raiz.append(d); hechas.push(d);
+      });
+      el.prepend(raiz); mover = () => {}; medir = () => {};
+    }
+    const vigia = mueve ? new ResizeObserver(() => medir()) : null;
+    vigia?.observe(el);
+    const quitar = () => { vivo = false; vigia?.disconnect(); hechas.forEach(d => d.remove()); delete el._escena; };
     return el._escena = { mover, medir, quitar };
   };
 

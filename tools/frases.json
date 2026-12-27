@@ -26,6 +26,18 @@
  {
   "voz": "mx",
   "pack": "comun",
+  "id": "elige_jefe",
+  "texto": "¡Es Borrón! Tócalo para quitarle las letras."
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "elige_fin",
+  "texto": "¡Ya están todas! Toca el dino que quieras para jugar."
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
   "id": "bloqueada",
   "texto": "¡Todavía no! Primero rescata las letras de antes."
  },
@@ -2816,14 +2828,14 @@
  {
   "voz": "mx",
   "pack": "j",
-  "id": "p_jarra",
-  "texto": "Jarra."
+  "id": "p_joya",
+  "texto": "Joya."
  },
  {
   "voz": "mx",
   "pack": "j",
-  "id": "de_jarra",
-  "texto": "Jota de jarra."
+  "id": "de_joya",
+  "texto": "Jota de joya."
  },
  {
   "voz": "mx",
@@ -2907,7 +2919,7 @@
   "voz": "mx",
   "pack": "nn",
   "id": "dino",
-  "texto": "¡Nació Ñoño! Ñoño empieza con eñe."
+  "texto": "¡Nació Ñico! Ñico empieza con eñe."
  },
  {
   "voz": "mx",
@@ -3171,7 +3183,7 @@
   "voz": "mx",
   "pack": "q",
   "id": "dino",
-  "texto": "¡Nació Quique!"
+  "texto": "¡Nació Quique! Quique empieza con cu."
  },
  {
   "voz": "mx",
@@ -3560,18 +3572,6 @@
  {
   "voz": "mx",
   "pack": "k",
-  "id": "p_kayak",
-  "texto": "Kayak."
- },
- {
-  "voz": "mx",
-  "pack": "k",
-  "id": "de_kayak",
-  "texto": "Ka de kayak."
- },
- {
-  "voz": "mx",
-  "pack": "k",
   "id": "p_karate",
   "texto": "Karate."
  },
@@ -3663,7 +3663,7 @@
   "voz": "mx",
   "pack": "x",
   "id": "dino",
-  "texto": "¡Nació Xavi!"
+  "texto": "¡Nació Maxi! Maxi tiene equis."
  },
  {
   "voz": "mx",
@@ -3783,7 +3783,7 @@
   "voz": "mx",
   "pack": "w",
   "id": "dino",
-  "texto": "¡Nació Wili!"
+  "texto": "¡Nació Wili! Wili empieza con doble u."
  },
  {
   "voz": "mx",
@@ -3844,6 +3844,18 @@
   "pack": "comun",
   "id": "elige",
   "texto": "Toca el huevo que brilla."
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "elige_jefe",
+  "texto": "¡Es Borrón! Tócalo para quitarle las letras."
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "elige_fin",
+  "texto": "¡Ya están todas! Toca el dino que quieras para jugar."
  },
  {
   "voz": "es",
@@ -6638,14 +6650,14 @@
  {
   "voz": "es",
   "pack": "j",
-  "id": "p_jarra",
-  "texto": "Jarra."
+  "id": "p_joya",
+  "texto": "Joya."
  },
  {
   "voz": "es",
   "pack": "j",
-  "id": "de_jarra",
-  "texto": "Jota de jarra."
+  "id": "de_joya",
+  "texto": "Jota de joya."
  },
  {
   "voz": "es",
@@ -6729,7 +6741,7 @@
   "voz": "es",
   "pack": "nn",
   "id": "dino",
-  "texto": "¡Nació Ñoño! Ñoño empieza con eñe."
+  "texto": "¡Nació Ñico! Ñico empieza con eñe."
  },
  {
   "voz": "es",
@@ -6993,7 +7005,7 @@
   "voz": "es",
   "pack": "q",
   "id": "dino",
-  "texto": "¡Nació Quique!"
+  "texto": "¡Nació Quique! Quique empieza con cu."
  },
  {
   "voz": "es",
@@ -7382,18 +7394,6 @@
  {
   "voz": "es",
   "pack": "k",
-  "id": "p_kayak",
-  "texto": "Kayak."
- },
- {
-  "voz": "es",
-  "pack": "k",
-  "id": "de_kayak",
-  "texto": "Ka de kayak."
- },
- {
-  "voz": "es",
-  "pack": "k",
   "id": "p_karate",
   "texto": "Karate."
  },
@@ -7485,7 +7485,7 @@
   "voz": "es",
   "pack": "x",
   "id": "dino",
-  "texto": "¡Nació Xavi!"
+  "texto": "¡Nació Maxi! Maxi tiene equis."
  },
  {
   "voz": "es",
@@ -7527,85 +7527,85 @@
   "voz": "es",
   "pack": "w",
   "id": "nombre",
-  "texto": "Doble uve."
+  "texto": "Uve doble."
  },
  {
   "voz": "es",
   "pack": "w",
   "id": "esta",
-  "texto": "¡Esta es la doble uve!"
+  "texto": "¡Esta es la uve doble!"
  },
  {
   "voz": "es",
   "pack": "w",
   "id": "suena",
-  "texto": "La doble uve suena así: wa, we, wi."
+  "texto": "La uve doble suena así: wa, we, wi."
  },
  {
   "voz": "es",
   "pack": "w",
   "id": "may",
-  "texto": "Esta es la doble uve grande."
+  "texto": "Esta es la uve doble grande."
  },
  {
   "voz": "es",
   "pack": "w",
   "id": "min",
-  "texto": "Y esta es la doble uve pequeña."
+  "texto": "Y esta es la uve doble pequeña."
  },
  {
   "voz": "es",
   "pack": "w",
   "id": "traza",
-  "texto": "Vamos a escribir la doble uve."
+  "texto": "Vamos a escribir la uve doble."
  },
  {
   "voz": "es",
   "pack": "w",
   "id": "atrapa",
-  "texto": "¡Atrapa la doble uve!"
+  "texto": "¡Atrapa la uve doble!"
  },
  {
   "voz": "es",
   "pack": "w",
   "id": "explota",
-  "texto": "¡Explota la doble uve!"
+  "texto": "¡Explota la uve doble!"
  },
  {
   "voz": "es",
   "pack": "w",
   "id": "toca",
-  "texto": "Toca la doble uve."
+  "texto": "Toca la uve doble."
  },
  {
   "voz": "es",
   "pack": "w",
   "id": "lanza",
-  "texto": "¡Lanza la doble uve!"
+  "texto": "¡Lanza la uve doble!"
  },
  {
   "voz": "es",
   "pack": "w",
   "id": "cual",
-  "texto": "¿Cuál tiene doble uve?"
+  "texto": "¿Cuál tiene uve doble?"
  },
  {
   "voz": "es",
   "pack": "w",
   "id": "esa",
-  "texto": "Esa es la doble uve."
+  "texto": "Esa es la uve doble."
  },
  {
   "voz": "es",
   "pack": "w",
   "id": "rescate",
-  "texto": "¡Rescataste la doble uve!"
+  "texto": "¡Rescataste la uve doble!"
  },
  {
   "voz": "es",
   "pack": "w",
   "id": "dino",
-  "texto": "¡Nació Wili!"
+  "texto": "¡Nació Wili! Wili empieza con uve doble."
  },
  {
   "voz": "es",
@@ -7617,7 +7617,7 @@
   "voz": "es",
   "pack": "w",
   "id": "de_wifi",
-  "texto": "Wifi tiene doble uve."
+  "texto": "Wifi tiene uve doble."
  },
  {
   "voz": "es",
@@ -7629,7 +7629,7 @@
   "voz": "es",
   "pack": "w",
   "id": "de_kiwi",
-  "texto": "Kiwi tiene doble uve."
+  "texto": "Kiwi tiene uve doble."
  },
  {
   "voz": "es",
@@ -7641,6 +7641,6 @@
   "voz": "es",
   "pack": "w",
   "id": "de_sandwich",
-  "texto": "Sándwich tiene doble uve."
+  "texto": "Sándwich tiene uve doble."
  }
 ]

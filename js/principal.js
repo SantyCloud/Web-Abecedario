@@ -1,7 +1,7 @@
 /* Arranque. */
 {
   J.iniciaBarra();
-  for (const ev of ['pointerdown', 'pointerup', 'keydown']) addEventListener(ev, () => J.despierta(), { capture: true });
+  for (const ev of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) addEventListener(ev, () => J.despierta(), { capture: true });
   addEventListener('contextmenu', e => e.preventDefault());
   addEventListener('dblclick', e => e.preventDefault());
   addEventListener('gesturestart', e => e.preventDefault());
