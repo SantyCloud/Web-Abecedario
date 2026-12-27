@@ -139,7 +139,7 @@ globalThis.J = globalThis.J || {};
   G.carrera = async (p, { id, meta = 7 }) => {
     const mundo = J.L[id].mundo, l = J.L[id];
     p.el.classList.add('carrera');
-    p.el.innerHTML = `<div class="paisaje"></div><div class="railes"><i></i><i></i></div><div class="cosas"></div>
+    p.el.innerHTML = `<div class="paisaje"></div><div class="railes"><i><b></b></i><i><b></b></i></div><div class="cosas"></div>
       <div class="velocidad"></div><div class="corre"><div class="giro">
       <div data-pose="correr">${J.heroe('correr')}</div><div data-pose="salto">${J.heroe('salto')}</div><div data-pose="uy">${J.heroe('uy')}</div><div data-pose="fiesta">${J.heroe('fiesta')}</div><div data-pose="bola">${J.rapiBola()}</div></div></div>
       <div class="marcador">${`<i>${J.glifo(l.may)}</i>`.repeat(meta)}</div>`;
@@ -165,7 +165,7 @@ globalThis.J = globalThis.J || {};
     const pon = (html, x0, y0, tipo, extra = {}) => { const e = J.n(html, cosas); const o = { e, x: x0, y: y0, tipo, ...extra }; objs.push(o); coloca(o); return o; };
     const coloca = o => { o.e.style.transform = `translate(${o.x}px,${o.y}px) translate(-50%,-100%)`; };
     const rayos = (x0, piso0, n, arco = 0) => { for (let i = 0; i < n; i++) pon(`<i class="ray">${J.rayito()}</i>`, x0 + i * 46, pisos[piso0] - 14 - Math.sin(i / (n - 1 || 1) * Math.PI) * arco, 'ray', { n: i }); };
-    const orden = () => J.di(`${id}:atrapa`); let novato = !J.E.sabeCorrer;
+    const orden = () => J.di(`${id}:atrapa`); let novato = !J.E.sabeCorrer; let velP = '';
 
     const nuevaPuerta = facil => {
       const nT = hechos < 1 || facil ? 1 : 2, malas = J.trampas(id, nT, { evita: puerta?.malas || [] });
@@ -221,8 +221,8 @@ globalThis.J = globalThis.J || {};
       const enRizo = truco?.n === 'rizo' && truco.fase === 1;
       vel += ((enRizo ? 0 : deseada) - vel) * Math.min(1, dt * (enRizo ? 14 : 5));
       const paso = dt * vel * ritmo * Math.min(W * 0.34, 430);
-      px += paso; esc.mover(px); el.style.setProperty('--vel', (0.42 / Math.max(0.6, vel)).toFixed(2) + 's');
-      railes.forEach(e => { e.style.backgroundPositionX = -px + 'px'; });
+      px += paso; esc.mover(px); const v2 = (0.42 / Math.max(0.6, vel)).toFixed(1) + 's'; if (v2 !== velP) { velP = v2; corre.style.setProperty('--vel', v2); }
+      railes.forEach(e => { e.firstChild.style.transform = `translateX(${-px % 104}px)`; });
       el.classList.toggle('rapido', vel > 1.8);
       if (poseFija > 0) poseFija -= dt;
 

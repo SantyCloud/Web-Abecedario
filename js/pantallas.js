@@ -362,7 +362,7 @@ globalThis.J = globalThis.J || {};
         <div class="dias">${dias.map(([x, s]) => `<div><i style="height:${Math.round(s / max * 100)}%"></i><b>${min(s)}</b><span>${x.toLocaleDateString('es', { weekday: 'short' })}</span></div>`).join('')}</div><p class="nota">Minutos de juego en los últimos siete días.</p></section>
       <section><h3>Ajustes</h3>
         <label>Nombre del niño <input id="aj-nombre" maxlength="20" autocomplete="off" value="${J.esc(J.E.nombre)}" placeholder="Aparece en la portada"></label>
-        <label>Voz <select id="aj-voz"><option value="mx">Español de Latinoamérica</option><option value="es">Español de España</option></select></label>
+        
         <label>Música <select id="aj-musica"><option value="2">Normal</option><option value="1">Bajita</option><option value="0">Apagada</option></select></label>
         <label>Proponer un descanso <select id="aj-descanso"><option value="10">A los 10 minutos</option><option value="15">A los 15 minutos</option><option value="20">A los 20 minutos</option><option value="30">A los 30 minutos</option><option value="0">Nunca</option></select></label>
         <label class="fila-c"><input type="checkbox" id="aj-todo"> Abrir todas las letras y mundos</label></section>
