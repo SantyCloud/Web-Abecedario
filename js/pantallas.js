@@ -19,6 +19,7 @@ globalThis.J = globalThis.J || {};
     p.el.style.setProperty('--suelo', J.pista * 100 + '%');
     p.cuadro(dt => { x += dt * Math.min(innerWidth * 0.34, 400); esc.mover(x); });
     p.al('.play', 'click', async () => {
+      navigator.storage?.persist?.().catch(() => {}); // que el navegador no borre el progreso para hacer sitio
       J.despierta(); J.inmersion(); J.fx.turbo(); J.musica(J.mundos[n].id); J.chispasEn(p.el.querySelector('.play'), { n: 40, vel: 600 });
       J.nuevaVisita = true; J.ir(J.E.conocido ? 'mapa' : 'historia');
     });
@@ -67,7 +68,7 @@ globalThis.J = globalThis.J || {};
       J.pintarEscena(z.querySelector('.paisaje'), n, { suelo: false, brillo: 0.15 });
       J.baraja(J.adornos(n)).slice(0, 5).forEach((a, i) => J.n(`<i class="adorno" style="${alto ? `left:${(i + n) % 2 ? 6 : 68}%;top:${19 + i * 72 / J.mundos[n].letras.length}%` : `left:${6 + i * 20}%;bottom:${3 + (i % 2) * 5}%`}">${a}</i>`, z));
     });
-    const meta = p.el.querySelector(finPend ? '[data-jefe="4"]' : jefeListo ? `[data-jefe="${jefeListo.n}"]` : `.nodo.es`) || p.el.querySelector('.zona:last-child .nodo');
+    const meta = p.el.querySelector(finPend ? '[data-jefe="4"]' : jefeListo ? `[data-jefe="${jefeListo.n}"]` : `.nodo.es`) || p.el.querySelector('.zona:last-child .nodo'), guia = que === 'comun:elige_fin' ? p.el.querySelector('[data-ir=recreo]') : meta;
     const centra = suave => { const z = meta.parentElement, behavior = suave ? 'smooth' : 'auto'; tira.scrollTo(alto ? { top: z.offsetTop + meta.offsetTop - tira.clientHeight * 0.52, behavior } : { left: z.offsetLeft + meta.offsetLeft - tira.clientWidth / 2, behavior }); };
     p.al(window, 'resize', () => { if (J.vertical() !== alto) J.ir('mapa', { recien: true }); });
     centra(false);
@@ -81,7 +82,7 @@ globalThis.J = globalThis.J || {};
     p.al('.menu', 'click', e => { const b = e.target.closest('button'); if (!b) return; J.fx.toque(); J.ir(b.dataset.ir); });
     const compra = Object.entries(J.tienda).some(([t, xs]) => xs.some(x => !J.E.tiene[t].includes(x.id) && x.precio <= J.E.rayitos)), bTaller = p.el.querySelector('[data-ir=taller]');
     bTaller.classList.toggle('nuevo', compra);
-    p.ayuda(() => { centra(true); J.di(que); J.señala(meta); }, 9000);
+    p.ayuda(() => { centra(true); J.di(que); J.señala(guia); }, 9000);
 
     /* Primera visita del día con letras aprendidas: repaso corto con premio. */
     if (J.conocidas().length >= 3 && J.E.calentado !== J.hoy()) { await p.espera(500); J.ir('calentamiento'); return; }
@@ -188,10 +189,10 @@ globalThis.J = globalThis.J || {};
     let q = p.hijo(); await J.juegos.jefe(q, { n }); q.cerrar();
     const primera = !J.E.jefes[n]; J.E.jefes[n] = true; J.guarda(); J.musica(J.mundos[n].id);
     q = p.hijo('etapa premio trofeo'); /* trofeo y una pieza nueva para Rapi */
-    let regalo = null;
-    if (primera) { const libres = Object.entries(J.tienda).flatMap(([t, a]) => a.filter(x => !J.E.tiene[t].includes(x.id)).map(x => [t, x])).sort((a, b) => b[1].precio - a[1].precio); if (libres[0]) { regalo = libres[0]; J.E.tiene[regalo[0]].push(regalo[1].id); J.E.puesto[regalo[0]] = regalo[1].id; J.gana(40); } else J.gana(100); J.nuevaPegatina(); }
-    q.el.innerHTML = `<div class="rayos"></div><div class="podio"><div class="copa sale">${J.trofeo(n)}</div><div class="rapi-p">${J.heroe('fiesta')}</div></div>${regalo ? `<h2 class="nombre-d">${J.esc(regalo[1].nombre)}</h2>` : ''}`;
-    J.fx.fanfarria(); J.confeti(200); await q.di(J.bien(), regalo ? 'comun:estreno' : 'comun:bien7'); await siguiente(q); q.cerrar();
+    let regalo = null, pegas = [];
+    if (primera) { const libres = Object.entries(J.tienda).flatMap(([t, a]) => a.filter(x => !J.E.tiene[t].includes(x.id)).map(x => [t, x])).sort((a, b) => b[1].precio - a[1].precio); if (libres[0]) { regalo = libres[0]; J.E.tiene[regalo[0]].push(regalo[1].id); J.E.puesto[regalo[0]] = regalo[1].id; J.gana(40); } else { J.gana(40); pegas = [0, 1, 2].map(() => J.nuevaPegatina()); } }
+    q.el.innerHTML = `<div class="rayos"></div><div class="podio"><div class="copa sale">${J.trofeo(n)}</div><div class="rapi-p">${J.heroe('fiesta')}</div></div>${pegas.length ? `<div class="trio">${pegas.map(x => `<div class="pega">${J.dibujo(x)}</div>`).join('')}</div>` : ''}${regalo ? `<h2 class="nombre-d">${J.esc(regalo[1].nombre)}</h2>` : ''}`;
+    J.fx.fanfarria(); J.confeti(200); await q.di(J.bien(), regalo ? 'comun:estreno' : pegas.length ? 'comun:pegatina' : 'comun:bien7'); await siguiente(q); q.cerrar();
     if (n === 4 && !J.E.final) J.ir('final'); else J.descansa(() => J.ir('mapa', { recien: 'mundo' }));
   };
 

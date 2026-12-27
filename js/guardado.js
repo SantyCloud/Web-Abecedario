@@ -68,10 +68,12 @@ globalThis.J = globalThis.J || {};
     const f = J.ficha(id), h = J.hoy();
     if (bien) {
       f.ok++;
+      const vuelve = f.dias.length > 0 && f.dias.at(-1) !== h;
       if (f.dias.at(-1) !== h) f.dias = [...f.dias, h].slice(-12);
-      /* En un solo día no se aprende una letra: cada día distinto sube el tope. */
-      const tope = [0, 55, 75, 90, 100][Math.min(4, f.dias.length)];
-      f.fuerza = Math.max(f.fuerza, Math.min(tope, f.fuerza + 12 * (1 - f.fuerza / 130)));
+      /* En un solo día no se aprende una letra: cada día distinto sube el tope, y acordarse
+         de un día para otro vale más que acertar muchas veces seguidas. */
+      const tope = [0, 50, 70, 90][f.dias.length] || 100;
+      f.fuerza = Math.max(f.fuerza, Math.min(tope, f.fuerza + (vuelve ? 20 : 12 * (1 - f.fuerza / 130))));
       f.vence = new Date().setHours(0, 0, 0, 0) + (f.fuerza < 40 ? 0 : f.fuerza < 60 ? 1 : f.fuerza < 80 ? 3 : 7) * DIA;
     } else {
       f.mal++; f.fuerza = Math.max(0, f.fuerza - 18); f.vence = 0;

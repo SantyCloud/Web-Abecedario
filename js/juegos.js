@@ -82,7 +82,7 @@ globalThis.J = globalThis.J || {};
         salida.setAttribute('cx', a.x); salida.setAttribute('cy', a.y);
         flecha.style.display = punto ? 'none' : '';
         if (!punto) { /* si sale hacia la izquierda, la flecha va más lejos: Rapi la taparía */
-          const izq = b.x < a.x - 4, f = pt(izq ? 34 : 17), g0 = izq ? pt(28) : a, ang = Math.atan2(f.y - g0.y, f.x - g0.x) * 57.3; flecha.setAttribute('transform', `translate(${f.x} ${f.y}) rotate(${ang})`); }
+          const izq = b.x < a.x - 4, f = pt(izq ? 38 : 17), g0 = izq ? pt(32) : a, ang = Math.atan2(f.y - g0.y, f.x - g0.x) * 57.3; flecha.setAttribute('transform', `translate(${f.x} ${f.y}) rotate(${ang})`); }
         const nG = punto ? 0 : Math.max(2, Math.round(L / 26)), pos = Array.from({ length: nG }, (_, j) => L * (j + 1) / nG);
         gemas.innerHTML = pos.map(s => { const g = pt(s); return `<g class="gema" transform="translate(${g.x} ${g.y})"><path d="M1.500 -6 L-4 1 H-.5 L-1.500 6 L4 -1 H.5 Z"/></g>`; }).join('');
         const gs = [...gemas.children];
@@ -165,7 +165,7 @@ globalThis.J = globalThis.J || {};
     const pon = (html, x0, y0, tipo, extra = {}) => { const e = J.n(html, cosas); const o = { e, x: x0, y: y0, tipo, ...extra }; objs.push(o); coloca(o); return o; };
     const coloca = o => { o.e.style.transform = `translate(${o.x}px,${o.y}px) translate(-50%,-100%)`; };
     const rayos = (x0, piso0, n, arco = 0) => { for (let i = 0; i < n; i++) pon(`<i class="ray">${J.rayito()}</i>`, x0 + i * 46, pisos[piso0] - 14 - Math.sin(i / (n - 1 || 1) * Math.PI) * arco, 'ray', { n: i }); };
-    const orden = () => J.di(`${id}:atrapa`);
+    const orden = () => J.di(`${id}:atrapa`); let novato = !J.E.sabeCorrer;
 
     const nuevaPuerta = facil => {
       const nT = hechos < 1 || facil ? 1 : 2, malas = J.trampas(id, nT, { evita: puerta?.malas || [] });
@@ -176,7 +176,7 @@ globalThis.J = globalThis.J || {};
       const x0 = W + tam, cols = J.baraja(J.COLOR);
       puerta = { malas, x: x0, os: letras.map(([b, f], i) => pon(`<div class="ficha ${facil && b === id ? 'brilla' : ''}" style="--c:${cols[i]}">${J.glifo(f === 'M' ? J.may(b) : J.min(b), { grosor: 18 })}</div>`, x0, pisos[sitios[i]] - 6, 'letra', { id: b, piso: sitios[i] })) };
       rayos(x0 + tam * 1.5, J.uno([0, 1, 2]), 4);
-      if (!J.hablando() && (hechos % 2 === 0 || facil)) orden();
+      if (!J.hablando() && !novato && (hechos % 2 === 0 || facil)) orden(); novato = false;
     };
 
     /* ---- Acrobacias: cada una dura un par de segundos y suma rayitos ---- */
@@ -288,7 +288,7 @@ globalThis.J = globalThis.J || {};
     J.repite(orden);
     J.preparaVoz(id, 'comun', ...J.mundos[mundo].letras);
     /* La primera vez no sale ninguna letra hasta que Rapi termina de explicarlo. */
-    const novato = !J.E.sabeCorrer; if (novato) espera = 1e9;
+    if (novato) espera = 1e9;
     p.di(novato ? 'comun:i_carrera' : '', `${id}:atrapa`).then(() => { if (novato) { espera = 0; J.E.sabeCorrer = true; J.guarda(); p.despues(700, () => { const b = puerta?.os.find(o => o.id === id); if (b && !b.visto) J.señala(b.e); }); } });
     await new Promise(ok => { resolver = ok; });
   };
@@ -387,7 +387,7 @@ globalThis.J = globalThis.J || {};
             dino.classList.remove('abre'); J.anima(dino, 'mastica', 900); J.fx.nam(); J.vuelaRayitos(dino, 3);
             await voz; await p.espera(500); ok();
           } else {
-            pausa = true; p.despues(1100, () => { pausa = false; });
+            pausa = true; p.despues(700, () => { pausa = false; });
             fallos++; J.fx.mal(); J.anota(id, false, J.packDe(b.dataset.w)); J.anima(b, 'no', 500); J.anima(dino, 'puaj', 700); b.classList.add('gastado');
             await p.di(J.vozPalabra(b.dataset.w), J.casi(), `${id}:cual`);
             if (fallos >= 2 && !respondio) { const x = bs.find(q => q.dataset.w === buena); J.señala(x); x.classList.add('brilla'); }
@@ -566,7 +566,7 @@ globalThis.J = globalThis.J || {};
       J.toque(ops, e => {
         const b = e.target.closest('.bola'); if (!b || pausa || b.classList.contains('gastado')) return;
         if (b.dataset.id === id) { ab.abort(); p.ayuda(null); if (!fallos) J.anota(id, true); ok({ boton: b, fallos }); }
-        else { pausa = true; p.despues(1100, () => { pausa = false; }); fallos++; J.fx.mal(); J.anima(b, 'no', 500); b.classList.add('gastado'); J.anota(id, false, b.dataset.id); alFallar?.(); J.di(`${b.dataset.id}:esa`, tipo === 'nombre' ? `${id}:${orden}` : ''); if (fallos >= 2) J.señala(ops.querySelector(`[data-id="${id}"]`)); }
+        else { pausa = true; p.despues(700, () => { pausa = false; }); fallos++; J.fx.mal(); J.anima(b, 'no', 500); b.classList.add('gastado'); J.anota(id, false, b.dataset.id); alFallar?.(); J.di(`${b.dataset.id}:esa`, tipo === 'nombre' ? `${id}:${orden}` : ''); if (fallos >= 2) J.señala(ops.querySelector(`[data-id="${id}"]`)); }
       }, { signal: ab.signal });
     });
   };
