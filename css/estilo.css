@@ -119,7 +119,7 @@ h2 { font: 400 clamp(26px, 6vmin, 44px)/1.05 var(--titulo); margin: 0; }
 /* Trazar */
 .traza { position: absolute; inset: var(--barra) 0 0; touch-action: none; z-index: 2; }
 .traza > svg { position: absolute; inset: 1% 4% 4%; width: 92%; height: 95%; overflow: visible; }
-.via-b { stroke: #fff; stroke-width: 42; } .via { stroke: #4b3a63; stroke-width: 33; } .raya { stroke: #ffffffb3; stroke-width: 1.8; stroke-dasharray: 6 7; } .hecho { stroke: var(--turq); stroke-width: 33; } .fina .via-b { stroke-width: 31; } .fina .via, .fina .hecho { stroke-width: 23; }
+.via-b { stroke: #fff; stroke-width: 42; } .via { stroke: #4b3a63; stroke-width: 33; } .raya { stroke: #ffffffb3; stroke-width: 1.8; stroke-dasharray: 6 7; } .hecho { stroke: var(--turq); stroke-width: 33; } .fina .via-b { stroke-width: 28; } .fina .via, .fina .hecho { stroke-width: 20; } .traza path { transition: stroke-width .35s; } .fina .lista .via-b { stroke-width: 24; } .fina .lista .via, .fina .lista .hecho { stroke-width: 16; }
 .gema path { fill: var(--sol); stroke: #fff; stroke-width: 1.2; } .gema.fuera { opacity: 0; }
 .salida { fill: #8dffb0; stroke: #fff; stroke-width: 3; animation: pulso .8s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
 .flecha path { stroke: #8dffb0; stroke-width: 4; } .guia { fill: #fff9; stroke: var(--sol); stroke-width: 3; }
