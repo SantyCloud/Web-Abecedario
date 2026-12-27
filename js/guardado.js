@@ -19,7 +19,7 @@ globalThis.J = globalThis.J || {};
   };
   let local = null;
   try { local = JSON.parse(localStorage.getItem(CLAVE)); } catch {}
-  J.E = mezcla(local);
+  J.E = mezcla(local); J.E.voz = 'mx'; // de momento hay un solo acento
 
   /* Puede haber dos pestañas abiertas: la vieja nunca pisa lo que guardó la nueva. */
   let doc = null, espera, sucio = false, enNube = true, miT = J.E.t;

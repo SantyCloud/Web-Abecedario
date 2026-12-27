@@ -372,9 +372,8 @@ globalThis.J = globalThis.J || {};
         <p>El progreso se guarda en este aparato y en ese icono: que entre siempre por el mismo sitio.</p></section>
       <section><h3>Empezar de cero</h3><p>Borra letras, dinos, pegatinas y rayitos de este juego.</p><button class="borra">Borrar el progreso</button></section></div>`;
     const $ = s => d.querySelector(s);
-    $('#aj-voz').value = J.E.voz; $('#aj-musica').value = J.E.musica; $('#aj-descanso').value = J.E.descanso; $('#aj-todo').checked = J.E.todo;
+    $('#aj-musica').value = J.E.musica; $('#aj-descanso').value = J.E.descanso; $('#aj-todo').checked = J.E.todo;
     $('#aj-nombre').oninput = e => { J.E.nombre = e.target.value.trim(); J.guarda(); };
-    $('#aj-voz').onchange = e => { J.E.voz = e.target.value; J.guarda(); J.despierta(); J.di('comun:hola2'); };
     $('#aj-musica').onchange = e => J.ponMusica(+e.target.value);
     $('#aj-descanso').onchange = e => { J.E.descanso = +e.target.value; J.guarda(); };
     $('#aj-todo').onchange = e => { J.E.todo = e.target.checked; J.guarda(); };
