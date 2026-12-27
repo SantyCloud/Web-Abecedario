@@ -5,6 +5,8 @@ globalThis.J = globalThis.J || {};
   const mundoActual = () => { const s = J.siguiente(); return s ? J.L[s].mundo : 4; };
   const boton = (clase, icono, texto, extra = '') => `<button class="btn ${clase}" ${extra}>${icono}<span>${texto}</span></button>`;
 
+  const conCodigo = () => (J.hayNube() && !J.E.codigo ? 'codigo' : 'mapa'); // la primera vez se le da su código
+
   /* ============ Título ============ */
   P.titulo = p => {
     J.barra({ ver: false });
@@ -14,14 +16,15 @@ globalThis.J = globalThis.J || {};
       <div class="vuelan">${'ABCÑMZ'.split('').map((c, i) => `<i style="--i:${i};--c:${J.COLOR[i]}">${J.glifo(c, { grosor: 18 })}</i>`).join('')}</div>
       <div class="corre-t">${J.heroe('correr')}</div>
       <button class="play" aria-label="Jugar">${J.ic.jugar}</button>
-      <button class="mayores-b" aria-label="Zona de mayores">${J.ic.ajustes}<span>Mayores</span></button>`;
+      <button class="mayores-b" aria-label="Zona de mayores">${J.ic.ajustes}<span>Mayores</span></button>${J.hayNube() && !J.E.codigo ? `<button class="codigo-b">Ya tengo código</button>` : ''}`;
+    if (J.hayNube() && !J.E.codigo) p.al('.codigo-b', 'click', () => { J.fx.toque(); J.ir('entrar'); });
     const esc = J.pintarEscena(p.el.querySelector('.paisaje'), n, { suelo: true, mueve: true }); let x = 0;
     p.el.style.setProperty('--suelo', J.pista * 100 + '%');
     p.cuadro(dt => { x += dt * Math.min(innerWidth * 0.34, 400); esc.mover(x); });
     p.al('.play', 'click', async () => {
       navigator.storage?.persist?.().catch(() => {}); // que el navegador no borre el progreso para hacer sitio
       J.despierta(); J.inmersion(); J.fx.turbo(); J.musica(J.mundos[n].id); J.chispasEn(p.el.querySelector('.play'), { n: 40, vel: 600 });
-      J.nuevaVisita = true; J.ir(J.E.conocido ? 'mapa' : 'historia');
+      J.nuevaVisita = true; J.ir(J.E.conocido ? conCodigo() : 'historia');
     });
     p.al('.mayores-b', 'click', () => J.mayores());
   };
@@ -34,19 +37,24 @@ globalThis.J = globalThis.J || {};
       <button class="btn grande si" hidden>${J.ic.seguir}<span>¡Vamos!</span></button>`;
     J.pintarEscena(p.el.querySelector('.paisaje'), 0, { suelo: true });
     const b = p.el.querySelector('.btn'), v = p.el.querySelector('.vineta');
-    p.al(b, 'click', () => { J.fx.turbo(); J.E.conocido = true; J.guarda(); J.ir('mapa'); });
+    p.al(b, 'click', () => { J.fx.turbo(); J.E.conocido = true; J.guarda(); J.ir(conCodigo()); });
     p.despues(1500, () => { b.hidden = false; });
     if (J.E.nombre) await J.diNombre(`¡Hola, ${J.E.nombre}!`);
     await p.di('comun:hola'); v.classList.add('traga'); J.fx.risa(); p.despues(700, () => J.fx.nam());
     await p.di('comun:historia'); J.repite(() => J.di('comun:historia')); J.señala(b); p.ayuda(() => J.señala(b), 4000);
   };
 
+  /* ¿Qué toca ahora? Lo usan el mapa y la pantalla de niveles. */
+  const toca = () => {
+    const sig = J.siguiente(), jefeListo = J.mundos.find((m, n) => !J.E.jefes[n] && m.letras.every(J.rescatada));
+    const finPend = !!J.E.jefes[4] && !J.E.final; // falta cruzar el puente de la A a la Z
+    return { sig, jefeListo, finPend, que: finPend ? 'comun:elige_puente' : jefeListo ? 'comun:elige_jefe' : sig ? 'comun:elige' : 'comun:elige_fin' };
+  };
+  const entra = (b, finPend) => (b.dataset.jefe ? finPend && b.dataset.jefe === '4' ? J.ir('final') : J.ir('jefe', { n: +b.dataset.jefe }) : J.ir('leccion', { id: b.dataset.id }));
+
   /* ============ Mapa ============ */
   P.mapa = async (p, { recien } = {}) => {
-    const sig = J.siguiente(), alto = J.vertical();
-    const jefeListo = J.mundos.find((m, n) => !J.E.jefes[n] && m.letras.every(J.rescatada));
-    const finPend = !!J.E.jefes[4] && !J.E.final; // falta cruzar el puente de la A a la Z
-    const que = finPend ? 'comun:elige_puente' : jefeListo ? 'comun:elige_jefe' : sig ? 'comun:elige' : 'comun:elige_fin';
+    const { sig, jefeListo, finPend, que } = toca(), alto = J.vertical();
     J.barra({ repite: () => J.di(que) });
     p.el.classList.toggle('alto', alto);
     p.el.innerHTML = `<div class="tira">${J.mundos.map((m, n) => {
@@ -61,8 +69,8 @@ globalThis.J = globalThis.J || {};
           <span class="fig">${ya ? J.dino(id) : J.huevo(id, Math.min(2, J.E.letras[id]?.paso || 0))}</span><span class="placa">${J.glifo(J.may(id), { grosor: 18 })}</span>${es ? `<span class="aqui">${J.heroe('quieto')}</span>` : ''}</button>`; }).join('')}
         <button class="nodo jefe-n ${finPend && n === 4 ? 'ya es' : J.E.jefes[n] ? 'ya' : J.jefeAbierto(n) ? 'va es' : 'no'}" data-jefe="${n}" style="left:${pts[N - 1][0]}%;top:${pts[N - 1][1]}%" aria-label="Jefe Borrón"><span class="fig">${J.E.jefes[n] ? J.trofeo(n) : J.borron({ vida: 0.8, cara: 'burlon', disfraz: m.disfraz })}</span></button></section>`;
     }).join('')}</div>
-    <button class="mayores-b" aria-label="Zona de mayores">${J.ic.ajustes}</button><nav class="menu">${[['album', 'sauropod', 'Mis dinos'], ['mundo', 'artist-palette', 'Mi mundo'], ['taller', 'crown', 'Taller'], ['recreo', 'soccer-ball', 'Recreo'], ['abc', 'open-book', 'ABC']].map(([k, d, t]) => `<button data-ir="${k}">${J.dibujo(d)}<span>${t}</span></button>`).join('')}</nav>`;
-    p.al('.mayores-b', 'click', () => J.mayores());
+    <button class="mayores-b" aria-label="Zona de mayores">${J.ic.ajustes}</button><button class="niveles-b" aria-label="Niveles">${J.ic.niveles}</button><nav class="menu">${[['album', 'sauropod', 'Mis dinos'], ['mundo', 'artist-palette', 'Mi mundo'], ['taller', 'crown', 'Taller'], ['recreo', 'soccer-ball', 'Recreo'], ['abc', 'open-book', 'ABC']].map(([k, d, t]) => `<button data-ir="${k}">${J.dibujo(d)}<span>${t}</span></button>`).join('')}</nav>`;
+    p.al('.mayores-b', 'click', () => J.mayores()); p.al('.niveles-b', 'click', () => { J.fx.toque(); J.ir('niveles'); });
     const tira = p.el.querySelector('.tira');
     p.el.querySelectorAll('.zona').forEach((z, n) => {
       J.pintarEscena(z.querySelector('.paisaje'), n, { suelo: false, brillo: 0.15 });
@@ -77,7 +85,7 @@ globalThis.J = globalThis.J || {};
       const b = e.target.closest('.nodo'); if (!b) return;
       if (b.classList.contains('no')) { J.fx.mal(); J.anima(b, 'no-n', 500); J.di(jefeListo ? que : 'comun:bloqueada'); centra(true); return; }
       J.fx.turbo(); J.chispasEn(b, { n: 24 });
-      p.despues(260, () => b.dataset.jefe ? finPend && b.dataset.jefe === '4' ? J.ir('final') : J.ir('jefe', { n: +b.dataset.jefe }) : J.ir('leccion', { id: b.dataset.id }));
+      p.despues(260, () => entra(b, finPend));
     });
     p.al('.menu', 'click', e => { const b = e.target.closest('button'); if (!b) return; J.fx.toque(); J.ir(b.dataset.ir); });
     const compra = Object.entries(J.tienda).some(([t, xs]) => xs.some(x => !J.E.tiene[t].includes(x.id) && x.precio <= J.E.rayitos)), bTaller = p.el.querySelector('[data-ir=taller]');
@@ -94,6 +102,64 @@ globalThis.J = globalThis.J || {};
     if (recien === 'mundo' && nz) await p.di(`comun:mundo${nz}`);
     if (compra && !J.E.vioTaller && J.conocidas().length) { J.E.vioTaller = true; J.guarda(); J.señala(bTaller); if (!await p.di('comun:hay_compra')) return; }
     J.di(que);
+  };
+
+  /* ============ Niveles: las 27 letras de un vistazo, en el orden en que se aprenden ============ */
+  P.niveles = p => {
+    const { sig, jefeListo, finPend } = toca(); let k = 0;
+    J.barra({ salir: () => J.ir('mapa', { recien: true }), repite: () => J.di('comun:niveles') });
+    const estrellas = id => `<span class="estrellas">${[1, 2, 3].map(i => `<i class="${J.nivel(id) >= i ? 'si' : ''}">${J.dibujo('star')}</i>`).join('')}</span>`;
+    p.el.innerHTML = `<div class="hoja"><h2>Niveles <small>${J.conocidas().length} de 27</small></h2>${J.mundos.map((m, n) => `<section style="background:${J.escena[n].cielo}"><h3>${m.nombre}</h3><div class="rejilla">${m.letras.map(id => {
+      const ya = J.rescatada(id), va = J.abierta(id), es = id === sig && va, paso = J.E.letras[id]?.paso || 0; k++;
+      return `<button class="nivel ${ya ? 'ya' : va ? 'va' : 'no'} ${es ? 'es' : ''}" data-id="${id}" aria-label="Nivel ${k}, letra ${J.may(id)}${ya ? ', ganado' : va ? '' : ', cerrado'}"><u>${k}</u><span class="letra-n">${J.glifo(J.may(id), { grosor: 18 })}${J.glifo(J.min(id), { grosor: 18 })}</span>${ya ? estrellas(id) : va ? `<span class="puntos">${[0, 1, 2, 3].map(i => `<i class="${i < paso ? 'si' : ''}"></i>`).join('')}</span>` : `<span class="llave">${J.ic.candado}</span>`}</button>`;
+    }).join('')}<button class="nivel jefe-v ${finPend && n === 4 ? 'ya es' : J.E.jefes[n] ? 'ya' : J.jefeAbierto(n) ? 'va es' : 'no'}" data-jefe="${n}" aria-label="Jefe Borrón">${J.E.jefes[n] ? J.trofeo(n) : J.borron({ vida: 0.8, cara: 'burlon', disfraz: m.disfraz })}</button></div></section>`).join('')}</div>`;
+    const es = p.el.querySelector('.es'); es?.scrollIntoView({ block: 'center' });
+    p.al('.hoja', 'click', e => {
+      const b = e.target.closest('.nivel'); if (!b) return;
+      if (b.classList.contains('no')) { J.fx.mal(); J.anima(b, 'no-n', 400); J.di(jefeListo ? 'comun:elige_jefe' : 'comun:bloqueada'); return; }
+      J.fx.turbo(); J.chispasEn(b, { n: 24 }); p.despues(260, () => entra(b, finPend));
+    });
+    J.di('comun:niveles'); if (es) p.ayuda(() => { es.scrollIntoView({ block: 'center', behavior: 'smooth' }); J.señala(es); }, 7000);
+  };
+
+  /* ============ Código secreto: dos dibujos para seguir jugando en otro aparato ============ */
+  const trasCodigo = () => J.ir('mapa');
+  const cartaCodigo = w => `<div class="carta-c" data-w="${w}">${J.imagen(w)}<b>${J.palabras[w][0]}</b></div>`;
+  P.codigo = async p => {
+    J.barra({ rayitos: false });
+    p.el.innerHTML = `<div class="rayos"></div><div class="codigo"><h2>Tu código secreto</h2><div class="dos"></div><button class="otro" hidden>Quiero otro</button></div>`;
+    const dos = p.el.querySelector('.dos'), otro = p.el.querySelector('.otro'); let par;
+    const saca = async () => {
+      par = await J.codigoLibre(); if (!p.vivo) return;
+      dos.innerHTML = par.map(cartaCodigo).join('<i>+</i>'); J.fx.regalo(); J.chispasEn(dos, { n: 30 });
+      const di = () => J.di('comun:codigo', ...par.map(J.vozPalabra)); J.repite(di); di();
+    };
+    try { await saca(); } catch { trasCodigo(); return; } // sin conexión: se pide otro día
+    if (!p.vivo) return;
+    p.al(otro, 'click', () => { J.fx.voltea(); saca().catch(trasCodigo); });
+    p.al(dos, 'click', e => { const c = e.target.closest('.carta-c'); if (c) { J.anima(c, 'late', 400); J.di(J.vozPalabra(c.dataset.w)); } });
+    p.despues(1500, () => {
+      otro.hidden = false; const b = J.n(boton('grande si', J.ic.si, '¡Listo!'), p.el); p.ayuda(() => J.señala(b), 9000);
+      p.al(b, 'click', async () => { b.disabled = true; try { if (await J.estrenaCodigo(J.hazCodigo(...par))) { J.fx.bien(); trasCodigo(); return; } await saca(); b.disabled = false; } catch { trasCodigo(); } });
+    });
+  };
+  P.entrar = p => {
+    J.barra({ salir: () => J.ir('titulo'), rayitos: false, repite: () => J.di('comun:pon_codigo') });
+    p.el.innerHTML = `<div class="hoja entrar"><div class="dos"><div class="carta-c vacia"></div><i>+</i><div class="carta-c vacia"></div></div><p class="aviso" role="status">Toca los dos dibujos de tu código.</p><div class="rejilla">${J.dibujosCodigo().map(w => `<button data-w="${w}">${J.imagen(w)}<b>${J.palabras[w][0]}</b></button>`).join('')}</div></div>`;
+    const dos = p.el.querySelector('.dos'), aviso = p.el.querySelector('.aviso'); let par = [], ocupado = false;
+    const pinta = () => { dos.innerHTML = [0, 1].map(i => par[i] ? cartaCodigo(par[i]) : '<div class="carta-c vacia"></div>').join('<i>+</i>'); };
+    p.al(dos, 'click', e => { const c = e.target.closest('[data-w]'); if (c && !ocupado) { par = par.filter(w => w !== c.dataset.w); J.fx.toque(); pinta(); } });
+    p.al('.rejilla', 'click', async e => {
+      const b = e.target.closest('button'); if (!b || ocupado || par.includes(b.dataset.w)) return;
+      par.push(b.dataset.w); J.fx.encaja(); pinta(); J.di(J.vozPalabra(b.dataset.w)); if (par.length < 2) return;
+      ocupado = true; aviso.textContent = 'Buscando…';
+      try {
+        if (await J.usaCodigo(J.hazCodigo(...par))) { J.fx.fanfarria(); J.confeti(120); J.pintaRayitos(); await p.di(J.bien()); J.nuevaVisita = true; J.ir('mapa'); return; }
+        aviso.textContent = 'No encuentro ese código. Prueba otra vez.'; J.di('comun:codigo_no');
+      } catch { aviso.textContent = 'Hace falta internet para buscar el código.'; }
+      J.fx.mal(); J.anima(dos, 'no-n', 500); ocupado = false; par = []; p.despues(900, pinta);
+    });
+    J.di('comun:pon_codigo');
   };
 
   /* ============ Lección: cuatro pruebas por letra, un premio tras cada una ============ */
@@ -369,7 +435,8 @@ globalThis.J = globalThis.J || {};
       <section><h3>Cómo enseña</h3><p>Cada letra tiene cuatro pruebas de uno o dos minutos: conocerla y escribirla, atraparla en la carrera y dos juegos de sonido, parejas o palabras. Empieza por las vocales, sigue con las consonantes más frecuentes y no junta letras parecidas hasta que las domina. Cada día, antes de seguir, repasa las que más le cuestan.</p>
         <p>Diez o quince minutos al día enseñan más que una hora seguida. Si juegan juntos, pídele que busque en casa cosas que empiecen con la letra del día.</p></section>
       <section><h3>En el celular</h3><p>Para jugar a pantalla completa, como una aplicación: en iPhone abre el juego en Safari y toca Compartir y «Añadir a pantalla de inicio»; en Android, el menú de Chrome y «Añadir a pantalla de inicio».</p>
-        <p>El progreso se guarda en este aparato y en ese icono: que entre siempre por el mismo sitio.</p></section>
+        ${J.E.codigo ? '' : '<p>El progreso se guarda en este aparato y en ese icono: que entre siempre por el mismo sitio.</p>'}</section>
+      ${J.hayNube() ? `<section><h3>Su código secreto</h3>${J.E.codigo ? `<div class="dos">${J.E.codigo.split('-').map(cartaCodigo).join('<i>+</i>')}</div><p>Para seguir en otro celular o tableta: abre allí el juego, toca «Ya tengo código» en la portada y elige estos dos dibujos. El nombre del niño no se envía. Quien sepa el código puede ver y cambiar su progreso.</p>` : '<p>Todavía no tiene código. Se le da al tocar Jugar, con internet.</p>'}<button class="otro-codigo">Entrar con otro código</button></section>` : ''}
       <section><h3>Empezar de cero</h3><p>Borra letras, dinos, pegatinas y rayitos de este juego.</p><button class="borra">Borrar el progreso</button></section></div>`;
     const $ = s => d.querySelector(s);
     $('#aj-musica').value = J.E.musica; $('#aj-descanso').value = J.E.descanso; $('#aj-todo').checked = J.E.todo;
@@ -377,8 +444,10 @@ globalThis.J = globalThis.J || {};
     $('#aj-musica').onchange = e => J.ponMusica(+e.target.value);
     $('#aj-descanso').onchange = e => { J.E.descanso = +e.target.value; J.guarda(); };
     $('#aj-todo').onchange = e => { J.E.todo = e.target.checked; J.guarda(); };
+    const oc = $('.otro-codigo'); if (oc) oc.onclick = () => { destino = 'entrar'; d.close(); };
     let seguro = false; $('.borra').onclick = e => { if (!seguro) { seguro = true; e.target.textContent = 'Toca otra vez para borrarlo todo'; return; } J.borraTodo(); d.close(); };
     d.scrollTop = 0;
   };
-  J.cierraMayores = () => J.ir(['mapa', 'titulo'].includes(J.dondeEstoy) ? J.dondeEstoy : 'mapa', J.dondeEstoy === 'mapa' ? { recien: true } : undefined);
+  let destino = '';
+  J.cierraMayores = () => destino ? (J.ir(destino), destino = '') : J.ir(['mapa', 'titulo'].includes(J.dondeEstoy) ? J.dondeEstoy : 'mapa', J.dondeEstoy === 'mapa' ? { recien: true } : undefined);
 }

@@ -1,10 +1,10 @@
-/* Progreso del niño: se guarda en este navegador (y en la cuenta, si la página
-   vive en claude.ai). También decide qué letras toca repasar. */
+/* Progreso del niño: se guarda en este navegador (y en internet, si hay
+   código: nube.js). También decide qué letras toca repasar. */
 globalThis.J = globalThis.J || {};
 {
   const CLAVE = 'rapi-letras-v1';
   const nuevo = () => ({
-    v: 1, t: 0, nombre: '', voz: 'mx', musica: 2, descanso: 20, todo: false, conocido: false,
+    v: 1, t: 0, codigo: '', nombre: '', voz: 'mx', musica: 2, descanso: 20, todo: false, conocido: false,
     letras: {}, rayitos: 0,
     tiene: { casco: ['clasico'], color: ['coral'], patines: ['amarillo'], estela: ['polvo'] },
     puesto: { casco: 'clasico', color: 'coral', patines: 'amarillo', estela: 'polvo' },
@@ -22,7 +22,7 @@ globalThis.J = globalThis.J || {};
   J.E = mezcla(local); J.E.voz = 'mx'; // de momento hay un solo acento
 
   /* Puede haber dos pestañas abiertas: la vieja nunca pisa lo que guardó la nueva. */
-  let doc = null, espera, sucio = false, enNube = true, miT = J.E.t;
+  let espera, sucio = false, miT = J.E.t;
   const guardadoT = () => { try { return JSON.parse(localStorage.getItem(CLAVE))?.t || 0; } catch { return 0; } };
   const alDia = () => { if (guardadoT() <= miT) return true; sucio = false; clearTimeout(espera); return false; };
   const escribe = saliendo => {
@@ -32,30 +32,26 @@ globalThis.J = globalThis.J || {};
       try { localStorage.setItem(CLAVE, JSON.stringify(J.E)); miT = J.E.t; } catch {}
       sucio = false;
     }
-    if (doc && !enNube) { enNube = true; doc.set({ datos: JSON.stringify(J.E), t: J.E.t }).catch(() => { enNube = false; }); }
   };
-  J.guarda = () => { J.E.t = Date.now(); sucio = true; enNube = false; clearTimeout(espera); espera = setTimeout(escribe, 400); };
+  J.guarda = () => { J.E.t = Date.now(); sucio = true; clearTimeout(espera); espera = setTimeout(escribe, 400); J.nubeAvisa?.(); };
   addEventListener('pagehide', () => escribe(true));
   /* Los teléfonos cierran las páginas ocultas sin avisar: se guarda al salir y se mira al volver. */
   document.addEventListener('visibilitychange', () => { if (document.hidden) escribe(true); else if (!alDia()) location.reload(); });
   J.borraTodo = () => { const { nombre, voz, musica, descanso } = J.E; J.E = Object.assign(nuevo(), { nombre, voz, musica, descanso }); J.guarda(); };
 
-  /* Copia en la cuenta: solo existe dentro de claude.ai; fuera no hace nada. */
-  J.conectaCuenta = async alCambiar => {
-    try {
-      if (!globalThis.claude?.use) return;
-      const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
-      const id = user && await user.id();
-      if (!db || !id) return;
-      const d = db.doc(`data/users/${id}/juego/rapi`), s = await d.get();
-      if (s.metadata?.fromCache) return; // sin respuesta segura no se escribe nada encima
-      const r = s.exists ? s.data() : null, nube = r && mezcla(JSON.parse(r.datos));
-      /* gana quien tenga más letras aprendidas; la fecha solo desempata */
-      const avance = e => Object.values(e.letras).reduce((a, l) => a + (l.paso || 0), 0), dif = nube ? avance(nube) - avance(J.E) : -1;
-      doc = d;
-      if (nube && (dif > 0 || (dif === 0 && r.t > J.E.t))) { J.E = nube; J.guarda(); alCambiar?.(); }
-      else if (J.E.t) { enNube = false; escribe(); }
-    } catch {}
+  /* Junta dos progresos del mismo niño, sin perder nada de ninguno. a: este aparato; b: el otro. */
+  J.mezcla = mezcla;
+  J.une = (a, b) => {
+    const r = { ...(b.t > a.t ? b : a) }, max = (x, y) => { const m = { ...x }; for (const k in y) m[k] = Math.max(m[k] || 0, y[k]); return m; };
+    for (const k of ['nombre', 'voz', 'musica', 'descanso', 'todo', 'codigo']) r[k] = a[k];
+    r.letras = { ...b.letras };
+    for (const id in a.letras) { const x = a.letras[id], y = b.letras[id]; if (!y || x.paso > y.paso || (x.paso === y.paso && x.ok >= y.ok)) r.letras[id] = x; }
+    r.jefes = [0, 1, 2, 3, 4].map(i => !!(a.jefes[i] || b.jefes[i]));
+    for (const k of ['final', 'conocido', 'sabeCorrer', 'vioTaller']) r[k] = a[k] || b[k];
+    r.tiene = Object.fromEntries(Object.keys(a.tiene).map(k => [k, [...new Set([...a.tiene[k], ...(b.tiene[k] || [])])]]));
+    r.pegatinas = max(a.pegatinas, b.pegatinas); r.tiempo = max(a.tiempo, b.tiempo);
+    r.calentado = a.calentado > b.calentado ? a.calentado : b.calentado;
+    return r;
   };
 
   /* ---------- Aprendizaje ----------

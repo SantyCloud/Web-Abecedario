@@ -38,6 +38,11 @@ const comun = {
   i_escucha: 'Toca la letra para escucharla.',
   empieza: '¿Con qué letra empieza?', hermana: '¿Cuál es su hermana pequeña?',
   loop: '¡Agárrate, viene un rizo!', turbo: '¡Turbo!', meta: '¡Llegamos a la meta!',
+  // Niveles y código
+  niveles: 'Estos son los niveles. ¡Toca el que brilla!',
+  codigo: '¡Este es tu código secreto! Son dos dibujos. ¡Apréndetelos!',
+  pon_codigo: 'Toca los dos dibujos de tu código.',
+  codigo_no: 'No encuentro ese código. ¡Prueba otra vez!',
   // Premios
   regalo: '¡Un regalo! Tócalo para abrirlo.',
   pegatina: '¡Una pegatina nueva para tu mundo!',

@@ -1,0 +1,14 @@
+{
+  "rules": {
+    "rapi": {
+      "$codigo": {
+        ".read": true,
+        ".write": "newData.exists() && (data.exists() ? newData.child('n').val() > data.child('n').val() : newData.child('n').val() === 1)",
+        ".validate": "$codigo.matches(/^[a-z]+-[a-z]+$/) && newData.hasChildren(['n', 'd'])",
+        "n": { ".validate": "newData.isNumber()" },
+        "d": { ".validate": "newData.isString() && newData.val().length < 60000" },
+        "$otro": { ".validate": false }
+      }
+    }
+  }
+}

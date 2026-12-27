@@ -254,6 +254,30 @@
  {
   "voz": "mx",
   "pack": "comun",
+  "id": "niveles",
+  "texto": "Estos son los niveles. ¡Toca el que brilla!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "codigo",
+  "texto": "¡Este es tu código secreto! Son dos dibujos. ¡Apréndetelos!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "pon_codigo",
+  "texto": "Toca los dos dibujos de tu código."
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "codigo_no",
+  "texto": "No encuentro ese código. ¡Prueba otra vez!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
   "id": "regalo",
   "texto": "¡Un regalo! Tócalo para abrirlo."
  },
@@ -4084,6 +4108,30 @@
   "pack": "comun",
   "id": "meta",
   "texto": "¡Llegamos a la meta!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "niveles",
+  "texto": "Estos son los niveles. ¡Toca el que brilla!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "codigo",
+  "texto": "¡Este es tu código secreto! Son dos dibujos. ¡Apréndetelos!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "pon_codigo",
+  "texto": "Toca los dos dibujos de tu código."
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "codigo_no",
+  "texto": "No encuentro ese código. ¡Prueba otra vez!"
  },
  {
   "voz": "es",

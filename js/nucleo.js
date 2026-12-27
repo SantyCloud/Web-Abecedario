@@ -13,6 +13,7 @@ globalThis.J = globalThis.J || {};
     musica: ic('<path d="M9 4.8v9.7a3.6 3.6 0 1 0 2 3.2V9l7-1.6v5.1a3.6 3.6 0 1 0 2 3.2V3.8a1 1 0 0 0-1.2-1L9.8 3.9a1 1 0 0 0-.8.9z"/>'),
     jugar: ic('<path d="M7 4.3v15.4a1.3 1.3 0 0 0 2 1.1l12-7.7a1.3 1.3 0 0 0 0-2.2L9 3.2a1.3 1.3 0 0 0-2 1.1z"/>'),
     seguir: ic('<path d="M4 10h9V5.6a1 1 0 0 1 1.7-.7l6.4 6.4a1 1 0 0 1 0 1.4l-6.4 6.4a1 1 0 0 1-1.7-.7V14H4a1.5 1.5 0 0 1-1.5-1.5v-1A1.5 1.5 0 0 1 4 10z"/>'),
+    niveles: ic('<rect x="3" y="3" width="8" height="8" rx="2.4"/><rect x="13" y="3" width="8" height="8" rx="2.4"/><rect x="3" y="13" width="8" height="8" rx="2.4"/><rect x="13" y="13" width="8" height="8" rx="2.4"/>'),
     ajustes: ic('<path d="M10.3 2.5h3.4l.6 2.6 1.9.8 2.3-1.4 2.4 2.4-1.4 2.3.8 1.9 2.6.6v3.4l-2.6.6-.8 1.9 1.4 2.3-2.4 2.4-2.3-1.4-1.9.8-.6 2.6h-3.4l-.6-2.6-1.9-.8-2.3 1.4-2.4-2.4 1.4-2.3-.8-1.9-2.6-.6v-3.4l2.6-.6.8-1.9-1.4-2.3 2.4-2.4 2.3 1.4 1.9-.8zM12 8.7a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6z" transform="translate(0 -.2) scale(1)"/>'),
     si: ic('<path d="m4.5 12.5 5 5 10-11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'),
     candado: ic('<path d="M7 10V8a5 5 0 0 1 10 0v2h.5A1.5 1.5 0 0 1 19 11.5v8a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-8A1.5 1.5 0 0 1 6.5 10zm2.5 0h5V8a2.5 2.5 0 0 0-5 0z"/>'),
@@ -56,7 +57,7 @@ globalThis.J = globalThis.J || {};
     J.calla(); actual?.cerrar(); J.barra({});
     J.dondeEstoy = nombre;
     document.body.dataset.pantalla = nombre;
-    actual = contexto($('#escena'), 'pantalla p-' + nombre);
+    actual = contexto($('#escena'), 'pantalla p-' + nombre); $('.cargando')?.remove();
     J.pantallas[nombre](actual, arg);
   };
 
