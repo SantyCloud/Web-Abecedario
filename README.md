@@ -52,3 +52,13 @@ Para cambiar una palabra: edita `js/datos.js`, ejecuta `node tools/dibujos.mjs <
 - Dibujos de las palabras: Fluent Emoji, © Microsoft, licencia MIT.
 - Tipografías: Andika (SIL) y Lilita One, licencia OFL.
 - Voces: ver `audio/CREDITOS.md`.
+
+## Seguir en otro aparato
+
+El progreso se guarda siempre en el aparato. Para llevarlo a otro, el juego puede dar un código de dos dibujos (por ejemplo, zorro + naranja). Está apagado hasta que haya una base de datos:
+
+1. Crear un proyecto en Firebase y, dentro, una Realtime Database en modo bloqueado.
+2. Pegar `tools/firebase-reglas.json` en la pestaña Reglas y publicarlas.
+3. Poner la dirección de la base (`https://….firebaseio.com`) en `J.NUBE`, al principio de `js/nube.js`.
+
+No se envía el nombre del niño. Quien conozca un código puede ver y cambiar ese progreso.
