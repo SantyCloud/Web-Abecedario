@@ -1,0 +1,7646 @@
+[
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "hola",
+  "texto": "¡Hola! Soy Rapi, el raptor más rápido del valle. ¡Corre conmigo!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "hola2",
+  "texto": "¡Qué bueno verte otra vez! ¡A correr!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "historia",
+  "texto": "¡Oh, no! Borrón, la mancha de tinta, se ha tragado todas las letras. ¿Me ayudas a rescatarlas?"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "elige",
+  "texto": "Toca el huevo que brilla."
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "bloqueada",
+  "texto": "¡Todavía no! Primero rescata las letras de antes."
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "bien1",
+  "texto": "¡Muy bien!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "bien2",
+  "texto": "¡Eso es!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "bien3",
+  "texto": "¡Genial!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "bien4",
+  "texto": "¡Fantástico!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "bien5",
+  "texto": "¡Bravo!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "bien6",
+  "texto": "¡Qué rápido!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "bien7",
+  "texto": "¡Lo lograste!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "bien8",
+  "texto": "¡Sí, señor!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "bien9",
+  "texto": "¡Increíble!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "bien10",
+  "texto": "¡Perfecto!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "racha3",
+  "texto": "¡Tres seguidas! ¡Turbo!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "racha5",
+  "texto": "¡Cinco seguidas! ¡Súper turbo!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "casi1",
+  "texto": "¡Casi! Prueba otra vez."
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "casi2",
+  "texto": "Esa no. ¡Tú puedes!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "casi3",
+  "texto": "Mira bien y prueba otra vez."
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "casi4",
+  "texto": "¡Uy! Vamos a intentarlo de nuevo."
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "mira",
+  "texto": "Mira, es esta."
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "i_traza",
+  "texto": "Pon el dedo sobre Rapi y sigue la pista."
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "i_traza2",
+  "texto": "Empieza en el punto que brilla."
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "i_carrera",
+  "texto": "¡A correr! Toca arriba o abajo para mover a Rapi."
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "i_globos",
+  "texto": "¡Explota los globos!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "i_comilon",
+  "texto": "Este dino tiene mucha hambre. ¡Dale de comer!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "i_parejas",
+  "texto": "Busca la letra grande y su hermana pequeña."
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "i_palabra",
+  "texto": "A esta palabra le falta una letra. ¿Cuál es?"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "i_arma",
+  "texto": "Toca las letras en orden para armar la palabra."
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "i_puente",
+  "texto": "Vamos a construir el puente del abecedario. ¿Qué letra sigue?"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "i_calienta",
+  "texto": "¡Hora de calentar motores! Vamos a recordar letras."
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "i_escucha",
+  "texto": "Toca la letra para escucharla."
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "empieza",
+  "texto": "¿Con qué letra empieza?"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "hermana",
+  "texto": "¿Cuál es su hermana pequeña?"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "loop",
+  "texto": "¡Agárrate, viene un rizo!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "turbo",
+  "texto": "¡Turbo!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "meta",
+  "texto": "¡Llegamos a la meta!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "regalo",
+  "texto": "¡Un regalo! Tócalo para abrirlo."
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "pegatina",
+  "texto": "¡Una pegatina nueva para tu mundo!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "rayitos",
+  "texto": "¡Ganaste muchos rayitos!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "huevo",
+  "texto": "¡Mira, el huevo se mueve! Tócalo para ayudarlo a salir."
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "album",
+  "texto": "Estos son tus dinos. Toca uno para saludarlo."
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "taller",
+  "texto": "Este es mi taller. ¿Qué me pongo hoy?"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "faltan",
+  "texto": "Te faltan rayitos. ¡Juega un poco más!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "estreno",
+  "texto": "¡Me encanta! ¡Qué elegante!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "mimundo",
+  "texto": "Este es tu mundo. Arrastra las pegatinas donde quieras."
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "recreo",
+  "texto": "¡Hora del recreo! Elige un juego."
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "abc",
+  "texto": "Este es el abecedario. Toca una letra para escucharla."
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "jefe",
+  "texto": "¡Es Borrón! Toca la letra correcta para lanzársela."
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "jefe_1",
+  "texto": "¡Ja, ja, ja! ¡Estas letras son mías!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "jefe_2",
+  "texto": "¡Ay, ay! ¡Qué cosquillas!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "jefe_3",
+  "texto": "¡Oh, no! ¡Me estoy encogiendo!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "jefe_4",
+  "texto": "¡Ñam, ñam! ¡Me voy a comer el abecedario!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "jefe_5",
+  "texto": "¡Achís! ¡Se me escapan las letras!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "jefe_fin",
+  "texto": "¡Le ganaste a Borrón! ¡Las letras son libres!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "mundo0",
+  "texto": "Selva Despierta. ¡Aquí viven las vocales!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "mundo1",
+  "texto": "¡Playa Burbuja! ¡Al agua, patos!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "mundo2",
+  "texto": "¡Volcán Caramelo! ¡Cuidado, que está calentito!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "mundo3",
+  "texto": "¡Montaña Helada! ¡Brrr, qué frío!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "mundo4",
+  "texto": "¡Luna Neón! ¡Tres, dos, uno, despegue!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "final",
+  "texto": "¡Rescataste todo el abecedario! ¡Eres un campeón de las letras!"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "final_borron",
+  "texto": "Perdón por tragarme las letras. ¿Me enseñas a leerlas?"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "descanso",
+  "texto": "¡Uf, cuánto hemos corrido! Rapi necesita descansar. ¡Tú también! ¿Jugamos luego?"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "adios",
+  "texto": "¡Hasta pronto!"
+ },
+ {
+  "voz": "mx",
+  "pack": "a",
+  "id": "nombre",
+  "texto": "A."
+ },
+ {
+  "voz": "mx",
+  "pack": "a",
+  "id": "esta",
+  "texto": "¡Esta es la a!"
+ },
+ {
+  "voz": "mx",
+  "pack": "a",
+  "id": "suena",
+  "texto": "La a suena así: aaa."
+ },
+ {
+  "voz": "mx",
+  "pack": "a",
+  "id": "may",
+  "texto": "Esta es la a grande."
+ },
+ {
+  "voz": "mx",
+  "pack": "a",
+  "id": "min",
+  "texto": "Y esta es la a pequeña."
+ },
+ {
+  "voz": "mx",
+  "pack": "a",
+  "id": "traza",
+  "texto": "Vamos a escribir la a."
+ },
+ {
+  "voz": "mx",
+  "pack": "a",
+  "id": "atrapa",
+  "texto": "¡Atrapa la a!"
+ },
+ {
+  "voz": "mx",
+  "pack": "a",
+  "id": "explota",
+  "texto": "¡Explota la a!"
+ },
+ {
+  "voz": "mx",
+  "pack": "a",
+  "id": "toca",
+  "texto": "Toca la a."
+ },
+ {
+  "voz": "mx",
+  "pack": "a",
+  "id": "lanza",
+  "texto": "¡Lanza la a!"
+ },
+ {
+  "voz": "mx",
+  "pack": "a",
+  "id": "cual",
+  "texto": "¿Cuál empieza con a?"
+ },
+ {
+  "voz": "mx",
+  "pack": "a",
+  "id": "esa",
+  "texto": "Esa es la a."
+ },
+ {
+  "voz": "mx",
+  "pack": "a",
+  "id": "rescate",
+  "texto": "¡Rescataste la a!"
+ },
+ {
+  "voz": "mx",
+  "pack": "a",
+  "id": "dino",
+  "texto": "¡Nació Aki! Aki empieza con a."
+ },
+ {
+  "voz": "mx",
+  "pack": "a",
+  "id": "p_avion",
+  "texto": "Avión."
+ },
+ {
+  "voz": "mx",
+  "pack": "a",
+  "id": "de_avion",
+  "texto": "A de avión."
+ },
+ {
+  "voz": "mx",
+  "pack": "a",
+  "id": "p_arbol",
+  "texto": "Árbol."
+ },
+ {
+  "voz": "mx",
+  "pack": "a",
+  "id": "de_arbol",
+  "texto": "A de árbol."
+ },
+ {
+  "voz": "mx",
+  "pack": "a",
+  "id": "p_abeja",
+  "texto": "Abeja."
+ },
+ {
+  "voz": "mx",
+  "pack": "a",
+  "id": "de_abeja",
+  "texto": "A de abeja."
+ },
+ {
+  "voz": "mx",
+  "pack": "e",
+  "id": "nombre",
+  "texto": "E."
+ },
+ {
+  "voz": "mx",
+  "pack": "e",
+  "id": "esta",
+  "texto": "¡Esta es la e!"
+ },
+ {
+  "voz": "mx",
+  "pack": "e",
+  "id": "suena",
+  "texto": "La e suena así: eee."
+ },
+ {
+  "voz": "mx",
+  "pack": "e",
+  "id": "may",
+  "texto": "Esta es la e grande."
+ },
+ {
+  "voz": "mx",
+  "pack": "e",
+  "id": "min",
+  "texto": "Y esta es la e pequeña."
+ },
+ {
+  "voz": "mx",
+  "pack": "e",
+  "id": "traza",
+  "texto": "Vamos a escribir la e."
+ },
+ {
+  "voz": "mx",
+  "pack": "e",
+  "id": "atrapa",
+  "texto": "¡Atrapa la e!"
+ },
+ {
+  "voz": "mx",
+  "pack": "e",
+  "id": "explota",
+  "texto": "¡Explota la e!"
+ },
+ {
+  "voz": "mx",
+  "pack": "e",
+  "id": "toca",
+  "texto": "Toca la e."
+ },
+ {
+  "voz": "mx",
+  "pack": "e",
+  "id": "lanza",
+  "texto": "¡Lanza la e!"
+ },
+ {
+  "voz": "mx",
+  "pack": "e",
+  "id": "cual",
+  "texto": "¿Cuál empieza con e?"
+ },
+ {
+  "voz": "mx",
+  "pack": "e",
+  "id": "esa",
+  "texto": "Esa es la e."
+ },
+ {
+  "voz": "mx",
+  "pack": "e",
+  "id": "rescate",
+  "texto": "¡Rescataste la e!"
+ },
+ {
+  "voz": "mx",
+  "pack": "e",
+  "id": "dino",
+  "texto": "¡Nació Eko! Eko empieza con e."
+ },
+ {
+  "voz": "mx",
+  "pack": "e",
+  "id": "p_elefante",
+  "texto": "Elefante."
+ },
+ {
+  "voz": "mx",
+  "pack": "e",
+  "id": "de_elefante",
+  "texto": "E de elefante."
+ },
+ {
+  "voz": "mx",
+  "pack": "e",
+  "id": "p_estrella",
+  "texto": "Estrella."
+ },
+ {
+  "voz": "mx",
+  "pack": "e",
+  "id": "de_estrella",
+  "texto": "E de estrella."
+ },
+ {
+  "voz": "mx",
+  "pack": "e",
+  "id": "p_escalera",
+  "texto": "Escalera."
+ },
+ {
+  "voz": "mx",
+  "pack": "e",
+  "id": "de_escalera",
+  "texto": "E de escalera."
+ },
+ {
+  "voz": "mx",
+  "pack": "i",
+  "id": "nombre",
+  "texto": "I."
+ },
+ {
+  "voz": "mx",
+  "pack": "i",
+  "id": "esta",
+  "texto": "¡Esta es la i!"
+ },
+ {
+  "voz": "mx",
+  "pack": "i",
+  "id": "suena",
+  "texto": "La i suena así: iii."
+ },
+ {
+  "voz": "mx",
+  "pack": "i",
+  "id": "may",
+  "texto": "Esta es la i grande."
+ },
+ {
+  "voz": "mx",
+  "pack": "i",
+  "id": "min",
+  "texto": "Y esta es la i pequeña."
+ },
+ {
+  "voz": "mx",
+  "pack": "i",
+  "id": "traza",
+  "texto": "Vamos a escribir la i."
+ },
+ {
+  "voz": "mx",
+  "pack": "i",
+  "id": "atrapa",
+  "texto": "¡Atrapa la i!"
+ },
+ {
+  "voz": "mx",
+  "pack": "i",
+  "id": "explota",
+  "texto": "¡Explota la i!"
+ },
+ {
+  "voz": "mx",
+  "pack": "i",
+  "id": "toca",
+  "texto": "Toca la i."
+ },
+ {
+  "voz": "mx",
+  "pack": "i",
+  "id": "lanza",
+  "texto": "¡Lanza la i!"
+ },
+ {
+  "voz": "mx",
+  "pack": "i",
+  "id": "cual",
+  "texto": "¿Cuál empieza con i?"
+ },
+ {
+  "voz": "mx",
+  "pack": "i",
+  "id": "esa",
+  "texto": "Esa es la i."
+ },
+ {
+  "voz": "mx",
+  "pack": "i",
+  "id": "rescate",
+  "texto": "¡Rescataste la i!"
+ },
+ {
+  "voz": "mx",
+  "pack": "i",
+  "id": "dino",
+  "texto": "¡Nació Isi! Isi empieza con i."
+ },
+ {
+  "voz": "mx",
+  "pack": "i",
+  "id": "p_isla",
+  "texto": "Isla."
+ },
+ {
+  "voz": "mx",
+  "pack": "i",
+  "id": "de_isla",
+  "texto": "I de isla."
+ },
+ {
+  "voz": "mx",
+  "pack": "i",
+  "id": "p_iman",
+  "texto": "Imán."
+ },
+ {
+  "voz": "mx",
+  "pack": "i",
+  "id": "de_iman",
+  "texto": "I de imán."
+ },
+ {
+  "voz": "mx",
+  "pack": "i",
+  "id": "p_iglesia",
+  "texto": "Iglesia."
+ },
+ {
+  "voz": "mx",
+  "pack": "i",
+  "id": "de_iglesia",
+  "texto": "I de iglesia."
+ },
+ {
+  "voz": "mx",
+  "pack": "o",
+  "id": "nombre",
+  "texto": "O."
+ },
+ {
+  "voz": "mx",
+  "pack": "o",
+  "id": "esta",
+  "texto": "¡Esta es la o!"
+ },
+ {
+  "voz": "mx",
+  "pack": "o",
+  "id": "suena",
+  "texto": "La o suena así: ooo."
+ },
+ {
+  "voz": "mx",
+  "pack": "o",
+  "id": "may",
+  "texto": "Esta es la o grande."
+ },
+ {
+  "voz": "mx",
+  "pack": "o",
+  "id": "min",
+  "texto": "Y esta es la o pequeña."
+ },
+ {
+  "voz": "mx",
+  "pack": "o",
+  "id": "traza",
+  "texto": "Vamos a escribir la o."
+ },
+ {
+  "voz": "mx",
+  "pack": "o",
+  "id": "atrapa",
+  "texto": "¡Atrapa la o!"
+ },
+ {
+  "voz": "mx",
+  "pack": "o",
+  "id": "explota",
+  "texto": "¡Explota la o!"
+ },
+ {
+  "voz": "mx",
+  "pack": "o",
+  "id": "toca",
+  "texto": "Toca la o."
+ },
+ {
+  "voz": "mx",
+  "pack": "o",
+  "id": "lanza",
+  "texto": "¡Lanza la o!"
+ },
+ {
+  "voz": "mx",
+  "pack": "o",
+  "id": "cual",
+  "texto": "¿Cuál empieza con o?"
+ },
+ {
+  "voz": "mx",
+  "pack": "o",
+  "id": "esa",
+  "texto": "Esa es la o."
+ },
+ {
+  "voz": "mx",
+  "pack": "o",
+  "id": "rescate",
+  "texto": "¡Rescataste la o!"
+ },
+ {
+  "voz": "mx",
+  "pack": "o",
+  "id": "dino",
+  "texto": "¡Nació Oto! Oto empieza con o."
+ },
+ {
+  "voz": "mx",
+  "pack": "o",
+  "id": "p_oso",
+  "texto": "Oso."
+ },
+ {
+  "voz": "mx",
+  "pack": "o",
+  "id": "de_oso",
+  "texto": "O de oso."
+ },
+ {
+  "voz": "mx",
+  "pack": "o",
+  "id": "p_ojo",
+  "texto": "Ojo."
+ },
+ {
+  "voz": "mx",
+  "pack": "o",
+  "id": "de_ojo",
+  "texto": "O de ojo."
+ },
+ {
+  "voz": "mx",
+  "pack": "o",
+  "id": "p_oveja",
+  "texto": "Oveja."
+ },
+ {
+  "voz": "mx",
+  "pack": "o",
+  "id": "de_oveja",
+  "texto": "O de oveja."
+ },
+ {
+  "voz": "mx",
+  "pack": "u",
+  "id": "nombre",
+  "texto": "U."
+ },
+ {
+  "voz": "mx",
+  "pack": "u",
+  "id": "esta",
+  "texto": "¡Esta es la u!"
+ },
+ {
+  "voz": "mx",
+  "pack": "u",
+  "id": "suena",
+  "texto": "La u suena así: uuu."
+ },
+ {
+  "voz": "mx",
+  "pack": "u",
+  "id": "may",
+  "texto": "Esta es la u grande."
+ },
+ {
+  "voz": "mx",
+  "pack": "u",
+  "id": "min",
+  "texto": "Y esta es la u pequeña."
+ },
+ {
+  "voz": "mx",
+  "pack": "u",
+  "id": "traza",
+  "texto": "Vamos a escribir la u."
+ },
+ {
+  "voz": "mx",
+  "pack": "u",
+  "id": "atrapa",
+  "texto": "¡Atrapa la u!"
+ },
+ {
+  "voz": "mx",
+  "pack": "u",
+  "id": "explota",
+  "texto": "¡Explota la u!"
+ },
+ {
+  "voz": "mx",
+  "pack": "u",
+  "id": "toca",
+  "texto": "Toca la u."
+ },
+ {
+  "voz": "mx",
+  "pack": "u",
+  "id": "lanza",
+  "texto": "¡Lanza la u!"
+ },
+ {
+  "voz": "mx",
+  "pack": "u",
+  "id": "cual",
+  "texto": "¿Cuál empieza con u?"
+ },
+ {
+  "voz": "mx",
+  "pack": "u",
+  "id": "esa",
+  "texto": "Esa es la u."
+ },
+ {
+  "voz": "mx",
+  "pack": "u",
+  "id": "rescate",
+  "texto": "¡Rescataste la u!"
+ },
+ {
+  "voz": "mx",
+  "pack": "u",
+  "id": "dino",
+  "texto": "¡Nació Uli! Uli empieza con u."
+ },
+ {
+  "voz": "mx",
+  "pack": "u",
+  "id": "p_uvas",
+  "texto": "Uvas."
+ },
+ {
+  "voz": "mx",
+  "pack": "u",
+  "id": "de_uvas",
+  "texto": "U de uvas."
+ },
+ {
+  "voz": "mx",
+  "pack": "u",
+  "id": "p_unicornio",
+  "texto": "Unicornio."
+ },
+ {
+  "voz": "mx",
+  "pack": "u",
+  "id": "de_unicornio",
+  "texto": "U de unicornio."
+ },
+ {
+  "voz": "mx",
+  "pack": "u",
+  "id": "p_uno",
+  "texto": "Uno."
+ },
+ {
+  "voz": "mx",
+  "pack": "u",
+  "id": "de_uno",
+  "texto": "U de uno."
+ },
+ {
+  "voz": "mx",
+  "pack": "m",
+  "id": "nombre",
+  "texto": "Eme."
+ },
+ {
+  "voz": "mx",
+  "pack": "m",
+  "id": "esta",
+  "texto": "¡Esta es la eme!"
+ },
+ {
+  "voz": "mx",
+  "pack": "m",
+  "id": "suena",
+  "texto": "La eme suena así: ma, me, mi, mo, mu."
+ },
+ {
+  "voz": "mx",
+  "pack": "m",
+  "id": "may",
+  "texto": "Esta es la eme grande."
+ },
+ {
+  "voz": "mx",
+  "pack": "m",
+  "id": "min",
+  "texto": "Y esta es la eme pequeña."
+ },
+ {
+  "voz": "mx",
+  "pack": "m",
+  "id": "traza",
+  "texto": "Vamos a escribir la eme."
+ },
+ {
+  "voz": "mx",
+  "pack": "m",
+  "id": "atrapa",
+  "texto": "¡Atrapa la eme!"
+ },
+ {
+  "voz": "mx",
+  "pack": "m",
+  "id": "explota",
+  "texto": "¡Explota la eme!"
+ },
+ {
+  "voz": "mx",
+  "pack": "m",
+  "id": "toca",
+  "texto": "Toca la eme."
+ },
+ {
+  "voz": "mx",
+  "pack": "m",
+  "id": "lanza",
+  "texto": "¡Lanza la eme!"
+ },
+ {
+  "voz": "mx",
+  "pack": "m",
+  "id": "cual",
+  "texto": "¿Cuál empieza con eme?"
+ },
+ {
+  "voz": "mx",
+  "pack": "m",
+  "id": "esa",
+  "texto": "Esa es la eme."
+ },
+ {
+  "voz": "mx",
+  "pack": "m",
+  "id": "rescate",
+  "texto": "¡Rescataste la eme!"
+ },
+ {
+  "voz": "mx",
+  "pack": "m",
+  "id": "dino",
+  "texto": "¡Nació Memo! Memo empieza con eme."
+ },
+ {
+  "voz": "mx",
+  "pack": "m",
+  "id": "p_mono",
+  "texto": "Mono."
+ },
+ {
+  "voz": "mx",
+  "pack": "m",
+  "id": "de_mono",
+  "texto": "Eme de mono."
+ },
+ {
+  "voz": "mx",
+  "pack": "m",
+  "id": "p_manzana",
+  "texto": "Manzana."
+ },
+ {
+  "voz": "mx",
+  "pack": "m",
+  "id": "de_manzana",
+  "texto": "Eme de manzana."
+ },
+ {
+  "voz": "mx",
+  "pack": "m",
+  "id": "p_moto",
+  "texto": "Moto."
+ },
+ {
+  "voz": "mx",
+  "pack": "m",
+  "id": "de_moto",
+  "texto": "Eme de moto."
+ },
+ {
+  "voz": "mx",
+  "pack": "m",
+  "id": "p_mano",
+  "texto": "Mano."
+ },
+ {
+  "voz": "mx",
+  "pack": "m",
+  "id": "de_mano",
+  "texto": "Eme de mano."
+ },
+ {
+  "voz": "mx",
+  "pack": "p",
+  "id": "nombre",
+  "texto": "Pe."
+ },
+ {
+  "voz": "mx",
+  "pack": "p",
+  "id": "esta",
+  "texto": "¡Esta es la pe!"
+ },
+ {
+  "voz": "mx",
+  "pack": "p",
+  "id": "suena",
+  "texto": "La pe suena así: pa, pe, pi, po, pu."
+ },
+ {
+  "voz": "mx",
+  "pack": "p",
+  "id": "may",
+  "texto": "Esta es la pe grande."
+ },
+ {
+  "voz": "mx",
+  "pack": "p",
+  "id": "min",
+  "texto": "Y esta es la pe pequeña."
+ },
+ {
+  "voz": "mx",
+  "pack": "p",
+  "id": "traza",
+  "texto": "Vamos a escribir la pe."
+ },
+ {
+  "voz": "mx",
+  "pack": "p",
+  "id": "atrapa",
+  "texto": "¡Atrapa la pe!"
+ },
+ {
+  "voz": "mx",
+  "pack": "p",
+  "id": "explota",
+  "texto": "¡Explota la pe!"
+ },
+ {
+  "voz": "mx",
+  "pack": "p",
+  "id": "toca",
+  "texto": "Toca la pe."
+ },
+ {
+  "voz": "mx",
+  "pack": "p",
+  "id": "lanza",
+  "texto": "¡Lanza la pe!"
+ },
+ {
+  "voz": "mx",
+  "pack": "p",
+  "id": "cual",
+  "texto": "¿Cuál empieza con pe?"
+ },
+ {
+  "voz": "mx",
+  "pack": "p",
+  "id": "esa",
+  "texto": "Esa es la pe."
+ },
+ {
+  "voz": "mx",
+  "pack": "p",
+  "id": "rescate",
+  "texto": "¡Rescataste la pe!"
+ },
+ {
+  "voz": "mx",
+  "pack": "p",
+  "id": "dino",
+  "texto": "¡Nació Pipo! Pipo empieza con pe."
+ },
+ {
+  "voz": "mx",
+  "pack": "p",
+  "id": "p_pato",
+  "texto": "Pato."
+ },
+ {
+  "voz": "mx",
+  "pack": "p",
+  "id": "de_pato",
+  "texto": "Pe de pato."
+ },
+ {
+  "voz": "mx",
+  "pack": "p",
+  "id": "p_pizza",
+  "texto": "Pizza."
+ },
+ {
+  "voz": "mx",
+  "pack": "p",
+  "id": "de_pizza",
+  "texto": "Pe de pizza."
+ },
+ {
+  "voz": "mx",
+  "pack": "p",
+  "id": "p_pulpo",
+  "texto": "Pulpo."
+ },
+ {
+  "voz": "mx",
+  "pack": "p",
+  "id": "de_pulpo",
+  "texto": "Pe de pulpo."
+ },
+ {
+  "voz": "mx",
+  "pack": "p",
+  "id": "p_perro",
+  "texto": "Perro."
+ },
+ {
+  "voz": "mx",
+  "pack": "p",
+  "id": "de_perro",
+  "texto": "Pe de perro."
+ },
+ {
+  "voz": "mx",
+  "pack": "s",
+  "id": "nombre",
+  "texto": "Ese."
+ },
+ {
+  "voz": "mx",
+  "pack": "s",
+  "id": "esta",
+  "texto": "¡Esta es la ese!"
+ },
+ {
+  "voz": "mx",
+  "pack": "s",
+  "id": "suena",
+  "texto": "La ese suena así: sa, se, si, so, su."
+ },
+ {
+  "voz": "mx",
+  "pack": "s",
+  "id": "may",
+  "texto": "Esta es la ese grande."
+ },
+ {
+  "voz": "mx",
+  "pack": "s",
+  "id": "min",
+  "texto": "Y esta es la ese pequeña."
+ },
+ {
+  "voz": "mx",
+  "pack": "s",
+  "id": "traza",
+  "texto": "Vamos a escribir la ese."
+ },
+ {
+  "voz": "mx",
+  "pack": "s",
+  "id": "atrapa",
+  "texto": "¡Atrapa la ese!"
+ },
+ {
+  "voz": "mx",
+  "pack": "s",
+  "id": "explota",
+  "texto": "¡Explota la ese!"
+ },
+ {
+  "voz": "mx",
+  "pack": "s",
+  "id": "toca",
+  "texto": "Toca la ese."
+ },
+ {
+  "voz": "mx",
+  "pack": "s",
+  "id": "lanza",
+  "texto": "¡Lanza la ese!"
+ },
+ {
+  "voz": "mx",
+  "pack": "s",
+  "id": "cual",
+  "texto": "¿Cuál empieza con ese?"
+ },
+ {
+  "voz": "mx",
+  "pack": "s",
+  "id": "esa",
+  "texto": "Esa es la ese."
+ },
+ {
+  "voz": "mx",
+  "pack": "s",
+  "id": "rescate",
+  "texto": "¡Rescataste la ese!"
+ },
+ {
+  "voz": "mx",
+  "pack": "s",
+  "id": "dino",
+  "texto": "¡Nació Susi! Susi empieza con ese."
+ },
+ {
+  "voz": "mx",
+  "pack": "s",
+  "id": "p_sol",
+  "texto": "Sol."
+ },
+ {
+  "voz": "mx",
+  "pack": "s",
+  "id": "de_sol",
+  "texto": "Ese de sol."
+ },
+ {
+  "voz": "mx",
+  "pack": "s",
+  "id": "p_sandia",
+  "texto": "Sandía."
+ },
+ {
+  "voz": "mx",
+  "pack": "s",
+  "id": "de_sandia",
+  "texto": "Ese de sandía."
+ },
+ {
+  "voz": "mx",
+  "pack": "s",
+  "id": "p_silla",
+  "texto": "Silla."
+ },
+ {
+  "voz": "mx",
+  "pack": "s",
+  "id": "de_silla",
+  "texto": "Ese de silla."
+ },
+ {
+  "voz": "mx",
+  "pack": "s",
+  "id": "p_serpiente",
+  "texto": "Serpiente."
+ },
+ {
+  "voz": "mx",
+  "pack": "s",
+  "id": "de_serpiente",
+  "texto": "Ese de serpiente."
+ },
+ {
+  "voz": "mx",
+  "pack": "l",
+  "id": "nombre",
+  "texto": "Ele."
+ },
+ {
+  "voz": "mx",
+  "pack": "l",
+  "id": "esta",
+  "texto": "¡Esta es la ele!"
+ },
+ {
+  "voz": "mx",
+  "pack": "l",
+  "id": "suena",
+  "texto": "La ele suena así: la, le, li, lo, lu."
+ },
+ {
+  "voz": "mx",
+  "pack": "l",
+  "id": "may",
+  "texto": "Esta es la ele grande."
+ },
+ {
+  "voz": "mx",
+  "pack": "l",
+  "id": "min",
+  "texto": "Y esta es la ele pequeña."
+ },
+ {
+  "voz": "mx",
+  "pack": "l",
+  "id": "traza",
+  "texto": "Vamos a escribir la ele."
+ },
+ {
+  "voz": "mx",
+  "pack": "l",
+  "id": "atrapa",
+  "texto": "¡Atrapa la ele!"
+ },
+ {
+  "voz": "mx",
+  "pack": "l",
+  "id": "explota",
+  "texto": "¡Explota la ele!"
+ },
+ {
+  "voz": "mx",
+  "pack": "l",
+  "id": "toca",
+  "texto": "Toca la ele."
+ },
+ {
+  "voz": "mx",
+  "pack": "l",
+  "id": "lanza",
+  "texto": "¡Lanza la ele!"
+ },
+ {
+  "voz": "mx",
+  "pack": "l",
+  "id": "cual",
+  "texto": "¿Cuál empieza con ele?"
+ },
+ {
+  "voz": "mx",
+  "pack": "l",
+  "id": "esa",
+  "texto": "Esa es la ele."
+ },
+ {
+  "voz": "mx",
+  "pack": "l",
+  "id": "rescate",
+  "texto": "¡Rescataste la ele!"
+ },
+ {
+  "voz": "mx",
+  "pack": "l",
+  "id": "dino",
+  "texto": "¡Nació Lalo! Lalo empieza con ele."
+ },
+ {
+  "voz": "mx",
+  "pack": "l",
+  "id": "p_luna",
+  "texto": "Luna."
+ },
+ {
+  "voz": "mx",
+  "pack": "l",
+  "id": "de_luna",
+  "texto": "Ele de luna."
+ },
+ {
+  "voz": "mx",
+  "pack": "l",
+  "id": "p_leon",
+  "texto": "León."
+ },
+ {
+  "voz": "mx",
+  "pack": "l",
+  "id": "de_leon",
+  "texto": "Ele de león."
+ },
+ {
+  "voz": "mx",
+  "pack": "l",
+  "id": "p_libro",
+  "texto": "Libro."
+ },
+ {
+  "voz": "mx",
+  "pack": "l",
+  "id": "de_libro",
+  "texto": "Ele de libro."
+ },
+ {
+  "voz": "mx",
+  "pack": "l",
+  "id": "p_limon",
+  "texto": "Limón."
+ },
+ {
+  "voz": "mx",
+  "pack": "l",
+  "id": "de_limon",
+  "texto": "Ele de limón."
+ },
+ {
+  "voz": "mx",
+  "pack": "t",
+  "id": "nombre",
+  "texto": "Te."
+ },
+ {
+  "voz": "mx",
+  "pack": "t",
+  "id": "esta",
+  "texto": "¡Esta es la te!"
+ },
+ {
+  "voz": "mx",
+  "pack": "t",
+  "id": "suena",
+  "texto": "La te suena así: ta, te, ti, to, tu."
+ },
+ {
+  "voz": "mx",
+  "pack": "t",
+  "id": "may",
+  "texto": "Esta es la te grande."
+ },
+ {
+  "voz": "mx",
+  "pack": "t",
+  "id": "min",
+  "texto": "Y esta es la te pequeña."
+ },
+ {
+  "voz": "mx",
+  "pack": "t",
+  "id": "traza",
+  "texto": "Vamos a escribir la te."
+ },
+ {
+  "voz": "mx",
+  "pack": "t",
+  "id": "atrapa",
+  "texto": "¡Atrapa la te!"
+ },
+ {
+  "voz": "mx",
+  "pack": "t",
+  "id": "explota",
+  "texto": "¡Explota la te!"
+ },
+ {
+  "voz": "mx",
+  "pack": "t",
+  "id": "toca",
+  "texto": "Toca la te."
+ },
+ {
+  "voz": "mx",
+  "pack": "t",
+  "id": "lanza",
+  "texto": "¡Lanza la te!"
+ },
+ {
+  "voz": "mx",
+  "pack": "t",
+  "id": "cual",
+  "texto": "¿Cuál empieza con te?"
+ },
+ {
+  "voz": "mx",
+  "pack": "t",
+  "id": "esa",
+  "texto": "Esa es la te."
+ },
+ {
+  "voz": "mx",
+  "pack": "t",
+  "id": "rescate",
+  "texto": "¡Rescataste la te!"
+ },
+ {
+  "voz": "mx",
+  "pack": "t",
+  "id": "dino",
+  "texto": "¡Nació Tito! Tito empieza con te."
+ },
+ {
+  "voz": "mx",
+  "pack": "t",
+  "id": "p_tigre",
+  "texto": "Tigre."
+ },
+ {
+  "voz": "mx",
+  "pack": "t",
+  "id": "de_tigre",
+  "texto": "Te de tigre."
+ },
+ {
+  "voz": "mx",
+  "pack": "t",
+  "id": "p_tortuga",
+  "texto": "Tortuga."
+ },
+ {
+  "voz": "mx",
+  "pack": "t",
+  "id": "de_tortuga",
+  "texto": "Te de tortuga."
+ },
+ {
+  "voz": "mx",
+  "pack": "t",
+  "id": "p_tomate",
+  "texto": "Tomate."
+ },
+ {
+  "voz": "mx",
+  "pack": "t",
+  "id": "de_tomate",
+  "texto": "Te de tomate."
+ },
+ {
+  "voz": "mx",
+  "pack": "t",
+  "id": "p_tren",
+  "texto": "Tren."
+ },
+ {
+  "voz": "mx",
+  "pack": "t",
+  "id": "de_tren",
+  "texto": "Te de tren."
+ },
+ {
+  "voz": "mx",
+  "pack": "d",
+  "id": "nombre",
+  "texto": "De."
+ },
+ {
+  "voz": "mx",
+  "pack": "d",
+  "id": "esta",
+  "texto": "¡Esta es la de!"
+ },
+ {
+  "voz": "mx",
+  "pack": "d",
+  "id": "suena",
+  "texto": "La de suena así: da, de, di, do, du."
+ },
+ {
+  "voz": "mx",
+  "pack": "d",
+  "id": "may",
+  "texto": "Esta es la de grande."
+ },
+ {
+  "voz": "mx",
+  "pack": "d",
+  "id": "min",
+  "texto": "Y esta es la de pequeña."
+ },
+ {
+  "voz": "mx",
+  "pack": "d",
+  "id": "traza",
+  "texto": "Vamos a escribir la de."
+ },
+ {
+  "voz": "mx",
+  "pack": "d",
+  "id": "atrapa",
+  "texto": "¡Atrapa la de!"
+ },
+ {
+  "voz": "mx",
+  "pack": "d",
+  "id": "explota",
+  "texto": "¡Explota la de!"
+ },
+ {
+  "voz": "mx",
+  "pack": "d",
+  "id": "toca",
+  "texto": "Toca la de."
+ },
+ {
+  "voz": "mx",
+  "pack": "d",
+  "id": "lanza",
+  "texto": "¡Lanza la de!"
+ },
+ {
+  "voz": "mx",
+  "pack": "d",
+  "id": "cual",
+  "texto": "¿Cuál empieza con de?"
+ },
+ {
+  "voz": "mx",
+  "pack": "d",
+  "id": "esa",
+  "texto": "Esa es la de."
+ },
+ {
+  "voz": "mx",
+  "pack": "d",
+  "id": "rescate",
+  "texto": "¡Rescataste la de!"
+ },
+ {
+  "voz": "mx",
+  "pack": "d",
+  "id": "dino",
+  "texto": "¡Nació Dodo! Dodo empieza con de."
+ },
+ {
+  "voz": "mx",
+  "pack": "d",
+  "id": "p_dado",
+  "texto": "Dado."
+ },
+ {
+  "voz": "mx",
+  "pack": "d",
+  "id": "de_dado",
+  "texto": "De de dado."
+ },
+ {
+  "voz": "mx",
+  "pack": "d",
+  "id": "p_delfin",
+  "texto": "Delfín."
+ },
+ {
+  "voz": "mx",
+  "pack": "d",
+  "id": "de_delfin",
+  "texto": "De de delfín."
+ },
+ {
+  "voz": "mx",
+  "pack": "d",
+  "id": "p_diente",
+  "texto": "Diente."
+ },
+ {
+  "voz": "mx",
+  "pack": "d",
+  "id": "de_diente",
+  "texto": "De de diente."
+ },
+ {
+  "voz": "mx",
+  "pack": "d",
+  "id": "p_dinosaurio",
+  "texto": "Dinosaurio."
+ },
+ {
+  "voz": "mx",
+  "pack": "d",
+  "id": "de_dinosaurio",
+  "texto": "De de dinosaurio."
+ },
+ {
+  "voz": "mx",
+  "pack": "n",
+  "id": "nombre",
+  "texto": "Ene."
+ },
+ {
+  "voz": "mx",
+  "pack": "n",
+  "id": "esta",
+  "texto": "¡Esta es la ene!"
+ },
+ {
+  "voz": "mx",
+  "pack": "n",
+  "id": "suena",
+  "texto": "La ene suena así: na, ne, ni, no, nu."
+ },
+ {
+  "voz": "mx",
+  "pack": "n",
+  "id": "may",
+  "texto": "Esta es la ene grande."
+ },
+ {
+  "voz": "mx",
+  "pack": "n",
+  "id": "min",
+  "texto": "Y esta es la ene pequeña."
+ },
+ {
+  "voz": "mx",
+  "pack": "n",
+  "id": "traza",
+  "texto": "Vamos a escribir la ene."
+ },
+ {
+  "voz": "mx",
+  "pack": "n",
+  "id": "atrapa",
+  "texto": "¡Atrapa la ene!"
+ },
+ {
+  "voz": "mx",
+  "pack": "n",
+  "id": "explota",
+  "texto": "¡Explota la ene!"
+ },
+ {
+  "voz": "mx",
+  "pack": "n",
+  "id": "toca",
+  "texto": "Toca la ene."
+ },
+ {
+  "voz": "mx",
+  "pack": "n",
+  "id": "lanza",
+  "texto": "¡Lanza la ene!"
+ },
+ {
+  "voz": "mx",
+  "pack": "n",
+  "id": "cual",
+  "texto": "¿Cuál empieza con ene?"
+ },
+ {
+  "voz": "mx",
+  "pack": "n",
+  "id": "esa",
+  "texto": "Esa es la ene."
+ },
+ {
+  "voz": "mx",
+  "pack": "n",
+  "id": "rescate",
+  "texto": "¡Rescataste la ene!"
+ },
+ {
+  "voz": "mx",
+  "pack": "n",
+  "id": "dino",
+  "texto": "¡Nació Nina! Nina empieza con ene."
+ },
+ {
+  "voz": "mx",
+  "pack": "n",
+  "id": "p_nube",
+  "texto": "Nube."
+ },
+ {
+  "voz": "mx",
+  "pack": "n",
+  "id": "de_nube",
+  "texto": "Ene de nube."
+ },
+ {
+  "voz": "mx",
+  "pack": "n",
+  "id": "p_naranja",
+  "texto": "Naranja."
+ },
+ {
+  "voz": "mx",
+  "pack": "n",
+  "id": "de_naranja",
+  "texto": "Ene de naranja."
+ },
+ {
+  "voz": "mx",
+  "pack": "n",
+  "id": "p_nariz",
+  "texto": "Nariz."
+ },
+ {
+  "voz": "mx",
+  "pack": "n",
+  "id": "de_nariz",
+  "texto": "Ene de nariz."
+ },
+ {
+  "voz": "mx",
+  "pack": "n",
+  "id": "p_nido",
+  "texto": "Nido."
+ },
+ {
+  "voz": "mx",
+  "pack": "n",
+  "id": "de_nido",
+  "texto": "Ene de nido."
+ },
+ {
+  "voz": "mx",
+  "pack": "f",
+  "id": "nombre",
+  "texto": "Efe."
+ },
+ {
+  "voz": "mx",
+  "pack": "f",
+  "id": "esta",
+  "texto": "¡Esta es la efe!"
+ },
+ {
+  "voz": "mx",
+  "pack": "f",
+  "id": "suena",
+  "texto": "La efe suena así: fa, fe, fi, fo, fu."
+ },
+ {
+  "voz": "mx",
+  "pack": "f",
+  "id": "may",
+  "texto": "Esta es la efe grande."
+ },
+ {
+  "voz": "mx",
+  "pack": "f",
+  "id": "min",
+  "texto": "Y esta es la efe pequeña."
+ },
+ {
+  "voz": "mx",
+  "pack": "f",
+  "id": "traza",
+  "texto": "Vamos a escribir la efe."
+ },
+ {
+  "voz": "mx",
+  "pack": "f",
+  "id": "atrapa",
+  "texto": "¡Atrapa la efe!"
+ },
+ {
+  "voz": "mx",
+  "pack": "f",
+  "id": "explota",
+  "texto": "¡Explota la efe!"
+ },
+ {
+  "voz": "mx",
+  "pack": "f",
+  "id": "toca",
+  "texto": "Toca la efe."
+ },
+ {
+  "voz": "mx",
+  "pack": "f",
+  "id": "lanza",
+  "texto": "¡Lanza la efe!"
+ },
+ {
+  "voz": "mx",
+  "pack": "f",
+  "id": "cual",
+  "texto": "¿Cuál empieza con efe?"
+ },
+ {
+  "voz": "mx",
+  "pack": "f",
+  "id": "esa",
+  "texto": "Esa es la efe."
+ },
+ {
+  "voz": "mx",
+  "pack": "f",
+  "id": "rescate",
+  "texto": "¡Rescataste la efe!"
+ },
+ {
+  "voz": "mx",
+  "pack": "f",
+  "id": "dino",
+  "texto": "¡Nació Fifi! Fifi empieza con efe."
+ },
+ {
+  "voz": "mx",
+  "pack": "f",
+  "id": "p_flor",
+  "texto": "Flor."
+ },
+ {
+  "voz": "mx",
+  "pack": "f",
+  "id": "de_flor",
+  "texto": "Efe de flor."
+ },
+ {
+  "voz": "mx",
+  "pack": "f",
+  "id": "p_fuego",
+  "texto": "Fuego."
+ },
+ {
+  "voz": "mx",
+  "pack": "f",
+  "id": "de_fuego",
+  "texto": "Efe de fuego."
+ },
+ {
+  "voz": "mx",
+  "pack": "f",
+  "id": "p_foca",
+  "texto": "Foca."
+ },
+ {
+  "voz": "mx",
+  "pack": "f",
+  "id": "de_foca",
+  "texto": "Efe de foca."
+ },
+ {
+  "voz": "mx",
+  "pack": "f",
+  "id": "p_fantasma",
+  "texto": "Fantasma."
+ },
+ {
+  "voz": "mx",
+  "pack": "f",
+  "id": "de_fantasma",
+  "texto": "Efe de fantasma."
+ },
+ {
+  "voz": "mx",
+  "pack": "r",
+  "id": "nombre",
+  "texto": "Erre."
+ },
+ {
+  "voz": "mx",
+  "pack": "r",
+  "id": "esta",
+  "texto": "¡Esta es la erre!"
+ },
+ {
+  "voz": "mx",
+  "pack": "r",
+  "id": "suena",
+  "texto": "La erre suena así: ra, re, ri, ro, ru."
+ },
+ {
+  "voz": "mx",
+  "pack": "r",
+  "id": "may",
+  "texto": "Esta es la erre grande."
+ },
+ {
+  "voz": "mx",
+  "pack": "r",
+  "id": "min",
+  "texto": "Y esta es la erre pequeña."
+ },
+ {
+  "voz": "mx",
+  "pack": "r",
+  "id": "traza",
+  "texto": "Vamos a escribir la erre."
+ },
+ {
+  "voz": "mx",
+  "pack": "r",
+  "id": "atrapa",
+  "texto": "¡Atrapa la erre!"
+ },
+ {
+  "voz": "mx",
+  "pack": "r",
+  "id": "explota",
+  "texto": "¡Explota la erre!"
+ },
+ {
+  "voz": "mx",
+  "pack": "r",
+  "id": "toca",
+  "texto": "Toca la erre."
+ },
+ {
+  "voz": "mx",
+  "pack": "r",
+  "id": "lanza",
+  "texto": "¡Lanza la erre!"
+ },
+ {
+  "voz": "mx",
+  "pack": "r",
+  "id": "cual",
+  "texto": "¿Cuál empieza con erre?"
+ },
+ {
+  "voz": "mx",
+  "pack": "r",
+  "id": "esa",
+  "texto": "Esa es la erre."
+ },
+ {
+  "voz": "mx",
+  "pack": "r",
+  "id": "rescate",
+  "texto": "¡Rescataste la erre!"
+ },
+ {
+  "voz": "mx",
+  "pack": "r",
+  "id": "dino",
+  "texto": "¡Nació Rorro! Rorro empieza con erre."
+ },
+ {
+  "voz": "mx",
+  "pack": "r",
+  "id": "p_rana",
+  "texto": "Rana."
+ },
+ {
+  "voz": "mx",
+  "pack": "r",
+  "id": "de_rana",
+  "texto": "Erre de rana."
+ },
+ {
+  "voz": "mx",
+  "pack": "r",
+  "id": "p_robot",
+  "texto": "Robot."
+ },
+ {
+  "voz": "mx",
+  "pack": "r",
+  "id": "de_robot",
+  "texto": "Erre de robot."
+ },
+ {
+  "voz": "mx",
+  "pack": "r",
+  "id": "p_regalo",
+  "texto": "Regalo."
+ },
+ {
+  "voz": "mx",
+  "pack": "r",
+  "id": "de_regalo",
+  "texto": "Erre de regalo."
+ },
+ {
+  "voz": "mx",
+  "pack": "r",
+  "id": "p_raton",
+  "texto": "Ratón."
+ },
+ {
+  "voz": "mx",
+  "pack": "r",
+  "id": "de_raton",
+  "texto": "Erre de ratón."
+ },
+ {
+  "voz": "mx",
+  "pack": "c",
+  "id": "nombre",
+  "texto": "Ce."
+ },
+ {
+  "voz": "mx",
+  "pack": "c",
+  "id": "esta",
+  "texto": "¡Esta es la ce!"
+ },
+ {
+  "voz": "mx",
+  "pack": "c",
+  "id": "suena",
+  "texto": "La ce suena así: ca, co, cu."
+ },
+ {
+  "voz": "mx",
+  "pack": "c",
+  "id": "may",
+  "texto": "Esta es la ce grande."
+ },
+ {
+  "voz": "mx",
+  "pack": "c",
+  "id": "min",
+  "texto": "Y esta es la ce pequeña."
+ },
+ {
+  "voz": "mx",
+  "pack": "c",
+  "id": "traza",
+  "texto": "Vamos a escribir la ce."
+ },
+ {
+  "voz": "mx",
+  "pack": "c",
+  "id": "atrapa",
+  "texto": "¡Atrapa la ce!"
+ },
+ {
+  "voz": "mx",
+  "pack": "c",
+  "id": "explota",
+  "texto": "¡Explota la ce!"
+ },
+ {
+  "voz": "mx",
+  "pack": "c",
+  "id": "toca",
+  "texto": "Toca la ce."
+ },
+ {
+  "voz": "mx",
+  "pack": "c",
+  "id": "lanza",
+  "texto": "¡Lanza la ce!"
+ },
+ {
+  "voz": "mx",
+  "pack": "c",
+  "id": "cual",
+  "texto": "¿Cuál empieza con ce?"
+ },
+ {
+  "voz": "mx",
+  "pack": "c",
+  "id": "esa",
+  "texto": "Esa es la ce."
+ },
+ {
+  "voz": "mx",
+  "pack": "c",
+  "id": "rescate",
+  "texto": "¡Rescataste la ce!"
+ },
+ {
+  "voz": "mx",
+  "pack": "c",
+  "id": "dino",
+  "texto": "¡Nació Coco! Coco empieza con ce."
+ },
+ {
+  "voz": "mx",
+  "pack": "c",
+  "id": "p_casa",
+  "texto": "Casa."
+ },
+ {
+  "voz": "mx",
+  "pack": "c",
+  "id": "de_casa",
+  "texto": "Ce de casa."
+ },
+ {
+  "voz": "mx",
+  "pack": "c",
+  "id": "p_conejo",
+  "texto": "Conejo."
+ },
+ {
+  "voz": "mx",
+  "pack": "c",
+  "id": "de_conejo",
+  "texto": "Ce de conejo."
+ },
+ {
+  "voz": "mx",
+  "pack": "c",
+  "id": "p_cohete",
+  "texto": "Cohete."
+ },
+ {
+  "voz": "mx",
+  "pack": "c",
+  "id": "de_cohete",
+  "texto": "Ce de cohete."
+ },
+ {
+  "voz": "mx",
+  "pack": "c",
+  "id": "p_corona",
+  "texto": "Corona."
+ },
+ {
+  "voz": "mx",
+  "pack": "c",
+  "id": "de_corona",
+  "texto": "Ce de corona."
+ },
+ {
+  "voz": "mx",
+  "pack": "b",
+  "id": "nombre",
+  "texto": "Be."
+ },
+ {
+  "voz": "mx",
+  "pack": "b",
+  "id": "esta",
+  "texto": "¡Esta es la be!"
+ },
+ {
+  "voz": "mx",
+  "pack": "b",
+  "id": "suena",
+  "texto": "La be suena así: ba, be, bi, bo, bu."
+ },
+ {
+  "voz": "mx",
+  "pack": "b",
+  "id": "may",
+  "texto": "Esta es la be grande."
+ },
+ {
+  "voz": "mx",
+  "pack": "b",
+  "id": "min",
+  "texto": "Y esta es la be pequeña."
+ },
+ {
+  "voz": "mx",
+  "pack": "b",
+  "id": "traza",
+  "texto": "Vamos a escribir la be."
+ },
+ {
+  "voz": "mx",
+  "pack": "b",
+  "id": "atrapa",
+  "texto": "¡Atrapa la be!"
+ },
+ {
+  "voz": "mx",
+  "pack": "b",
+  "id": "explota",
+  "texto": "¡Explota la be!"
+ },
+ {
+  "voz": "mx",
+  "pack": "b",
+  "id": "toca",
+  "texto": "Toca la be."
+ },
+ {
+  "voz": "mx",
+  "pack": "b",
+  "id": "lanza",
+  "texto": "¡Lanza la be!"
+ },
+ {
+  "voz": "mx",
+  "pack": "b",
+  "id": "cual",
+  "texto": "¿Cuál empieza con be?"
+ },
+ {
+  "voz": "mx",
+  "pack": "b",
+  "id": "esa",
+  "texto": "Esa es la be."
+ },
+ {
+  "voz": "mx",
+  "pack": "b",
+  "id": "rescate",
+  "texto": "¡Rescataste la be!"
+ },
+ {
+  "voz": "mx",
+  "pack": "b",
+  "id": "dino",
+  "texto": "¡Nació Bubu! Bubu empieza con be."
+ },
+ {
+  "voz": "mx",
+  "pack": "b",
+  "id": "p_ballena",
+  "texto": "Ballena."
+ },
+ {
+  "voz": "mx",
+  "pack": "b",
+  "id": "de_ballena",
+  "texto": "Be de ballena."
+ },
+ {
+  "voz": "mx",
+  "pack": "b",
+  "id": "p_bota",
+  "texto": "Bota."
+ },
+ {
+  "voz": "mx",
+  "pack": "b",
+  "id": "de_bota",
+  "texto": "Be de bota."
+ },
+ {
+  "voz": "mx",
+  "pack": "b",
+  "id": "p_bici",
+  "texto": "Bici."
+ },
+ {
+  "voz": "mx",
+  "pack": "b",
+  "id": "de_bici",
+  "texto": "Be de bici."
+ },
+ {
+  "voz": "mx",
+  "pack": "b",
+  "id": "p_buho",
+  "texto": "Búho."
+ },
+ {
+  "voz": "mx",
+  "pack": "b",
+  "id": "de_buho",
+  "texto": "Be de búho."
+ },
+ {
+  "voz": "mx",
+  "pack": "g",
+  "id": "nombre",
+  "texto": "Ge."
+ },
+ {
+  "voz": "mx",
+  "pack": "g",
+  "id": "esta",
+  "texto": "¡Esta es la ge!"
+ },
+ {
+  "voz": "mx",
+  "pack": "g",
+  "id": "suena",
+  "texto": "La ge suena así: ga, go, gu."
+ },
+ {
+  "voz": "mx",
+  "pack": "g",
+  "id": "may",
+  "texto": "Esta es la ge grande."
+ },
+ {
+  "voz": "mx",
+  "pack": "g",
+  "id": "min",
+  "texto": "Y esta es la ge pequeña."
+ },
+ {
+  "voz": "mx",
+  "pack": "g",
+  "id": "traza",
+  "texto": "Vamos a escribir la ge."
+ },
+ {
+  "voz": "mx",
+  "pack": "g",
+  "id": "atrapa",
+  "texto": "¡Atrapa la ge!"
+ },
+ {
+  "voz": "mx",
+  "pack": "g",
+  "id": "explota",
+  "texto": "¡Explota la ge!"
+ },
+ {
+  "voz": "mx",
+  "pack": "g",
+  "id": "toca",
+  "texto": "Toca la ge."
+ },
+ {
+  "voz": "mx",
+  "pack": "g",
+  "id": "lanza",
+  "texto": "¡Lanza la ge!"
+ },
+ {
+  "voz": "mx",
+  "pack": "g",
+  "id": "cual",
+  "texto": "¿Cuál empieza con ge?"
+ },
+ {
+  "voz": "mx",
+  "pack": "g",
+  "id": "esa",
+  "texto": "Esa es la ge."
+ },
+ {
+  "voz": "mx",
+  "pack": "g",
+  "id": "rescate",
+  "texto": "¡Rescataste la ge!"
+ },
+ {
+  "voz": "mx",
+  "pack": "g",
+  "id": "dino",
+  "texto": "¡Nació Gogo! Gogo empieza con ge."
+ },
+ {
+  "voz": "mx",
+  "pack": "g",
+  "id": "p_gato",
+  "texto": "Gato."
+ },
+ {
+  "voz": "mx",
+  "pack": "g",
+  "id": "de_gato",
+  "texto": "Ge de gato."
+ },
+ {
+  "voz": "mx",
+  "pack": "g",
+  "id": "p_gallo",
+  "texto": "Gallo."
+ },
+ {
+  "voz": "mx",
+  "pack": "g",
+  "id": "de_gallo",
+  "texto": "Ge de gallo."
+ },
+ {
+  "voz": "mx",
+  "pack": "g",
+  "id": "p_globo",
+  "texto": "Globo."
+ },
+ {
+  "voz": "mx",
+  "pack": "g",
+  "id": "de_globo",
+  "texto": "Ge de globo."
+ },
+ {
+  "voz": "mx",
+  "pack": "g",
+  "id": "p_guitarra",
+  "texto": "Guitarra."
+ },
+ {
+  "voz": "mx",
+  "pack": "g",
+  "id": "de_guitarra",
+  "texto": "Ge de guitarra."
+ },
+ {
+  "voz": "mx",
+  "pack": "h",
+  "id": "nombre",
+  "texto": "Hache."
+ },
+ {
+  "voz": "mx",
+  "pack": "h",
+  "id": "esta",
+  "texto": "¡Esta es la hache!"
+ },
+ {
+  "voz": "mx",
+  "pack": "h",
+  "id": "suena",
+  "texto": "La hache es muda. ¡No suena nada! Mira: helado, huevo."
+ },
+ {
+  "voz": "mx",
+  "pack": "h",
+  "id": "may",
+  "texto": "Esta es la hache grande."
+ },
+ {
+  "voz": "mx",
+  "pack": "h",
+  "id": "min",
+  "texto": "Y esta es la hache pequeña."
+ },
+ {
+  "voz": "mx",
+  "pack": "h",
+  "id": "traza",
+  "texto": "Vamos a escribir la hache."
+ },
+ {
+  "voz": "mx",
+  "pack": "h",
+  "id": "atrapa",
+  "texto": "¡Atrapa la hache!"
+ },
+ {
+  "voz": "mx",
+  "pack": "h",
+  "id": "explota",
+  "texto": "¡Explota la hache!"
+ },
+ {
+  "voz": "mx",
+  "pack": "h",
+  "id": "toca",
+  "texto": "Toca la hache."
+ },
+ {
+  "voz": "mx",
+  "pack": "h",
+  "id": "lanza",
+  "texto": "¡Lanza la hache!"
+ },
+ {
+  "voz": "mx",
+  "pack": "h",
+  "id": "cual",
+  "texto": "¿Cuál empieza con hache?"
+ },
+ {
+  "voz": "mx",
+  "pack": "h",
+  "id": "esa",
+  "texto": "Esa es la hache."
+ },
+ {
+  "voz": "mx",
+  "pack": "h",
+  "id": "rescate",
+  "texto": "¡Rescataste la hache!"
+ },
+ {
+  "voz": "mx",
+  "pack": "h",
+  "id": "dino",
+  "texto": "¡Nació Hugo! Hugo empieza con hache."
+ },
+ {
+  "voz": "mx",
+  "pack": "h",
+  "id": "p_helado",
+  "texto": "Helado."
+ },
+ {
+  "voz": "mx",
+  "pack": "h",
+  "id": "de_helado",
+  "texto": "Hache de helado."
+ },
+ {
+  "voz": "mx",
+  "pack": "h",
+  "id": "p_huevo",
+  "texto": "Huevo."
+ },
+ {
+  "voz": "mx",
+  "pack": "h",
+  "id": "de_huevo",
+  "texto": "Hache de huevo."
+ },
+ {
+  "voz": "mx",
+  "pack": "h",
+  "id": "p_hormiga",
+  "texto": "Hormiga."
+ },
+ {
+  "voz": "mx",
+  "pack": "h",
+  "id": "de_hormiga",
+  "texto": "Hache de hormiga."
+ },
+ {
+  "voz": "mx",
+  "pack": "h",
+  "id": "p_helicoptero",
+  "texto": "Helicóptero."
+ },
+ {
+  "voz": "mx",
+  "pack": "h",
+  "id": "de_helicoptero",
+  "texto": "Hache de helicóptero."
+ },
+ {
+  "voz": "mx",
+  "pack": "j",
+  "id": "nombre",
+  "texto": "Jota."
+ },
+ {
+  "voz": "mx",
+  "pack": "j",
+  "id": "esta",
+  "texto": "¡Esta es la jota!"
+ },
+ {
+  "voz": "mx",
+  "pack": "j",
+  "id": "suena",
+  "texto": "La jota suena así: ja, je, ji, jo, ju."
+ },
+ {
+  "voz": "mx",
+  "pack": "j",
+  "id": "may",
+  "texto": "Esta es la jota grande."
+ },
+ {
+  "voz": "mx",
+  "pack": "j",
+  "id": "min",
+  "texto": "Y esta es la jota pequeña."
+ },
+ {
+  "voz": "mx",
+  "pack": "j",
+  "id": "traza",
+  "texto": "Vamos a escribir la jota."
+ },
+ {
+  "voz": "mx",
+  "pack": "j",
+  "id": "atrapa",
+  "texto": "¡Atrapa la jota!"
+ },
+ {
+  "voz": "mx",
+  "pack": "j",
+  "id": "explota",
+  "texto": "¡Explota la jota!"
+ },
+ {
+  "voz": "mx",
+  "pack": "j",
+  "id": "toca",
+  "texto": "Toca la jota."
+ },
+ {
+  "voz": "mx",
+  "pack": "j",
+  "id": "lanza",
+  "texto": "¡Lanza la jota!"
+ },
+ {
+  "voz": "mx",
+  "pack": "j",
+  "id": "cual",
+  "texto": "¿Cuál empieza con jota?"
+ },
+ {
+  "voz": "mx",
+  "pack": "j",
+  "id": "esa",
+  "texto": "Esa es la jota."
+ },
+ {
+  "voz": "mx",
+  "pack": "j",
+  "id": "rescate",
+  "texto": "¡Rescataste la jota!"
+ },
+ {
+  "voz": "mx",
+  "pack": "j",
+  "id": "dino",
+  "texto": "¡Nació Jojo! Jojo empieza con jota."
+ },
+ {
+  "voz": "mx",
+  "pack": "j",
+  "id": "p_jirafa",
+  "texto": "Jirafa."
+ },
+ {
+  "voz": "mx",
+  "pack": "j",
+  "id": "de_jirafa",
+  "texto": "Jota de jirafa."
+ },
+ {
+  "voz": "mx",
+  "pack": "j",
+  "id": "p_jabon",
+  "texto": "Jabón."
+ },
+ {
+  "voz": "mx",
+  "pack": "j",
+  "id": "de_jabon",
+  "texto": "Jota de jabón."
+ },
+ {
+  "voz": "mx",
+  "pack": "j",
+  "id": "p_jarra",
+  "texto": "Jarra."
+ },
+ {
+  "voz": "mx",
+  "pack": "j",
+  "id": "de_jarra",
+  "texto": "Jota de jarra."
+ },
+ {
+  "voz": "mx",
+  "pack": "nn",
+  "id": "nombre",
+  "texto": "Eñe."
+ },
+ {
+  "voz": "mx",
+  "pack": "nn",
+  "id": "esta",
+  "texto": "¡Esta es la eñe!"
+ },
+ {
+  "voz": "mx",
+  "pack": "nn",
+  "id": "suena",
+  "texto": "La eñe suena así: ña, ñe, ñi, ño, ñu."
+ },
+ {
+  "voz": "mx",
+  "pack": "nn",
+  "id": "may",
+  "texto": "Esta es la eñe grande."
+ },
+ {
+  "voz": "mx",
+  "pack": "nn",
+  "id": "min",
+  "texto": "Y esta es la eñe pequeña."
+ },
+ {
+  "voz": "mx",
+  "pack": "nn",
+  "id": "traza",
+  "texto": "Vamos a escribir la eñe."
+ },
+ {
+  "voz": "mx",
+  "pack": "nn",
+  "id": "atrapa",
+  "texto": "¡Atrapa la eñe!"
+ },
+ {
+  "voz": "mx",
+  "pack": "nn",
+  "id": "explota",
+  "texto": "¡Explota la eñe!"
+ },
+ {
+  "voz": "mx",
+  "pack": "nn",
+  "id": "toca",
+  "texto": "Toca la eñe."
+ },
+ {
+  "voz": "mx",
+  "pack": "nn",
+  "id": "lanza",
+  "texto": "¡Lanza la eñe!"
+ },
+ {
+  "voz": "mx",
+  "pack": "nn",
+  "id": "cual",
+  "texto": "¿Cuál tiene eñe?"
+ },
+ {
+  "voz": "mx",
+  "pack": "nn",
+  "id": "esa",
+  "texto": "Esa es la eñe."
+ },
+ {
+  "voz": "mx",
+  "pack": "nn",
+  "id": "rescate",
+  "texto": "¡Rescataste la eñe!"
+ },
+ {
+  "voz": "mx",
+  "pack": "nn",
+  "id": "dino",
+  "texto": "¡Nació Ñoño! Ñoño empieza con eñe."
+ },
+ {
+  "voz": "mx",
+  "pack": "nn",
+  "id": "p_nino",
+  "texto": "Niño."
+ },
+ {
+  "voz": "mx",
+  "pack": "nn",
+  "id": "de_nino",
+  "texto": "Niño tiene eñe."
+ },
+ {
+  "voz": "mx",
+  "pack": "nn",
+  "id": "p_pina",
+  "texto": "Piña."
+ },
+ {
+  "voz": "mx",
+  "pack": "nn",
+  "id": "de_pina",
+  "texto": "Piña tiene eñe."
+ },
+ {
+  "voz": "mx",
+  "pack": "nn",
+  "id": "p_montana",
+  "texto": "Montaña."
+ },
+ {
+  "voz": "mx",
+  "pack": "nn",
+  "id": "de_montana",
+  "texto": "Montaña tiene eñe."
+ },
+ {
+  "voz": "mx",
+  "pack": "nn",
+  "id": "p_arana",
+  "texto": "Araña."
+ },
+ {
+  "voz": "mx",
+  "pack": "nn",
+  "id": "de_arana",
+  "texto": "Araña tiene eñe."
+ },
+ {
+  "voz": "mx",
+  "pack": "v",
+  "id": "nombre",
+  "texto": "Uve."
+ },
+ {
+  "voz": "mx",
+  "pack": "v",
+  "id": "esta",
+  "texto": "¡Esta es la uve!"
+ },
+ {
+  "voz": "mx",
+  "pack": "v",
+  "id": "suena",
+  "texto": "La uve suena así: va, ve, vi, vo, vu."
+ },
+ {
+  "voz": "mx",
+  "pack": "v",
+  "id": "may",
+  "texto": "Esta es la uve grande."
+ },
+ {
+  "voz": "mx",
+  "pack": "v",
+  "id": "min",
+  "texto": "Y esta es la uve pequeña."
+ },
+ {
+  "voz": "mx",
+  "pack": "v",
+  "id": "traza",
+  "texto": "Vamos a escribir la uve."
+ },
+ {
+  "voz": "mx",
+  "pack": "v",
+  "id": "atrapa",
+  "texto": "¡Atrapa la uve!"
+ },
+ {
+  "voz": "mx",
+  "pack": "v",
+  "id": "explota",
+  "texto": "¡Explota la uve!"
+ },
+ {
+  "voz": "mx",
+  "pack": "v",
+  "id": "toca",
+  "texto": "Toca la uve."
+ },
+ {
+  "voz": "mx",
+  "pack": "v",
+  "id": "lanza",
+  "texto": "¡Lanza la uve!"
+ },
+ {
+  "voz": "mx",
+  "pack": "v",
+  "id": "cual",
+  "texto": "¿Cuál empieza con uve?"
+ },
+ {
+  "voz": "mx",
+  "pack": "v",
+  "id": "esa",
+  "texto": "Esa es la uve."
+ },
+ {
+  "voz": "mx",
+  "pack": "v",
+  "id": "rescate",
+  "texto": "¡Rescataste la uve!"
+ },
+ {
+  "voz": "mx",
+  "pack": "v",
+  "id": "dino",
+  "texto": "¡Nació Vivi! Vivi empieza con uve."
+ },
+ {
+  "voz": "mx",
+  "pack": "v",
+  "id": "p_vaca",
+  "texto": "Vaca."
+ },
+ {
+  "voz": "mx",
+  "pack": "v",
+  "id": "de_vaca",
+  "texto": "Uve de vaca."
+ },
+ {
+  "voz": "mx",
+  "pack": "v",
+  "id": "p_volcan",
+  "texto": "Volcán."
+ },
+ {
+  "voz": "mx",
+  "pack": "v",
+  "id": "de_volcan",
+  "texto": "Uve de volcán."
+ },
+ {
+  "voz": "mx",
+  "pack": "v",
+  "id": "p_violin",
+  "texto": "Violín."
+ },
+ {
+  "voz": "mx",
+  "pack": "v",
+  "id": "de_violin",
+  "texto": "Uve de violín."
+ },
+ {
+  "voz": "mx",
+  "pack": "v",
+  "id": "p_vela",
+  "texto": "Vela."
+ },
+ {
+  "voz": "mx",
+  "pack": "v",
+  "id": "de_vela",
+  "texto": "Uve de vela."
+ },
+ {
+  "voz": "mx",
+  "pack": "q",
+  "id": "nombre",
+  "texto": "Cu."
+ },
+ {
+  "voz": "mx",
+  "pack": "q",
+  "id": "esta",
+  "texto": "¡Esta es la cu!"
+ },
+ {
+  "voz": "mx",
+  "pack": "q",
+  "id": "suena",
+  "texto": "La cu siempre va con la u: que, qui."
+ },
+ {
+  "voz": "mx",
+  "pack": "q",
+  "id": "may",
+  "texto": "Esta es la cu grande."
+ },
+ {
+  "voz": "mx",
+  "pack": "q",
+  "id": "min",
+  "texto": "Y esta es la cu pequeña."
+ },
+ {
+  "voz": "mx",
+  "pack": "q",
+  "id": "traza",
+  "texto": "Vamos a escribir la cu."
+ },
+ {
+  "voz": "mx",
+  "pack": "q",
+  "id": "atrapa",
+  "texto": "¡Atrapa la cu!"
+ },
+ {
+  "voz": "mx",
+  "pack": "q",
+  "id": "explota",
+  "texto": "¡Explota la cu!"
+ },
+ {
+  "voz": "mx",
+  "pack": "q",
+  "id": "toca",
+  "texto": "Toca la cu."
+ },
+ {
+  "voz": "mx",
+  "pack": "q",
+  "id": "lanza",
+  "texto": "¡Lanza la cu!"
+ },
+ {
+  "voz": "mx",
+  "pack": "q",
+  "id": "cual",
+  "texto": "¿Cuál tiene cu?"
+ },
+ {
+  "voz": "mx",
+  "pack": "q",
+  "id": "esa",
+  "texto": "Esa es la cu."
+ },
+ {
+  "voz": "mx",
+  "pack": "q",
+  "id": "rescate",
+  "texto": "¡Rescataste la cu!"
+ },
+ {
+  "voz": "mx",
+  "pack": "q",
+  "id": "dino",
+  "texto": "¡Nació Quique!"
+ },
+ {
+  "voz": "mx",
+  "pack": "q",
+  "id": "p_queso",
+  "texto": "Queso."
+ },
+ {
+  "voz": "mx",
+  "pack": "q",
+  "id": "de_queso",
+  "texto": "Queso tiene cu."
+ },
+ {
+  "voz": "mx",
+  "pack": "q",
+  "id": "p_mosquito",
+  "texto": "Mosquito."
+ },
+ {
+  "voz": "mx",
+  "pack": "q",
+  "id": "de_mosquito",
+  "texto": "Mosquito tiene cu."
+ },
+ {
+  "voz": "mx",
+  "pack": "q",
+  "id": "p_paquete",
+  "texto": "Paquete."
+ },
+ {
+  "voz": "mx",
+  "pack": "q",
+  "id": "de_paquete",
+  "texto": "Paquete tiene cu."
+ },
+ {
+  "voz": "mx",
+  "pack": "z",
+  "id": "nombre",
+  "texto": "Zeta."
+ },
+ {
+  "voz": "mx",
+  "pack": "z",
+  "id": "esta",
+  "texto": "¡Esta es la zeta!"
+ },
+ {
+  "voz": "mx",
+  "pack": "z",
+  "id": "suena",
+  "texto": "La zeta suena así: za, zo, zu."
+ },
+ {
+  "voz": "mx",
+  "pack": "z",
+  "id": "may",
+  "texto": "Esta es la zeta grande."
+ },
+ {
+  "voz": "mx",
+  "pack": "z",
+  "id": "min",
+  "texto": "Y esta es la zeta pequeña."
+ },
+ {
+  "voz": "mx",
+  "pack": "z",
+  "id": "traza",
+  "texto": "Vamos a escribir la zeta."
+ },
+ {
+  "voz": "mx",
+  "pack": "z",
+  "id": "atrapa",
+  "texto": "¡Atrapa la zeta!"
+ },
+ {
+  "voz": "mx",
+  "pack": "z",
+  "id": "explota",
+  "texto": "¡Explota la zeta!"
+ },
+ {
+  "voz": "mx",
+  "pack": "z",
+  "id": "toca",
+  "texto": "Toca la zeta."
+ },
+ {
+  "voz": "mx",
+  "pack": "z",
+  "id": "lanza",
+  "texto": "¡Lanza la zeta!"
+ },
+ {
+  "voz": "mx",
+  "pack": "z",
+  "id": "cual",
+  "texto": "¿Cuál empieza con zeta?"
+ },
+ {
+  "voz": "mx",
+  "pack": "z",
+  "id": "esa",
+  "texto": "Esa es la zeta."
+ },
+ {
+  "voz": "mx",
+  "pack": "z",
+  "id": "rescate",
+  "texto": "¡Rescataste la zeta!"
+ },
+ {
+  "voz": "mx",
+  "pack": "z",
+  "id": "dino",
+  "texto": "¡Nació Zuzu! Zuzu empieza con zeta."
+ },
+ {
+  "voz": "mx",
+  "pack": "z",
+  "id": "p_zapato",
+  "texto": "Zapato."
+ },
+ {
+  "voz": "mx",
+  "pack": "z",
+  "id": "de_zapato",
+  "texto": "Zeta de zapato."
+ },
+ {
+  "voz": "mx",
+  "pack": "z",
+  "id": "p_zorro",
+  "texto": "Zorro."
+ },
+ {
+  "voz": "mx",
+  "pack": "z",
+  "id": "de_zorro",
+  "texto": "Zeta de zorro."
+ },
+ {
+  "voz": "mx",
+  "pack": "z",
+  "id": "p_zanahoria",
+  "texto": "Zanahoria."
+ },
+ {
+  "voz": "mx",
+  "pack": "z",
+  "id": "de_zanahoria",
+  "texto": "Zeta de zanahoria."
+ },
+ {
+  "voz": "mx",
+  "pack": "y",
+  "id": "nombre",
+  "texto": "Ye."
+ },
+ {
+  "voz": "mx",
+  "pack": "y",
+  "id": "esta",
+  "texto": "¡Esta es la ye!"
+ },
+ {
+  "voz": "mx",
+  "pack": "y",
+  "id": "suena",
+  "texto": "La ye suena así: ya, ye, yi, yo, yu."
+ },
+ {
+  "voz": "mx",
+  "pack": "y",
+  "id": "may",
+  "texto": "Esta es la ye grande."
+ },
+ {
+  "voz": "mx",
+  "pack": "y",
+  "id": "min",
+  "texto": "Y esta es la ye pequeña."
+ },
+ {
+  "voz": "mx",
+  "pack": "y",
+  "id": "traza",
+  "texto": "Vamos a escribir la ye."
+ },
+ {
+  "voz": "mx",
+  "pack": "y",
+  "id": "atrapa",
+  "texto": "¡Atrapa la ye!"
+ },
+ {
+  "voz": "mx",
+  "pack": "y",
+  "id": "explota",
+  "texto": "¡Explota la ye!"
+ },
+ {
+  "voz": "mx",
+  "pack": "y",
+  "id": "toca",
+  "texto": "Toca la ye."
+ },
+ {
+  "voz": "mx",
+  "pack": "y",
+  "id": "lanza",
+  "texto": "¡Lanza la ye!"
+ },
+ {
+  "voz": "mx",
+  "pack": "y",
+  "id": "cual",
+  "texto": "¿Cuál empieza con ye?"
+ },
+ {
+  "voz": "mx",
+  "pack": "y",
+  "id": "esa",
+  "texto": "Esa es la ye."
+ },
+ {
+  "voz": "mx",
+  "pack": "y",
+  "id": "rescate",
+  "texto": "¡Rescataste la ye!"
+ },
+ {
+  "voz": "mx",
+  "pack": "y",
+  "id": "dino",
+  "texto": "¡Nació Yoyo! Yoyo empieza con ye."
+ },
+ {
+  "voz": "mx",
+  "pack": "y",
+  "id": "p_yoyo",
+  "texto": "Yoyó."
+ },
+ {
+  "voz": "mx",
+  "pack": "y",
+  "id": "de_yoyo",
+  "texto": "Ye de yoyó."
+ },
+ {
+  "voz": "mx",
+  "pack": "y",
+  "id": "p_yate",
+  "texto": "Yate."
+ },
+ {
+  "voz": "mx",
+  "pack": "y",
+  "id": "de_yate",
+  "texto": "Ye de yate."
+ },
+ {
+  "voz": "mx",
+  "pack": "y",
+  "id": "p_yoga",
+  "texto": "Yoga."
+ },
+ {
+  "voz": "mx",
+  "pack": "y",
+  "id": "de_yoga",
+  "texto": "Ye de yoga."
+ },
+ {
+  "voz": "mx",
+  "pack": "k",
+  "id": "nombre",
+  "texto": "Ka."
+ },
+ {
+  "voz": "mx",
+  "pack": "k",
+  "id": "esta",
+  "texto": "¡Esta es la ka!"
+ },
+ {
+  "voz": "mx",
+  "pack": "k",
+  "id": "suena",
+  "texto": "La ka suena así: ka, ke, ki, ko, ku."
+ },
+ {
+  "voz": "mx",
+  "pack": "k",
+  "id": "may",
+  "texto": "Esta es la ka grande."
+ },
+ {
+  "voz": "mx",
+  "pack": "k",
+  "id": "min",
+  "texto": "Y esta es la ka pequeña."
+ },
+ {
+  "voz": "mx",
+  "pack": "k",
+  "id": "traza",
+  "texto": "Vamos a escribir la ka."
+ },
+ {
+  "voz": "mx",
+  "pack": "k",
+  "id": "atrapa",
+  "texto": "¡Atrapa la ka!"
+ },
+ {
+  "voz": "mx",
+  "pack": "k",
+  "id": "explota",
+  "texto": "¡Explota la ka!"
+ },
+ {
+  "voz": "mx",
+  "pack": "k",
+  "id": "toca",
+  "texto": "Toca la ka."
+ },
+ {
+  "voz": "mx",
+  "pack": "k",
+  "id": "lanza",
+  "texto": "¡Lanza la ka!"
+ },
+ {
+  "voz": "mx",
+  "pack": "k",
+  "id": "cual",
+  "texto": "¿Cuál empieza con ka?"
+ },
+ {
+  "voz": "mx",
+  "pack": "k",
+  "id": "esa",
+  "texto": "Esa es la ka."
+ },
+ {
+  "voz": "mx",
+  "pack": "k",
+  "id": "rescate",
+  "texto": "¡Rescataste la ka!"
+ },
+ {
+  "voz": "mx",
+  "pack": "k",
+  "id": "dino",
+  "texto": "¡Nació Kiko! Kiko empieza con ka."
+ },
+ {
+  "voz": "mx",
+  "pack": "k",
+  "id": "p_koala",
+  "texto": "Koala."
+ },
+ {
+  "voz": "mx",
+  "pack": "k",
+  "id": "de_koala",
+  "texto": "Ka de koala."
+ },
+ {
+  "voz": "mx",
+  "pack": "k",
+  "id": "p_kiwi",
+  "texto": "Kiwi."
+ },
+ {
+  "voz": "mx",
+  "pack": "k",
+  "id": "de_kiwi",
+  "texto": "Ka de kiwi."
+ },
+ {
+  "voz": "mx",
+  "pack": "k",
+  "id": "p_kayak",
+  "texto": "Kayak."
+ },
+ {
+  "voz": "mx",
+  "pack": "k",
+  "id": "de_kayak",
+  "texto": "Ka de kayak."
+ },
+ {
+  "voz": "mx",
+  "pack": "k",
+  "id": "p_karate",
+  "texto": "Karate."
+ },
+ {
+  "voz": "mx",
+  "pack": "k",
+  "id": "de_karate",
+  "texto": "Ka de karate."
+ },
+ {
+  "voz": "mx",
+  "pack": "x",
+  "id": "nombre",
+  "texto": "Equis."
+ },
+ {
+  "voz": "mx",
+  "pack": "x",
+  "id": "esta",
+  "texto": "¡Esta es la equis!"
+ },
+ {
+  "voz": "mx",
+  "pack": "x",
+  "id": "suena",
+  "texto": "La equis suena así: taxi, boxeo."
+ },
+ {
+  "voz": "mx",
+  "pack": "x",
+  "id": "may",
+  "texto": "Esta es la equis grande."
+ },
+ {
+  "voz": "mx",
+  "pack": "x",
+  "id": "min",
+  "texto": "Y esta es la equis pequeña."
+ },
+ {
+  "voz": "mx",
+  "pack": "x",
+  "id": "traza",
+  "texto": "Vamos a escribir la equis."
+ },
+ {
+  "voz": "mx",
+  "pack": "x",
+  "id": "atrapa",
+  "texto": "¡Atrapa la equis!"
+ },
+ {
+  "voz": "mx",
+  "pack": "x",
+  "id": "explota",
+  "texto": "¡Explota la equis!"
+ },
+ {
+  "voz": "mx",
+  "pack": "x",
+  "id": "toca",
+  "texto": "Toca la equis."
+ },
+ {
+  "voz": "mx",
+  "pack": "x",
+  "id": "lanza",
+  "texto": "¡Lanza la equis!"
+ },
+ {
+  "voz": "mx",
+  "pack": "x",
+  "id": "cual",
+  "texto": "¿Cuál tiene equis?"
+ },
+ {
+  "voz": "mx",
+  "pack": "x",
+  "id": "esa",
+  "texto": "Esa es la equis."
+ },
+ {
+  "voz": "mx",
+  "pack": "x",
+  "id": "rescate",
+  "texto": "¡Rescataste la equis!"
+ },
+ {
+  "voz": "mx",
+  "pack": "x",
+  "id": "dino",
+  "texto": "¡Nació Xavi!"
+ },
+ {
+  "voz": "mx",
+  "pack": "x",
+  "id": "p_taxi",
+  "texto": "Taxi."
+ },
+ {
+  "voz": "mx",
+  "pack": "x",
+  "id": "de_taxi",
+  "texto": "Taxi tiene equis."
+ },
+ {
+  "voz": "mx",
+  "pack": "x",
+  "id": "p_saxofon",
+  "texto": "Saxofón."
+ },
+ {
+  "voz": "mx",
+  "pack": "x",
+  "id": "de_saxofon",
+  "texto": "Saxofón tiene equis."
+ },
+ {
+  "voz": "mx",
+  "pack": "x",
+  "id": "p_boxeo",
+  "texto": "Boxeo."
+ },
+ {
+  "voz": "mx",
+  "pack": "x",
+  "id": "de_boxeo",
+  "texto": "Boxeo tiene equis."
+ },
+ {
+  "voz": "mx",
+  "pack": "w",
+  "id": "nombre",
+  "texto": "Doble u."
+ },
+ {
+  "voz": "mx",
+  "pack": "w",
+  "id": "esta",
+  "texto": "¡Esta es la doble u!"
+ },
+ {
+  "voz": "mx",
+  "pack": "w",
+  "id": "suena",
+  "texto": "La doble u suena así: wa, we, wi."
+ },
+ {
+  "voz": "mx",
+  "pack": "w",
+  "id": "may",
+  "texto": "Esta es la doble u grande."
+ },
+ {
+  "voz": "mx",
+  "pack": "w",
+  "id": "min",
+  "texto": "Y esta es la doble u pequeña."
+ },
+ {
+  "voz": "mx",
+  "pack": "w",
+  "id": "traza",
+  "texto": "Vamos a escribir la doble u."
+ },
+ {
+  "voz": "mx",
+  "pack": "w",
+  "id": "atrapa",
+  "texto": "¡Atrapa la doble u!"
+ },
+ {
+  "voz": "mx",
+  "pack": "w",
+  "id": "explota",
+  "texto": "¡Explota la doble u!"
+ },
+ {
+  "voz": "mx",
+  "pack": "w",
+  "id": "toca",
+  "texto": "Toca la doble u."
+ },
+ {
+  "voz": "mx",
+  "pack": "w",
+  "id": "lanza",
+  "texto": "¡Lanza la doble u!"
+ },
+ {
+  "voz": "mx",
+  "pack": "w",
+  "id": "cual",
+  "texto": "¿Cuál tiene doble u?"
+ },
+ {
+  "voz": "mx",
+  "pack": "w",
+  "id": "esa",
+  "texto": "Esa es la doble u."
+ },
+ {
+  "voz": "mx",
+  "pack": "w",
+  "id": "rescate",
+  "texto": "¡Rescataste la doble u!"
+ },
+ {
+  "voz": "mx",
+  "pack": "w",
+  "id": "dino",
+  "texto": "¡Nació Wili!"
+ },
+ {
+  "voz": "mx",
+  "pack": "w",
+  "id": "p_wifi",
+  "texto": "Wifi."
+ },
+ {
+  "voz": "mx",
+  "pack": "w",
+  "id": "de_wifi",
+  "texto": "Wifi tiene doble u."
+ },
+ {
+  "voz": "mx",
+  "pack": "w",
+  "id": "p_kiwi",
+  "texto": "Kiwi."
+ },
+ {
+  "voz": "mx",
+  "pack": "w",
+  "id": "de_kiwi",
+  "texto": "Kiwi tiene doble u."
+ },
+ {
+  "voz": "mx",
+  "pack": "w",
+  "id": "p_sandwich",
+  "texto": "Sándwich."
+ },
+ {
+  "voz": "mx",
+  "pack": "w",
+  "id": "de_sandwich",
+  "texto": "Sándwich tiene doble u."
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "hola",
+  "texto": "¡Hola! Soy Rapi, el raptor más rápido del valle. ¡Corre conmigo!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "hola2",
+  "texto": "¡Qué bueno verte otra vez! ¡A correr!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "historia",
+  "texto": "¡Oh, no! Borrón, la mancha de tinta, se ha tragado todas las letras. ¿Me ayudas a rescatarlas?"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "elige",
+  "texto": "Toca el huevo que brilla."
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "bloqueada",
+  "texto": "¡Todavía no! Primero rescata las letras de antes."
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "bien1",
+  "texto": "¡Muy bien!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "bien2",
+  "texto": "¡Eso es!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "bien3",
+  "texto": "¡Genial!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "bien4",
+  "texto": "¡Fantástico!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "bien5",
+  "texto": "¡Bravo!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "bien6",
+  "texto": "¡Qué rápido!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "bien7",
+  "texto": "¡Lo lograste!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "bien8",
+  "texto": "¡Sí, señor!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "bien9",
+  "texto": "¡Increíble!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "bien10",
+  "texto": "¡Perfecto!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "racha3",
+  "texto": "¡Tres seguidas! ¡Turbo!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "racha5",
+  "texto": "¡Cinco seguidas! ¡Súper turbo!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "casi1",
+  "texto": "¡Casi! Prueba otra vez."
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "casi2",
+  "texto": "Esa no. ¡Tú puedes!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "casi3",
+  "texto": "Mira bien y prueba otra vez."
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "casi4",
+  "texto": "¡Uy! Vamos a intentarlo de nuevo."
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "mira",
+  "texto": "Mira, es esta."
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "i_traza",
+  "texto": "Pon el dedo sobre Rapi y sigue la pista."
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "i_traza2",
+  "texto": "Empieza en el punto que brilla."
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "i_carrera",
+  "texto": "¡A correr! Toca arriba o abajo para mover a Rapi."
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "i_globos",
+  "texto": "¡Explota los globos!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "i_comilon",
+  "texto": "Este dino tiene mucha hambre. ¡Dale de comer!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "i_parejas",
+  "texto": "Busca la letra grande y su hermana pequeña."
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "i_palabra",
+  "texto": "A esta palabra le falta una letra. ¿Cuál es?"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "i_arma",
+  "texto": "Toca las letras en orden para armar la palabra."
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "i_puente",
+  "texto": "Vamos a construir el puente del abecedario. ¿Qué letra sigue?"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "i_calienta",
+  "texto": "¡Hora de calentar motores! Vamos a recordar letras."
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "i_escucha",
+  "texto": "Toca la letra para escucharla."
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "empieza",
+  "texto": "¿Con qué letra empieza?"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "hermana",
+  "texto": "¿Cuál es su hermana pequeña?"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "loop",
+  "texto": "¡Agárrate, viene un rizo!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "turbo",
+  "texto": "¡Turbo!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "meta",
+  "texto": "¡Llegamos a la meta!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "regalo",
+  "texto": "¡Un regalo! Tócalo para abrirlo."
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "pegatina",
+  "texto": "¡Una pegatina nueva para tu mundo!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "rayitos",
+  "texto": "¡Ganaste muchos rayitos!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "huevo",
+  "texto": "¡Mira, el huevo se mueve! Tócalo para ayudarlo a salir."
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "album",
+  "texto": "Estos son tus dinos. Toca uno para saludarlo."
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "taller",
+  "texto": "Este es mi taller. ¿Qué me pongo hoy?"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "faltan",
+  "texto": "Te faltan rayitos. ¡Juega un poco más!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "estreno",
+  "texto": "¡Me encanta! ¡Qué elegante!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "mimundo",
+  "texto": "Este es tu mundo. Arrastra las pegatinas donde quieras."
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "recreo",
+  "texto": "¡Hora del recreo! Elige un juego."
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "abc",
+  "texto": "Este es el abecedario. Toca una letra para escucharla."
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "jefe",
+  "texto": "¡Es Borrón! Toca la letra correcta para lanzársela."
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "jefe_1",
+  "texto": "¡Ja, ja, ja! ¡Estas letras son mías!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "jefe_2",
+  "texto": "¡Ay, ay! ¡Qué cosquillas!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "jefe_3",
+  "texto": "¡Oh, no! ¡Me estoy encogiendo!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "jefe_4",
+  "texto": "¡Ñam, ñam! ¡Me voy a comer el abecedario!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "jefe_5",
+  "texto": "¡Achís! ¡Se me escapan las letras!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "jefe_fin",
+  "texto": "¡Le ganaste a Borrón! ¡Las letras son libres!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "mundo0",
+  "texto": "Selva Despierta. ¡Aquí viven las vocales!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "mundo1",
+  "texto": "¡Playa Burbuja! ¡Al agua, patos!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "mundo2",
+  "texto": "¡Volcán Caramelo! ¡Cuidado, que está calentito!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "mundo3",
+  "texto": "¡Montaña Helada! ¡Brrr, qué frío!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "mundo4",
+  "texto": "¡Luna Neón! ¡Tres, dos, uno, despegue!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "final",
+  "texto": "¡Rescataste todo el abecedario! ¡Eres un campeón de las letras!"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "final_borron",
+  "texto": "Perdón por tragarme las letras. ¿Me enseñas a leerlas?"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "descanso",
+  "texto": "¡Uf, cuánto hemos corrido! Rapi necesita descansar. ¡Tú también! ¿Jugamos luego?"
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "adios",
+  "texto": "¡Hasta pronto!"
+ },
+ {
+  "voz": "es",
+  "pack": "a",
+  "id": "nombre",
+  "texto": "A."
+ },
+ {
+  "voz": "es",
+  "pack": "a",
+  "id": "esta",
+  "texto": "¡Esta es la a!"
+ },
+ {
+  "voz": "es",
+  "pack": "a",
+  "id": "suena",
+  "texto": "La a suena así: aaa."
+ },
+ {
+  "voz": "es",
+  "pack": "a",
+  "id": "may",
+  "texto": "Esta es la a grande."
+ },
+ {
+  "voz": "es",
+  "pack": "a",
+  "id": "min",
+  "texto": "Y esta es la a pequeña."
+ },
+ {
+  "voz": "es",
+  "pack": "a",
+  "id": "traza",
+  "texto": "Vamos a escribir la a."
+ },
+ {
+  "voz": "es",
+  "pack": "a",
+  "id": "atrapa",
+  "texto": "¡Atrapa la a!"
+ },
+ {
+  "voz": "es",
+  "pack": "a",
+  "id": "explota",
+  "texto": "¡Explota la a!"
+ },
+ {
+  "voz": "es",
+  "pack": "a",
+  "id": "toca",
+  "texto": "Toca la a."
+ },
+ {
+  "voz": "es",
+  "pack": "a",
+  "id": "lanza",
+  "texto": "¡Lanza la a!"
+ },
+ {
+  "voz": "es",
+  "pack": "a",
+  "id": "cual",
+  "texto": "¿Cuál empieza con a?"
+ },
+ {
+  "voz": "es",
+  "pack": "a",
+  "id": "esa",
+  "texto": "Esa es la a."
+ },
+ {
+  "voz": "es",
+  "pack": "a",
+  "id": "rescate",
+  "texto": "¡Rescataste la a!"
+ },
+ {
+  "voz": "es",
+  "pack": "a",
+  "id": "dino",
+  "texto": "¡Nació Aki! Aki empieza con a."
+ },
+ {
+  "voz": "es",
+  "pack": "a",
+  "id": "p_avion",
+  "texto": "Avión."
+ },
+ {
+  "voz": "es",
+  "pack": "a",
+  "id": "de_avion",
+  "texto": "A de avión."
+ },
+ {
+  "voz": "es",
+  "pack": "a",
+  "id": "p_arbol",
+  "texto": "Árbol."
+ },
+ {
+  "voz": "es",
+  "pack": "a",
+  "id": "de_arbol",
+  "texto": "A de árbol."
+ },
+ {
+  "voz": "es",
+  "pack": "a",
+  "id": "p_abeja",
+  "texto": "Abeja."
+ },
+ {
+  "voz": "es",
+  "pack": "a",
+  "id": "de_abeja",
+  "texto": "A de abeja."
+ },
+ {
+  "voz": "es",
+  "pack": "e",
+  "id": "nombre",
+  "texto": "E."
+ },
+ {
+  "voz": "es",
+  "pack": "e",
+  "id": "esta",
+  "texto": "¡Esta es la e!"
+ },
+ {
+  "voz": "es",
+  "pack": "e",
+  "id": "suena",
+  "texto": "La e suena así: eee."
+ },
+ {
+  "voz": "es",
+  "pack": "e",
+  "id": "may",
+  "texto": "Esta es la e grande."
+ },
+ {
+  "voz": "es",
+  "pack": "e",
+  "id": "min",
+  "texto": "Y esta es la e pequeña."
+ },
+ {
+  "voz": "es",
+  "pack": "e",
+  "id": "traza",
+  "texto": "Vamos a escribir la e."
+ },
+ {
+  "voz": "es",
+  "pack": "e",
+  "id": "atrapa",
+  "texto": "¡Atrapa la e!"
+ },
+ {
+  "voz": "es",
+  "pack": "e",
+  "id": "explota",
+  "texto": "¡Explota la e!"
+ },
+ {
+  "voz": "es",
+  "pack": "e",
+  "id": "toca",
+  "texto": "Toca la e."
+ },
+ {
+  "voz": "es",
+  "pack": "e",
+  "id": "lanza",
+  "texto": "¡Lanza la e!"
+ },
+ {
+  "voz": "es",
+  "pack": "e",
+  "id": "cual",
+  "texto": "¿Cuál empieza con e?"
+ },
+ {
+  "voz": "es",
+  "pack": "e",
+  "id": "esa",
+  "texto": "Esa es la e."
+ },
+ {
+  "voz": "es",
+  "pack": "e",
+  "id": "rescate",
+  "texto": "¡Rescataste la e!"
+ },
+ {
+  "voz": "es",
+  "pack": "e",
+  "id": "dino",
+  "texto": "¡Nació Eko! Eko empieza con e."
+ },
+ {
+  "voz": "es",
+  "pack": "e",
+  "id": "p_elefante",
+  "texto": "Elefante."
+ },
+ {
+  "voz": "es",
+  "pack": "e",
+  "id": "de_elefante",
+  "texto": "E de elefante."
+ },
+ {
+  "voz": "es",
+  "pack": "e",
+  "id": "p_estrella",
+  "texto": "Estrella."
+ },
+ {
+  "voz": "es",
+  "pack": "e",
+  "id": "de_estrella",
+  "texto": "E de estrella."
+ },
+ {
+  "voz": "es",
+  "pack": "e",
+  "id": "p_escalera",
+  "texto": "Escalera."
+ },
+ {
+  "voz": "es",
+  "pack": "e",
+  "id": "de_escalera",
+  "texto": "E de escalera."
+ },
+ {
+  "voz": "es",
+  "pack": "i",
+  "id": "nombre",
+  "texto": "I."
+ },
+ {
+  "voz": "es",
+  "pack": "i",
+  "id": "esta",
+  "texto": "¡Esta es la i!"
+ },
+ {
+  "voz": "es",
+  "pack": "i",
+  "id": "suena",
+  "texto": "La i suena así: iii."
+ },
+ {
+  "voz": "es",
+  "pack": "i",
+  "id": "may",
+  "texto": "Esta es la i grande."
+ },
+ {
+  "voz": "es",
+  "pack": "i",
+  "id": "min",
+  "texto": "Y esta es la i pequeña."
+ },
+ {
+  "voz": "es",
+  "pack": "i",
+  "id": "traza",
+  "texto": "Vamos a escribir la i."
+ },
+ {
+  "voz": "es",
+  "pack": "i",
+  "id": "atrapa",
+  "texto": "¡Atrapa la i!"
+ },
+ {
+  "voz": "es",
+  "pack": "i",
+  "id": "explota",
+  "texto": "¡Explota la i!"
+ },
+ {
+  "voz": "es",
+  "pack": "i",
+  "id": "toca",
+  "texto": "Toca la i."
+ },
+ {
+  "voz": "es",
+  "pack": "i",
+  "id": "lanza",
+  "texto": "¡Lanza la i!"
+ },
+ {
+  "voz": "es",
+  "pack": "i",
+  "id": "cual",
+  "texto": "¿Cuál empieza con i?"
+ },
+ {
+  "voz": "es",
+  "pack": "i",
+  "id": "esa",
+  "texto": "Esa es la i."
+ },
+ {
+  "voz": "es",
+  "pack": "i",
+  "id": "rescate",
+  "texto": "¡Rescataste la i!"
+ },
+ {
+  "voz": "es",
+  "pack": "i",
+  "id": "dino",
+  "texto": "¡Nació Isi! Isi empieza con i."
+ },
+ {
+  "voz": "es",
+  "pack": "i",
+  "id": "p_isla",
+  "texto": "Isla."
+ },
+ {
+  "voz": "es",
+  "pack": "i",
+  "id": "de_isla",
+  "texto": "I de isla."
+ },
+ {
+  "voz": "es",
+  "pack": "i",
+  "id": "p_iman",
+  "texto": "Imán."
+ },
+ {
+  "voz": "es",
+  "pack": "i",
+  "id": "de_iman",
+  "texto": "I de imán."
+ },
+ {
+  "voz": "es",
+  "pack": "i",
+  "id": "p_iglesia",
+  "texto": "Iglesia."
+ },
+ {
+  "voz": "es",
+  "pack": "i",
+  "id": "de_iglesia",
+  "texto": "I de iglesia."
+ },
+ {
+  "voz": "es",
+  "pack": "o",
+  "id": "nombre",
+  "texto": "O."
+ },
+ {
+  "voz": "es",
+  "pack": "o",
+  "id": "esta",
+  "texto": "¡Esta es la o!"
+ },
+ {
+  "voz": "es",
+  "pack": "o",
+  "id": "suena",
+  "texto": "La o suena así: ooo."
+ },
+ {
+  "voz": "es",
+  "pack": "o",
+  "id": "may",
+  "texto": "Esta es la o grande."
+ },
+ {
+  "voz": "es",
+  "pack": "o",
+  "id": "min",
+  "texto": "Y esta es la o pequeña."
+ },
+ {
+  "voz": "es",
+  "pack": "o",
+  "id": "traza",
+  "texto": "Vamos a escribir la o."
+ },
+ {
+  "voz": "es",
+  "pack": "o",
+  "id": "atrapa",
+  "texto": "¡Atrapa la o!"
+ },
+ {
+  "voz": "es",
+  "pack": "o",
+  "id": "explota",
+  "texto": "¡Explota la o!"
+ },
+ {
+  "voz": "es",
+  "pack": "o",
+  "id": "toca",
+  "texto": "Toca la o."
+ },
+ {
+  "voz": "es",
+  "pack": "o",
+  "id": "lanza",
+  "texto": "¡Lanza la o!"
+ },
+ {
+  "voz": "es",
+  "pack": "o",
+  "id": "cual",
+  "texto": "¿Cuál empieza con o?"
+ },
+ {
+  "voz": "es",
+  "pack": "o",
+  "id": "esa",
+  "texto": "Esa es la o."
+ },
+ {
+  "voz": "es",
+  "pack": "o",
+  "id": "rescate",
+  "texto": "¡Rescataste la o!"
+ },
+ {
+  "voz": "es",
+  "pack": "o",
+  "id": "dino",
+  "texto": "¡Nació Oto! Oto empieza con o."
+ },
+ {
+  "voz": "es",
+  "pack": "o",
+  "id": "p_oso",
+  "texto": "Oso."
+ },
+ {
+  "voz": "es",
+  "pack": "o",
+  "id": "de_oso",
+  "texto": "O de oso."
+ },
+ {
+  "voz": "es",
+  "pack": "o",
+  "id": "p_ojo",
+  "texto": "Ojo."
+ },
+ {
+  "voz": "es",
+  "pack": "o",
+  "id": "de_ojo",
+  "texto": "O de ojo."
+ },
+ {
+  "voz": "es",
+  "pack": "o",
+  "id": "p_oveja",
+  "texto": "Oveja."
+ },
+ {
+  "voz": "es",
+  "pack": "o",
+  "id": "de_oveja",
+  "texto": "O de oveja."
+ },
+ {
+  "voz": "es",
+  "pack": "u",
+  "id": "nombre",
+  "texto": "U."
+ },
+ {
+  "voz": "es",
+  "pack": "u",
+  "id": "esta",
+  "texto": "¡Esta es la u!"
+ },
+ {
+  "voz": "es",
+  "pack": "u",
+  "id": "suena",
+  "texto": "La u suena así: uuu."
+ },
+ {
+  "voz": "es",
+  "pack": "u",
+  "id": "may",
+  "texto": "Esta es la u grande."
+ },
+ {
+  "voz": "es",
+  "pack": "u",
+  "id": "min",
+  "texto": "Y esta es la u pequeña."
+ },
+ {
+  "voz": "es",
+  "pack": "u",
+  "id": "traza",
+  "texto": "Vamos a escribir la u."
+ },
+ {
+  "voz": "es",
+  "pack": "u",
+  "id": "atrapa",
+  "texto": "¡Atrapa la u!"
+ },
+ {
+  "voz": "es",
+  "pack": "u",
+  "id": "explota",
+  "texto": "¡Explota la u!"
+ },
+ {
+  "voz": "es",
+  "pack": "u",
+  "id": "toca",
+  "texto": "Toca la u."
+ },
+ {
+  "voz": "es",
+  "pack": "u",
+  "id": "lanza",
+  "texto": "¡Lanza la u!"
+ },
+ {
+  "voz": "es",
+  "pack": "u",
+  "id": "cual",
+  "texto": "¿Cuál empieza con u?"
+ },
+ {
+  "voz": "es",
+  "pack": "u",
+  "id": "esa",
+  "texto": "Esa es la u."
+ },
+ {
+  "voz": "es",
+  "pack": "u",
+  "id": "rescate",
+  "texto": "¡Rescataste la u!"
+ },
+ {
+  "voz": "es",
+  "pack": "u",
+  "id": "dino",
+  "texto": "¡Nació Uli! Uli empieza con u."
+ },
+ {
+  "voz": "es",
+  "pack": "u",
+  "id": "p_uvas",
+  "texto": "Uvas."
+ },
+ {
+  "voz": "es",
+  "pack": "u",
+  "id": "de_uvas",
+  "texto": "U de uvas."
+ },
+ {
+  "voz": "es",
+  "pack": "u",
+  "id": "p_unicornio",
+  "texto": "Unicornio."
+ },
+ {
+  "voz": "es",
+  "pack": "u",
+  "id": "de_unicornio",
+  "texto": "U de unicornio."
+ },
+ {
+  "voz": "es",
+  "pack": "u",
+  "id": "p_uno",
+  "texto": "Uno."
+ },
+ {
+  "voz": "es",
+  "pack": "u",
+  "id": "de_uno",
+  "texto": "U de uno."
+ },
+ {
+  "voz": "es",
+  "pack": "m",
+  "id": "nombre",
+  "texto": "Eme."
+ },
+ {
+  "voz": "es",
+  "pack": "m",
+  "id": "esta",
+  "texto": "¡Esta es la eme!"
+ },
+ {
+  "voz": "es",
+  "pack": "m",
+  "id": "suena",
+  "texto": "La eme suena así: ma, me, mi, mo, mu."
+ },
+ {
+  "voz": "es",
+  "pack": "m",
+  "id": "may",
+  "texto": "Esta es la eme grande."
+ },
+ {
+  "voz": "es",
+  "pack": "m",
+  "id": "min",
+  "texto": "Y esta es la eme pequeña."
+ },
+ {
+  "voz": "es",
+  "pack": "m",
+  "id": "traza",
+  "texto": "Vamos a escribir la eme."
+ },
+ {
+  "voz": "es",
+  "pack": "m",
+  "id": "atrapa",
+  "texto": "¡Atrapa la eme!"
+ },
+ {
+  "voz": "es",
+  "pack": "m",
+  "id": "explota",
+  "texto": "¡Explota la eme!"
+ },
+ {
+  "voz": "es",
+  "pack": "m",
+  "id": "toca",
+  "texto": "Toca la eme."
+ },
+ {
+  "voz": "es",
+  "pack": "m",
+  "id": "lanza",
+  "texto": "¡Lanza la eme!"
+ },
+ {
+  "voz": "es",
+  "pack": "m",
+  "id": "cual",
+  "texto": "¿Cuál empieza con eme?"
+ },
+ {
+  "voz": "es",
+  "pack": "m",
+  "id": "esa",
+  "texto": "Esa es la eme."
+ },
+ {
+  "voz": "es",
+  "pack": "m",
+  "id": "rescate",
+  "texto": "¡Rescataste la eme!"
+ },
+ {
+  "voz": "es",
+  "pack": "m",
+  "id": "dino",
+  "texto": "¡Nació Memo! Memo empieza con eme."
+ },
+ {
+  "voz": "es",
+  "pack": "m",
+  "id": "p_mono",
+  "texto": "Mono."
+ },
+ {
+  "voz": "es",
+  "pack": "m",
+  "id": "de_mono",
+  "texto": "Eme de mono."
+ },
+ {
+  "voz": "es",
+  "pack": "m",
+  "id": "p_manzana",
+  "texto": "Manzana."
+ },
+ {
+  "voz": "es",
+  "pack": "m",
+  "id": "de_manzana",
+  "texto": "Eme de manzana."
+ },
+ {
+  "voz": "es",
+  "pack": "m",
+  "id": "p_moto",
+  "texto": "Moto."
+ },
+ {
+  "voz": "es",
+  "pack": "m",
+  "id": "de_moto",
+  "texto": "Eme de moto."
+ },
+ {
+  "voz": "es",
+  "pack": "m",
+  "id": "p_mano",
+  "texto": "Mano."
+ },
+ {
+  "voz": "es",
+  "pack": "m",
+  "id": "de_mano",
+  "texto": "Eme de mano."
+ },
+ {
+  "voz": "es",
+  "pack": "p",
+  "id": "nombre",
+  "texto": "Pe."
+ },
+ {
+  "voz": "es",
+  "pack": "p",
+  "id": "esta",
+  "texto": "¡Esta es la pe!"
+ },
+ {
+  "voz": "es",
+  "pack": "p",
+  "id": "suena",
+  "texto": "La pe suena así: pa, pe, pi, po, pu."
+ },
+ {
+  "voz": "es",
+  "pack": "p",
+  "id": "may",
+  "texto": "Esta es la pe grande."
+ },
+ {
+  "voz": "es",
+  "pack": "p",
+  "id": "min",
+  "texto": "Y esta es la pe pequeña."
+ },
+ {
+  "voz": "es",
+  "pack": "p",
+  "id": "traza",
+  "texto": "Vamos a escribir la pe."
+ },
+ {
+  "voz": "es",
+  "pack": "p",
+  "id": "atrapa",
+  "texto": "¡Atrapa la pe!"
+ },
+ {
+  "voz": "es",
+  "pack": "p",
+  "id": "explota",
+  "texto": "¡Explota la pe!"
+ },
+ {
+  "voz": "es",
+  "pack": "p",
+  "id": "toca",
+  "texto": "Toca la pe."
+ },
+ {
+  "voz": "es",
+  "pack": "p",
+  "id": "lanza",
+  "texto": "¡Lanza la pe!"
+ },
+ {
+  "voz": "es",
+  "pack": "p",
+  "id": "cual",
+  "texto": "¿Cuál empieza con pe?"
+ },
+ {
+  "voz": "es",
+  "pack": "p",
+  "id": "esa",
+  "texto": "Esa es la pe."
+ },
+ {
+  "voz": "es",
+  "pack": "p",
+  "id": "rescate",
+  "texto": "¡Rescataste la pe!"
+ },
+ {
+  "voz": "es",
+  "pack": "p",
+  "id": "dino",
+  "texto": "¡Nació Pipo! Pipo empieza con pe."
+ },
+ {
+  "voz": "es",
+  "pack": "p",
+  "id": "p_pato",
+  "texto": "Pato."
+ },
+ {
+  "voz": "es",
+  "pack": "p",
+  "id": "de_pato",
+  "texto": "Pe de pato."
+ },
+ {
+  "voz": "es",
+  "pack": "p",
+  "id": "p_pizza",
+  "texto": "Pizza."
+ },
+ {
+  "voz": "es",
+  "pack": "p",
+  "id": "de_pizza",
+  "texto": "Pe de pizza."
+ },
+ {
+  "voz": "es",
+  "pack": "p",
+  "id": "p_pulpo",
+  "texto": "Pulpo."
+ },
+ {
+  "voz": "es",
+  "pack": "p",
+  "id": "de_pulpo",
+  "texto": "Pe de pulpo."
+ },
+ {
+  "voz": "es",
+  "pack": "p",
+  "id": "p_perro",
+  "texto": "Perro."
+ },
+ {
+  "voz": "es",
+  "pack": "p",
+  "id": "de_perro",
+  "texto": "Pe de perro."
+ },
+ {
+  "voz": "es",
+  "pack": "s",
+  "id": "nombre",
+  "texto": "Ese."
+ },
+ {
+  "voz": "es",
+  "pack": "s",
+  "id": "esta",
+  "texto": "¡Esta es la ese!"
+ },
+ {
+  "voz": "es",
+  "pack": "s",
+  "id": "suena",
+  "texto": "La ese suena así: sa, se, si, so, su."
+ },
+ {
+  "voz": "es",
+  "pack": "s",
+  "id": "may",
+  "texto": "Esta es la ese grande."
+ },
+ {
+  "voz": "es",
+  "pack": "s",
+  "id": "min",
+  "texto": "Y esta es la ese pequeña."
+ },
+ {
+  "voz": "es",
+  "pack": "s",
+  "id": "traza",
+  "texto": "Vamos a escribir la ese."
+ },
+ {
+  "voz": "es",
+  "pack": "s",
+  "id": "atrapa",
+  "texto": "¡Atrapa la ese!"
+ },
+ {
+  "voz": "es",
+  "pack": "s",
+  "id": "explota",
+  "texto": "¡Explota la ese!"
+ },
+ {
+  "voz": "es",
+  "pack": "s",
+  "id": "toca",
+  "texto": "Toca la ese."
+ },
+ {
+  "voz": "es",
+  "pack": "s",
+  "id": "lanza",
+  "texto": "¡Lanza la ese!"
+ },
+ {
+  "voz": "es",
+  "pack": "s",
+  "id": "cual",
+  "texto": "¿Cuál empieza con ese?"
+ },
+ {
+  "voz": "es",
+  "pack": "s",
+  "id": "esa",
+  "texto": "Esa es la ese."
+ },
+ {
+  "voz": "es",
+  "pack": "s",
+  "id": "rescate",
+  "texto": "¡Rescataste la ese!"
+ },
+ {
+  "voz": "es",
+  "pack": "s",
+  "id": "dino",
+  "texto": "¡Nació Susi! Susi empieza con ese."
+ },
+ {
+  "voz": "es",
+  "pack": "s",
+  "id": "p_sol",
+  "texto": "Sol."
+ },
+ {
+  "voz": "es",
+  "pack": "s",
+  "id": "de_sol",
+  "texto": "Ese de sol."
+ },
+ {
+  "voz": "es",
+  "pack": "s",
+  "id": "p_sandia",
+  "texto": "Sandía."
+ },
+ {
+  "voz": "es",
+  "pack": "s",
+  "id": "de_sandia",
+  "texto": "Ese de sandía."
+ },
+ {
+  "voz": "es",
+  "pack": "s",
+  "id": "p_silla",
+  "texto": "Silla."
+ },
+ {
+  "voz": "es",
+  "pack": "s",
+  "id": "de_silla",
+  "texto": "Ese de silla."
+ },
+ {
+  "voz": "es",
+  "pack": "s",
+  "id": "p_serpiente",
+  "texto": "Serpiente."
+ },
+ {
+  "voz": "es",
+  "pack": "s",
+  "id": "de_serpiente",
+  "texto": "Ese de serpiente."
+ },
+ {
+  "voz": "es",
+  "pack": "l",
+  "id": "nombre",
+  "texto": "Ele."
+ },
+ {
+  "voz": "es",
+  "pack": "l",
+  "id": "esta",
+  "texto": "¡Esta es la ele!"
+ },
+ {
+  "voz": "es",
+  "pack": "l",
+  "id": "suena",
+  "texto": "La ele suena así: la, le, li, lo, lu."
+ },
+ {
+  "voz": "es",
+  "pack": "l",
+  "id": "may",
+  "texto": "Esta es la ele grande."
+ },
+ {
+  "voz": "es",
+  "pack": "l",
+  "id": "min",
+  "texto": "Y esta es la ele pequeña."
+ },
+ {
+  "voz": "es",
+  "pack": "l",
+  "id": "traza",
+  "texto": "Vamos a escribir la ele."
+ },
+ {
+  "voz": "es",
+  "pack": "l",
+  "id": "atrapa",
+  "texto": "¡Atrapa la ele!"
+ },
+ {
+  "voz": "es",
+  "pack": "l",
+  "id": "explota",
+  "texto": "¡Explota la ele!"
+ },
+ {
+  "voz": "es",
+  "pack": "l",
+  "id": "toca",
+  "texto": "Toca la ele."
+ },
+ {
+  "voz": "es",
+  "pack": "l",
+  "id": "lanza",
+  "texto": "¡Lanza la ele!"
+ },
+ {
+  "voz": "es",
+  "pack": "l",
+  "id": "cual",
+  "texto": "¿Cuál empieza con ele?"
+ },
+ {
+  "voz": "es",
+  "pack": "l",
+  "id": "esa",
+  "texto": "Esa es la ele."
+ },
+ {
+  "voz": "es",
+  "pack": "l",
+  "id": "rescate",
+  "texto": "¡Rescataste la ele!"
+ },
+ {
+  "voz": "es",
+  "pack": "l",
+  "id": "dino",
+  "texto": "¡Nació Lalo! Lalo empieza con ele."
+ },
+ {
+  "voz": "es",
+  "pack": "l",
+  "id": "p_luna",
+  "texto": "Luna."
+ },
+ {
+  "voz": "es",
+  "pack": "l",
+  "id": "de_luna",
+  "texto": "Ele de luna."
+ },
+ {
+  "voz": "es",
+  "pack": "l",
+  "id": "p_leon",
+  "texto": "León."
+ },
+ {
+  "voz": "es",
+  "pack": "l",
+  "id": "de_leon",
+  "texto": "Ele de león."
+ },
+ {
+  "voz": "es",
+  "pack": "l",
+  "id": "p_libro",
+  "texto": "Libro."
+ },
+ {
+  "voz": "es",
+  "pack": "l",
+  "id": "de_libro",
+  "texto": "Ele de libro."
+ },
+ {
+  "voz": "es",
+  "pack": "l",
+  "id": "p_limon",
+  "texto": "Limón."
+ },
+ {
+  "voz": "es",
+  "pack": "l",
+  "id": "de_limon",
+  "texto": "Ele de limón."
+ },
+ {
+  "voz": "es",
+  "pack": "t",
+  "id": "nombre",
+  "texto": "Te."
+ },
+ {
+  "voz": "es",
+  "pack": "t",
+  "id": "esta",
+  "texto": "¡Esta es la te!"
+ },
+ {
+  "voz": "es",
+  "pack": "t",
+  "id": "suena",
+  "texto": "La te suena así: ta, te, ti, to, tu."
+ },
+ {
+  "voz": "es",
+  "pack": "t",
+  "id": "may",
+  "texto": "Esta es la te grande."
+ },
+ {
+  "voz": "es",
+  "pack": "t",
+  "id": "min",
+  "texto": "Y esta es la te pequeña."
+ },
+ {
+  "voz": "es",
+  "pack": "t",
+  "id": "traza",
+  "texto": "Vamos a escribir la te."
+ },
+ {
+  "voz": "es",
+  "pack": "t",
+  "id": "atrapa",
+  "texto": "¡Atrapa la te!"
+ },
+ {
+  "voz": "es",
+  "pack": "t",
+  "id": "explota",
+  "texto": "¡Explota la te!"
+ },
+ {
+  "voz": "es",
+  "pack": "t",
+  "id": "toca",
+  "texto": "Toca la te."
+ },
+ {
+  "voz": "es",
+  "pack": "t",
+  "id": "lanza",
+  "texto": "¡Lanza la te!"
+ },
+ {
+  "voz": "es",
+  "pack": "t",
+  "id": "cual",
+  "texto": "¿Cuál empieza con te?"
+ },
+ {
+  "voz": "es",
+  "pack": "t",
+  "id": "esa",
+  "texto": "Esa es la te."
+ },
+ {
+  "voz": "es",
+  "pack": "t",
+  "id": "rescate",
+  "texto": "¡Rescataste la te!"
+ },
+ {
+  "voz": "es",
+  "pack": "t",
+  "id": "dino",
+  "texto": "¡Nació Tito! Tito empieza con te."
+ },
+ {
+  "voz": "es",
+  "pack": "t",
+  "id": "p_tigre",
+  "texto": "Tigre."
+ },
+ {
+  "voz": "es",
+  "pack": "t",
+  "id": "de_tigre",
+  "texto": "Te de tigre."
+ },
+ {
+  "voz": "es",
+  "pack": "t",
+  "id": "p_tortuga",
+  "texto": "Tortuga."
+ },
+ {
+  "voz": "es",
+  "pack": "t",
+  "id": "de_tortuga",
+  "texto": "Te de tortuga."
+ },
+ {
+  "voz": "es",
+  "pack": "t",
+  "id": "p_tomate",
+  "texto": "Tomate."
+ },
+ {
+  "voz": "es",
+  "pack": "t",
+  "id": "de_tomate",
+  "texto": "Te de tomate."
+ },
+ {
+  "voz": "es",
+  "pack": "t",
+  "id": "p_tren",
+  "texto": "Tren."
+ },
+ {
+  "voz": "es",
+  "pack": "t",
+  "id": "de_tren",
+  "texto": "Te de tren."
+ },
+ {
+  "voz": "es",
+  "pack": "d",
+  "id": "nombre",
+  "texto": "De."
+ },
+ {
+  "voz": "es",
+  "pack": "d",
+  "id": "esta",
+  "texto": "¡Esta es la de!"
+ },
+ {
+  "voz": "es",
+  "pack": "d",
+  "id": "suena",
+  "texto": "La de suena así: da, de, di, do, du."
+ },
+ {
+  "voz": "es",
+  "pack": "d",
+  "id": "may",
+  "texto": "Esta es la de grande."
+ },
+ {
+  "voz": "es",
+  "pack": "d",
+  "id": "min",
+  "texto": "Y esta es la de pequeña."
+ },
+ {
+  "voz": "es",
+  "pack": "d",
+  "id": "traza",
+  "texto": "Vamos a escribir la de."
+ },
+ {
+  "voz": "es",
+  "pack": "d",
+  "id": "atrapa",
+  "texto": "¡Atrapa la de!"
+ },
+ {
+  "voz": "es",
+  "pack": "d",
+  "id": "explota",
+  "texto": "¡Explota la de!"
+ },
+ {
+  "voz": "es",
+  "pack": "d",
+  "id": "toca",
+  "texto": "Toca la de."
+ },
+ {
+  "voz": "es",
+  "pack": "d",
+  "id": "lanza",
+  "texto": "¡Lanza la de!"
+ },
+ {
+  "voz": "es",
+  "pack": "d",
+  "id": "cual",
+  "texto": "¿Cuál empieza con de?"
+ },
+ {
+  "voz": "es",
+  "pack": "d",
+  "id": "esa",
+  "texto": "Esa es la de."
+ },
+ {
+  "voz": "es",
+  "pack": "d",
+  "id": "rescate",
+  "texto": "¡Rescataste la de!"
+ },
+ {
+  "voz": "es",
+  "pack": "d",
+  "id": "dino",
+  "texto": "¡Nació Dodo! Dodo empieza con de."
+ },
+ {
+  "voz": "es",
+  "pack": "d",
+  "id": "p_dado",
+  "texto": "Dado."
+ },
+ {
+  "voz": "es",
+  "pack": "d",
+  "id": "de_dado",
+  "texto": "De de dado."
+ },
+ {
+  "voz": "es",
+  "pack": "d",
+  "id": "p_delfin",
+  "texto": "Delfín."
+ },
+ {
+  "voz": "es",
+  "pack": "d",
+  "id": "de_delfin",
+  "texto": "De de delfín."
+ },
+ {
+  "voz": "es",
+  "pack": "d",
+  "id": "p_diente",
+  "texto": "Diente."
+ },
+ {
+  "voz": "es",
+  "pack": "d",
+  "id": "de_diente",
+  "texto": "De de diente."
+ },
+ {
+  "voz": "es",
+  "pack": "d",
+  "id": "p_dinosaurio",
+  "texto": "Dinosaurio."
+ },
+ {
+  "voz": "es",
+  "pack": "d",
+  "id": "de_dinosaurio",
+  "texto": "De de dinosaurio."
+ },
+ {
+  "voz": "es",
+  "pack": "n",
+  "id": "nombre",
+  "texto": "Ene."
+ },
+ {
+  "voz": "es",
+  "pack": "n",
+  "id": "esta",
+  "texto": "¡Esta es la ene!"
+ },
+ {
+  "voz": "es",
+  "pack": "n",
+  "id": "suena",
+  "texto": "La ene suena así: na, ne, ni, no, nu."
+ },
+ {
+  "voz": "es",
+  "pack": "n",
+  "id": "may",
+  "texto": "Esta es la ene grande."
+ },
+ {
+  "voz": "es",
+  "pack": "n",
+  "id": "min",
+  "texto": "Y esta es la ene pequeña."
+ },
+ {
+  "voz": "es",
+  "pack": "n",
+  "id": "traza",
+  "texto": "Vamos a escribir la ene."
+ },
+ {
+  "voz": "es",
+  "pack": "n",
+  "id": "atrapa",
+  "texto": "¡Atrapa la ene!"
+ },
+ {
+  "voz": "es",
+  "pack": "n",
+  "id": "explota",
+  "texto": "¡Explota la ene!"
+ },
+ {
+  "voz": "es",
+  "pack": "n",
+  "id": "toca",
+  "texto": "Toca la ene."
+ },
+ {
+  "voz": "es",
+  "pack": "n",
+  "id": "lanza",
+  "texto": "¡Lanza la ene!"
+ },
+ {
+  "voz": "es",
+  "pack": "n",
+  "id": "cual",
+  "texto": "¿Cuál empieza con ene?"
+ },
+ {
+  "voz": "es",
+  "pack": "n",
+  "id": "esa",
+  "texto": "Esa es la ene."
+ },
+ {
+  "voz": "es",
+  "pack": "n",
+  "id": "rescate",
+  "texto": "¡Rescataste la ene!"
+ },
+ {
+  "voz": "es",
+  "pack": "n",
+  "id": "dino",
+  "texto": "¡Nació Nina! Nina empieza con ene."
+ },
+ {
+  "voz": "es",
+  "pack": "n",
+  "id": "p_nube",
+  "texto": "Nube."
+ },
+ {
+  "voz": "es",
+  "pack": "n",
+  "id": "de_nube",
+  "texto": "Ene de nube."
+ },
+ {
+  "voz": "es",
+  "pack": "n",
+  "id": "p_naranja",
+  "texto": "Naranja."
+ },
+ {
+  "voz": "es",
+  "pack": "n",
+  "id": "de_naranja",
+  "texto": "Ene de naranja."
+ },
+ {
+  "voz": "es",
+  "pack": "n",
+  "id": "p_nariz",
+  "texto": "Nariz."
+ },
+ {
+  "voz": "es",
+  "pack": "n",
+  "id": "de_nariz",
+  "texto": "Ene de nariz."
+ },
+ {
+  "voz": "es",
+  "pack": "n",
+  "id": "p_nido",
+  "texto": "Nido."
+ },
+ {
+  "voz": "es",
+  "pack": "n",
+  "id": "de_nido",
+  "texto": "Ene de nido."
+ },
+ {
+  "voz": "es",
+  "pack": "f",
+  "id": "nombre",
+  "texto": "Efe."
+ },
+ {
+  "voz": "es",
+  "pack": "f",
+  "id": "esta",
+  "texto": "¡Esta es la efe!"
+ },
+ {
+  "voz": "es",
+  "pack": "f",
+  "id": "suena",
+  "texto": "La efe suena así: fa, fe, fi, fo, fu."
+ },
+ {
+  "voz": "es",
+  "pack": "f",
+  "id": "may",
+  "texto": "Esta es la efe grande."
+ },
+ {
+  "voz": "es",
+  "pack": "f",
+  "id": "min",
+  "texto": "Y esta es la efe pequeña."
+ },
+ {
+  "voz": "es",
+  "pack": "f",
+  "id": "traza",
+  "texto": "Vamos a escribir la efe."
+ },
+ {
+  "voz": "es",
+  "pack": "f",
+  "id": "atrapa",
+  "texto": "¡Atrapa la efe!"
+ },
+ {
+  "voz": "es",
+  "pack": "f",
+  "id": "explota",
+  "texto": "¡Explota la efe!"
+ },
+ {
+  "voz": "es",
+  "pack": "f",
+  "id": "toca",
+  "texto": "Toca la efe."
+ },
+ {
+  "voz": "es",
+  "pack": "f",
+  "id": "lanza",
+  "texto": "¡Lanza la efe!"
+ },
+ {
+  "voz": "es",
+  "pack": "f",
+  "id": "cual",
+  "texto": "¿Cuál empieza con efe?"
+ },
+ {
+  "voz": "es",
+  "pack": "f",
+  "id": "esa",
+  "texto": "Esa es la efe."
+ },
+ {
+  "voz": "es",
+  "pack": "f",
+  "id": "rescate",
+  "texto": "¡Rescataste la efe!"
+ },
+ {
+  "voz": "es",
+  "pack": "f",
+  "id": "dino",
+  "texto": "¡Nació Fifi! Fifi empieza con efe."
+ },
+ {
+  "voz": "es",
+  "pack": "f",
+  "id": "p_flor",
+  "texto": "Flor."
+ },
+ {
+  "voz": "es",
+  "pack": "f",
+  "id": "de_flor",
+  "texto": "Efe de flor."
+ },
+ {
+  "voz": "es",
+  "pack": "f",
+  "id": "p_fuego",
+  "texto": "Fuego."
+ },
+ {
+  "voz": "es",
+  "pack": "f",
+  "id": "de_fuego",
+  "texto": "Efe de fuego."
+ },
+ {
+  "voz": "es",
+  "pack": "f",
+  "id": "p_foca",
+  "texto": "Foca."
+ },
+ {
+  "voz": "es",
+  "pack": "f",
+  "id": "de_foca",
+  "texto": "Efe de foca."
+ },
+ {
+  "voz": "es",
+  "pack": "f",
+  "id": "p_fantasma",
+  "texto": "Fantasma."
+ },
+ {
+  "voz": "es",
+  "pack": "f",
+  "id": "de_fantasma",
+  "texto": "Efe de fantasma."
+ },
+ {
+  "voz": "es",
+  "pack": "r",
+  "id": "nombre",
+  "texto": "Erre."
+ },
+ {
+  "voz": "es",
+  "pack": "r",
+  "id": "esta",
+  "texto": "¡Esta es la erre!"
+ },
+ {
+  "voz": "es",
+  "pack": "r",
+  "id": "suena",
+  "texto": "La erre suena así: ra, re, ri, ro, ru."
+ },
+ {
+  "voz": "es",
+  "pack": "r",
+  "id": "may",
+  "texto": "Esta es la erre grande."
+ },
+ {
+  "voz": "es",
+  "pack": "r",
+  "id": "min",
+  "texto": "Y esta es la erre pequeña."
+ },
+ {
+  "voz": "es",
+  "pack": "r",
+  "id": "traza",
+  "texto": "Vamos a escribir la erre."
+ },
+ {
+  "voz": "es",
+  "pack": "r",
+  "id": "atrapa",
+  "texto": "¡Atrapa la erre!"
+ },
+ {
+  "voz": "es",
+  "pack": "r",
+  "id": "explota",
+  "texto": "¡Explota la erre!"
+ },
+ {
+  "voz": "es",
+  "pack": "r",
+  "id": "toca",
+  "texto": "Toca la erre."
+ },
+ {
+  "voz": "es",
+  "pack": "r",
+  "id": "lanza",
+  "texto": "¡Lanza la erre!"
+ },
+ {
+  "voz": "es",
+  "pack": "r",
+  "id": "cual",
+  "texto": "¿Cuál empieza con erre?"
+ },
+ {
+  "voz": "es",
+  "pack": "r",
+  "id": "esa",
+  "texto": "Esa es la erre."
+ },
+ {
+  "voz": "es",
+  "pack": "r",
+  "id": "rescate",
+  "texto": "¡Rescataste la erre!"
+ },
+ {
+  "voz": "es",
+  "pack": "r",
+  "id": "dino",
+  "texto": "¡Nació Rorro! Rorro empieza con erre."
+ },
+ {
+  "voz": "es",
+  "pack": "r",
+  "id": "p_rana",
+  "texto": "Rana."
+ },
+ {
+  "voz": "es",
+  "pack": "r",
+  "id": "de_rana",
+  "texto": "Erre de rana."
+ },
+ {
+  "voz": "es",
+  "pack": "r",
+  "id": "p_robot",
+  "texto": "Robot."
+ },
+ {
+  "voz": "es",
+  "pack": "r",
+  "id": "de_robot",
+  "texto": "Erre de robot."
+ },
+ {
+  "voz": "es",
+  "pack": "r",
+  "id": "p_regalo",
+  "texto": "Regalo."
+ },
+ {
+  "voz": "es",
+  "pack": "r",
+  "id": "de_regalo",
+  "texto": "Erre de regalo."
+ },
+ {
+  "voz": "es",
+  "pack": "r",
+  "id": "p_raton",
+  "texto": "Ratón."
+ },
+ {
+  "voz": "es",
+  "pack": "r",
+  "id": "de_raton",
+  "texto": "Erre de ratón."
+ },
+ {
+  "voz": "es",
+  "pack": "c",
+  "id": "nombre",
+  "texto": "Ce."
+ },
+ {
+  "voz": "es",
+  "pack": "c",
+  "id": "esta",
+  "texto": "¡Esta es la ce!"
+ },
+ {
+  "voz": "es",
+  "pack": "c",
+  "id": "suena",
+  "texto": "La ce suena así: ca, co, cu."
+ },
+ {
+  "voz": "es",
+  "pack": "c",
+  "id": "may",
+  "texto": "Esta es la ce grande."
+ },
+ {
+  "voz": "es",
+  "pack": "c",
+  "id": "min",
+  "texto": "Y esta es la ce pequeña."
+ },
+ {
+  "voz": "es",
+  "pack": "c",
+  "id": "traza",
+  "texto": "Vamos a escribir la ce."
+ },
+ {
+  "voz": "es",
+  "pack": "c",
+  "id": "atrapa",
+  "texto": "¡Atrapa la ce!"
+ },
+ {
+  "voz": "es",
+  "pack": "c",
+  "id": "explota",
+  "texto": "¡Explota la ce!"
+ },
+ {
+  "voz": "es",
+  "pack": "c",
+  "id": "toca",
+  "texto": "Toca la ce."
+ },
+ {
+  "voz": "es",
+  "pack": "c",
+  "id": "lanza",
+  "texto": "¡Lanza la ce!"
+ },
+ {
+  "voz": "es",
+  "pack": "c",
+  "id": "cual",
+  "texto": "¿Cuál empieza con ce?"
+ },
+ {
+  "voz": "es",
+  "pack": "c",
+  "id": "esa",
+  "texto": "Esa es la ce."
+ },
+ {
+  "voz": "es",
+  "pack": "c",
+  "id": "rescate",
+  "texto": "¡Rescataste la ce!"
+ },
+ {
+  "voz": "es",
+  "pack": "c",
+  "id": "dino",
+  "texto": "¡Nació Coco! Coco empieza con ce."
+ },
+ {
+  "voz": "es",
+  "pack": "c",
+  "id": "p_casa",
+  "texto": "Casa."
+ },
+ {
+  "voz": "es",
+  "pack": "c",
+  "id": "de_casa",
+  "texto": "Ce de casa."
+ },
+ {
+  "voz": "es",
+  "pack": "c",
+  "id": "p_conejo",
+  "texto": "Conejo."
+ },
+ {
+  "voz": "es",
+  "pack": "c",
+  "id": "de_conejo",
+  "texto": "Ce de conejo."
+ },
+ {
+  "voz": "es",
+  "pack": "c",
+  "id": "p_cohete",
+  "texto": "Cohete."
+ },
+ {
+  "voz": "es",
+  "pack": "c",
+  "id": "de_cohete",
+  "texto": "Ce de cohete."
+ },
+ {
+  "voz": "es",
+  "pack": "c",
+  "id": "p_corona",
+  "texto": "Corona."
+ },
+ {
+  "voz": "es",
+  "pack": "c",
+  "id": "de_corona",
+  "texto": "Ce de corona."
+ },
+ {
+  "voz": "es",
+  "pack": "b",
+  "id": "nombre",
+  "texto": "Be."
+ },
+ {
+  "voz": "es",
+  "pack": "b",
+  "id": "esta",
+  "texto": "¡Esta es la be!"
+ },
+ {
+  "voz": "es",
+  "pack": "b",
+  "id": "suena",
+  "texto": "La be suena así: ba, be, bi, bo, bu."
+ },
+ {
+  "voz": "es",
+  "pack": "b",
+  "id": "may",
+  "texto": "Esta es la be grande."
+ },
+ {
+  "voz": "es",
+  "pack": "b",
+  "id": "min",
+  "texto": "Y esta es la be pequeña."
+ },
+ {
+  "voz": "es",
+  "pack": "b",
+  "id": "traza",
+  "texto": "Vamos a escribir la be."
+ },
+ {
+  "voz": "es",
+  "pack": "b",
+  "id": "atrapa",
+  "texto": "¡Atrapa la be!"
+ },
+ {
+  "voz": "es",
+  "pack": "b",
+  "id": "explota",
+  "texto": "¡Explota la be!"
+ },
+ {
+  "voz": "es",
+  "pack": "b",
+  "id": "toca",
+  "texto": "Toca la be."
+ },
+ {
+  "voz": "es",
+  "pack": "b",
+  "id": "lanza",
+  "texto": "¡Lanza la be!"
+ },
+ {
+  "voz": "es",
+  "pack": "b",
+  "id": "cual",
+  "texto": "¿Cuál empieza con be?"
+ },
+ {
+  "voz": "es",
+  "pack": "b",
+  "id": "esa",
+  "texto": "Esa es la be."
+ },
+ {
+  "voz": "es",
+  "pack": "b",
+  "id": "rescate",
+  "texto": "¡Rescataste la be!"
+ },
+ {
+  "voz": "es",
+  "pack": "b",
+  "id": "dino",
+  "texto": "¡Nació Bubu! Bubu empieza con be."
+ },
+ {
+  "voz": "es",
+  "pack": "b",
+  "id": "p_ballena",
+  "texto": "Ballena."
+ },
+ {
+  "voz": "es",
+  "pack": "b",
+  "id": "de_ballena",
+  "texto": "Be de ballena."
+ },
+ {
+  "voz": "es",
+  "pack": "b",
+  "id": "p_bota",
+  "texto": "Bota."
+ },
+ {
+  "voz": "es",
+  "pack": "b",
+  "id": "de_bota",
+  "texto": "Be de bota."
+ },
+ {
+  "voz": "es",
+  "pack": "b",
+  "id": "p_bici",
+  "texto": "Bici."
+ },
+ {
+  "voz": "es",
+  "pack": "b",
+  "id": "de_bici",
+  "texto": "Be de bici."
+ },
+ {
+  "voz": "es",
+  "pack": "b",
+  "id": "p_buho",
+  "texto": "Búho."
+ },
+ {
+  "voz": "es",
+  "pack": "b",
+  "id": "de_buho",
+  "texto": "Be de búho."
+ },
+ {
+  "voz": "es",
+  "pack": "g",
+  "id": "nombre",
+  "texto": "Ge."
+ },
+ {
+  "voz": "es",
+  "pack": "g",
+  "id": "esta",
+  "texto": "¡Esta es la ge!"
+ },
+ {
+  "voz": "es",
+  "pack": "g",
+  "id": "suena",
+  "texto": "La ge suena así: ga, go, gu."
+ },
+ {
+  "voz": "es",
+  "pack": "g",
+  "id": "may",
+  "texto": "Esta es la ge grande."
+ },
+ {
+  "voz": "es",
+  "pack": "g",
+  "id": "min",
+  "texto": "Y esta es la ge pequeña."
+ },
+ {
+  "voz": "es",
+  "pack": "g",
+  "id": "traza",
+  "texto": "Vamos a escribir la ge."
+ },
+ {
+  "voz": "es",
+  "pack": "g",
+  "id": "atrapa",
+  "texto": "¡Atrapa la ge!"
+ },
+ {
+  "voz": "es",
+  "pack": "g",
+  "id": "explota",
+  "texto": "¡Explota la ge!"
+ },
+ {
+  "voz": "es",
+  "pack": "g",
+  "id": "toca",
+  "texto": "Toca la ge."
+ },
+ {
+  "voz": "es",
+  "pack": "g",
+  "id": "lanza",
+  "texto": "¡Lanza la ge!"
+ },
+ {
+  "voz": "es",
+  "pack": "g",
+  "id": "cual",
+  "texto": "¿Cuál empieza con ge?"
+ },
+ {
+  "voz": "es",
+  "pack": "g",
+  "id": "esa",
+  "texto": "Esa es la ge."
+ },
+ {
+  "voz": "es",
+  "pack": "g",
+  "id": "rescate",
+  "texto": "¡Rescataste la ge!"
+ },
+ {
+  "voz": "es",
+  "pack": "g",
+  "id": "dino",
+  "texto": "¡Nació Gogo! Gogo empieza con ge."
+ },
+ {
+  "voz": "es",
+  "pack": "g",
+  "id": "p_gato",
+  "texto": "Gato."
+ },
+ {
+  "voz": "es",
+  "pack": "g",
+  "id": "de_gato",
+  "texto": "Ge de gato."
+ },
+ {
+  "voz": "es",
+  "pack": "g",
+  "id": "p_gallo",
+  "texto": "Gallo."
+ },
+ {
+  "voz": "es",
+  "pack": "g",
+  "id": "de_gallo",
+  "texto": "Ge de gallo."
+ },
+ {
+  "voz": "es",
+  "pack": "g",
+  "id": "p_globo",
+  "texto": "Globo."
+ },
+ {
+  "voz": "es",
+  "pack": "g",
+  "id": "de_globo",
+  "texto": "Ge de globo."
+ },
+ {
+  "voz": "es",
+  "pack": "g",
+  "id": "p_guitarra",
+  "texto": "Guitarra."
+ },
+ {
+  "voz": "es",
+  "pack": "g",
+  "id": "de_guitarra",
+  "texto": "Ge de guitarra."
+ },
+ {
+  "voz": "es",
+  "pack": "h",
+  "id": "nombre",
+  "texto": "Hache."
+ },
+ {
+  "voz": "es",
+  "pack": "h",
+  "id": "esta",
+  "texto": "¡Esta es la hache!"
+ },
+ {
+  "voz": "es",
+  "pack": "h",
+  "id": "suena",
+  "texto": "La hache es muda. ¡No suena nada! Mira: helado, huevo."
+ },
+ {
+  "voz": "es",
+  "pack": "h",
+  "id": "may",
+  "texto": "Esta es la hache grande."
+ },
+ {
+  "voz": "es",
+  "pack": "h",
+  "id": "min",
+  "texto": "Y esta es la hache pequeña."
+ },
+ {
+  "voz": "es",
+  "pack": "h",
+  "id": "traza",
+  "texto": "Vamos a escribir la hache."
+ },
+ {
+  "voz": "es",
+  "pack": "h",
+  "id": "atrapa",
+  "texto": "¡Atrapa la hache!"
+ },
+ {
+  "voz": "es",
+  "pack": "h",
+  "id": "explota",
+  "texto": "¡Explota la hache!"
+ },
+ {
+  "voz": "es",
+  "pack": "h",
+  "id": "toca",
+  "texto": "Toca la hache."
+ },
+ {
+  "voz": "es",
+  "pack": "h",
+  "id": "lanza",
+  "texto": "¡Lanza la hache!"
+ },
+ {
+  "voz": "es",
+  "pack": "h",
+  "id": "cual",
+  "texto": "¿Cuál empieza con hache?"
+ },
+ {
+  "voz": "es",
+  "pack": "h",
+  "id": "esa",
+  "texto": "Esa es la hache."
+ },
+ {
+  "voz": "es",
+  "pack": "h",
+  "id": "rescate",
+  "texto": "¡Rescataste la hache!"
+ },
+ {
+  "voz": "es",
+  "pack": "h",
+  "id": "dino",
+  "texto": "¡Nació Hugo! Hugo empieza con hache."
+ },
+ {
+  "voz": "es",
+  "pack": "h",
+  "id": "p_helado",
+  "texto": "Helado."
+ },
+ {
+  "voz": "es",
+  "pack": "h",
+  "id": "de_helado",
+  "texto": "Hache de helado."
+ },
+ {
+  "voz": "es",
+  "pack": "h",
+  "id": "p_huevo",
+  "texto": "Huevo."
+ },
+ {
+  "voz": "es",
+  "pack": "h",
+  "id": "de_huevo",
+  "texto": "Hache de huevo."
+ },
+ {
+  "voz": "es",
+  "pack": "h",
+  "id": "p_hormiga",
+  "texto": "Hormiga."
+ },
+ {
+  "voz": "es",
+  "pack": "h",
+  "id": "de_hormiga",
+  "texto": "Hache de hormiga."
+ },
+ {
+  "voz": "es",
+  "pack": "h",
+  "id": "p_helicoptero",
+  "texto": "Helicóptero."
+ },
+ {
+  "voz": "es",
+  "pack": "h",
+  "id": "de_helicoptero",
+  "texto": "Hache de helicóptero."
+ },
+ {
+  "voz": "es",
+  "pack": "j",
+  "id": "nombre",
+  "texto": "Jota."
+ },
+ {
+  "voz": "es",
+  "pack": "j",
+  "id": "esta",
+  "texto": "¡Esta es la jota!"
+ },
+ {
+  "voz": "es",
+  "pack": "j",
+  "id": "suena",
+  "texto": "La jota suena así: ja, je, ji, jo, ju."
+ },
+ {
+  "voz": "es",
+  "pack": "j",
+  "id": "may",
+  "texto": "Esta es la jota grande."
+ },
+ {
+  "voz": "es",
+  "pack": "j",
+  "id": "min",
+  "texto": "Y esta es la jota pequeña."
+ },
+ {
+  "voz": "es",
+  "pack": "j",
+  "id": "traza",
+  "texto": "Vamos a escribir la jota."
+ },
+ {
+  "voz": "es",
+  "pack": "j",
+  "id": "atrapa",
+  "texto": "¡Atrapa la jota!"
+ },
+ {
+  "voz": "es",
+  "pack": "j",
+  "id": "explota",
+  "texto": "¡Explota la jota!"
+ },
+ {
+  "voz": "es",
+  "pack": "j",
+  "id": "toca",
+  "texto": "Toca la jota."
+ },
+ {
+  "voz": "es",
+  "pack": "j",
+  "id": "lanza",
+  "texto": "¡Lanza la jota!"
+ },
+ {
+  "voz": "es",
+  "pack": "j",
+  "id": "cual",
+  "texto": "¿Cuál empieza con jota?"
+ },
+ {
+  "voz": "es",
+  "pack": "j",
+  "id": "esa",
+  "texto": "Esa es la jota."
+ },
+ {
+  "voz": "es",
+  "pack": "j",
+  "id": "rescate",
+  "texto": "¡Rescataste la jota!"
+ },
+ {
+  "voz": "es",
+  "pack": "j",
+  "id": "dino",
+  "texto": "¡Nació Jojo! Jojo empieza con jota."
+ },
+ {
+  "voz": "es",
+  "pack": "j",
+  "id": "p_jirafa",
+  "texto": "Jirafa."
+ },
+ {
+  "voz": "es",
+  "pack": "j",
+  "id": "de_jirafa",
+  "texto": "Jota de jirafa."
+ },
+ {
+  "voz": "es",
+  "pack": "j",
+  "id": "p_jabon",
+  "texto": "Jabón."
+ },
+ {
+  "voz": "es",
+  "pack": "j",
+  "id": "de_jabon",
+  "texto": "Jota de jabón."
+ },
+ {
+  "voz": "es",
+  "pack": "j",
+  "id": "p_jarra",
+  "texto": "Jarra."
+ },
+ {
+  "voz": "es",
+  "pack": "j",
+  "id": "de_jarra",
+  "texto": "Jota de jarra."
+ },
+ {
+  "voz": "es",
+  "pack": "nn",
+  "id": "nombre",
+  "texto": "Eñe."
+ },
+ {
+  "voz": "es",
+  "pack": "nn",
+  "id": "esta",
+  "texto": "¡Esta es la eñe!"
+ },
+ {
+  "voz": "es",
+  "pack": "nn",
+  "id": "suena",
+  "texto": "La eñe suena así: ña, ñe, ñi, ño, ñu."
+ },
+ {
+  "voz": "es",
+  "pack": "nn",
+  "id": "may",
+  "texto": "Esta es la eñe grande."
+ },
+ {
+  "voz": "es",
+  "pack": "nn",
+  "id": "min",
+  "texto": "Y esta es la eñe pequeña."
+ },
+ {
+  "voz": "es",
+  "pack": "nn",
+  "id": "traza",
+  "texto": "Vamos a escribir la eñe."
+ },
+ {
+  "voz": "es",
+  "pack": "nn",
+  "id": "atrapa",
+  "texto": "¡Atrapa la eñe!"
+ },
+ {
+  "voz": "es",
+  "pack": "nn",
+  "id": "explota",
+  "texto": "¡Explota la eñe!"
+ },
+ {
+  "voz": "es",
+  "pack": "nn",
+  "id": "toca",
+  "texto": "Toca la eñe."
+ },
+ {
+  "voz": "es",
+  "pack": "nn",
+  "id": "lanza",
+  "texto": "¡Lanza la eñe!"
+ },
+ {
+  "voz": "es",
+  "pack": "nn",
+  "id": "cual",
+  "texto": "¿Cuál tiene eñe?"
+ },
+ {
+  "voz": "es",
+  "pack": "nn",
+  "id": "esa",
+  "texto": "Esa es la eñe."
+ },
+ {
+  "voz": "es",
+  "pack": "nn",
+  "id": "rescate",
+  "texto": "¡Rescataste la eñe!"
+ },
+ {
+  "voz": "es",
+  "pack": "nn",
+  "id": "dino",
+  "texto": "¡Nació Ñoño! Ñoño empieza con eñe."
+ },
+ {
+  "voz": "es",
+  "pack": "nn",
+  "id": "p_nino",
+  "texto": "Niño."
+ },
+ {
+  "voz": "es",
+  "pack": "nn",
+  "id": "de_nino",
+  "texto": "Niño tiene eñe."
+ },
+ {
+  "voz": "es",
+  "pack": "nn",
+  "id": "p_pina",
+  "texto": "Piña."
+ },
+ {
+  "voz": "es",
+  "pack": "nn",
+  "id": "de_pina",
+  "texto": "Piña tiene eñe."
+ },
+ {
+  "voz": "es",
+  "pack": "nn",
+  "id": "p_montana",
+  "texto": "Montaña."
+ },
+ {
+  "voz": "es",
+  "pack": "nn",
+  "id": "de_montana",
+  "texto": "Montaña tiene eñe."
+ },
+ {
+  "voz": "es",
+  "pack": "nn",
+  "id": "p_arana",
+  "texto": "Araña."
+ },
+ {
+  "voz": "es",
+  "pack": "nn",
+  "id": "de_arana",
+  "texto": "Araña tiene eñe."
+ },
+ {
+  "voz": "es",
+  "pack": "v",
+  "id": "nombre",
+  "texto": "Uve."
+ },
+ {
+  "voz": "es",
+  "pack": "v",
+  "id": "esta",
+  "texto": "¡Esta es la uve!"
+ },
+ {
+  "voz": "es",
+  "pack": "v",
+  "id": "suena",
+  "texto": "La uve suena así: va, ve, vi, vo, vu."
+ },
+ {
+  "voz": "es",
+  "pack": "v",
+  "id": "may",
+  "texto": "Esta es la uve grande."
+ },
+ {
+  "voz": "es",
+  "pack": "v",
+  "id": "min",
+  "texto": "Y esta es la uve pequeña."
+ },
+ {
+  "voz": "es",
+  "pack": "v",
+  "id": "traza",
+  "texto": "Vamos a escribir la uve."
+ },
+ {
+  "voz": "es",
+  "pack": "v",
+  "id": "atrapa",
+  "texto": "¡Atrapa la uve!"
+ },
+ {
+  "voz": "es",
+  "pack": "v",
+  "id": "explota",
+  "texto": "¡Explota la uve!"
+ },
+ {
+  "voz": "es",
+  "pack": "v",
+  "id": "toca",
+  "texto": "Toca la uve."
+ },
+ {
+  "voz": "es",
+  "pack": "v",
+  "id": "lanza",
+  "texto": "¡Lanza la uve!"
+ },
+ {
+  "voz": "es",
+  "pack": "v",
+  "id": "cual",
+  "texto": "¿Cuál empieza con uve?"
+ },
+ {
+  "voz": "es",
+  "pack": "v",
+  "id": "esa",
+  "texto": "Esa es la uve."
+ },
+ {
+  "voz": "es",
+  "pack": "v",
+  "id": "rescate",
+  "texto": "¡Rescataste la uve!"
+ },
+ {
+  "voz": "es",
+  "pack": "v",
+  "id": "dino",
+  "texto": "¡Nació Vivi! Vivi empieza con uve."
+ },
+ {
+  "voz": "es",
+  "pack": "v",
+  "id": "p_vaca",
+  "texto": "Vaca."
+ },
+ {
+  "voz": "es",
+  "pack": "v",
+  "id": "de_vaca",
+  "texto": "Uve de vaca."
+ },
+ {
+  "voz": "es",
+  "pack": "v",
+  "id": "p_volcan",
+  "texto": "Volcán."
+ },
+ {
+  "voz": "es",
+  "pack": "v",
+  "id": "de_volcan",
+  "texto": "Uve de volcán."
+ },
+ {
+  "voz": "es",
+  "pack": "v",
+  "id": "p_violin",
+  "texto": "Violín."
+ },
+ {
+  "voz": "es",
+  "pack": "v",
+  "id": "de_violin",
+  "texto": "Uve de violín."
+ },
+ {
+  "voz": "es",
+  "pack": "v",
+  "id": "p_vela",
+  "texto": "Vela."
+ },
+ {
+  "voz": "es",
+  "pack": "v",
+  "id": "de_vela",
+  "texto": "Uve de vela."
+ },
+ {
+  "voz": "es",
+  "pack": "q",
+  "id": "nombre",
+  "texto": "Cu."
+ },
+ {
+  "voz": "es",
+  "pack": "q",
+  "id": "esta",
+  "texto": "¡Esta es la cu!"
+ },
+ {
+  "voz": "es",
+  "pack": "q",
+  "id": "suena",
+  "texto": "La cu siempre va con la u: que, qui."
+ },
+ {
+  "voz": "es",
+  "pack": "q",
+  "id": "may",
+  "texto": "Esta es la cu grande."
+ },
+ {
+  "voz": "es",
+  "pack": "q",
+  "id": "min",
+  "texto": "Y esta es la cu pequeña."
+ },
+ {
+  "voz": "es",
+  "pack": "q",
+  "id": "traza",
+  "texto": "Vamos a escribir la cu."
+ },
+ {
+  "voz": "es",
+  "pack": "q",
+  "id": "atrapa",
+  "texto": "¡Atrapa la cu!"
+ },
+ {
+  "voz": "es",
+  "pack": "q",
+  "id": "explota",
+  "texto": "¡Explota la cu!"
+ },
+ {
+  "voz": "es",
+  "pack": "q",
+  "id": "toca",
+  "texto": "Toca la cu."
+ },
+ {
+  "voz": "es",
+  "pack": "q",
+  "id": "lanza",
+  "texto": "¡Lanza la cu!"
+ },
+ {
+  "voz": "es",
+  "pack": "q",
+  "id": "cual",
+  "texto": "¿Cuál tiene cu?"
+ },
+ {
+  "voz": "es",
+  "pack": "q",
+  "id": "esa",
+  "texto": "Esa es la cu."
+ },
+ {
+  "voz": "es",
+  "pack": "q",
+  "id": "rescate",
+  "texto": "¡Rescataste la cu!"
+ },
+ {
+  "voz": "es",
+  "pack": "q",
+  "id": "dino",
+  "texto": "¡Nació Quique!"
+ },
+ {
+  "voz": "es",
+  "pack": "q",
+  "id": "p_queso",
+  "texto": "Queso."
+ },
+ {
+  "voz": "es",
+  "pack": "q",
+  "id": "de_queso",
+  "texto": "Queso tiene cu."
+ },
+ {
+  "voz": "es",
+  "pack": "q",
+  "id": "p_mosquito",
+  "texto": "Mosquito."
+ },
+ {
+  "voz": "es",
+  "pack": "q",
+  "id": "de_mosquito",
+  "texto": "Mosquito tiene cu."
+ },
+ {
+  "voz": "es",
+  "pack": "q",
+  "id": "p_paquete",
+  "texto": "Paquete."
+ },
+ {
+  "voz": "es",
+  "pack": "q",
+  "id": "de_paquete",
+  "texto": "Paquete tiene cu."
+ },
+ {
+  "voz": "es",
+  "pack": "z",
+  "id": "nombre",
+  "texto": "Zeta."
+ },
+ {
+  "voz": "es",
+  "pack": "z",
+  "id": "esta",
+  "texto": "¡Esta es la zeta!"
+ },
+ {
+  "voz": "es",
+  "pack": "z",
+  "id": "suena",
+  "texto": "La zeta suena así: za, zo, zu."
+ },
+ {
+  "voz": "es",
+  "pack": "z",
+  "id": "may",
+  "texto": "Esta es la zeta grande."
+ },
+ {
+  "voz": "es",
+  "pack": "z",
+  "id": "min",
+  "texto": "Y esta es la zeta pequeña."
+ },
+ {
+  "voz": "es",
+  "pack": "z",
+  "id": "traza",
+  "texto": "Vamos a escribir la zeta."
+ },
+ {
+  "voz": "es",
+  "pack": "z",
+  "id": "atrapa",
+  "texto": "¡Atrapa la zeta!"
+ },
+ {
+  "voz": "es",
+  "pack": "z",
+  "id": "explota",
+  "texto": "¡Explota la zeta!"
+ },
+ {
+  "voz": "es",
+  "pack": "z",
+  "id": "toca",
+  "texto": "Toca la zeta."
+ },
+ {
+  "voz": "es",
+  "pack": "z",
+  "id": "lanza",
+  "texto": "¡Lanza la zeta!"
+ },
+ {
+  "voz": "es",
+  "pack": "z",
+  "id": "cual",
+  "texto": "¿Cuál empieza con zeta?"
+ },
+ {
+  "voz": "es",
+  "pack": "z",
+  "id": "esa",
+  "texto": "Esa es la zeta."
+ },
+ {
+  "voz": "es",
+  "pack": "z",
+  "id": "rescate",
+  "texto": "¡Rescataste la zeta!"
+ },
+ {
+  "voz": "es",
+  "pack": "z",
+  "id": "dino",
+  "texto": "¡Nació Zuzu! Zuzu empieza con zeta."
+ },
+ {
+  "voz": "es",
+  "pack": "z",
+  "id": "p_zapato",
+  "texto": "Zapato."
+ },
+ {
+  "voz": "es",
+  "pack": "z",
+  "id": "de_zapato",
+  "texto": "Zeta de zapato."
+ },
+ {
+  "voz": "es",
+  "pack": "z",
+  "id": "p_zorro",
+  "texto": "Zorro."
+ },
+ {
+  "voz": "es",
+  "pack": "z",
+  "id": "de_zorro",
+  "texto": "Zeta de zorro."
+ },
+ {
+  "voz": "es",
+  "pack": "z",
+  "id": "p_zanahoria",
+  "texto": "Zanahoria."
+ },
+ {
+  "voz": "es",
+  "pack": "z",
+  "id": "de_zanahoria",
+  "texto": "Zeta de zanahoria."
+ },
+ {
+  "voz": "es",
+  "pack": "y",
+  "id": "nombre",
+  "texto": "Ye."
+ },
+ {
+  "voz": "es",
+  "pack": "y",
+  "id": "esta",
+  "texto": "¡Esta es la ye!"
+ },
+ {
+  "voz": "es",
+  "pack": "y",
+  "id": "suena",
+  "texto": "La ye suena así: ya, ye, yi, yo, yu."
+ },
+ {
+  "voz": "es",
+  "pack": "y",
+  "id": "may",
+  "texto": "Esta es la ye grande."
+ },
+ {
+  "voz": "es",
+  "pack": "y",
+  "id": "min",
+  "texto": "Y esta es la ye pequeña."
+ },
+ {
+  "voz": "es",
+  "pack": "y",
+  "id": "traza",
+  "texto": "Vamos a escribir la ye."
+ },
+ {
+  "voz": "es",
+  "pack": "y",
+  "id": "atrapa",
+  "texto": "¡Atrapa la ye!"
+ },
+ {
+  "voz": "es",
+  "pack": "y",
+  "id": "explota",
+  "texto": "¡Explota la ye!"
+ },
+ {
+  "voz": "es",
+  "pack": "y",
+  "id": "toca",
+  "texto": "Toca la ye."
+ },
+ {
+  "voz": "es",
+  "pack": "y",
+  "id": "lanza",
+  "texto": "¡Lanza la ye!"
+ },
+ {
+  "voz": "es",
+  "pack": "y",
+  "id": "cual",
+  "texto": "¿Cuál empieza con ye?"
+ },
+ {
+  "voz": "es",
+  "pack": "y",
+  "id": "esa",
+  "texto": "Esa es la ye."
+ },
+ {
+  "voz": "es",
+  "pack": "y",
+  "id": "rescate",
+  "texto": "¡Rescataste la ye!"
+ },
+ {
+  "voz": "es",
+  "pack": "y",
+  "id": "dino",
+  "texto": "¡Nació Yoyo! Yoyo empieza con ye."
+ },
+ {
+  "voz": "es",
+  "pack": "y",
+  "id": "p_yoyo",
+  "texto": "Yoyó."
+ },
+ {
+  "voz": "es",
+  "pack": "y",
+  "id": "de_yoyo",
+  "texto": "Ye de yoyó."
+ },
+ {
+  "voz": "es",
+  "pack": "y",
+  "id": "p_yate",
+  "texto": "Yate."
+ },
+ {
+  "voz": "es",
+  "pack": "y",
+  "id": "de_yate",
+  "texto": "Ye de yate."
+ },
+ {
+  "voz": "es",
+  "pack": "y",
+  "id": "p_yoga",
+  "texto": "Yoga."
+ },
+ {
+  "voz": "es",
+  "pack": "y",
+  "id": "de_yoga",
+  "texto": "Ye de yoga."
+ },
+ {
+  "voz": "es",
+  "pack": "k",
+  "id": "nombre",
+  "texto": "Ka."
+ },
+ {
+  "voz": "es",
+  "pack": "k",
+  "id": "esta",
+  "texto": "¡Esta es la ka!"
+ },
+ {
+  "voz": "es",
+  "pack": "k",
+  "id": "suena",
+  "texto": "La ka suena así: ka, ke, ki, ko, ku."
+ },
+ {
+  "voz": "es",
+  "pack": "k",
+  "id": "may",
+  "texto": "Esta es la ka grande."
+ },
+ {
+  "voz": "es",
+  "pack": "k",
+  "id": "min",
+  "texto": "Y esta es la ka pequeña."
+ },
+ {
+  "voz": "es",
+  "pack": "k",
+  "id": "traza",
+  "texto": "Vamos a escribir la ka."
+ },
+ {
+  "voz": "es",
+  "pack": "k",
+  "id": "atrapa",
+  "texto": "¡Atrapa la ka!"
+ },
+ {
+  "voz": "es",
+  "pack": "k",
+  "id": "explota",
+  "texto": "¡Explota la ka!"
+ },
+ {
+  "voz": "es",
+  "pack": "k",
+  "id": "toca",
+  "texto": "Toca la ka."
+ },
+ {
+  "voz": "es",
+  "pack": "k",
+  "id": "lanza",
+  "texto": "¡Lanza la ka!"
+ },
+ {
+  "voz": "es",
+  "pack": "k",
+  "id": "cual",
+  "texto": "¿Cuál empieza con ka?"
+ },
+ {
+  "voz": "es",
+  "pack": "k",
+  "id": "esa",
+  "texto": "Esa es la ka."
+ },
+ {
+  "voz": "es",
+  "pack": "k",
+  "id": "rescate",
+  "texto": "¡Rescataste la ka!"
+ },
+ {
+  "voz": "es",
+  "pack": "k",
+  "id": "dino",
+  "texto": "¡Nació Kiko! Kiko empieza con ka."
+ },
+ {
+  "voz": "es",
+  "pack": "k",
+  "id": "p_koala",
+  "texto": "Koala."
+ },
+ {
+  "voz": "es",
+  "pack": "k",
+  "id": "de_koala",
+  "texto": "Ka de koala."
+ },
+ {
+  "voz": "es",
+  "pack": "k",
+  "id": "p_kiwi",
+  "texto": "Kiwi."
+ },
+ {
+  "voz": "es",
+  "pack": "k",
+  "id": "de_kiwi",
+  "texto": "Ka de kiwi."
+ },
+ {
+  "voz": "es",
+  "pack": "k",
+  "id": "p_kayak",
+  "texto": "Kayak."
+ },
+ {
+  "voz": "es",
+  "pack": "k",
+  "id": "de_kayak",
+  "texto": "Ka de kayak."
+ },
+ {
+  "voz": "es",
+  "pack": "k",
+  "id": "p_karate",
+  "texto": "Karate."
+ },
+ {
+  "voz": "es",
+  "pack": "k",
+  "id": "de_karate",
+  "texto": "Ka de karate."
+ },
+ {
+  "voz": "es",
+  "pack": "x",
+  "id": "nombre",
+  "texto": "Equis."
+ },
+ {
+  "voz": "es",
+  "pack": "x",
+  "id": "esta",
+  "texto": "¡Esta es la equis!"
+ },
+ {
+  "voz": "es",
+  "pack": "x",
+  "id": "suena",
+  "texto": "La equis suena así: taxi, boxeo."
+ },
+ {
+  "voz": "es",
+  "pack": "x",
+  "id": "may",
+  "texto": "Esta es la equis grande."
+ },
+ {
+  "voz": "es",
+  "pack": "x",
+  "id": "min",
+  "texto": "Y esta es la equis pequeña."
+ },
+ {
+  "voz": "es",
+  "pack": "x",
+  "id": "traza",
+  "texto": "Vamos a escribir la equis."
+ },
+ {
+  "voz": "es",
+  "pack": "x",
+  "id": "atrapa",
+  "texto": "¡Atrapa la equis!"
+ },
+ {
+  "voz": "es",
+  "pack": "x",
+  "id": "explota",
+  "texto": "¡Explota la equis!"
+ },
+ {
+  "voz": "es",
+  "pack": "x",
+  "id": "toca",
+  "texto": "Toca la equis."
+ },
+ {
+  "voz": "es",
+  "pack": "x",
+  "id": "lanza",
+  "texto": "¡Lanza la equis!"
+ },
+ {
+  "voz": "es",
+  "pack": "x",
+  "id": "cual",
+  "texto": "¿Cuál tiene equis?"
+ },
+ {
+  "voz": "es",
+  "pack": "x",
+  "id": "esa",
+  "texto": "Esa es la equis."
+ },
+ {
+  "voz": "es",
+  "pack": "x",
+  "id": "rescate",
+  "texto": "¡Rescataste la equis!"
+ },
+ {
+  "voz": "es",
+  "pack": "x",
+  "id": "dino",
+  "texto": "¡Nació Xavi!"
+ },
+ {
+  "voz": "es",
+  "pack": "x",
+  "id": "p_taxi",
+  "texto": "Taxi."
+ },
+ {
+  "voz": "es",
+  "pack": "x",
+  "id": "de_taxi",
+  "texto": "Taxi tiene equis."
+ },
+ {
+  "voz": "es",
+  "pack": "x",
+  "id": "p_saxofon",
+  "texto": "Saxofón."
+ },
+ {
+  "voz": "es",
+  "pack": "x",
+  "id": "de_saxofon",
+  "texto": "Saxofón tiene equis."
+ },
+ {
+  "voz": "es",
+  "pack": "x",
+  "id": "p_boxeo",
+  "texto": "Boxeo."
+ },
+ {
+  "voz": "es",
+  "pack": "x",
+  "id": "de_boxeo",
+  "texto": "Boxeo tiene equis."
+ },
+ {
+  "voz": "es",
+  "pack": "w",
+  "id": "nombre",
+  "texto": "Doble uve."
+ },
+ {
+  "voz": "es",
+  "pack": "w",
+  "id": "esta",
+  "texto": "¡Esta es la doble uve!"
+ },
+ {
+  "voz": "es",
+  "pack": "w",
+  "id": "suena",
+  "texto": "La doble uve suena así: wa, we, wi."
+ },
+ {
+  "voz": "es",
+  "pack": "w",
+  "id": "may",
+  "texto": "Esta es la doble uve grande."
+ },
+ {
+  "voz": "es",
+  "pack": "w",
+  "id": "min",
+  "texto": "Y esta es la doble uve pequeña."
+ },
+ {
+  "voz": "es",
+  "pack": "w",
+  "id": "traza",
+  "texto": "Vamos a escribir la doble uve."
+ },
+ {
+  "voz": "es",
+  "pack": "w",
+  "id": "atrapa",
+  "texto": "¡Atrapa la doble uve!"
+ },
+ {
+  "voz": "es",
+  "pack": "w",
+  "id": "explota",
+  "texto": "¡Explota la doble uve!"
+ },
+ {
+  "voz": "es",
+  "pack": "w",
+  "id": "toca",
+  "texto": "Toca la doble uve."
+ },
+ {
+  "voz": "es",
+  "pack": "w",
+  "id": "lanza",
+  "texto": "¡Lanza la doble uve!"
+ },
+ {
+  "voz": "es",
+  "pack": "w",
+  "id": "cual",
+  "texto": "¿Cuál tiene doble uve?"
+ },
+ {
+  "voz": "es",
+  "pack": "w",
+  "id": "esa",
+  "texto": "Esa es la doble uve."
+ },
+ {
+  "voz": "es",
+  "pack": "w",
+  "id": "rescate",
+  "texto": "¡Rescataste la doble uve!"
+ },
+ {
+  "voz": "es",
+  "pack": "w",
+  "id": "dino",
+  "texto": "¡Nació Wili!"
+ },
+ {
+  "voz": "es",
+  "pack": "w",
+  "id": "p_wifi",
+  "texto": "Wifi."
+ },
+ {
+  "voz": "es",
+  "pack": "w",
+  "id": "de_wifi",
+  "texto": "Wifi tiene doble uve."
+ },
+ {
+  "voz": "es",
+  "pack": "w",
+  "id": "p_kiwi",
+  "texto": "Kiwi."
+ },
+ {
+  "voz": "es",
+  "pack": "w",
+  "id": "de_kiwi",
+  "texto": "Kiwi tiene doble uve."
+ },
+ {
+  "voz": "es",
+  "pack": "w",
+  "id": "p_sandwich",
+  "texto": "Sándwich."
+ },
+ {
+  "voz": "es",
+  "pack": "w",
+  "id": "de_sandwich",
+  "texto": "Sándwich tiene doble uve."
+ }
+]

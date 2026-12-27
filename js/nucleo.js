@@ -1,0 +1,149 @@
+/* Núcleo: pantallas que se limpian solas, barra superior, partículas y piezas comunes. */
+globalThis.J = globalThis.J || {};
+{
+  const $ = s => document.querySelector(s);
+  J.quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  J.esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  J.n = (html, padre) => { const t = document.createElement('template'); t.innerHTML = html.trim(); const e = t.content.firstElementChild; padre?.append(e); return e; };
+
+  const ic = p => `<svg viewBox="0 0 24 24" class="ic" aria-hidden="true">${p}</svg>`;
+  J.ic = {
+    casa: ic('<path d="M12 3.2 2.6 11.4a1 1 0 0 0 .7 1.7H5V19a2 2 0 0 0 2 2h3v-5a2 2 0 0 1 4 0v5h3a2 2 0 0 0 2-2v-5.9h1.7a1 1 0 0 0 .7-1.7z"/>'),
+    voz: ic('<path d="M3 9.5v5a1 1 0 0 0 1 1h3l4.3 3.8a1 1 0 0 0 1.7-.8v-13a1 1 0 0 0-1.7-.8L7 8.5H4a1 1 0 0 0-1 1z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'),
+    musica: ic('<path d="M9 4.8v9.7a3.6 3.6 0 1 0 2 3.2V9l7-1.6v5.1a3.6 3.6 0 1 0 2 3.2V3.8a1 1 0 0 0-1.2-1L9.8 3.9a1 1 0 0 0-.8.9z"/>'),
+    jugar: ic('<path d="M7 4.3v15.4a1.3 1.3 0 0 0 2 1.1l12-7.7a1.3 1.3 0 0 0 0-2.2L9 3.2a1.3 1.3 0 0 0-2 1.1z"/>'),
+    seguir: ic('<path d="M4 10h9V5.6a1 1 0 0 1 1.7-.7l6.4 6.4a1 1 0 0 1 0 1.4l-6.4 6.4a1 1 0 0 1-1.7-.7V14H4a1.5 1.5 0 0 1-1.5-1.5v-1A1.5 1.5 0 0 1 4 10z"/>'),
+    ajustes: ic('<path d="M10.3 2.5h3.4l.6 2.6 1.9.8 2.3-1.4 2.4 2.4-1.4 2.3.8 1.9 2.6.6v3.4l-2.6.6-.8 1.9 1.4 2.3-2.4 2.4-2.3-1.4-1.9.8-.6 2.6h-3.4l-.6-2.6-1.9-.8-2.3 1.4-2.4-2.4 1.4-2.3-.8-1.9-2.6-.6v-3.4l2.6-.6.8-1.9-1.4-2.3 2.4-2.4 2.3 1.4 1.9-.8zM12 8.7a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6z" transform="translate(0 -.2) scale(1)"/>'),
+    si: ic('<path d="m4.5 12.5 5 5 10-11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'),
+    candado: ic('<path d="M7 10V8a5 5 0 0 1 10 0v2h.5A1.5 1.5 0 0 1 19 11.5v8a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-8A1.5 1.5 0 0 1 6.5 10zm2.5 0h5V8a2.5 2.5 0 0 0-5 0z"/>'),
+    mano: ic('<path d="M9.5 2.5A1.7 1.7 0 0 0 7.8 4.2v9.3l-1.6-1.7a1.8 1.8 0 0 0-2.7 2.4l4.3 5.7a5 5 0 0 0 4 2h2.7a5 5 0 0 0 5-5v-5a1.6 1.6 0 0 0-3.2 0 1.6 1.6 0 0 0-3.2 0 1.6 1.6 0 0 0-1.9-1.5V4.2a1.7 1.7 0 0 0-1.7-1.7z" fill="#fff" stroke="#2b1540" stroke-width="1.3"/>'),
+  };
+
+  /* ---------- Pantallas ----------
+     Cada pantalla recibe p: todo lo que registra (toques, relojes, animaciones) se
+     apaga al cerrarla, y sus esperas dejan de responder. */
+  const contexto = (padreEl, clase) => {
+    const el = J.n(`<div class="${clase}"></div>`, padreEl), ab = new AbortController(), relojes = new Set(), hijos = new Set();
+    let vivo = true, ayuda = null, tAyuda;
+    const p = {
+      el, get vivo() { return vivo; },
+      al(o, ev, fn, op = {}) { (typeof o === 'string' ? el.querySelector(o) : o).addEventListener(ev, fn, { ...op, signal: ab.signal }); return p; },
+      despues(ms, fn) { const t = setTimeout(() => { relojes.delete(t); if (vivo) fn(); }, ms); relojes.add(t); return t; },
+      cancela(t) { clearTimeout(t); relojes.delete(t); },
+      espera: ms => new Promise(ok => p.despues(ms, ok)),
+      cuadro(fn) {
+        let ant = performance.now(), sigue = true;
+        const f = t => { if (!vivo || !sigue) return; const dt = Math.min(0.05, (t - ant) / 1000); ant = t; if (fn(dt) !== false) requestAnimationFrame(f); };
+        requestAnimationFrame(f);
+        return () => { sigue = false; };
+      },
+      di: (...r) => new Promise(ok => J.di(...r).then(b => vivo && ok(b))),
+      /* Ayuda: si no toca nada en un rato, se repite la instrucción y se da una pista. */
+      ayuda(fn, ms = 9000) { ayuda = fn; p._ms = ms; p.rearma(); },
+      rearma() { p.cancela(tAyuda); if (ayuda) tAyuda = p.despues(p._ms, () => { if (!J.hablando()) ayuda(); p.rearma(); }); },
+      hijo(clase2 = 'etapa') { const h = contexto(el, clase2); hijos.add(h); return h; },
+      alCerrar(fn) { ab.signal.addEventListener('abort', fn); },
+      cerrar() { if (!vivo) return; vivo = false; hijos.forEach(h => h.cerrar()); ab.abort(); relojes.forEach(clearTimeout); el.remove(); },
+    };
+    p.al(el, 'pointerdown', () => p.rearma(), { capture: true });
+    return p;
+  };
+  let actual = null;
+  J.pantallas = {};
+  J.ir = (nombre, arg) => {
+    J.calla(); actual?.cerrar(); J.barra({});
+    J.dondeEstoy = nombre;
+    document.body.dataset.pantalla = nombre;
+    actual = contexto($('#escena'), 'pantalla p-' + nombre);
+    J.pantallas[nombre](actual, arg);
+  };
+
+  /* ---------- Barra superior ---------- */
+  let repetir = null, atras = null;
+  J.barra = ({ salir, repite, centro = '', rayitos = true, ver = true }) => {
+    atras = salir; repetir = repite;
+    $('#barra').hidden = !ver;
+    $('#b-casa').hidden = !salir; $('#b-voz').hidden = !repite;
+    $('#rayitos').hidden = !rayitos; $('#centro').innerHTML = centro;
+    J.pintaRayitos();
+  };
+  J.repite = fn => { repetir = fn; $('#b-voz').hidden = !fn; };
+  J.centro = html => { $('#centro').innerHTML = html; };
+  J.pintaRayitos = () => {
+    const e = $('#rayitos'), b = e.querySelector('b');
+    if (b.textContent !== String(J.E.rayitos)) { b.textContent = J.E.rayitos; e.classList.remove('late'); void e.offsetWidth; e.classList.add('late'); }
+  };
+  const pintaMusica = () => { const b = $('#b-musica'); b.dataset.n = J.E.musica; b.setAttribute('aria-label', 'Música: ' + ['apagada', 'bajita', 'normal'][J.E.musica]); };
+  J.ponMusica = n => { J.E.musica = n; J.guarda(); J.nivelMusica(n); pintaMusica(); };
+  J.iniciaBarra = () => {
+    $('#b-casa').innerHTML = J.ic.casa; $('#b-voz').innerHTML = J.ic.voz; $('#b-musica').innerHTML = J.ic.musica;
+    $('#rayitos').insertAdjacentHTML('afterbegin', J.rayito());
+    $('#b-casa').onclick = () => { J.fx.toque(); atras?.(); };
+    $('#b-voz').onclick = () => repetir?.();
+    $('#b-musica').onclick = () => { J.ponMusica((J.E.musica + 2) % 3); J.fx.toque(); };
+    pintaMusica();
+  };
+
+  /* ---------- Partículas (un solo lienzo encima de todo) ---------- */
+  const lienzo = $('#particulas'), g = lienzo.getContext('2d');
+  let ps = [], anda = false, W = 0, H = 0;
+  const mide = () => { const r = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; lienzo.width = W * r; lienzo.height = H * r; g.setTransform(r, 0, 0, r, 0, 0); };
+  addEventListener('resize', mide); mide();
+  const COLORES = ['#ffd23f', '#ff6b4a', '#19c3b1', '#7a4dff', '#ff5fa2', '#fff'];
+  const pinta = t => {
+    const dt = Math.min(0.04, (t - pinta.t) / 1000 || 0.016); pinta.t = t;
+    g.clearRect(0, 0, W, H);
+    ps = ps.filter(q => (q.v -= dt) > 0 && q.y < H + 40);
+    for (const q of ps) {
+      q.vy += q.g * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.a += q.w * dt; q.vx *= 1 - q.r * dt;
+      g.save(); g.translate(q.x, q.y); g.rotate(q.a); g.globalAlpha = Math.min(1, q.v * 2.5); g.fillStyle = q.c;
+      if (q.f === 'e') { g.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? q.s * 0.45 : q.s, k = i * Math.PI / 5; g.lineTo(Math.sin(k) * r, -Math.cos(k) * r); } g.fill(); }
+      else if (q.f === 'c') { g.beginPath(); g.arc(0, 0, q.s, 0, 7); g.fill(); }
+      else g.fillRect(-q.s / 2, -q.s / 3, q.s * Math.abs(Math.cos(q.a * 2)) + 1, q.s * 0.66);
+      g.restore();
+    }
+    if (ps.length) requestAnimationFrame(pinta); else { anda = false; g.clearRect(0, 0, W, H); }
+  };
+  const lanza = q => { if (ps.length < 420) ps.push(q); if (!anda) { anda = true; pinta.t = performance.now(); requestAnimationFrame(pinta); } };
+  const az = (a, b) => a + Math.random() * (b - a);
+  J.chispas = (x, y, { n = 16, colores = COLORES, forma = 'e', vel = 320 } = {}) => {
+    if (J.quieto) n = Math.ceil(n / 3);
+    for (let i = 0; i < n; i++) { const a = az(0, 6.3), v = az(0.3, 1) * vel; lanza({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 80, g: 500, r: 1.5, a: az(0, 6), w: az(-6, 6), s: az(5, 11), c: J.uno(colores), f: forma, v: az(0.4, 0.9) }); }
+  };
+  J.confeti = (n = 130) => {
+    if (J.quieto) n = 24;
+    for (let i = 0; i < n; i++) lanza({ x: az(0, W), y: az(-H * 0.4, -10), vx: az(-60, 60), vy: az(120, 320), g: 120, r: 0.5, a: az(0, 6), w: az(-7, 7), s: az(8, 15), c: J.uno(COLORES), f: Math.random() < 0.2 ? 'e' : 'r', v: az(2, 3.6) });
+  };
+  J.centroDe = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  J.chispasEn = (el, o) => J.chispas(...J.centroDe(el), o);
+  /* Rayitos que vuelan hasta el contador. */
+  J.vuelaRayitos = (el, n = 3) => {
+    const [x, y] = el.nodeType ? J.centroDe(el) : el, [cx, cy] = J.centroDe($('#rayitos'));
+    for (let i = 0; i < n; i++) {
+      const r = J.n(`<i class="vuela">${J.rayito()}</i>`, document.body);
+      const a = r.animate([{ transform: `translate(${x - 18}px,${y - 18}px) scale(.4)` }, { transform: `translate(${x - 18 + az(-70, 70)}px,${y - 18 + az(-80, 20)}px) scale(1.25)`, offset: 0.35 }, { transform: `translate(${cx - 18}px,${cy - 18}px) scale(.6)` }], { duration: 650 + i * 70, delay: i * 45, easing: 'ease-in-out', fill: 'both' });
+      a.onfinish = () => { r.remove(); J.fx.rayito(i); };
+    }
+    setTimeout(() => J.gana(n), 600);
+  };
+
+  /* ---------- Piezas comunes ---------- */
+  J.heroe = (pose, extra = {}) => J.rapi({ pose, ...J.E.puesto, ...extra });
+  J.may = id => J.L[id].may; J.min = id => J.L[id].min;
+  /* Ficha redonda con una letra. forma: 'M' mayúscula, 'm' minúscula. */
+  J.bola = (id, forma = 'M', clase = '', color = '') =>
+    `<button class="bola ${clase}" data-id="${id}" data-f="${forma}" aria-label="${forma === 'M' ? J.may(id) : J.min(id)}" ${color ? `style="--c:${color}"` : ''}>${J.glifo(forma === 'M' ? J.may(id) : J.min(id), { grosor: 18 })}</button>`;
+  J.COLOR = ['#ff6b4a', '#19c3b1', '#7a4dff', '#ff5fa2', '#ff9f1c', '#2f9bff'];
+  J.bien = () => 'comun:bien' + (1 + Math.floor(Math.random() * 10));
+  J.casi = () => 'comun:casi' + (1 + Math.floor(Math.random() * 4));
+  J.anima = (el, clase, ms = 600) => { el.classList.remove(clase); void el.offsetWidth; el.classList.add(clase); setTimeout(() => el.classList.remove(clase), ms); };
+  J.señala = el => { if (!el?.isConnected) return; const h = J.n(`<i class="manita">${J.ic.mano}</i>`, el); setTimeout(() => h.remove(), 2600); };
+  J.palabraHTML = (pal, id) => {
+    const t = J.palabras[pal][0], l = J.min(id), sin = t.normalize('NFD').replace(/[\u0300-\u0302\u0304-\u036f]/g, '').normalize('NFC');
+    const i = sin.indexOf(l);
+    return i < 0 ? J.esc(t) : J.esc(t.slice(0, i)) + `<em>${J.esc(t[i])}</em>` + J.esc(t.slice(i + 1));
+  };
+  J.imagen = pal => J.dibujo(J.palabras[pal][1]);
+  J.packDe = pal => J.letras.find(l => l.palabras.includes(pal)).id;
+  J.vozPalabra = pal => `${J.packDe(pal)}:p_${pal}`;
+}

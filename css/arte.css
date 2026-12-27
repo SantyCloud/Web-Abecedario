@@ -1,0 +1,169 @@
+/* Movimiento de los personajes (dibujados en js/arte-rapi.js).
+   La pose de Rapi depende solo de la clase de la raíz: rapi-correr, rapi-quieto,
+   rapi-salto, rapi-fiesta, rapi-uy. (rapi-dormir es otro dibujo: hay que volver a pintarlo.)
+   --vel: segundos que dura una zancada (.45s si no se dice nada); se puede poner
+   en el propio svg o en cualquier contenedor. */
+
+/* Llenan el ancho de su caja; :where deja que cualquier regla de fuera lo cambie */
+:where(.rapi, .borron, .particula, .rayito) { display: block; width: 100%; height: auto; overflow: visible; }
+.rapi { --v: var(--vel, .45s); }
+.rapi g, .borron g { transform-box: view-box; transform-origin: 0 0; }
+
+/* Articulaciones que giran en un punto del dibujo (las demás giran en su propio 0,0) */
+.rapi .r-todo { transform-origin: 118px 228px; }
+.rapi .r-torso { transform-origin: 112px 140px; }
+.rapi .r-cabeza { transform-origin: 138px 110px; }
+.rapi .r-cresta { transform-origin: 116px 82px; }
+
+/* Cara según la pose */
+.rapi .r-cara { display: none; }
+.rapi-quieto .r-cara-quieto, .rapi-correr .r-cara-correr, .rapi-salto .r-cara-salto,
+.rapi-fiesta .r-cara-fiesta, .rapi-uy .r-cara-uy, .rapi-dormir .r-cara-dormir { display: inline; }
+/* Añadir rapi-habla a la raíz (en quieto) le abre y cierra la boca */
+.rapi-habla .r-cara-quieto { display: none; }
+.rapi-habla .r-cara-habla { display: inline; }
+.rapi .r-boca { transform-origin: 194px 100px; animation: r-habla .28s ease-in-out infinite alternate; }
+@keyframes r-habla { from { transform: scale(1, .3); } to { transform: scale(.94, 1.12); } }
+
+/* Piernas: ángulos calculados para que cada patín caiga justo en el suelo */
+@keyframes r-muslo-corre { 0%, 100% { transform: rotate(-60.5deg) } 6.25% { transform: rotate(-56.3deg) } 12.5% { transform: rotate(-46.6deg) } 18.75% { transform: rotate(-30.9deg) } 25% { transform: rotate(-12.1deg) } 31.25% { transform: rotate(10.1deg) } 37.5% { transform: rotate(26.9deg) } 43.75% { transform: rotate(38.2deg) } 50% { transform: rotate(41.4deg) } 56.25% { transform: rotate(22.7deg) } 62.5% { transform: rotate(-11.1deg) } 68.75% { transform: rotate(-75.9deg) } 75% { transform: rotate(-111.4deg) } 81.25% { transform: rotate(-101.9deg) } 87.5% { transform: rotate(-83.5deg) } 93.75% { transform: rotate(-69.2deg) } }
+@keyframes r-canilla-corre { 0%, 100% { transform: rotate(42.3deg) } 6.25% { transform: rotate(60.1deg) } 12.5% { transform: rotate(73.6deg) } 18.75% { transform: rotate(76.9deg) } 25% { transform: rotate(72.5deg) } 31.25% { transform: rotate(61deg) } 37.5% { transform: rotate(53.4deg) } 43.75% { transform: rotate(56.3deg) } 50% { transform: rotate(67.4deg) } 56.25% { transform: rotate(98.7deg) } 62.5% { transform: rotate(131.6deg) } 68.75% { transform: rotate(149.5deg) } 75% { transform: rotate(124.2deg) } 81.25% { transform: rotate(86.1deg) } 87.5% { transform: rotate(50.6deg) } 93.75% { transform: rotate(37.8deg) } }
+@keyframes r-pie-corre { 0%, 100% { transform: rotate(12.3deg) } 6.25% { transform: rotate(-6.2deg) } 12.5% { transform: rotate(-26.7deg) } 18.75% { transform: rotate(-43.2deg) } 25% { transform: rotate(-52.4deg) } 31.25% { transform: rotate(-48.7deg) } 37.5% { transform: rotate(-40.5deg) } 43.75% { transform: rotate(-34.9deg) } 50% { transform: rotate(-36.9deg) } 56.25% { transform: rotate(-57deg) } 62.5% { transform: rotate(-73.9deg) } 68.75% { transform: rotate(-48.4deg) } 75% { transform: rotate(-8.8deg) } 81.25% { transform: rotate(2.5deg) } 87.5% { transform: rotate(10.8deg) } 93.75% { transform: rotate(15.8deg) } }
+.rapi-quieto .r-muslo-c { transform: rotate(-24deg) } .rapi-quieto .r-canilla-c { transform: rotate(75.6deg) } .rapi-quieto .r-pie-c { transform: rotate(-51.6deg) }
+.rapi-quieto .r-muslo-l { transform: rotate(-51.2deg) } .rapi-quieto .r-canilla-l { transform: rotate(61.5deg) } .rapi-quieto .r-pie-l { transform: rotate(-10.3deg) }
+.rapi-salto .r-muslo-c { transform: rotate(-80.2deg) } .rapi-salto .r-canilla-c { transform: rotate(115.1deg) } .rapi-salto .r-pie-c { transform: rotate(-12.9deg) }
+.rapi-salto .r-muslo-l { transform: rotate(-111.8deg) } .rapi-salto .r-canilla-l { transform: rotate(100.6deg) } .rapi-salto .r-pie-l { transform: rotate(5.1deg) }
+.rapi-fiesta .r-muslo-c { transform: rotate(-16deg) } .rapi-fiesta .r-canilla-c { transform: rotate(71.2deg) } .rapi-fiesta .r-pie-c { transform: rotate(-55.2deg) }
+.rapi-fiesta .r-muslo-l { transform: rotate(-52.3deg) } .rapi-fiesta .r-canilla-l { transform: rotate(53.2deg) } .rapi-fiesta .r-pie-l { transform: rotate(-0.8deg) }
+.rapi-uy .r-muslo-c { transform: rotate(-4.4deg) } .rapi-uy .r-canilla-c { transform: rotate(62.2deg) } .rapi-uy .r-pie-c { transform: rotate(-57.8deg) }
+.rapi-uy .r-muslo-l { transform: rotate(-55.7deg) } .rapi-uy .r-canilla-l { transform: rotate(48.6deg) } .rapi-uy .r-pie-l { transform: rotate(-8.8deg) }
+
+/* ---------- Quieto ---------- */
+.rapi-quieto .r-brazo-c { transform: rotate(42deg); }
+.rapi-quieto .r-antebrazo-c { transform: rotate(-104deg); }
+.rapi-quieto .r-brazo-l { transform: rotate(-58deg); }
+.rapi-quieto .r-antebrazo-l { transform: rotate(-66deg); }
+.rapi-quieto .r-torso { animation: r-respira 2.4s ease-in-out infinite; }
+.rapi-quieto .r-cola { animation: r-cola-mece 2.4s ease-in-out infinite; }
+.rapi-quieto .r-cola2 { animation: r-cola-mece2 2.4s -.3s ease-in-out infinite; }
+.rapi-quieto .r-cola3 { animation: r-cola-mece2 2.4s -.6s ease-in-out infinite; }
+.rapi-quieto .r-cresta { animation: r-cresta-mece 2.4s ease-in-out infinite; }
+.rapi .r-parpadeo { animation: r-parpadeo 3.8s infinite; }
+@keyframes r-respira { 50% { transform: translateY(2.5px) rotate(1deg); } }
+@keyframes r-cola-mece { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
+@keyframes r-cola-mece2 { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+@keyframes r-cresta-mece { 50% { transform: rotate(-5deg); } }
+@keyframes r-parpadeo { 0%, 93%, 100% { transform: none; } 95.5%, 97% { transform: translateY(56px); } }
+
+/* ---------- Correr ---------- */
+.rapi-correr .r-todo { animation: r-bote calc(var(--v) / 2) ease-in-out infinite; }
+.rapi-correr .r-torso { transform: rotate(14deg); }
+.rapi-correr .r-cabeza { animation: r-cabeza-corre calc(var(--v) / 2) ease-in-out infinite; }
+.rapi-correr .r-muslo { animation: r-muslo-corre var(--v) linear infinite; }
+.rapi-correr .r-canilla { animation: r-canilla-corre var(--v) linear infinite; }
+.rapi-correr .r-pie { animation: r-pie-corre var(--v) linear infinite; }
+.rapi-correr .r-brazo { animation: r-brazo-corre var(--v) ease-in-out infinite; }
+.rapi-correr .r-antebrazo { animation: r-antebrazo-corre var(--v) ease-in-out infinite; }
+/* el lado lejano va media zancada por detrás */
+.rapi-correr .r-muslo-l, .rapi-correr .r-canilla-l, .rapi-correr .r-pie-l,
+.rapi-correr .r-brazo-l, .rapi-correr .r-antebrazo-l { animation-delay: calc(var(--v) / -2); }
+.rapi-correr .r-cola { animation: r-cola-corre calc(var(--v) / 2) ease-in-out infinite; }
+.rapi-correr .r-cola2 { animation: r-cola-corre2 calc(var(--v) / 2) calc(var(--v) / -8) ease-in-out infinite; }
+.rapi-correr .r-cola3 { animation: r-cola-corre2 calc(var(--v) / 2) calc(var(--v) / -4) ease-in-out infinite; }
+.rapi-correr .r-cresta { animation: r-cresta-corre calc(var(--v) / 2) ease-in-out infinite; }
+.rapi-correr .r-rueda { animation: r-gira calc(var(--v) * .8) linear infinite; }
+@keyframes r-bote { 0%, 100% { transform: translateY(-3px); } 35% { transform: translateY(1px) scale(1.015, .985); } 80% { transform: translateY(-9px) scale(.99, 1.01); } }
+@keyframes r-cabeza-corre { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(-9deg) translateY(2px); } }
+@keyframes r-brazo-corre { 0%, 100% { transform: rotate(62deg); } 50% { transform: rotate(-62deg); } }
+@keyframes r-antebrazo-corre { 0%, 100% { transform: rotate(-78deg); } 50% { transform: rotate(-92deg); } }
+@keyframes r-cola-corre { 0%, 100% { transform: rotate(-20deg); } 50% { transform: rotate(-13deg); } }
+@keyframes r-cola-corre2 { 0%, 100% { transform: rotate(-30deg); } 50% { transform: rotate(-8deg); } }
+@keyframes r-cresta-corre { 0%, 100% { transform: rotate(4deg) scaleX(1.12); } 50% { transform: rotate(-9deg) scaleX(1.18); } }
+@keyframes r-gira { to { transform: rotate(360deg); } }
+
+/* ---------- Salto ---------- */
+.rapi-salto .r-todo { transform: translateY(-14px); }
+.rapi-salto .r-torso { transform: rotate(4deg); }
+.rapi-salto .r-cabeza { transform: rotate(-12deg) translateY(-2px); }
+.rapi-salto .r-brazo-c { transform: translate(-14px, -6px) rotate(100deg); }
+.rapi-salto .r-antebrazo-c { transform: rotate(38deg); }
+.rapi-salto .r-brazo-l { transform: translate(6px, 0) rotate(-82deg); }
+.rapi-salto .r-antebrazo-l { transform: rotate(-34deg); }
+.rapi-salto .r-cola { transform: rotate(-24deg); }
+.rapi-salto .r-cola2, .rapi-salto .r-cola3 { transform: rotate(-20deg); }
+.rapi-salto .r-cresta { transform: rotate(10deg) scaleX(1.1); }
+.rapi-salto .r-rueda { animation: r-gira .5s linear infinite; }
+
+/* ---------- Fiesta ---------- */
+.rapi-fiesta .r-todo { animation: r-brinca .62s cubic-bezier(.4, 0, .6, 1) infinite; }
+.rapi-fiesta .r-torso { transform: rotate(-3deg); }
+.rapi-fiesta .r-cabeza { animation: r-cabeza-fiesta 1.24s ease-in-out infinite; }
+.rapi-fiesta .r-brazo-c { animation: r-brazo-fiesta-c .62s ease-in-out infinite; }
+.rapi-fiesta .r-antebrazo-c { transform: rotate(26deg); }
+.rapi-fiesta .r-brazo-l { animation: r-brazo-fiesta-l .62s ease-in-out infinite; }
+.rapi-fiesta .r-antebrazo-l { transform: rotate(-30deg); }
+.rapi-fiesta .r-cola { animation: r-cola-mece .62s ease-in-out infinite; }
+.rapi-fiesta .r-cola2, .rapi-fiesta .r-cola3 { animation: r-cola-mece2 .62s -.12s ease-in-out infinite; }
+@keyframes r-brinca { 0%, 100% { transform: scale(1.05, .94); } 22% { transform: scale(.97, 1.04); } 55% { transform: translateY(-16px); } 88% { transform: scale(.98, 1.03); } }
+@keyframes r-cabeza-fiesta { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(-20deg); } }
+@keyframes r-brazo-fiesta-c { 0%, 100% { transform: translate(-14px, -5px) rotate(84deg); } 50% { transform: translate(-14px, -5px) rotate(116deg); } }
+@keyframes r-brazo-fiesta-l { 0%, 100% { transform: translate(8px, -2px) rotate(-70deg); } 50% { transform: translate(8px, -2px) rotate(-92deg); } }
+
+/* ---------- ¡Uy! ---------- */
+.rapi-uy .r-todo { animation: r-tambaleo .9s ease-in-out infinite; }
+.rapi-uy .r-torso { transform: rotate(-6deg); }
+.rapi-uy .r-cabeza { animation: r-cabeza-uy .9s ease-in-out infinite; }
+.rapi-uy .r-brazo-c { transform: rotate(78deg); }
+.rapi-uy .r-antebrazo-c { transform: rotate(-20deg); }
+.rapi-uy .r-brazo-l { transform: rotate(-84deg); }
+.rapi-uy .r-antebrazo-l { transform: rotate(16deg); }
+.rapi-uy .r-cola { transform: rotate(6deg); }
+.rapi-uy .r-cola2, .rapi-uy .r-cola3 { transform: rotate(14deg); }
+@keyframes r-tambaleo { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes r-cabeza-uy { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+.rapi .r-mareo { animation: r-mareo 1.6s calc(var(--n) * -.5333s) linear infinite; }
+@keyframes r-mareo { 0%, 100% { transform: translate(46px, 0) scale(.9); } 12.5% { transform: translate(33px, 8px) scale(1.05); } 25% { transform: translate(0, 11px) scale(1.15); } 37.5% { transform: translate(-33px, 8px) scale(1.05); }
+  50% { transform: translate(-46px, 0) scale(.9); } 62.5% { transform: translate(-33px, -8px) scale(.7); } 75% { transform: translate(0, -11px) scale(.6); } 87.5% { transform: translate(33px, -8px) scale(.7); } }
+
+/* ---------- Dormir ---------- */
+.rapi .r-ovillo { transform-origin: 118px 226px; animation: r-ronca 3.4s ease-in-out infinite; }
+.rapi .r-siesta { animation: r-siesta 3.4s ease-in-out infinite; }
+.rapi .r-pompa { animation: r-pompa 3.4s ease-in-out infinite; }
+.rapi .r-zeta { animation: r-zeta 3.4s calc(var(--n) * -1.1333s) linear infinite; }
+@keyframes r-ronca { 50% { transform: scale(1.015, 1.05); } }
+@keyframes r-siesta { 50% { transform: translateY(-2.5px); } }
+@keyframes r-pompa { 0%, 100% { transform: scale(.25); } 50% { transform: scale(1.15); } }
+@keyframes r-zeta { 0% { transform: translate(0, 6px) scale(.4); opacity: 0; } 20% { opacity: 1; } 75% { opacity: 1; } 100% { transform: translate(34px, -66px) scale(1.35) rotate(12deg); opacity: 0; } }
+
+/* ==================== Borrón ==================== */
+.borron .b-todo { transform-origin: 150px 290px; animation: b-tiembla 2.6s ease-in-out infinite; }
+.borron .b-brazos { transform-origin: 150px 180px; animation: b-brazos 2.6s -.4s ease-in-out infinite; }
+.borron .b-letra { animation: b-letra 4s calc(var(--n) * -.7s) ease-in-out infinite; }
+.borron .b-cae { transform-box: fill-box; transform-origin: 50% 0; animation: b-cae 3.2s calc(var(--n) * -1.5s) ease-in infinite; }
+.borron .b-parpadeo { animation: b-parpadeo 4.4s infinite; }
+.borron .b-sudor { animation: b-sudor 1.5s ease-in-out infinite; }
+.borron .b-pupila { animation: b-mira 5.2s ease-in-out infinite; }
+@keyframes b-tiembla { 0%, 100% { transform: scale(1, 1) skewX(0); } 25% { transform: scale(1.022, .975) skewX(1.2deg); } 50% { transform: scale(.985, 1.02) skewX(0); } 75% { transform: scale(1.022, .975) skewX(-1.2deg); } }
+@keyframes b-brazos { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg) translateY(-3px); } }
+@keyframes b-letra { 0%, 100% { transform: translate(0, 3px) rotate(-6deg); } 50% { transform: translate(2px, -5px) rotate(8deg); } }
+@keyframes b-cae { 0%, 40% { transform: scale(.2); opacity: 1; } 70% { transform: scale(1); opacity: 1; } 100% { transform: translateY(26px) scale(.9, 1.1); opacity: 0; } }
+@keyframes b-parpadeo { 0%, 94%, 100% { transform: none; } 96%, 97.5% { transform: translateY(84px); } }
+@keyframes b-sudor { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(5px); } }
+@keyframes b-mira { 0%, 42%, 100% { transform: none; } 50%, 70% { transform: translate(-7px, 1px); } 78%, 90% { transform: translate(1px, -2px); } }
+
+/* Golpe: basta con poner la clase borron-golpe en la raíz (dura .7s) y quitarla después */
+.borron-golpe .b-todo { animation: b-golpe .7s cubic-bezier(.3, 0, .4, 1) both; }
+.borron-golpe .b-cara, .borron-golpe .b-brazos { display: none; }
+.borron-golpe .b-cara-golpe { display: inline; }
+@keyframes b-golpe { 0% { transform: none; } 14% { transform: scale(1.34, .58); } 32% { transform: scale(.8, 1.24) rotate(-5deg); } 50% { transform: scale(1.16, .84) rotate(4deg); } 68% { transform: scale(.93, 1.08) rotate(-2deg); } 84% { transform: scale(1.04, .97); } 100% { transform: none; } }
+
+/* ---------- Menos movimiento ----------
+   Todo se queda en su primera postura; correr sigue, pero a la mitad de velocidad. */
+@media (prefers-reduced-motion: reduce) {
+  .rapi { --v: calc(var(--vel, .45s) * 2); }
+  .rapi *, .borron * { animation-play-state: paused !important; }
+  .rapi-correr .r-muslo, .rapi-correr .r-canilla, .rapi-correr .r-pie, .rapi-correr .r-rueda,
+  .rapi-correr .r-brazo, .rapi-correr .r-antebrazo { animation-play-state: running !important; }
+  .borron-golpe .b-todo { animation: none; }
+  .rapi-habla .r-boca { animation-play-state: running !important; animation-duration: .5s; }
+}

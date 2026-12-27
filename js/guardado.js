@@ -1,0 +1,104 @@
+/* Progreso del niño: se guarda en este navegador (y en la cuenta, si la página
+   vive en claude.ai). También decide qué letras toca repasar. */
+globalThis.J = globalThis.J || {};
+{
+  const CLAVE = 'rapi-letras-v1';
+  const nuevo = () => ({
+    v: 1, t: 0, nombre: '', voz: 'mx', musica: 2, descanso: 20, todo: false, conocido: false,
+    letras: {}, rayitos: 0,
+    tiene: { casco: ['clasico'], color: ['coral'], patines: ['amarillo'], estela: ['polvo'] },
+    puesto: { casco: 'clasico', color: 'coral', patines: 'amarillo', estela: 'polvo' },
+    pegatinas: {}, mundo: [], fondoMundo: 0, jefes: [], final: false, tiempo: {}, calentado: '',
+  });
+  const mezcla = d => {
+    const n = nuevo();
+    if (!d || d.v !== 1) return n;
+    for (const k in n) if (d[k] !== undefined && typeof d[k] === typeof n[k]) n[k] = d[k];
+    return n;
+  };
+  let local = null;
+  try { local = JSON.parse(localStorage.getItem(CLAVE)); } catch {}
+  J.E = mezcla(local);
+
+  let doc = null, espera, sucio = false;
+  const escribe = () => {
+    try { localStorage.setItem(CLAVE, JSON.stringify(J.E)); } catch {}
+    if (doc && sucio) { sucio = false; doc.set({ datos: JSON.stringify(J.E), t: J.E.t }).catch(() => { sucio = true; }); }
+  };
+  J.guarda = () => { J.E.t = Date.now(); sucio = true; clearTimeout(espera); espera = setTimeout(escribe, 400); };
+  addEventListener('pagehide', () => { clearTimeout(espera); if (sucio) escribe(); });
+  J.borraTodo = () => { const { nombre, voz, musica, descanso } = J.E; J.E = Object.assign(nuevo(), { nombre, voz, musica, descanso }); J.guarda(); };
+
+  /* Copia en la cuenta: solo existe dentro de claude.ai; fuera no hace nada. */
+  J.conectaCuenta = async alCambiar => {
+    try {
+      if (!globalThis.claude?.use) return;
+      const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+      const id = user && await user.id();
+      if (!db || !id) return;
+      const d = db.doc(`data/users/${id}/juego/rapi`), s = await d.get();
+      if (s.metadata?.fromCache) return; // sin respuesta segura no se escribe nada encima
+      const r = s.exists ? s.data() : null;
+      if (r && r.t > J.E.t) { J.E = mezcla(JSON.parse(r.datos)); sucio = false; try { localStorage.setItem(CLAVE, JSON.stringify(J.E)); } catch {} alCambiar?.(); }
+      doc = d;
+      if (J.E.t && (!r || r.t < J.E.t)) { sucio = true; escribe(); }
+    } catch {}
+  };
+
+  /* ---------- Aprendizaje ----------
+     fuerza 0-100 por letra: sube al acertar a la primera, baja al fallar. Cuanto más
+     fuerte, más días tarda en volver al repaso. */
+  const DIA = 864e5;
+  J.hoy = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  J.ficha = id => J.E.letras[id] ||= { paso: 0, fuerza: 0, ok: 0, mal: 0, vence: 0, dias: [], conf: {} };
+  J.anota = (id, bien, otra) => {
+    const f = J.ficha(id), h = J.hoy();
+    if (bien) {
+      f.ok++; f.fuerza = Math.min(100, f.fuerza + 12 * (1 - f.fuerza / 130));
+      if (f.dias.at(-1) !== h) f.dias = [...f.dias, h].slice(-12);
+      f.vence = Date.now() + (f.fuerza < 40 ? 0 : f.fuerza < 60 ? 1 : f.fuerza < 80 ? 3 : 7) * DIA;
+    } else {
+      f.mal++; f.fuerza = Math.max(0, f.fuerza - 18); f.vence = 0;
+      if (otra && otra !== id) f.conf[otra] = (f.conf[otra] || 0) + 1;
+    }
+    J.guarda();
+  };
+  J.nivel = id => { const f = J.E.letras[id]; return !f || !f.paso ? 0 : f.fuerza >= 80 && f.dias.length >= 2 ? 3 : f.fuerza >= 45 ? 2 : 1; };
+  J.rescatada = id => (J.E.letras[id]?.paso || 0) >= 4;
+  J.conocidas = () => J.letras.filter(l => J.rescatada(l.id)).map(l => l.id);
+  J.siguiente = () => J.letras.find(l => !J.rescatada(l.id))?.id;
+  J.abierta = id => {
+    if (J.E.todo || J.rescatada(id)) return true;
+    const l = J.L[id], i = J.letras.indexOf(l);
+    if (l.mundo > 0 && !J.E.jefes[l.mundo - 1]) return false;
+    return i === 0 || J.rescatada(J.letras[i - 1].id);
+  };
+  J.jefeAbierto = n => J.E.todo || J.mundos[n].letras.every(J.rescatada);
+
+  J.baraja = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  J.uno = a => a[Math.floor(Math.random() * a.length)];
+  /* Letras para repasar: primero las vencidas y más débiles. */
+  J.repaso = (n, de = J.conocidas()) => {
+    const t = Date.now(), peso = id => { const f = J.ficha(id); return (f.vence <= t ? 0 : 200) + f.fuerza + Math.random() * 25; };
+    return de.map(id => [peso(id), id]).sort((a, b) => a[0] - b[0]).slice(0, n).map(x => x[1]);
+  };
+  /* Suenan igual: nunca compiten cuando se pregunta por el sonido. */
+  const IGUAL = ['b v w', 'c k q', 's z c', 'g j', 'i y'].map(s => s.split(' '));
+  J.suenaIgual = (a, b) => IGUAL.some(g => g.includes(a) && g.includes(b));
+  /* Letras «trampa»: primero conocidas; las parecidas solo cuando la letra ya es fuerte. */
+  J.trampas = (id, n, { sonido = false, evita = [] } = {}) => {
+    const fuerte = J.ficha(id).fuerza >= 60, no = x => x === id || evita.includes(x) || (sonido && J.suenaIgual(id, x));
+    const facil = x => fuerte || !J.parecidas[id].includes(x);
+    const con = J.baraja(J.conocidas()).filter(x => !no(x)), m = J.baraja(J.mundos[J.L[id].mundo].letras).filter(x => !no(x));
+    const resto = J.baraja(J.letras.slice(0, 15).map(l => l.id)).filter(x => !no(x));
+    const orden = [...con.filter(facil), ...m.filter(facil), ...resto.filter(facil), ...con, ...resto];
+    return [...new Set(orden)].slice(0, n);
+  };
+
+  J.gana = n => { J.E.rayitos += n; J.guarda(); J.pintaRayitos?.(); };
+  J.nuevaPegatina = () => {
+    const f = J.pegatinas.filter(p => !J.E.pegatinas[p]), p = J.uno(f.length ? f : J.pegatinas);
+    J.E.pegatinas[p] = (J.E.pegatinas[p] || 0) + 1; J.guarda();
+    return p;
+  };
+}

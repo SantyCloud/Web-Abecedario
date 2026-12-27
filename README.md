@@ -1,1 +1,50 @@
-# Web-Abecedario
+# Rapi y las letras perdidas
+
+Juego para aprender el abecedario en español, pensado para niños de 5 y 6 años. Rapi, un raptor en patines, corre por cinco mundos para rescatar las 27 letras que se ha tragado Borrón, una mancha de tinta. Todo se dice en voz alta: el niño no necesita saber leer.
+
+## Cómo se abre
+
+Abre `index.html` con doble clic. Funciona sin internet, en computadora, tableta o teléfono. No hay que instalar ni compilar nada.
+
+## Cómo enseña
+
+| Prueba de cada letra | Qué practica | Premio |
+|---|---|---|
+| Conocerla y trazarla | Nombre, sonido, tres palabras y el trazo de la mayúscula y la minúscula | Pegatina |
+| Carrera | Reconocerla deprisa entre otras; cada acierto lanza una acrobacia | Rayitos |
+| Globos, dino comilón o letra perdida | Sonido inicial y palabras | Pegatina |
+| Otro juego distinto, parejas o armar palabras | Mayúscula con minúscula, palabras enteras | Nace un dino |
+
+- **Orden:** primero las vocales y después las consonantes, de más a menos frecuentes. El orden está en `js/datos.js`.
+- **Sin trampas:** las letras que se parecen (b y d, p y q, m y n) no aparecen juntas hasta que domina la letra. Las que suenan igual (b y v, s y z) nunca compiten en una pregunta de oído.
+- **Los fallos enseñan:** nunca se pierde. El juego dice qué letra tocó, y al segundo fallo señala la correcta.
+- **Repaso espaciado:** cada día empieza con un calentamiento corto con las letras que más le cuestan. Una letra fuerte tarda más días en volver.
+- **Descanso:** a los 20 minutos Rapi propone parar. Se cambia en la zona de mayores.
+
+La **zona de mayores** (engranaje, con una multiplicación de por medio) muestra qué letras domina, cuáles confunde y cuánto juega. Ahí se ponen su nombre, el acento de la voz (Latinoamérica o España) y la música.
+
+El progreso se guarda en el navegador de cada aparato.
+
+## Archivos
+
+| Archivo | Qué contiene |
+|---|---|
+| `js/datos.js` | Letras, palabras, mundos y premios |
+| `js/trazos.js` | Forma y orden de los trazos de cada letra |
+| `js/juegos.js` | Minijuegos |
+| `js/pantallas.js` | Mapa, lecciones, premios, colecciones y zona de mayores |
+| `js/guardado.js` | Progreso y repaso |
+| `js/sonido.js` | Música y efectos (sintetizados) y voz |
+| `js/arte-*.js`, `css/arte.css` | Personajes, dinos y mundos |
+| `js/dibujos.js` | Dibujos de las palabras |
+| `audio/` | Locuciones, un archivo por letra y por acento |
+| `tools/` | Lo que genera los dibujos y las voces |
+
+Para cambiar una palabra: edita `js/datos.js`, ejecuta `node tools/dibujos.mjs <icons.json>` y `node tools/frases.mjs`, y vuelve a grabar con `tools/voces.py`.
+
+## Créditos
+
+- Personajes, mundos, música y efectos: originales de este proyecto.
+- Dibujos de las palabras: Fluent Emoji, © Microsoft, licencia MIT.
+- Tipografías: Andika (SIL) y Lilita One, licencia OFL.
+- Voces: ver `audio/CREDITOS.md`.
