@@ -23,7 +23,7 @@ globalThis.J = globalThis.J || {};
     ballena: ['ballena', 'spouting-whale'], bota: ['bota', 'womans-boot'], bici: ['bici', 'bicycle'], buho: ['búho', 'owl'],
     gato: ['gato', 'cat-face'], gallo: ['gallo', 'rooster'], globo: ['globo', 'balloon'], guitarra: ['guitarra', 'guitar'],
     helado: ['helado', 'soft-ice-cream'], huevo: ['huevo', 'egg'], hormiga: ['hormiga', 'ant'], helicoptero: ['helicóptero', 'helicopter'],
-    jirafa: ['jirafa', 'giraffe'], jabon: ['jabón', 'soap'], joya: ['joya', 'gem-stone'],
+    jirafa: ['jirafa', 'giraffe'], jabon: ['jabón', 'soap'], jarron: ['jarrón', 'amphora'],
     nino: ['niño', 'boy'], pina: ['piña', 'pineapple'], montana: ['montaña', 'snow-capped-mountain'], arana: ['araña', 'spider'],
     vaca: ['vaca', 'cow-face'], volcan: ['volcán', 'volcano'], violin: ['violín', 'violin'], vela: ['vela', 'candle'],
     queso: ['queso', 'cheese-wedge'], mosquito: ['mosquito', 'mosquito'], paquete: ['paquete', 'package'],
@@ -62,7 +62,7 @@ globalThis.J = globalThis.J || {};
     L('b', 'B', 'b', 'be', 'Bubu', 'ba, be, bi, bo, bu', 'ballena bota bici buho'),
     L('g', 'G', 'g', 'ge', 'Gogo', 'ga, go, gu', 'gato gallo globo guitarra'),
     L('h', 'H', 'h', 'hache', 'Hugo', 'muda', 'helado huevo hormiga helicoptero', { leer: true }),
-    L('j', 'J', 'j', 'jota', 'Jojo', 'ja, je, ji, jo, ju', 'jirafa jabon joya'),
+    L('j', 'J', 'j', 'jota', 'Jojo', 'ja, je, ji, jo, ju', 'jirafa jabon jarron'),
     L('nn', 'Ñ', 'ñ', 'eñe', 'Ñico', 'ña, ñe, ñi, ño, ñu', 'nino pina montana arana', { modo: 'tiene', leer: true }),
     L('v', 'V', 'v', 'uve', 'Vivi', 'va, ve, vi, vo, vu', 'vaca volcan violin vela', { leer: true }),
 
@@ -97,25 +97,25 @@ globalThis.J = globalThis.J || {};
   /* Taller: cosas que se compran con rayitos o se ganan a los jefes. */
   J.tienda = {
     casco: [
-      { id: 'clasico', nombre: 'Clásico', precio: 0 }, { id: 'aviador', nombre: 'Aviador', precio: 40 },
-      { id: 'pirata', nombre: 'Pirata', precio: 60 }, { id: 'vikingo', nombre: 'Vikingo', precio: 80 },
-      { id: 'mago', nombre: 'Mago', precio: 100 }, { id: 'rey', nombre: 'Corona', precio: 140 },
-      { id: 'astronauta', nombre: 'Astronauta', precio: 180 },
+      { id: 'clasico', nombre: 'Clásico', precio: 0 }, { id: 'aviador', nombre: 'Aviador', precio: 60 },
+      { id: 'pirata', nombre: 'Pirata', precio: 120 }, { id: 'vikingo', nombre: 'Vikingo', precio: 200 },
+      { id: 'mago', nombre: 'Mago', precio: 300 }, { id: 'rey', nombre: 'Corona', precio: 450 },
+      { id: 'astronauta', nombre: 'Astronauta', precio: 600 },
     ],
     color: [
-      { id: 'coral', nombre: 'Coral', precio: 0 }, { id: 'lima', nombre: 'Lima', precio: 30 },
-      { id: 'violeta', nombre: 'Violeta', precio: 50 }, { id: 'turquesa', nombre: 'Turquesa', precio: 70 },
-      { id: 'dorado', nombre: 'Dorado', precio: 160 },
+      { id: 'coral', nombre: 'Coral', precio: 0 }, { id: 'lima', nombre: 'Lima', precio: 40 },
+      { id: 'violeta', nombre: 'Violeta', precio: 120 }, { id: 'turquesa', nombre: 'Turquesa', precio: 220 },
+      { id: 'dorado', nombre: 'Dorado', precio: 500 },
     ],
     patines: [
-      { id: 'amarillo', nombre: 'Rápidos', precio: 0 }, { id: 'fuego', nombre: 'De fuego', precio: 50 },
-      { id: 'hielo', nombre: 'De hielo', precio: 70 }, { id: 'neon', nombre: 'De neón', precio: 110 },
-      { id: 'cohete', nombre: 'Cohete', precio: 150 },
+      { id: 'amarillo', nombre: 'Rápidos', precio: 0 }, { id: 'fuego', nombre: 'De fuego', precio: 100 },
+      { id: 'hielo', nombre: 'De hielo', precio: 200 }, { id: 'neon', nombre: 'De neón', precio: 350 },
+      { id: 'cohete', nombre: 'Cohete', precio: 480 },
     ],
     estela: [
-      { id: 'polvo', nombre: 'Polvo', precio: 0 }, { id: 'estrellas', nombre: 'Estrellas', precio: 30 },
-      { id: 'burbujas', nombre: 'Burbujas', precio: 50 }, { id: 'arcoiris', nombre: 'Arcoíris', precio: 90 },
-      { id: 'fuego', nombre: 'Fuego', precio: 120 },
+      { id: 'polvo', nombre: 'Polvo', precio: 0 }, { id: 'estrellas', nombre: 'Estrellas', precio: 40 },
+      { id: 'burbujas', nombre: 'Burbujas', precio: 130 }, { id: 'arcoiris', nombre: 'Arcoíris', precio: 260 },
+      { id: 'fuego', nombre: 'Fuego', precio: 400 },
     ],
   };
 

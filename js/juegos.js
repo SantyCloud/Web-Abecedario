@@ -40,16 +40,17 @@ globalThis.J = globalThis.J || {};
     const cartas = p.el.querySelector('.cartas');
     cartas.innerHTML = l.palabras.slice(0, 3).map(w => `<button class="carta" data-w="${w}" aria-label="Sorpresa"><span class="atras">${J.rayito()}</span><span class="cara">${J.imagen(w)}<b>${J.palabraHTML(w, id)}</b></span></button>`).join('');
     cartas.classList.add('entra'); J.fx.regalo();
-    let faltan = 3;
+    let faltan = 3, turno = 0;
     p.ayuda(() => J.señala(cartas.querySelector('.carta:not(.vista)')), 4500);
-    await new Promise(ok => p.al(cartas, 'click', async e => {
+    await new Promise(ok => J.toque(cartas, async e => {
       const c = e.target.closest('.carta'); if (!c) return;
+      const yo = ++turno;
       const nueva = !c.classList.contains('vista');
       if (nueva) { c.classList.add('vista'); J.fx.voltea(); faltan--; J.vuelaRayitos(c, 1); }
       J.anima(c, 'late', 600);
-      const entera = await p.di(`${id}:de_${c.dataset.w}`);
-      if (!faltan && entera) ok();
-    }));
+      await p.di(`${id}:de_${c.dataset.w}`);
+      if (!faltan && yo === turno) ok();
+    }, { signal: p.senal }));
     p.ayuda(null);
   };
 
@@ -60,7 +61,7 @@ globalThis.J = globalThis.J || {};
     J.repite(() => J.di(`${id}:traza`, 'comun:i_traza'));
     for (const [k, c] of (soloUna ? [l.may] : [l.may, l.min]).entries()) {
       const caja = J.caja(c), m = 24, vb = [-m, caja.y0 - m, caja.w + 2 * m, caja.y1 - caja.y0 + 2 * m], [, ...ts] = J.trazos[c];
-      p.el.innerHTML = `<div class="traza"><svg viewBox="${vb.join(' ')}" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      p.el.innerHTML = `<div class="traza ${k || id === 'nn' ? 'fina' : ''}"><svg viewBox="${vb.join(' ')}" fill="none" stroke-linecap="round" stroke-linejoin="round">
         ${ts.map(t => `<path class="via-b" d="${J.trazo(t)}"/>`).join('')}${ts.map(t => `<path class="via" d="${J.trazo(t)}"/>`).join('')}
         ${ts.map(t => `<path class="raya" d="${J.trazo(t)}"/>`).join('')}${ts.map(t => `<path class="hecho" d="${J.trazo(t)}"/>`).join('')}
         <g class="gemas"></g><g class="flecha"><path d="M-3 -5 L3 0 L-3 5"/></g><circle class="salida" r="9"/></svg>
@@ -71,7 +72,7 @@ globalThis.J = globalThis.J || {};
       const aPantalla = (x, y) => { const M = svg.getScreenCTM(), r = p.el.firstElementChild.getBoundingClientRect(); return [M.a * x + M.e - r.left, M.d * y + M.f - r.top, M.a]; };
       let antX = null;
       const ponRapi = (x, y) => { const [X, Y, e] = aPantalla(x, y); const t = Math.max(46, e * 34); if (antX !== null && Math.abs(x - antX) > 0.4) corredor.dataset.izq = x < antX ? 1 : 0; antX = x; corredor.style.cssText = `width:${t}px;transform:translate(${X - t / 2}px,${Y - t * 0.86}px)`; };
-      if (!k) { J.di(`${id}:traza`, soloUna ? '' : `${id}:may`, 'comun:i_traza'); } else J.di(`${id}:min`);
+      if (!k) { J.di(`${id}:traza`, 'comun:i_traza'); } else J.di(`${id}:min`);
       let fallos = 0, aqui = null; // al girar el teléfono, Rapi vuelve a su sitio en el trazo
       p.al(window, 'resize', () => { if (aqui && corredor.isConnected) requestAnimationFrame(() => ponRapi(aqui.x, aqui.y)); });
       for (const [i, t] of ts.entries()) {
@@ -80,7 +81,8 @@ globalThis.J = globalThis.J || {};
         ponRapi(a.x, a.y); aqui = a;
         salida.setAttribute('cx', a.x); salida.setAttribute('cy', a.y);
         flecha.style.display = punto ? 'none' : '';
-        if (!punto) { const f = pt(17), ang = Math.atan2(b.y - a.y, b.x - a.x) * 57.3; flecha.setAttribute('transform', `translate(${f.x} ${f.y}) rotate(${ang})`); }
+        if (!punto) { /* si sale hacia la izquierda, la flecha va más lejos: Rapi la taparía */
+          const izq = b.x < a.x - 4, f = pt(izq ? 34 : 17), g0 = izq ? pt(28) : a, ang = Math.atan2(f.y - g0.y, f.x - g0.x) * 57.3; flecha.setAttribute('transform', `translate(${f.x} ${f.y}) rotate(${ang})`); }
         const nG = punto ? 0 : Math.max(2, Math.round(L / 26)), pos = Array.from({ length: nG }, (_, j) => L * (j + 1) / nG);
         gemas.innerHTML = pos.map(s => { const g = pt(s); return `<g class="gema" transform="translate(${g.x} ${g.y})"><path d="M1.500 -6 L-4 1 H-.5 L-1.500 6 L4 -1 H.5 Z"/></g>`; }).join('');
         const gs = [...gemas.children];
@@ -127,7 +129,7 @@ globalThis.J = globalThis.J || {};
       corredor.innerHTML = J.heroe('fiesta');
       svg.classList.add('lista'); J.fx.bien(); J.chispasEn(svg, { n: 40, vel: 560 }); J.vuelaRayitos(svg, 3);
       J.anota(id, true);
-      await p.di(k || soloUna ? J.bien() : `${id}:suena`, k || soloUna ? `${id}:nombre` : '');
+      await (k || soloUna ? p.di(J.bien(), `${id}:suena`) : p.di(`${id}:may`));
       await p.espera(350);
     }
   };
@@ -152,10 +154,11 @@ globalThis.J = globalThis.J || {};
       railes.forEach((e, i) => { e.style.top = pisos[i + 1] + 'px'; });
       el.style.setProperty('--bola', tam + 'px'); corre.style.width = S + 'px';
     };
-    mide(); addEventListener('resize', mide); p.alCerrar(() => removeEventListener('resize', mide));
+    mide(); p.al(window, 'resize', () => gira());
 
     let piso = 0, y = pisos[0], vy = 0, x = X, ang = 0, vel = 1, ritmo = 1, truco = null, px = 0, poseFija = 0, racha = 0, hechos = 0, espera = 0.6, puerta = null, fin = false, tEst = 0;
     let objs = [];
+    const gira = () => { mide(); objs.forEach(o => { if (o.tipo === 'letra') o.y = pisos[o.piso] - 6; coloca(o); }); }; // al girar el teléfono, cada letra a su raíl
     const pose = n => { if (giro.dataset.pose !== n) giro.dataset.pose = n; };
     const fija = (n, s) => { pose(n); poseFija = s; };
     const ve = n => { n = Math.max(0, Math.min(2, n)); if (n === piso || truco || fin) return; piso = n; J.fx.salto(); };
@@ -180,9 +183,9 @@ globalThis.J = globalThis.J || {};
     const manchitas = n => { for (let i = 0; i < n; i++) pon(`<div class="manchita"><i><b></b></i></div>`, W + 60 + i * 95, pisos[0], 'mancha'); };
     const trucos = {
       bola: () => { manchitas(5); piso = 0; J.fx.turbo(); truco = { n: 'bola', t: 0, dur: 2.1 }; },
-      trampolin: () => { piso = 0; pon(`<div class="trampolin"><i></i></div>`, X + W * 0.55, pisos[0], 'tramp'); truco = { n: 'trampolin', t: 0, dur: 2.6, sube: false }; },
-      rizo: () => { piso = 0; const R = Math.min(H * 0.3, W * 0.3, (pisos[0] - 70) / 2); const o = pon(`<div class="rizo" style="width:${2 * R + 40}px;height:${2 * R + 40}px"><svg viewBox="0 0 100 100"><circle class="s" cx="50" cy="52.5" r="43"/><circle class="b" cx="50" cy="50" r="43"/><circle class="p" cx="50" cy="50" r="43"/><circle class="l" cx="50" cy="50" r="43"/></svg></div>`, W + R + 60, pisos[0] + 20, 'rizo', { R }); truco = { n: 'rizo', t: 0, dur: 9, o, fase: 0 }; J.di('comun:loop'); },
-      rampa: () => { piso = 0; pon(`<div class="rampa"></div>`, X + W * 0.6, pisos[0], 'rampa'); for (let i = 0; i < 7; i++) pon(`<i class="ray">${J.rayito()}</i>`, X + W * 0.6 + 150 + i * 62, pisos[0] - H * 0.16 - Math.sin(i / 6 * Math.PI) * H * 0.24, 'ray', { n: i }); truco = { n: 'rampa', t: 0, dur: 3, sube: false }; },
+      trampolin: () => { piso = 0; pon(`<div class="trampolin"><i></i></div>`, X + W * 0.55, pisos[0], 'tramp'); truco = { n: 'trampolin', t: 0, dur: 9, sube: false }; },
+      rizo: () => { piso = 0; const R = Math.min(H * 0.3, W * 0.3, (pisos[0] - 70) / 2); const o = pon(`<div class="rizo" style="width:${2 * R + 40}px;height:${2 * R + 40}px"><svg viewBox="0 0 100 100"><circle class="s" cx="50" cy="52.5" r="43"/><circle class="b" cx="50" cy="50" r="43"/><circle class="p" cx="50" cy="50" r="43"/><circle class="l" cx="50" cy="50" r="43"/></svg></div>`, W + R + 60, pisos[0] + 20, 'rizo', { R }); truco = { n: 'rizo', t: 0, dur: 9, o, fase: 0 }; },
+      rampa: () => { piso = 0; pon(`<div class="rampa"></div>`, X + W * 0.6, pisos[0], 'rampa'); for (let i = 0; i < 7; i++) pon(`<i class="ray">${J.rayito()}</i>`, X + W * 0.6 + 150 + i * 62, pisos[0] - H * 0.16 - Math.sin(i / 6 * Math.PI) * H * 0.24, 'ray', { n: i }); truco = { n: 'rampa', t: 0, dur: 9, sube: false }; },
       acelera: () => { pon(`<div class="flechas"><i></i><i></i><i></i></div>`, X + W * 0.5, pisos[piso] + 4, 'acel'); rayos(X + W * 0.5 + 160, piso, 9); truco = { n: 'acelera', t: 0, dur: 2.2 }; },
     };
     const lista = J.baraja(['bola', 'trampolin', 'rampa', 'acelera']); lista.splice(1, 0, 'rizo'); lista.push('rizo', 'bola');
@@ -190,10 +193,10 @@ globalThis.J = globalThis.J || {};
     const acierto = o => {
       hechos++; racha++; marcas[hechos - 1].classList.add('si');
       J.fx.bien(); J.chispas(X + S * 0.2, y - S * 0.5, { n: 26 }); J.vuelaRayitos([X + S * 0.2, y - S * 0.6], 3); J.anota(id, true);
-      ritmo = Math.min(1.5, ritmo + 0.06);
+      ritmo = Math.min(1.25, ritmo + 0.04);
       if (hechos >= meta) { termina(); return; }
       const t = lista[(hechos - 1) % lista.length];
-      J.di(`${id}:nombre`, racha === 3 ? 'comun:racha3' : racha === 5 ? 'comun:racha5' : '');
+      J.di(`${id}:nombre`, t === 'rizo' ? 'comun:loop' : racha === 3 ? 'comun:racha3' : racha === 5 ? 'comun:racha5' : '');
       p.despues(500, () => { if (!fin) trucos[t](); });
       espera = 0.5; truco = { n: 'previo', t: 0, dur: 0.6 };
     };
@@ -214,7 +217,7 @@ globalThis.J = globalThis.J || {};
     const quita = o => { o.fuera = true; o.e.remove(); };
     p.cuadro(dt => {
       tEst += dt;
-      const deseada = fin ? 0.35 : truco?.n === 'bola' || truco?.n === 'acelera' ? 2.3 : truco ? 1.5 : 1;
+      const deseada = fin ? 0.35 : truco?.n === 'bola' || truco?.n === 'acelera' ? 2.3 : truco ? 1.5 : puerta && !puerta.hecha ? Math.max(0.72, Math.min(1, W / 1500)) : 1; // en pantallas estrechas, más tiempo para elegir
       const enRizo = truco?.n === 'rizo' && truco.fase === 1;
       vel += ((enRizo ? 0 : deseada) - vel) * Math.min(1, dt * (enRizo ? 14 : 5));
       const paso = dt * vel * ritmo * Math.min(W * 0.34, 430);
@@ -261,8 +264,8 @@ globalThis.J = globalThis.J || {};
           puerta.hecha = true;
         }
         else if (o.tipo === 'mancha' && toca) { quita(o); J.fx.pop(); J.chispas(o.x, o.y - 24, { n: 14, forma: 'c', colores: ['#3a1a5e', '#6b2fa0', '#ff5fa2'], vel: 380 }); J.gana(1); }
-        else if (o.tipo === 'tramp' && toca && !o.ya) { o.ya = true; J.anima(o.e, 'rebota', 400); J.fx.salto(); J.fx.turbo(); vy = -Math.sqrt(2 * H * 1.75 * Math.max(120, y - S * 0.95)); truco.sube = true; J.vuelaRayitos([X, y - H * 0.3], 3); }
-        else if (o.tipo === 'rampa' && o.x < x + 10 && !o.ya) { o.ya = true; J.fx.turbo(); vy = -Math.sqrt(2 * H * 1.75 * H * 0.36); truco.sube = true; }
+        else if (o.tipo === 'tramp' && toca && !o.ya && truco) { o.ya = true; J.anima(o.e, 'rebota', 400); J.fx.salto(); J.fx.turbo(); vy = -Math.sqrt(2 * H * 1.75 * Math.max(120, y - S * 0.95)); truco.sube = true; J.vuelaRayitos([X, y - H * 0.3], 3); }
+        else if (o.tipo === 'rampa' && o.x < x + 10 && !o.ya && truco) { o.ya = true; J.fx.turbo(); vy = -Math.sqrt(2 * H * 1.75 * H * 0.36); truco.sube = true; }
         else if (o.tipo === 'acel' && toca && !o.ya) { o.ya = true; J.fx.turbo(); if (!J.hablando()) J.di('comun:turbo'); }
         if (o.x < -W * 0.7 - 200) quita(o);
       }
@@ -284,7 +287,9 @@ globalThis.J = globalThis.J || {};
     p.al(document, 'keydown', e => { if (e.key === 'ArrowUp' || e.key === ' ') { e.preventDefault(); ve(piso + 1); } if (e.key === 'ArrowDown') { e.preventDefault(); ve(piso - 1); } });
     J.repite(orden);
     J.preparaVoz(id, 'comun', ...J.mundos[mundo].letras);
-    J.di(J.ficha('a').paso < 3 || !J.E.sabeCorrer ? 'comun:i_carrera' : '', `${id}:atrapa`); J.E.sabeCorrer = true;
+    /* La primera vez no sale ninguna letra hasta que Rapi termina de explicarlo. */
+    const novato = !J.E.sabeCorrer; if (novato) espera = 1e9;
+    p.di(novato ? 'comun:i_carrera' : '', `${id}:atrapa`).then(() => { if (novato) { espera = 0; J.E.sabeCorrer = true; J.guarda(); p.despues(700, () => { const b = puerta?.os.find(o => o.id === id); if (b && !b.visto) J.señala(b.e); }); } });
     await new Promise(ok => { resolver = ok; });
   };
 
@@ -296,7 +301,7 @@ globalThis.J = globalThis.J || {};
     const orden = () => J.di(`${id}:explota`);
     J.repite(orden); J.preparaVoz(id, 'comun', ...J.mundos[mundo].letras);
     J.di(tipo === 'globo' ? 'comun:i_globos' : '', `${id}:explota`);
-    let hechos = 0, fallos = 0, t = 0, os = [], sinBuena = 0;
+    let hechos = 0, fallos = 0, t = 0, os = [], sinBuena = 0, pausa = false;
     const lado = () => Math.max(84, Math.min(innerWidth * 0.23, innerHeight * 0.2, 150));
     const crea = (alto) => {
       const buenas = os.filter(o => o.id === id).length, buena = buenas < 1 || (buenas < 3 && Math.random() < 0.42);
@@ -316,12 +321,13 @@ globalThis.J = globalThis.J || {};
       os = os.filter(o => !o.fuera);
     });
     p.al(cielo, 'pointerdown', e => {
-      const b = e.target.closest('.flota'), o = os.find(q => q.e === b); if (!o || hechos >= meta) return;
+      const b = e.target.closest('.flota'), o = os.find(q => q.e === b); if (!o || hechos >= meta || pausa || b.classList.contains('palido')) return;
       if (o.id === id) {
         o.fuera = true; J.fx.pop(); J.chispasEn(b, { n: 22, vel: 420 }); b.remove(); J.anota(id, true); marcas[hechos].classList.add('si'); hechos++; J.vuelaRayitos([e.clientX, e.clientY], 1); fallos = 0;
         if (hechos >= meta) { parar(); os.forEach(q => { J.chispasEn(q.e, { n: 6 }); q.e.remove(); }); J.fx.fanfarria(); p.di(`${id}:suena`, J.bien()).then(listo); }
         else if (hechos % 2) J.di(`${id}:nombre`);
       } else {
+        pausa = true; p.despues(700, () => { pausa = false; }); // da tiempo a oír qué letra era
         fallos++; J.fx.mal(); J.anima(b, 'no', 500); b.classList.add('palido'); J.anota(id, false, o.id);
         J.di(`${o.id}:esa`, `${id}:explota`);
         if (fallos >= 2) os.filter(q => q.id === id).forEach(q => J.señala(q.e));
@@ -340,7 +346,7 @@ globalThis.J = globalThis.J || {};
     caja.innerHTML = ops.map(w => `<button class="plato" data-w="${w}" aria-label="${J.palabras[w][0]}">${J.imagen(w)}<b class="${leer ? '' : 'oculta'}">${J.esc(J.palabras[w][0])}</b></button>`).join('');
   };
   /* Dibujos que también se llaman de otra forma, o que suenan a otra letra: no valen de trampa para ella. */
-  const OTRO = { yate: 'bl', taxi: 'c', boxeo: 'g', flor: 'g', diente: 'm', naranja: 'm', huevo: 'w', fuego: 'w' };
+  const OTRO = { yate: 'bl', taxi: 'c', boxeo: 'g', flor: 'g', diente: 'm', naranja: 'm', huevo: 'w', fuego: 'w', serpiente: 'vc', bota: 'z', jarron: 'fv' };
   const malasPalabras = (id, n, usadas = []) => {
     const l = J.L[id], nor = w => J.palabras[w][0].normalize('NFD').replace(/[\u0300-\u0302\u0304-\u036f]/g, '').normalize('NFC');
     const sirve = w => { const t = nor(w); return !OTRO[w]?.includes(id) && !t.includes(l.min) && !J.suenaIgual(id, t[0]) && !('aeiou'.includes(id) && t[0] === 'h') && !usadas.includes(w); };
@@ -359,17 +365,18 @@ globalThis.J = globalThis.J || {};
       pintaMenu(platos, id, ops, l.leer); J.fx.voltea();
       J.preparaVoz(id, ...ops.map(J.packDe));
       const bs = [...platos.children];
-      let respondio = false, fallos = 0;
+      let respondio = false, fallos = 0, dicha = r > 0, pausa = false;
       const presenta = async () => {
-        if (!await p.di(r ? '' : 'comun:i_comilon', `${id}:cual`)) return;
+        const antes = dicha ? '' : 'comun:i_comilon'; dicha = true;
+        if (!await p.di(antes, `${id}:cual`)) return;
         for (const b of bs) { if (respondio) return; J.anima(b, 'habla', 900); if (!await p.di(J.vozPalabra(b.dataset.w))) return; await p.espera(120); }
       };
       J.repite(presenta); presenta();
       p.ayuda(() => { presenta(); }, 8000);
       await new Promise(ok => {
         const ab = new AbortController(); p.alCerrar(() => ab.abort());
-        platos.addEventListener('click', async e => {
-          const b = e.target.closest('.plato'); if (!b || respondio) return;
+        J.toque(platos, async e => {
+          const b = e.target.closest('.plato'); if (!b || respondio || pausa || b.classList.contains('gastado')) return;
           if (b.dataset.w === buena) {
             respondio = true; ab.abort(); p.ayuda(null); J.anota(id, true);
             const pie = b.querySelector('b'); pie.innerHTML = J.palabraHTML(buena, id); pie.classList.remove('oculta'); J.fx.bien(); J.chispasEn(b, { n: 18 });
@@ -380,6 +387,7 @@ globalThis.J = globalThis.J || {};
             dino.classList.remove('abre'); J.anima(dino, 'mastica', 900); J.fx.nam(); J.vuelaRayitos(dino, 3);
             await voz; await p.espera(500); ok();
           } else {
+            pausa = true; p.despues(1100, () => { pausa = false; });
             fallos++; J.fx.mal(); J.anota(id, false, J.packDe(b.dataset.w)); J.anima(b, 'no', 500); J.anima(dino, 'puaj', 700); b.classList.add('gastado');
             await p.di(J.vozPalabra(b.dataset.w), J.casi(), `${id}:cual`);
             if (fallos >= 2 && !respondio) { const x = bs.find(q => q.dataset.w === buena); J.señala(x); x.classList.add('brilla'); }
@@ -406,7 +414,7 @@ globalThis.J = globalThis.J || {};
     await p.espera(500);
     let una = null, bloqueo = false, hechas = 0, errores = 0;
     p.ayuda(() => { const a = una || cs.find(c => !c.classList.contains('hecha')); J.señala(una ? cs.find(c => c !== a && c.dataset.id === a.dataset.id) : a); }, 7000);
-    await new Promise(ok => p.al(caja, 'click', async e => {
+    await new Promise(ok => J.toque(caja, async e => {
       const c = e.target.closest('.carta-m'); if (!c || bloqueo || c === una || c.classList.contains('hecha')) return;
       c.classList.add('vista'); J.fx.voltea();
       const x = c.dataset.id;
@@ -420,7 +428,7 @@ globalThis.J = globalThis.J || {};
         a.classList.remove('vista'); c.classList.remove('vista'); bloqueo = false;
         if (errores % 3 === 0) { cs.filter(q => !q.classList.contains('hecha')).forEach(q => { q.classList.add('vista'); p.despues(1300, () => { if (q !== una && !q.classList.contains('hecha')) q.classList.remove('vista'); }); }); }
       }
-    }));
+    }, { signal: p.senal }));
     J.fx.fanfarria();
   };
 
@@ -443,7 +451,7 @@ globalThis.J = globalThis.J || {};
       let fallos = 0;
       await new Promise(ok => {
         const ab = new AbortController(); p.alCerrar(() => ab.abort());
-        ops.addEventListener('click', async e => {
+        J.toque(ops, async e => {
           const b = e.target.closest('.bola'); if (!b) return;
           if (b.dataset.id === id) {
             ab.abort(); p.ayuda(null); J.anota(id, true);
@@ -485,7 +493,7 @@ globalThis.J = globalThis.J || {};
       p.ayuda(() => { pide(); J.señala(siguiente()); }, 7500);
       await new Promise(ok => {
         const ab = new AbortController(); p.alCerrar(() => ab.abort());
-        ops.addEventListener('click', async e => {
+        J.toque(ops, async e => {
           const b = e.target.closest('.bola'); if (!b || b.classList.contains('usada')) return;
           const x = b.dataset.id;
           if (x === idDe(t[i])) {
@@ -502,21 +510,22 @@ globalThis.J = globalThis.J || {};
   };
 
   /* ============ Puente del abecedario: ¿qué letra sigue? ============ */
-  G.puente = async (p, { desde = 0, hasta = 27 }) => {
+  G.puente = async (p, { desde = 0, hasta = 27, llega = 2, alPasar }) => {
     const A = J.alfabeto;
     p.el.innerHTML = `<div class="puente"><div class="tablas"><div class="fila"></div></div><div class="opciones"></div></div>`;
     const fila = p.el.querySelector('.fila'), ops = p.el.querySelector('.opciones'), ini = Math.max(0, desde);
     fila.innerHTML = `<i class="orilla"></i>` + A.slice(ini, hasta).map((x, i) => `<div class="tabla" data-i="${ini + i}">${J.glifo(J.may(x), { grosor: 18 })}</div>`).join('') + `<i class="orilla"></i><i class="corredor">${J.heroe('correr')}</i>`;
     const tablas = [...fila.querySelectorAll('.tabla')], rapi = fila.querySelector('.corredor');
     const ponte = i => { const t = tablas[i]; rapi.style.left = t.offsetLeft + t.offsetWidth / 2 + 'px'; const w = fila.parentElement.clientWidth; fila.style.transform = `translateX(${Math.min(0, w * 0.42 - t.offsetLeft)}px)`; };
-    const pistas = 2; for (let i = 0; i < pistas; i++) tablas[i].classList.add('puesta');
-    ponte(1);
+    const pistas = Math.max(2, llega); for (let i = 0; i < pistas; i++) tablas[i].classList.add('puesta');
+    ponte(pistas - 1);
     J.preparaVoz('comun', ...A.slice(ini, ini + 6));
     const recuerda = i => [Math.max(ini, i - 2), i - 1].filter((v, j, a) => a.indexOf(v) === j).map(j => `${A[j]}:nombre`);
     await p.di('comun:i_puente', ...recuerda(ini + pistas));
     for (let i = ini + pistas; i < hasta; i++) {
       const id = A[i]; J.preparaVoz(...A.slice(i, i + 4));
       if (!J.E.todo && !J.rescatada(id)) { /* aún no la conoce: se pone sola y dice su nombre */
+        ops.innerHTML = ''; p.ayuda(null);
         tablas[i - ini].classList.add('puesta'); J.fx.encaja(); ponte(i - ini); await p.di(`${id}:nombre`); await p.espera(150); continue;
       }
       const malas = J.baraja(A.filter((x, j) => x !== id && Math.abs(j - i) <= 5 && j !== i - 1)).slice(0, 2);
@@ -526,10 +535,10 @@ globalThis.J = globalThis.J || {};
       let fallos = 0;
       await new Promise(ok => {
         const ab = new AbortController(); p.alCerrar(() => ab.abort());
-        ops.addEventListener('click', async e => {
+        J.toque(ops, async e => {
           const b = e.target.closest('.bola'); if (!b) return;
           if (b.dataset.id === id) {
-            ab.abort(); const t = tablas[i - ini]; t.classList.remove('espera'); t.classList.add('puesta'); J.fx.encaja(); J.fx.sube(i - ini); J.chispasEn(t, { n: 12 }); J.anota(id, true); J.gana(1); ponte(i - ini);
+            ab.abort(); const t = tablas[i - ini]; t.classList.remove('espera'); t.classList.add('puesta'); J.fx.encaja(); J.fx.sube(i - ini); J.chispasEn(t, { n: 12 }); J.anota(id, true); J.gana(1); ponte(i - ini); alPasar?.(i + 1);
             await p.di(`${id}:nombre`); ok();
           } else { fallos++; J.fx.mal(); J.anima(b, 'no', 500); J.di(`${b.dataset.id}:esa`, ...recuerda(i)); if (fallos >= 2) J.señala(ops.querySelector(`[data-id="${id}"]`)); }
         }, { signal: ab.signal });
@@ -551,13 +560,13 @@ globalThis.J = globalThis.J || {};
     const di = () => p.di(...(tipo === 'dibujo' ? [J.vozPalabra(w), 'comun:empieza'] : tipo === 'hermana' ? ['comun:hermana'] : [`${id}:${orden}`]));
     J.repite(di); di(); p.al(globo, 'click', di);
     p.ayuda(() => { di(); J.señala(ops.querySelector(`[data-id="${id}"]`)); }, 8500);
-    let fallos = 0;
+    let fallos = 0, pausa = false;
     return new Promise(ok => {
       const ab = new AbortController(); p.alCerrar(() => ab.abort());
-      ops.addEventListener('click', e => {
-        const b = e.target.closest('.bola'); if (!b) return;
+      J.toque(ops, e => {
+        const b = e.target.closest('.bola'); if (!b || pausa || b.classList.contains('gastado')) return;
         if (b.dataset.id === id) { ab.abort(); p.ayuda(null); if (!fallos) J.anota(id, true); ok({ boton: b, fallos }); }
-        else { fallos++; J.fx.mal(); J.anima(b, 'no', 500); b.classList.add('gastado'); J.anota(id, false, b.dataset.id); alFallar?.(); J.di(`${b.dataset.id}:esa`, tipo === 'nombre' ? `${id}:${orden}` : ''); if (fallos >= 2) J.señala(ops.querySelector(`[data-id="${id}"]`)); }
+        else { pausa = true; p.despues(1100, () => { pausa = false; }); fallos++; J.fx.mal(); J.anima(b, 'no', 500); b.classList.add('gastado'); J.anota(id, false, b.dataset.id); alFallar?.(); J.di(`${b.dataset.id}:esa`, tipo === 'nombre' ? `${id}:${orden}` : ''); if (fallos >= 2) J.señala(ops.querySelector(`[data-id="${id}"]`)); }
       }, { signal: ab.signal });
     });
   };

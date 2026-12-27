@@ -168,12 +168,13 @@ J.audio = J.audio || {};
     vDuck.gain.setTargetAtTime(0.3, ahora(), 0.05);
     for (const l of listos) {
       const b = await l;
+      while (document.hidden) await new Promise(ok => document.addEventListener('visibilitychange', ok, { once: true })); // oculta, no habla
       if (yo !== turno) return false;
       if (!b) { await new Promise(r => setTimeout(r, 350)); continue; }
       await new Promise(fin => {
         const s = ac.createBufferSource(); s.buffer = b; s.connect(vVoz);
         /* si el navegador pausa el audio, no dejamos el juego esperando para siempre */
-        const tope = setTimeout(fin, b.duration * 1000 + 1500);
+        const tope = setTimeout(() => { s.onended = null; try { s.stop(); } catch {} fin(); }, b.duration * 1000 + 1500);
         s.onended = () => { clearTimeout(tope); fin(); };
         sonando = s; s.start();
       });

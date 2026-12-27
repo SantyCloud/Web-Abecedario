@@ -9,6 +9,7 @@ globalThis.J = globalThis.J || {};
     tiene: { casco: ['clasico'], color: ['coral'], patines: ['amarillo'], estela: ['polvo'] },
     puesto: { casco: 'clasico', color: 'coral', patines: 'amarillo', estela: 'polvo' },
     pegatinas: {}, mundo: [], fondoMundo: 0, jefes: [], final: false, tiempo: {}, calentado: '',
+    sabeCorrer: false, vioTaller: false, debe: '', puente: 0,
   });
   const mezcla = d => {
     const n = nuevo();
@@ -20,13 +21,23 @@ globalThis.J = globalThis.J || {};
   try { local = JSON.parse(localStorage.getItem(CLAVE)); } catch {}
   J.E = mezcla(local);
 
-  let doc = null, espera, sucio = false;
-  const escribe = () => {
-    try { localStorage.setItem(CLAVE, JSON.stringify(J.E)); } catch {}
-    if (doc && sucio) { sucio = false; doc.set({ datos: JSON.stringify(J.E), t: J.E.t }).catch(() => { sucio = true; }); }
+  /* Puede haber dos pestañas abiertas: la vieja nunca pisa lo que guardó la nueva. */
+  let doc = null, espera, sucio = false, enNube = true, miT = J.E.t;
+  const guardadoT = () => { try { return JSON.parse(localStorage.getItem(CLAVE))?.t || 0; } catch { return 0; } };
+  const alDia = () => { if (guardadoT() <= miT) return true; sucio = false; clearTimeout(espera); return false; };
+  const escribe = saliendo => {
+    clearTimeout(espera);
+    if (sucio) {
+      if (!alDia()) { if (saliendo !== true) location.reload(); return; }
+      try { localStorage.setItem(CLAVE, JSON.stringify(J.E)); miT = J.E.t; } catch {}
+      sucio = false;
+    }
+    if (doc && !enNube) { enNube = true; doc.set({ datos: JSON.stringify(J.E), t: J.E.t }).catch(() => { enNube = false; }); }
   };
-  J.guarda = () => { J.E.t = Date.now(); sucio = true; clearTimeout(espera); espera = setTimeout(escribe, 400); };
-  addEventListener('pagehide', () => { clearTimeout(espera); if (sucio) escribe(); });
+  J.guarda = () => { J.E.t = Date.now(); sucio = true; enNube = false; clearTimeout(espera); espera = setTimeout(escribe, 400); };
+  addEventListener('pagehide', () => escribe(true));
+  /* Los teléfonos cierran las páginas ocultas sin avisar: se guarda al salir y se mira al volver. */
+  document.addEventListener('visibilitychange', () => { if (document.hidden) escribe(true); else if (!alDia()) location.reload(); });
   J.borraTodo = () => { const { nombre, voz, musica, descanso } = J.E; J.E = Object.assign(nuevo(), { nombre, voz, musica, descanso }); J.guarda(); };
 
   /* Copia en la cuenta: solo existe dentro de claude.ai; fuera no hace nada. */
@@ -38,10 +49,12 @@ globalThis.J = globalThis.J || {};
       if (!db || !id) return;
       const d = db.doc(`data/users/${id}/juego/rapi`), s = await d.get();
       if (s.metadata?.fromCache) return; // sin respuesta segura no se escribe nada encima
-      const r = s.exists ? s.data() : null;
-      if (r && r.t > J.E.t) { J.E = mezcla(JSON.parse(r.datos)); sucio = false; try { localStorage.setItem(CLAVE, JSON.stringify(J.E)); } catch {} alCambiar?.(); }
+      const r = s.exists ? s.data() : null, nube = r && mezcla(JSON.parse(r.datos));
+      /* gana quien tenga más letras aprendidas; la fecha solo desempata */
+      const avance = e => Object.values(e.letras).reduce((a, l) => a + (l.paso || 0), 0), dif = nube ? avance(nube) - avance(J.E) : -1;
       doc = d;
-      if (J.E.t && (!r || r.t < J.E.t)) { sucio = true; escribe(); }
+      if (nube && (dif > 0 || (dif === 0 && r.t > J.E.t))) { J.E = nube; J.guarda(); alCambiar?.(); }
+      else if (J.E.t) { enNube = false; escribe(); }
     } catch {}
   };
 

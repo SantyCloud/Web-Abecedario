@@ -38,6 +38,18 @@
  {
   "voz": "mx",
   "pack": "comun",
+  "id": "elige_puente",
+  "texto": "¡El puente del abecedario está listo! Toca el trofeo que brilla."
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "hay_compra",
+  "texto": "¡Tienes muchos rayitos! Ya puedes comprar algo en mi taller."
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
   "id": "bloqueada",
   "texto": "¡Todavía no! Primero rescata las letras de antes."
  },
@@ -2828,14 +2840,14 @@
  {
   "voz": "mx",
   "pack": "j",
-  "id": "p_joya",
-  "texto": "Joya."
+  "id": "p_jarron",
+  "texto": "Jarrón."
  },
  {
   "voz": "mx",
   "pack": "j",
-  "id": "de_joya",
-  "texto": "Jota de joya."
+  "id": "de_jarron",
+  "texto": "Jota de jarrón."
  },
  {
   "voz": "mx",
@@ -3860,6 +3872,18 @@
  {
   "voz": "es",
   "pack": "comun",
+  "id": "elige_puente",
+  "texto": "¡El puente del abecedario está listo! Toca el trofeo que brilla."
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
+  "id": "hay_compra",
+  "texto": "¡Tienes muchos rayitos! Ya puedes comprar algo en mi taller."
+ },
+ {
+  "voz": "es",
+  "pack": "comun",
   "id": "bloqueada",
   "texto": "¡Todavía no! Primero rescata las letras de antes."
  },
@@ -6650,14 +6674,14 @@
  {
   "voz": "es",
   "pack": "j",
-  "id": "p_joya",
-  "texto": "Joya."
+  "id": "p_jarron",
+  "texto": "Jarrón."
  },
  {
   "voz": "es",
   "pack": "j",
-  "id": "de_joya",
-  "texto": "Jota de joya."
+  "id": "de_jarron",
+  "texto": "Jota de jarrón."
  },
  {
   "voz": "es",

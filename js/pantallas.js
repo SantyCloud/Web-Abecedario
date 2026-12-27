@@ -44,7 +44,8 @@ globalThis.J = globalThis.J || {};
   P.mapa = async (p, { recien } = {}) => {
     const sig = J.siguiente(), alto = J.vertical();
     const jefeListo = J.mundos.find((m, n) => !J.E.jefes[n] && m.letras.every(J.rescatada));
-    const que = jefeListo ? 'comun:elige_jefe' : sig ? 'comun:elige' : 'comun:elige_fin';
+    const finPend = !!J.E.jefes[4] && !J.E.final; // falta cruzar el puente de la A a la Z
+    const que = finPend ? 'comun:elige_puente' : jefeListo ? 'comun:elige_jefe' : sig ? 'comun:elige' : 'comun:elige_fin';
     J.barra({ repite: () => J.di(que) });
     p.el.classList.toggle('alto', alto);
     p.el.innerHTML = `<div class="tira">${J.mundos.map((m, n) => {
@@ -57,7 +58,7 @@ globalThis.J = globalThis.J || {};
         <h2>${m.nombre}</h2><svg class="camino" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${linea}"/><path d="${linea}"/></svg>
         ${m.letras.map((id, i) => { const ya = J.rescatada(id), va = J.abierta(id), es = id === sig && va; return `<button class="nodo ${ya ? 'ya' : va ? 'va' : 'no'} ${es ? 'es' : ''}" data-id="${id}" style="left:${pts[i][0]}%;top:${pts[i][1]}%" aria-label="Letra ${J.may(id)}${ya ? ', rescatada' : va ? '' : ', cerrada'}">
           <span class="fig">${ya ? J.dino(id) : J.huevo(id, Math.min(2, J.E.letras[id]?.paso || 0))}</span><span class="placa">${J.glifo(J.may(id), { grosor: 18 })}</span>${es ? `<span class="aqui">${J.heroe('quieto')}</span>` : ''}</button>`; }).join('')}
-        <button class="nodo jefe-n ${J.E.jefes[n] ? 'ya' : J.jefeAbierto(n) ? 'va es' : 'no'}" data-jefe="${n}" style="left:${pts[N - 1][0]}%;top:${pts[N - 1][1]}%" aria-label="Jefe Borrón"><span class="fig">${J.E.jefes[n] ? J.trofeo(n) : J.borron({ vida: 0.8, cara: 'burlon', disfraz: m.disfraz })}</span></button></section>`;
+        <button class="nodo jefe-n ${finPend && n === 4 ? 'ya es' : J.E.jefes[n] ? 'ya' : J.jefeAbierto(n) ? 'va es' : 'no'}" data-jefe="${n}" style="left:${pts[N - 1][0]}%;top:${pts[N - 1][1]}%" aria-label="Jefe Borrón"><span class="fig">${J.E.jefes[n] ? J.trofeo(n) : J.borron({ vida: 0.8, cara: 'burlon', disfraz: m.disfraz })}</span></button></section>`;
     }).join('')}</div>
     <button class="mayores-b" aria-label="Zona de mayores">${J.ic.ajustes}</button><nav class="menu">${[['album', 'sauropod', 'Mis dinos'], ['mundo', 'artist-palette', 'Mi mundo'], ['taller', 'crown', 'Taller'], ['recreo', 'soccer-ball', 'Recreo'], ['abc', 'open-book', 'ABC']].map(([k, d, t]) => `<button data-ir="${k}">${J.dibujo(d)}<span>${t}</span></button>`).join('')}</nav>`;
     p.al('.mayores-b', 'click', () => J.mayores());
@@ -66,7 +67,7 @@ globalThis.J = globalThis.J || {};
       J.pintarEscena(z.querySelector('.paisaje'), n, { suelo: false, brillo: 0.15 });
       J.baraja(J.adornos(n)).slice(0, 5).forEach((a, i) => J.n(`<i class="adorno" style="${alto ? `left:${(i + n) % 2 ? 6 : 68}%;top:${19 + i * 72 / J.mundos[n].letras.length}%` : `left:${6 + i * 20}%;bottom:${3 + (i % 2) * 5}%`}">${a}</i>`, z));
     });
-    const meta = p.el.querySelector(jefeListo ? `[data-jefe="${jefeListo.n}"]` : `.nodo.es`) || p.el.querySelector('.zona:last-child .nodo');
+    const meta = p.el.querySelector(finPend ? '[data-jefe="4"]' : jefeListo ? `[data-jefe="${jefeListo.n}"]` : `.nodo.es`) || p.el.querySelector('.zona:last-child .nodo');
     const centra = suave => { const z = meta.parentElement, behavior = suave ? 'smooth' : 'auto'; tira.scrollTo(alto ? { top: z.offsetTop + meta.offsetTop - tira.clientHeight * 0.52, behavior } : { left: z.offsetLeft + meta.offsetLeft - tira.clientWidth / 2, behavior }); };
     p.al(window, 'resize', () => { if (J.vertical() !== alto) J.ir('mapa', { recien: true }); });
     centra(false);
@@ -75,19 +76,22 @@ globalThis.J = globalThis.J || {};
       const b = e.target.closest('.nodo'); if (!b) return;
       if (b.classList.contains('no')) { J.fx.mal(); J.anima(b, 'no-n', 500); J.di(jefeListo ? que : 'comun:bloqueada'); centra(true); return; }
       J.fx.turbo(); J.chispasEn(b, { n: 24 });
-      p.despues(260, () => b.dataset.jefe ? J.ir('jefe', { n: +b.dataset.jefe }) : J.ir('leccion', { id: b.dataset.id }));
+      p.despues(260, () => b.dataset.jefe ? finPend && b.dataset.jefe === '4' ? J.ir('final') : J.ir('jefe', { n: +b.dataset.jefe }) : J.ir('leccion', { id: b.dataset.id }));
     });
     p.al('.menu', 'click', e => { const b = e.target.closest('button'); if (!b) return; J.fx.toque(); J.ir(b.dataset.ir); });
+    const compra = Object.entries(J.tienda).some(([t, xs]) => xs.some(x => !J.E.tiene[t].includes(x.id) && x.precio <= J.E.rayitos)), bTaller = p.el.querySelector('[data-ir=taller]');
+    bTaller.classList.toggle('nuevo', compra);
     p.ayuda(() => { centra(true); J.di(que); J.señala(meta); }, 9000);
 
     /* Primera visita del día con letras aprendidas: repaso corto con premio. */
-    if (J.conocidas().length >= 3 && J.E.calentado !== J.hoy() && !recien) { await p.espera(500); J.ir('calentamiento'); return; }
+    if (J.conocidas().length >= 3 && J.E.calentado !== J.hoy()) { await p.espera(500); J.ir('calentamiento'); return; }
     if (recien === undefined && J.nuevaVisita) {
       J.nuevaVisita = false;
       if (J.E.nombre && J.conocidas().length) await J.diNombre(`¡Hola, ${J.E.nombre}!`);
       if (!await p.di(J.conocidas().length ? 'comun:hola2' : `comun:mundo${nz}`)) return;
     }
     if (recien === 'mundo' && nz) await p.di(`comun:mundo${nz}`);
+    if (compra && !J.E.vioTaller && J.conocidas().length) { J.E.vioTaller = true; J.guarda(); J.señala(bTaller); if (!await p.di('comun:hay_compra')) return; }
     J.di(que);
   };
 
@@ -105,13 +109,16 @@ globalThis.J = globalThis.J || {};
     J.musica(J.mundos[n].id);
     const fondo = J.n('<div class="paisaje"></div>', p.el); J.pintarEscena(fondo, n, { suelo: false, brillo: 0.2 });
     J.preparaVoz(id, 'comun');
+    if (J.E.debe) { /* salió antes de abrir el último regalo: lo tiene esperando */
+      J.barra({ salir: () => J.ir('mapa', { recien: true }) }); const q = p.hijo(); await J.premio(q, J.E.debe); q.cerrar();
+    }
     for (let k = repetida ? 0 : f.paso; k < 4; k++) {
       J.barra({ salir: () => J.ir('mapa', { recien: true }), centro: pasosHTML(k, id), repite: () => {} });
       if (plan[k] === 'aprende') {
         let q = p.hijo(); await J.juegos.conoce(q, { id }); q.cerrar();
         q = p.hijo(); await J.juegos.traza(q, { id }); q.cerrar();
       } else { const q = p.hijo(); await J.juegos[plan[k]](q, { id }); q.cerrar(); }
-      if (!repetida) { f.paso = k + 1; J.guarda(); }
+      if (!repetida) { J.ficha(id).paso = k + 1; if (k < 3) J.E.debe = k === 1 ? 'rayitos' : 'pegatina'; J.guarda(); }
       J.centro(pasosHTML(k + 1, id)); J.repite(null);
       if (k < 3) { const q = p.hijo(); await J.premio(q, k === 1 ? 'rayitos' : 'pegatina'); q.cerrar(); }
       else { const q = p.hijo(); await J.nacimiento(q, id, repetida); q.cerrar(); }
@@ -132,7 +139,7 @@ globalThis.J = globalThis.J || {};
       if (n === 2) caja.innerHTML = J.regalo(1);
       if (n === 3) ok();
     }));
-    p.ayuda(null); caja.innerHTML = J.regalo(2); caja.classList.add('abierta'); J.fx.fanfarria(); J.confeti(110);
+    J.E.debe = ''; p.ayuda(null); caja.innerHTML = J.regalo(2); caja.classList.add('abierta'); J.fx.fanfarria(); J.confeti(110);
     if (tipo === 'pegatina') {
       const x = J.nuevaPegatina(); dentro.innerHTML = `<div class="pega sale">${J.dibujo(x)}</div>`;
       J.vuelaRayitos(caja, 3); await p.di('comun:pegatina');
@@ -144,7 +151,7 @@ globalThis.J = globalThis.J || {};
   };
   const siguiente = (p, texto = 'Seguir') => new Promise(ok => {
     const b = J.n(boton('grande si', J.ic.seguir, texto), p.el); J.repite(null);
-    p.al(b, 'click', () => { J.fx.toque(); J.calla(); ok(); }); p.ayuda(() => J.señala(b), 5000);
+    p.despues(350, () => J.toque(b, () => { J.fx.toque(); J.calla(); ok(); }, { signal: p.senal })); p.ayuda(() => J.señala(b), 5000);
   });
 
   /* ---- Nace el dino de la letra ---- */
@@ -182,7 +189,7 @@ globalThis.J = globalThis.J || {};
     const primera = !J.E.jefes[n]; J.E.jefes[n] = true; J.guarda(); J.musica(J.mundos[n].id);
     q = p.hijo('etapa premio trofeo'); /* trofeo y una pieza nueva para Rapi */
     let regalo = null;
-    if (primera) { const libres = Object.entries(J.tienda).flatMap(([t, a]) => a.filter(x => !J.E.tiene[t].includes(x.id)).map(x => [t, x])).sort((a, b) => b[1].precio - a[1].precio); if (libres[0]) { regalo = libres[0]; J.E.tiene[regalo[0]].push(regalo[1].id); J.E.puesto[regalo[0]] = regalo[1].id; J.gana(40); } }
+    if (primera) { const libres = Object.entries(J.tienda).flatMap(([t, a]) => a.filter(x => !J.E.tiene[t].includes(x.id)).map(x => [t, x])).sort((a, b) => b[1].precio - a[1].precio); if (libres[0]) { regalo = libres[0]; J.E.tiene[regalo[0]].push(regalo[1].id); J.E.puesto[regalo[0]] = regalo[1].id; J.gana(40); } else J.gana(100); J.nuevaPegatina(); }
     q.el.innerHTML = `<div class="rayos"></div><div class="podio"><div class="copa sale">${J.trofeo(n)}</div><div class="rapi-p">${J.heroe('fiesta')}</div></div>${regalo ? `<h2 class="nombre-d">${J.esc(regalo[1].nombre)}</h2>` : ''}`;
     J.fx.fanfarria(); J.confeti(200); await q.di(J.bien(), regalo ? 'comun:estreno' : 'comun:bien7'); await siguiente(q); q.cerrar();
     if (n === 4 && !J.E.final) J.ir('final'); else J.descansa(() => J.ir('mapa', { recien: 'mundo' }));
@@ -192,8 +199,8 @@ globalThis.J = globalThis.J || {};
   P.final = async p => {
     J.barra({ salir: () => J.ir('mapa', { recien: true }) });
     J.pintarEscena(J.n('<div class="paisaje"></div>', p.el), 4, { suelo: false, brillo: 0.1 });
-    let q = p.hijo(); await J.juegos.puente(q, { desde: 0, hasta: 27 }); q.cerrar();
-    J.E.final = true; J.guarda();
+    let q = p.hijo(); await J.juegos.puente(q, { desde: 0, hasta: 27, llega: Math.min(25, J.E.puente), alPasar: i => { J.E.puente = i; J.guarda(); } }); q.cerrar();
+    J.E.final = true; J.E.puente = 0; J.guarda();
     q = p.hijo('etapa premio fin');
     q.el.innerHTML = `<div class="rayos"></div><div class="coro">${J.alfabeto.map((x, i) => `<i style="--i:${i}">${J.dino(x)}</i>`).join('')}</div><div class="podio"><div class="rapi-p">${J.heroe('fiesta')}</div><div class="v-borron">${J.borron({ vida: 0, cara: 'feliz' })}</div></div>`;
     J.confeti(260); J.fx.fanfarria(); await q.di('comun:final'); await q.di('comun:final_borron'); J.confeti(200); await siguiente(q); J.ir('mapa', { recien: true });
@@ -271,12 +278,15 @@ globalThis.J = globalThis.J || {};
     const mueve = e => { a.f.style.transform = `translate(${e.clientX}px,${e.clientY}px) translate(-50%,-60%)`; };
     p.al(document, 'pointermove', e => {
       if (!a || e.pointerId !== a.id) return;
-      if (!a.f) { if (a.y0 - e.clientY > 14) levanta(e); return; } /* hacia arriba saca la pegatina; de lado desliza el cajón */
+      if (!a.f) { /* hacia arriba, aunque sea en diagonal, saca la pegatina; de lado desliza el cajón */
+        if (a.y0 - e.clientY > 14) levanta(e); else if (a.des || Math.abs(e.clientX - a.x0) > 10) { a.des = true; cajon.scrollLeft -= e.clientX - (a.xu ?? a.x0); }
+        a.xu = e.clientX; return;
+      }
       mueve(e);
     });
     const suelta = e => {
       if (!a || e.pointerId !== a.id) return; const b = a; a = null;
-      if (!b.f) { if (e.type === 'pointerup' && !b.fuera && Math.hypot(e.clientX - b.x0, e.clientY - b.y0) < 10) { J.E.mundo.push({ k: b.k, x: 0.25 + Math.random() * 0.5, y: 0.35 + Math.random() * 0.3 }); J.fx.encaja(); J.guarda(); pintaTab(); pintaCajon(); } return; }
+      if (!b.f) { if (e.type === 'pointerup' && !b.fuera && !b.des && Math.hypot(e.clientX - b.x0, e.clientY - b.y0) < 10) { J.E.mundo.push({ k: b.k, x: 0.25 + Math.random() * 0.5, y: 0.35 + Math.random() * 0.3 }); J.fx.encaja(); J.guarda(); pintaTab(); pintaCajon(); } return; }
       b.f.remove(); const r = tab.getBoundingClientRect(), dentro = e.type === 'pointerup' && e.clientY < cajon.getBoundingClientRect().top;
       const quieta = b.fuera && Math.hypot(e.clientX - b.x0, e.clientY - b.y0) < 8;
       if (b.fuera && !quieta) J.E.mundo.splice(b.i, 1);
@@ -301,7 +311,7 @@ globalThis.J = globalThis.J || {};
     const ids = J.conocidas(), id = J.repaso(1, ids.length ? ids : ['a'])[0], n = J.L[id].mundo;
     J.barra({ salir: () => J.ir('recreo'), repite: () => {} }); J.musica(J.mundos[n].id);
     J.pintarEscena(J.n('<div class="paisaje"></div>', p.el), n, { suelo: false, brillo: 0.2 });
-    const sabe = ([a, b]) => J.alfabeto.slice(a, b).filter(x => ids.includes(x)).length, trozos = J.baraja([[0, 9], [9, 18], [18, 27]]).sort((a, b) => sabe(b) - sabe(a)), trozo = trozos[sabe(trozos[1]) >= 6 && Math.random() < 0.5 ? 1 : 0];
+    const sabe = ([a, b]) => J.alfabeto.slice(a, b).filter(x => ids.includes(x)).length, trozos = J.baraja([[0, 9], [9, 18], [18, 27]]).sort((a, b) => sabe(b) - sabe(a)), trozo = J.uno([trozos[0], ...trozos.slice(1).filter(x => sabe(x) >= 5)]);
     let q = p.hijo(); await J.juegos[juego](q, juego === 'puente' ? { desde: trozo[0], hasta: trozo[1] } : { id }); q.cerrar();
     q = p.hijo(); await J.premio(q, Math.random() < 0.5 ? 'pegatina' : 'rayitos'); q.cerrar();
     J.descansa(() => J.ir('recreo'));
@@ -309,8 +319,13 @@ globalThis.J = globalThis.J || {};
 
   /* ============ Descanso: se propone al acabar una prueba, sin cortar el juego ============ */
   let rato = 0;
+  let dia = J.hoy();
+  document.addEventListener('visibilitychange', () => { /* otro día con la página abierta: empieza de nuevo por la portada */
+    if (document.hidden || dia === J.hoy()) return;
+    dia = J.hoy(); rato = 0; if (J.dondeEstoy === 'mapa') J.ir('titulo');
+  });
   setInterval(() => {
-    if (document.hidden || !J.dondeEstoy || J.dondeEstoy === 'titulo') return;
+    if (J.enPausa() || !J.dondeEstoy || J.dondeEstoy === 'titulo') return;
     rato += 5; const h = J.hoy(); J.E.tiempo[h] = (J.E.tiempo[h] || 0) + 5;
     const ds = Object.keys(J.E.tiempo).sort(); while (ds.length > 30) delete J.E.tiempo[ds.shift()];
     if (rato % 30 === 0) J.guarda();

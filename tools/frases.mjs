@@ -14,6 +14,8 @@ const comun = {
   elige: 'Toca el huevo que brilla.',
   elige_jefe: '¡Es Borrón! Tócalo para quitarle las letras.',
   elige_fin: '¡Ya están todas! Toca el dino que quieras para jugar.',
+  elige_puente: '¡El puente del abecedario está listo! Toca el trofeo que brilla.',
+  hay_compra: '¡Tienes muchos rayitos! Ya puedes comprar algo en mi taller.',
   bloqueada: '¡Todavía no! Primero rescata las letras de antes.',
   // Aciertos
   bien1: '¡Muy bien!', bien2: '¡Eso es!', bien3: '¡Genial!', bien4: '¡Fantástico!', bien5: '¡Bravo!',

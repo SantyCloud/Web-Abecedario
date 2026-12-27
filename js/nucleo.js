@@ -22,25 +22,27 @@ globalThis.J = globalThis.J || {};
   /* ---------- Pantallas ----------
      Cada pantalla recibe p: todo lo que registra (toques, relojes, animaciones) se
      apaga al cerrarla, y sus esperas dejan de responder. */
+  J.enPausa = () => document.hidden || $('#mayores').open;
   const contexto = (padreEl, clase) => {
     const el = J.n(`<div class="${clase}"></div>`, padreEl), ab = new AbortController(), relojes = new Set(), hijos = new Set();
     let vivo = true, ayuda = null, tAyuda;
     const p = {
-      el, get vivo() { return vivo; },
+      el, senal: ab.signal, get vivo() { return vivo; },
       al(o, ev, fn, op = {}) { (typeof o === 'string' ? el.querySelector(o) : o).addEventListener(ev, fn, { ...op, signal: ab.signal }); return p; },
       despues(ms, fn) { const t = setTimeout(() => { relojes.delete(t); if (vivo) fn(); }, ms); relojes.add(t); return t; },
       cancela(t) { clearTimeout(t); relojes.delete(t); },
       espera: ms => new Promise(ok => p.despues(ms, ok)),
       cuadro(fn) {
         let ant = performance.now(), sigue = true;
-        const f = t => { if (!vivo || !sigue) return; const dt = Math.min(0.05, (t - ant) / 1000); ant = t; if (fn(dt) !== false) requestAnimationFrame(f); };
+        const f = t => { if (!vivo || !sigue) return; const dt = Math.min(0.05, (t - ant) / 1000); ant = t; let r; try { r = fn(dt); } catch (e) { console.error(e); } if (r !== false) requestAnimationFrame(f); }; // un fallo suelto no congela el juego
         requestAnimationFrame(f);
         return () => { sigue = false; };
       },
-      di: (...r) => new Promise(ok => J.di(...r).then(b => vivo && ok(b))),
+      /* Una pantalla cerrada ya no habla. El reloj de la ayuda cuenta desde que acaba la voz. */
+      di: (...r) => (vivo ? new Promise(ok => J.di(...r).then(b => { if (vivo) { p.rearma(); ok(b); } })) : new Promise(() => {})),
       /* Ayuda: si no toca nada en un rato, se repite la instrucción y se da una pista. */
       ayuda(fn, ms = 9000) { ayuda = fn; p._ms = ms; p.rearma(); },
-      rearma() { p.cancela(tAyuda); if (ayuda) tAyuda = p.despues(p._ms, () => { if (!J.hablando()) ayuda(); p.rearma(); }); },
+      rearma() { p.cancela(tAyuda); if (ayuda) tAyuda = p.despues(p._ms, () => { if (!J.hablando() && !J.enPausa()) ayuda(); p.rearma(); }); },
       hijo(clase2 = 'etapa') { const h = contexto(el, clase2); hijos.add(h); return h; },
       alCerrar(fn) { ab.signal.addEventListener('abort', fn); },
       cerrar() { if (!vivo) return; vivo = false; hijos.forEach(h => h.cerrar()); ab.abort(); relojes.forEach(clearTimeout); el.remove(); },
@@ -144,6 +146,13 @@ globalThis.J = globalThis.J || {};
     else if (J.dondeEstoy !== 'titulo') J.ir('mapa', { recien: true });
     try { J.conAtras = true; history.pushState({ rapi: 1 }, ''); } catch {}
   });
+
+  /* Toque inmediato: responde al apoyar el dedo. «click» se pierde si hay otro dedo en la
+     pantalla o si resbala, y a los niños les pasa siempre. El click suelto es del teclado. */
+  J.toque = (el, fn, op = {}) => {
+    el.addEventListener('pointerdown', e => { if (e.button > 0) return; fn(e); }, op);
+    el.addEventListener('click', e => { if (e.detail === 0) fn(e); }, op);
+  };
 
   /* ---------- Piezas comunes ---------- */
   J.heroe = (pose, extra = {}) => J.rapi({ pose, ...J.E.puesto, ...extra });
