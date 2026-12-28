@@ -1,5 +1,5 @@
 # Gogo: tricerátops con un globo atado a la cola
-D=Dino('g','#3f7bff',v='#cfe3ff',g='#2f64ea',acento='#ffd98a',iris='#ff9d1f',mejilla='#ff8fa8'); n,hu='#ff8f2e',CREMA
+D=Dino('g','#3f7bff',v='#cfe3ff',g='#2f64ea',acento='#ffd98a',iris='#ff9d1f',tri=3800,mejilla='#ff8fa8'); n,hu='#ff8f2e',CREMA
 D.cola([[19,126,4,-20],[30,142,10,-17],[56,144,21,-9]])
 D.mas(tubo([[50,144,23,-7],[90,143,33,0],[116,138,27,8]]),k=8).patas([48,103],[67,122],alto=36)
 D.claro(svg('M20 182C50 162 120 172 150 160V200H20Z'),-60).motas(n,[[45,129,4.6],[58,125,5.4],[36,140,3.4]])

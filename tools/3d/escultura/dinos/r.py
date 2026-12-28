@@ -1,6 +1,6 @@
 # Rorro: dino robot con antena, tornillos, pinzas y cola de anillos
 c,o,r,N,cy='#d3dff4','#8fa3cc','#ff5148','#273264','#7af2ff'
-D=Dino('r',c,v=c,g='#b4c5e6',iris='#35e0ff',mejilla='#ff7f92',tri=3000)
+D=Dino('r',c,v=c,g='#b4c5e6',iris='#35e0ff',mejilla='#ff7f92',tri=2800)
 def C(x,y,z,a,b,d,r,gira=0,eje='y'): R=rot(eje,-gira) if gira else None; return lambda p:caja(p,(x,y,z),(a,b,d),r,R)
 def disco(x,y,z,a,k,rr,g):
     """anillo macizo de la cola: eje a lo largo de la x girada g grados"""
@@ -17,8 +17,8 @@ for y in(101,107): D.pieza('#6f84b8',aro(102,y,2,14,1.7,(0,1,.02)),tri=150)
 # cuerpo con pantalla
 cu=C(102,141,0,38.5,31.5,29,13); D.mas(cu,k=.1)
 pan=lambda x,y,a,b,rr:(lambda X,Y:(lambda i,j:np.hypot(np.maximum(i,0),np.maximum(j,0))+np.minimum(np.maximum(i,j),0)-rr)(np.abs(X-x)-a+rr,np.abs(Y-y)-b+rr))
-D.pieza(o,corte(lambda p:np.abs(cu(p)-.2)-1.6,extrude(pan(103,141,32,25,10),8)),tri=300).pega(N,pan(103,141,29,22,8),alto=2.2,brillo=True,sobre=cu)
-D.letra(103,141,37,'#4ff0ff',sube=2.6)
+D.pieza(o,corte(lambda p:np.abs(cu(p)-.2)-1.6,extrude(quita(pan(103,141,32,25,10),pan(103,141,28,21,7)),8)),tri=420).pega(N,pan(103,141,29,22,8),alto=1,brillo=True,sobre=cu)
+D.letra(103,141,37,'#4ff0ff',sube=1.6)
 for x,y in((69,117),(135,117),(69,165),(135,165)): D.bola('#8b9fcd',x,y,D.frente(x,y,cu)[0],2.6,2.6,1.6)
 # brazos de manguera con pinza
 garra=svg('M-6 9C-16 3 -16 -15 -5.5 -19L-3.4 -6H3.4L5.5 -19C16 -15 16 3 6 9Z')

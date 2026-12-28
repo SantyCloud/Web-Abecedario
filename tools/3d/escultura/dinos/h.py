@@ -20,4 +20,4 @@ for k,L in((vd,[[-22,-24,7.5],[12,-35,6.5]]),(mo,[[25,-14,5.8],[-3,-16,4.4]])):
 # manitas agarradas al borde
 for x,a in((52,-6),(149,6)):
     z=32; s_=1 if x<100 else -1; D.pieza(D.c,junta(E(x,119,z,11,9.5,10),*[tubo([[x+d,118,4.2,z+6],[x+d+a*.1,126,4,z+11-abs(d)*.15-s_*d*-.25],[x+d+a*.1,131,3.4,z+9-s_*d*-.25]],n=2) for d in(-7,0,7)],k=2),g='#a566f5',tri=360)
-D.sig=(100,146); D.guarda()
+D.guarda()

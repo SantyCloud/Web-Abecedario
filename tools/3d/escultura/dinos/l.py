@@ -1,5 +1,5 @@
 # Lalo: lambeosaurio de la noche, con cresta de luna
-D=Dino('l','#4a5ae0',v='#b9c4ff',g='#3b45c4',acento='#fff0a8',iris='#ffb52e',tri=5400,mejilla='#ff7ac0'); lu='#ffe873'
+D=Dino('l','#4a5ae0',v='#b9c4ff',g='#3b45c4',acento='#fff0a8',iris='#ffb52e',tri=4600,mejilla='#ff7ac0'); lu='#ffe873'
 D.cola([[12,176,3],[30,176,9],[56,166,18],[84,158,24]],-14)
 D.torso(98)
 for x in(76,120): D.pie(x,14,1.02)

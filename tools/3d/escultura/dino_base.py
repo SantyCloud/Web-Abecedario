@@ -3,7 +3,7 @@ derecha, y hacia abajo, pies en y=188) más la z, que viene hacia quien mira. As
    python dino_base.py a e i        esculpe dinos/a.py, dinos/e.py… y deja ../../../3d/dinos/<id>.bin   (receta en LEEME.md, «Dinos»)"""
 import os,sys,time,numpy as np; from sdf import *; from scipy.ndimage import map_coordinates
 from fontTools.svgLib.path import parse_path; from fontTools.pens.basePen import BasePen
-AQUI=os.path.dirname(os.path.abspath(__file__)); SAL=AQUI+'/../../../3d/dinos'; TINTA,CREMA,ORO='#2b1540','#fff6e0','#ffd23f'
+AQUI=os.path.dirname(os.path.abspath(__file__)); SAL=os.environ.get('SAL') or AQUI+'/../../../3d/dinos'; TINTA,CREMA,ORO='#2b1540','#fff6e0','#ffd23f'
 # ---------- colores: los mismos cálculos del dibujo ----------
 def aLch(h):
     v=np.array([int(h[i:i+2],16)/255 for i in(1,3,5)]); r,g,b=np.where(v<=.04045,v/12.92,((v+.055)/1.055)**2.4)
@@ -77,13 +77,19 @@ def _suave(pts,n=4):
         a,b,c,d=g(i-1),g(i),g(i+1),g(i+2)
         for k in range(n): t=k/n; S.append(.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t**3))
     S=np.array(S+[P[-1]]); S[:,2]=np.maximum(S[:,2],.6); return S
+def _cadena(p,C,r):
+    """como cadena, pero con conos exactos: sin bultos donde el grosor cambia deprisa"""
+    d=np.full(len(p),9.);t=np.zeros(len(p))
+    for i in range(len(C)-1):
+        ba=C[i+1]-C[i]; L=max(np.linalg.norm(ba),1e-6); k=np.clip((r[i+1]-r[i])/L,-.95,.95); pa=p-C[i]; x=pa@ba/L; y=np.sqrt(np.maximum((pa*pa).sum(-1)-x*x,0)); h=np.clip((x+y*k/np.sqrt(1-k*k))/L,0,1); q=np.hypot(x-h*L,y)-(r[i]+(r[i+1]-r[i])*h); m=q<d; d=np.where(m,q,d); t=np.where(m,i+h,t)
+    return d,t
 def tubo(pts,z=0,n=4,aplasta=1):
     """tubo de grosor variable: [x,y,radio] o [x,y,radio,z] como en el dibujo. aplasta<1: más fino en z"""
     S=_suave(pts,n); C=np.stack([S[:,0],S[:,1],(S[:,3]+z)/aplasta],-1)
     lo,hi=(C-S[:,2:3]).min(0)-9,(C+S[:,2:3]).max(0)+9 # lejos basta con saber por lo bajo cuánto falta
     def f(p,con_t=False):
         q=p if aplasta==1 else p/V(1,1,aplasta); m=((q>lo)&(q<hi)).all(1); d,t=9+largo(np.maximum(np.maximum(lo-q,q-hi),0)),np.zeros(len(q))
-        if m.any(): d[m],t[m]=cadena(q[m],C,S[:,2])
+        if m.any(): d[m],t[m]=_cadena(q[m],C,S[:,2])
         d*=min(aplasta,1); return (d,t/(len(C)-1)) if con_t else d
     return f
 def inflada(g,z=0,grosor=5,borde=None):
@@ -158,10 +164,10 @@ def afina(v,t,Z,mide=2.6,mas=None):
         elif y is not None: T_+=[(x,b,y),(a,x,y),(a,y,c)]
         else: T_+=[(a,x,c),(x,b,c)]
     return w,np.array(T_)
-def recorta(v,t,g,f,iman=1.1):
+def recorta(v,t,g,f,iman=1.1,tres=False):
     """corta la malla justo por la línea g(x,y)=0 (el borde de la boca). Devuelve también el signo de cada vértice"""
-    v=v.copy(); G2=lambda q:g(q[:,0],q[:,1]); a=G2(v); k=np.where(np.abs(a)<iman)[0]
-    for _ in range(3): # los vértices cercanos se van a la línea, para no dejar astillas
+    v=v.copy(); G2=g if tres else(lambda q:g(q[:,0],q[:,1])); a=G2(v); k=np.where(np.abs(a)<iman)[0]
+    for _ in range(3 if len(k) else 0): # los vértices cercanos se van a la línea, para no dejar astillas
         q=v[k]; b=G2(q); e=.2; gx=(G2(q+V(e,0,0))-G2(q-V(e,0,0)))/(2*e); gy=(G2(q+V(0,e,0))-G2(q-V(0,e,0)))/(2*e); w=np.maximum(gx*gx+gy*gy,.3); q=q-np.stack([b*gx/w,b*gy/w,b*0],-1); n=grad_(f,q); v[k]=q-np.stack([0*b,0*b,np.clip(evalua(f,q),-2,2)/np.where(np.abs(n[:,2])<.3,1e9,n[:,2])],-1)
     a=G2(v); si=np.where(np.abs(a)<.12,0,np.sign(a)).astype(int); D={}; nue=[]; T_=[]
     def medio(i,j):
@@ -180,6 +186,15 @@ def recorta(v,t,g,f,iman=1.1):
         for _ in range(9): m=(x+y)/2; w=np.sign(G2(p+(q-p)*m[:,None]))==sp; x,y=np.where(w,m,x),np.where(w,y,m)
         v=np.concatenate([v,p+(q-p)*((x+y)/2)[:,None]]); si=np.r_[si,np.zeros(len(A),int)]
     return v,np.array(T_),si
+def rayas(v,t,zonas):
+    """parte los triángulos que se saltan una raya o un hueco más fino que ellos"""
+    for _ in range(5): # un lado no puede cruzar el borde más de una vez
+        A=np.sort(np.concatenate([t[:,[0,1]],t[:,[1,2]],t[:,[2,0]]]),1); A,n=np.unique(A,axis=0,return_inverse=True); a,b=v[A[:,0]],v[A[:,1]]; m=np.zeros(len(A),bool)
+        for z in zonas: s=np.stack([z(a+(b-a)*k)<0 for k in np.linspace(.02,.98,6)]); m|=(s[1:]!=s[:-1]).sum(0)>1
+        m&=largo(b-a)>2.6; m=m[np.ravel(n)].reshape(3,-1).any(0)
+        if not m.any(): break
+        v,t=afina(v,t,(),mas=m)
+    return v,t
 def malla_(f,lo,hi,paso,tri,B=4,zonas=()):
     lo,hi=V(*lo),V(*hi); m=np.ceil((hi-lo)/(paso*B)).astype(int)+1; ax=[lo[i]+paso*(B*np.arange(m[i])+(B-1)/2) for i in range(3)]; C=np.stack(np.meshgrid(*ax,indexing='ij'),-1).reshape(-1,3); dc=evalua(f,C)
     D=np.repeat(np.repeat(np.repeat(np.sign(dc).reshape(m)*99.,B,0),B,1),B,2); k=np.where(np.abs(dc)<paso*(B*.866+1)*1.5)[0]; off=np.stack(np.meshgrid(*[np.arange(B)]*3,indexing='ij'),-1).reshape(-1,3); I=np.stack(np.unravel_index(k,m),-1)*B
@@ -190,12 +205,11 @@ def malla_(f,lo,hi,paso,tri,B=4,zonas=()):
         if len(t)>tri*1.08: v,t=fs.simplify(np.asarray(v,np.float32),np.asarray(t,np.int32),target_reduction=1-tri/len(t),agg=ag)
     v=v.astype(float)
     if zonas:
-        v=v-np.clip(evalua(f,v),-paso,paso)[:,None]*grad_(f,v); Z=[z(v) for z in zonas]; m=np.zeros(len(t),bool)
-        for z,a in zip(zonas,Z): # rayas y huecos más finos que un triángulo: se parten antes
-            s=(a[t]<0).sum(1); h=(s==0)|(s==3)
-            for i,j in((0,1),(1,2),(2,0)): m|=h&((z((v[t[:,i]]+v[t[:,j]])/2)<0)!=(s==3))
-        if m.any(): v,t=afina(v,t,Z,mas=m); Z=[z(v) for z in zonas]
-        v,t=afina(v,t,Z)
+        v=v-np.clip(evalua(f,v),-paso,paso)[:,None]*grad_(f,v); v,t=rayas(v,t,zonas); v,t=afina(v,t,[z(v) for z in zonas],3.2)
+        for z in zonas:
+            v,t,_=recorta(v,t,z,f,.7,True) # el borde, cortado justo por la línea
+            m=(np.abs(z(v))[t]<.4).all(1) # triángulos con las tres puntas en el borde: un punto en medio dice de qué color son
+            if m.any(): c=t[m]; n=len(v)+np.arange(len(c)); v=np.concatenate([v,v[c].mean(1)]); t=np.concatenate([t[~m]]+[np.stack([c[:,i],c[:,(i+1)%3],n],-1) for i in range(3)])
     for _ in range(3): d=evalua(f,v); v=v-np.clip(d,-paso,paso)[:,None]*grad_(f,v)
     return v,grad_(f,v),t
 K_=5. # lo que mide 1 de máscara
@@ -243,7 +257,7 @@ class Dino:
         """tronco de pera de los que van a dos patas"""
         h=b-t; s.mas(E(x,b-.37*h,z,w,.375*h,w*fondo),k=.1); s.mas(tubo([[x,b-.45*h,w*.72,z],[x,t+w*.56,w*.56,z]]),k=w*.45); return s
     def pie(s,x,z=8,k=1,color=None,uñas=CREMA,mira=12):
-        a=np.radians(mira); f=lambda p:np.maximum(u(elip(p,(x,181,z-3),(17*k,15*k,15*k)),elip(p,(x+9*k*np.sin(a),183,z+9*k),(16*k,11*k,17*k)),6*k),p[:,1]-188)
+        a=np.radians(mira); f=lambda p:inter(u(elip(p,(x,181,z-3),(17*k,15*k,15*k)),elip(p,(x+9*k*np.sin(a),183,z+9*k),(16*k,11*k,17*k)),6*k),p[:,1]-188,3.)
         s.pieza(color,f,'base',tri=430) if color else s.mas(f,'base',5)
         if uñas:
             for t in(-40,0,40): t=np.radians(t)+a; s.bola(uñas,x+9*k*np.sin(a)+14.5*k*np.sin(t),184.2,z+9*k+15.5*k*np.cos(t),4.6*k,4.2*k,4.4*k,'base',tapa=(np.sin(t),-.5,np.cos(t)))
@@ -276,10 +290,10 @@ class Dino:
     def _local(s,f): x,y,z,k,r=s.sitio; R=rot('z',r); return lambda p:f(((p-V(x,y,z))@R)/k)*k
     def _sale(s,p): x,y,z,k,r=s.sitio; return (np.atleast_2d(p)*k)@rot('z',r).T+V(x,y,z)
     def _plano(s,g): x,y,z,k,r=s.sitio; return pon2(g,x,y,k,r)
-    def pieza(s,color,f,hueso='cuerpo',en=None,tri=None,g=None,brillo=False,paso=None,sombrea=True):
-        """volumen suelto de su color (g: color de abajo). en='cabeza': medidas de la cabeza y se mueve con ella"""
+    def pieza(s,color,f,hueso='cuerpo',en=None,tri=None,g=None,brillo=False,paso=None,sombrea=True,raya=None):
+        """volumen suelto de su color (g: color de abajo). raya=(color, forma plana): parte de la pieza de otro color, con borde limpio (franjas, cintas). en='cabeza': medidas de la cabeza y se mueve con ella"""
         if en: f=s._local(f); hueso=en if hueso=='cuerpo' else hueso
-        s.piezas.append(dict(t='f',c=color,f=f,h=hueso,tri=tri,g=g,b=brillo,paso=paso,s=sombrea)); return s
+        s.piezas.append(dict(t='f',c=color,f=f,h=hueso,tri=tri,g=g,b=brillo,paso=paso,s=sombrea,ry=raya and (raya[0],s._plano(raya[1]) if en else raya[1]))); return s
     def bola(s,color,x,y,z,rx,ry=None,rz=None,hueso='cuerpo',en=None,fino=1,brillo=False,mira=None,tapa=None):
         """elipsoide barato (uñas, lunares, bolitas). mira: hacia dónde apunta su eje z; tapa: solo se hace el lado que mira ahí"""
         c=V(x,y,z); r=V(rx,rx if ry is None else ry,rx if rz is None else rz)
@@ -326,6 +340,10 @@ class Dino:
                 zz=s.frente(X,Y,solo,en=True)[0]
                 if not np.isnan(zz): c=s._sale(V(X,Y,zz))[0]; n=grad_(solo,c[None])[0]; s.bola(os_,*(c-n*.35*Q),Q*k,Q*1.3*k,Q*.6*k,'cabeza',mira=n)
         return s
+    def ceja(s,color,x1,y1,x2,y2,a=2.3):
+        """ceja (en medidas de la cabeza) por delante de los ojos"""
+        f=lambda p:np.minimum.reduce([s.piel(p)]+[elip(p,c,q,_mira(d)) for c,q,d in s.ojos]); X,Y=np.linspace(x1,x2,3),np.linspace(y1,y2,3); Z=s.frente(X,Y,f,en=True); Z=np.where(np.isnan(Z),np.nanmin(Z)-5,Z)
+        return s.pieza(color,tubo([[x,y,a,z+.6] for x,y,z in zip(X,Y,Z)]),en='cabeza',tri=110)
     # ---- guardar ----
     def _pesos(s,v):
         N=list(s.hu); W=np.zeros((len(v),len(N)))
@@ -369,6 +387,11 @@ class Dino:
                 if c is None: print('  pieza vacía',q['c']); continue
                 v,N,t=malla_(f,*c,paso,tri)
             if q['t']=='p': o=base(v)>q['a']-.4; N[o]=grad_(base,v[o]) # la cara de la pegatina brilla igual que la piel
+            if q.get('ry'):
+                r_=q['ry']; v,N,t=cara(v,N,t); z=lambda p:r_[1](p[:,0],p[:,1]); v,t=rayas(v,t,[z]); v,t,_=recorta(v,t,r_[1],f,.8); N=grad_(f,v); c=v[t].mean(1); de=r_[1](c[:,0],c[:,1])<0
+                for T_,co,g_ in((t[de],r_[0],None),(t[~de],q['c'],q['g'])):
+                    k,T_=np.unique(T_,return_inverse=True); v_,N_=v[k],N[k]; h,w=s._rigido(len(k),q['h']); G[q['b']].append((v_,N_,np.reshape(T_,(-1,3)),sombra(todo,v_,N_,100.),np.full((len(k),4),-1.),h,w,co,g_))
+                continue
             v,N,t=cara(v,N,t); h,w=s._pesos(v) if q['t']=='p' and not q['h'] else s._rigido(len(v),q['h'])
             if '-v' in sys.argv: print('  ',q['t'],q['c'],q.get('h','piel'),len(t))
             G[q['b']].append((v,N,t,sombra(todo,v,N,100.) if q['t']!='p' else np.clip(sombra(lambda p:np.minimum(todo(p),99),v+N*.5,N,100.)+.12,0,1),np.full((len(v),4),-1.),h,w,q['c'],q['g']))

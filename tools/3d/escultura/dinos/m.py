@@ -1,9 +1,9 @@
 # Memo: parasaurio color chocolate, siempre con su manzana
-D=Dino('m','#b5623a',v='#ffe2b3',g='#9a4a2a',acento='#ff9838',iris='#3fae4a',tri=5200,mejilla='#ff6a5a')
+D=Dino('m','#b5623a',v='#ffe2b3',g='#9a4a2a',acento='#ff9838',iris='#3fae4a',tri=3900,mejilla='#ff6a5a')
 D.cola([[12,134,4],[24,152,10],[50,164,18],[80,158,24]],-14)
 D.torso(98)
 for x in(76,120): D.pie(x,14,1.02)
-D.tinta(trazo('M18 128L10 150M34 138L24 166M53 142L42 180',7.5))
+D.claro(trazo('M18 128L10 150M34 138L24 166M53 142L42 180',7.5),-60,acento=True)
 D.claro(el(104,152,27,30),0).letra(104,152,38)
 D.brazo([[74,126,8.5,-6],[58,138,7,0],[60,152,6.5,8]],'I').brazo([[122,128,8,-6],[144,140,7.5,4],[160,137,7,10]],'D')
 D.cabeza('pico',92,72,1,0,z=12,formas=([E(0,-2,0,40,41,40),E(2,16,3,40,23,36),E(48,9,22,37,14,25,25),E(29,17,12,31,19.5,27)],13),ojos=dict(x=-8,y=-6,r=16,x2=25),boca=(6,18,58,12,12),nariz=(59,2,2.4,9),colorete=(-24,14))

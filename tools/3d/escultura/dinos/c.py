@@ -13,11 +13,11 @@ for P in([[-30,-22,10,-2],[-45,-35,7.5,0],[-49,-54,2.6,4]],[[34,-26,9,0],[45,-37
 D.motas('#ff7d86',[[-36,-10,3.8],[-29,-22,3],[-40,4,2.8]],en='cabeza')
 # corona redonda con siete picos, joyas y banda; va un poco echada hacia delante para que se vea redonda
 def corona(p):
-    x,z=p[:,0]-3,p[:,2]+2; a=np.arctan2(x,z); y=p[:,1]; R=29.5-.18*(y+36); t=np.abs(((a/(2*np.pi)*7)%1)*2-1); alto=-50-19*t**1.25
-    return inter(np.maximum(np.abs(np.hypot(x,z)-R)-2.8,y+27),(alto-y)*.42,2.2)
-eje=V(3,-38,-2); R=rot('z',-3)@rot('x',11); K=lambda f:(lambda p:f((p-eje-V(1,-2,0))@R+eje)); J=lambda x,y,z:R@(V(x,y,z)-eje)+eje+V(1,-2,0)
-D.pieza(ORO,K(corona),en='cabeza',g='#ffb52e',tri=850,brillo=True,paso=1.05).pieza('#ff8f1a',K(aro(3,-37,-2,30.4,3.4,(0,1,.0001))),en='cabeza',tri=300,brillo=True)
+    x,z=p[:,0]-3,p[:,2]+2; a=np.arctan2(x,z); y=p[:,1]; R=29.5-.18*(y+36); t=np.abs(((a/(2*np.pi)*7)%1)*2-1); alto=-48-15*t**1.25
+    return inter(np.maximum(np.abs(np.hypot(x,z)-R)-2.8,y+33),(alto-y)*.42,2.2)
+eje=V(3,-38,-2); R=rot('z',-3)@rot('x',11); K=lambda f:(lambda p:f((p-eje-V(1,0,0))@R+eje)); J=lambda x,y,z:R@(V(x,y,z)-eje)+eje+V(1,0,0)
+D.pieza(ORO,K(corona),en='cabeza',g='#ffb52e',tri=800,brillo=True,paso=1.05).pieza('#ff8f1a',K(aro(3,-40,-2,31,3.5,(0,1,.0001))),en='cabeza',tri=300,brillo=True)
 for i,y,q,k in((0,-47,(5,6),'#22c4b2'),(-.5,-45,(3.7,3.7),'#ff4d6d'),(.5,-45,(3.7,3.7),'#ff4d6d'),(-1,-47,(4,4.8),'#22c4b2'),(1,-47,(4,4.8),'#22c4b2')):
     a=i*2*np.pi/7; n=R@V(np.sin(a),.1,np.cos(a)); D.bola(k,*J(3+33.6*np.sin(a),y,-2+33.6*np.cos(a)),*q,3,en='cabeza',brillo=True,mira=n)
-for i in(-3,-2,-1,0,1,2,3): a=i*2*np.pi/7; D.bola(ORO,*J(3+35.6*np.sin(a),-69.5,-2+35.6*np.cos(a)),3.7,en='cabeza',brillo=True)
+for i in(-3,-2,-1,0,1,2,3): a=i*2*np.pi/7; D.bola(ORO,*J(3+35.2*np.sin(a),-64,-2+35.6*np.cos(a)),3.7,en='cabeza',brillo=True)
 D.guarda()

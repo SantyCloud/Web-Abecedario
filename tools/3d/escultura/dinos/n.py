@@ -10,4 +10,4 @@ D.cabeza('suave',102,68,1,0,z=16,ojos=dict(x=-8,y=-2,r=16,x2=29,y2=-4),sonrisa=(
 pelo=junta(*[E(x,y,z,r,r*.95,r*.9) for x,y,z,r in((-45,-29,4,14),(-28,-47,2,16),(4,-51,2,18),(29,-44,2,15),(39,-31,8,12),(-32,-28,20,13),(-10,-34,27,14),(13,-34,28,14),(32,-29,22,11),(0,-44,10,20))],k=4)
 D.pieza(bl,pelo,en='cabeza',g='#e4f3ff',tri=1100)
 for q in('M-35 -32q0 -8 8 -9','M4 -40q4 -7 11 -5'): D.pega(li,trazo(q,3.8),en='cabeza',sobre=D._local(pelo))
-D.sig=(100,130); D.guarda()
+D.guarda()

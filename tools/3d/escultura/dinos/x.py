@@ -1,0 +1,20 @@
+# Xavi: dino de rayos X, con guantes de boxeo
+n='#66f7e4'; D=Dino('x','#3a2f9c',v=n,g='#2a2178',acento=n,iris='#ff4f9a',mejilla='#ff5fae',filo='#8f86ff',tri=4600)
+D.cola([[10,138,3],[22,156,9],[50,166,17],[82,158,24]],-12)
+D.torso(98)
+for x in(76,122): D.pie(x,12,uñas=n)
+D.brazo([[72,126,9,-6],[50,131,8,0],[38,120,8,4]],'I',dedos=False).brazo([[126,126,9,-6],[148,136,8,0],[162,132,8,4]],'D',dedos=False)
+D.claro(el(102,152,25),0).letra(102,152,33)
+def guante(x,y,e,h,z=30):
+    q=lambda X,Y,Z,*r:E(x+e*X,y+Y,z+Z,*r); D.pieza('#ff4a5f',junta(q(3,-4,0,19.5,17,16),q(2,8,0,15.5,11,13),k=8),h,g='#e52a4d',tri=520,brillo=True).pieza('#ff7382',q(-14,0,9,8,9,8),h,tri=150,brillo=True)
+    D.pieza('#ffffff',lambda p:inter(np.hypot(p[:,0]-x-e*1.5,(p[:,2]-z)/.9)-15.5,np.abs(p[:,1]-y-19)-5,3),h,g='#dfe3ff',tri=260)
+guante(35,98,-1,'brazoI'); guante(167,120,1,'brazoD')
+D.cabeza('rex',94,66,1.02,0,z=10,ojos=dict(x=-8,y=-6,r=16.5,x2=31,y2=-8),boca=(8,18,60,14,13),dientes=[.14,.32,.5,.68,.86],nariz=(55,1,2.6,8),colorete=(-27,14),morro=False,rasgos=n)
+# los huesos brillan sobre la piel
+D.pega(n,trazo('M-37 6C-39 -22 -22 -38 2 -38C14 -38 24 -35 31 -29',4),en='cabeza',tri=300)
+D.pega(n,trazo('M-30 30C-8 38 40 38 58 25',4),en='cabeza',tri=260)
+D.pega(n,trazo('M98 113V126M79 122Q98 114 119 122',5),tri=200,zmin=4)
+D.pega(n,trazo('M14 142C22 159 44 170 72 166',3.6),tri=170); D.pega(n,trazo('M23 147L16 159M34 154L28 169M48 157L44 175',4),tri=170)
+for x,y,w,h,g,z in((-20,-38,17,20,-26,8),(2,-43,17,20,0,8),(-37,-25,16,18,-52,6)): D.pieza(n,pincho(x,y,w,h,g,z=z),en='cabeza',g='#3fdccb')
+D.ceja(n,-25,-28,-3,-24.5); D.ceja(n,22,-26,41,-29)
+D.guarda()
