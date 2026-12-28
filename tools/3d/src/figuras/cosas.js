@@ -202,12 +202,12 @@ export const tipos = { huevo, regalo, trofeo, rayito };
 const sellos = new Map();
 function sello(f, c) {
   const k = f + c; if (sellos.has(k)) return sellos.get(k); const o = Object.assign(document.createElement('canvas'), { width: 64, height: 64 }), g = o.getContext('2d'), x = new T.Color(c), t = (l, s = 0) => '#' + x.clone().offsetHSL(0, s, l).getHexString();
-  g.translate(32, 31); const forma = e => { g.beginPath(); if (f === 'c') g.arc(0, 0, 26 * e, 0, 7); else puntas(28 * e, .54).forEach(p => g.lineTo(p[0], -p[1])); g.closePath(); }; g.lineJoin = 'round';
+  g.translate(32, 31); const forma = e => { g.beginPath(); if (f === 'c') g.arc(0, 0, 26 * e, 0, 7); else if (f === 'h') { e *= 2.35; g.moveTo(0, 10 * e); g.bezierCurveTo(-16 * e, -1 * e, -9 * e, -14 * e, 0, -5 * e); g.bezierCurveTo(9 * e, -14 * e, 16 * e, -1 * e, 0, 10 * e); } else puntas(28 * e, .54).forEach(p => g.lineTo(p[0], -p[1])); g.closePath(); }; g.lineJoin = 'round';
   g.translate(0, 2.5); g.fillStyle = g.strokeStyle = t(-.2); g.lineWidth = 4; forma(1); g.fill(); g.stroke(); g.translate(0, -3.5); const d = g.createLinearGradient(-8, -28, 10, 28); d.addColorStop(0, t(.14)); d.addColorStop(.5, c); d.addColorStop(1, t(-.09)); g.fillStyle = g.strokeStyle = d; g.lineWidth = 3; forma(.97); g.fill(); g.stroke();
-  g.fillStyle = '#ffffffb8'; g.beginPath(); f === 'c' ? g.ellipse(-9, -11, 8, 5, -.7, 0, 7) : g.ellipse(-4.5, -11, 2.6, 7, .38, 0, 7); g.fill(); sellos.set(k, o); return o;
+  g.fillStyle = '#ffffffb8'; g.beginPath(); f !== 'e' ? g.ellipse(-9 - (f === 'h' ? 2 : 0), -11, 8, 5, -.7, 0, 7) : g.ellipse(-4.5, -11, 2.6, 7, .38, 0, 7); g.fill(); sellos.set(k, o); return o;
 }
 function chispa3d(g, q) {
-  if (q.f === 'e' || q.f === 'c') { if (q.f === 'e') g.rotate(-q.a * .55); const s = q.s * 1.2, im = sello(q.f, q.c); g.drawImage(im, -s * 1.12, -s * 1.12, s * 2.24, s * 2.24); return; }
+  if ('ech'.includes(q.f)) { if (q.f !== 'c') g.rotate(q.f === 'h' ? Math.sin(q.a) * .35 - q.a : -q.a * .55); const s = q.s * 1.2, im = sello(q.f, q.c); g.drawImage(im, -s * 1.12, -s * 1.12, s * 2.24, s * 2.24); return; }
   const k = Math.cos(q.a * 2), w = q.s * Math.abs(k) + 1.5, h = q.s * .66; g.beginPath(); g.moveTo(-w / 2, -h / 2); g.quadraticCurveTo(0, -h / 2 - h * .3 * k, w / 2, -h / 2); g.lineTo(w / 2, h / 2); g.quadraticCurveTo(0, h / 2 - h * .3 * k, -w / 2, h / 2); g.closePath(); g.fill(); g.fillStyle = k > 0 ? `rgba(255,255,255,${(.42 * k * k).toFixed(2)})` : `rgba(43,21,64,${(.34 * (1 - k * k) + .12).toFixed(2)})`; g.fill();
 }
 export function inicia(M) {

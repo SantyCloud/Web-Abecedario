@@ -1,7 +1,8 @@
 import { T } from '../piezas.js';
 import { plastico } from '../modelos.js';
-import { creaRapi, viste, posa, altoCon, creaEstela } from '../figuras/rapi.js';
-/* Portada: cámara propia, en diagonal sobre el camino. El logo, las letras, Rapi y el botón se colocan donde los pone el CSS. */
+import { posa, creaEstela } from '../figuras/rapi.js';
+import { traePuesto, altoDe, protagonista } from '../figuras/heroes.js';
+/* Portada: cámara propia, en diagonal sobre el camino. El logo, las letras, el personaje elegido y el botón se colocan donde los pone el CSS. */
 const V3 = (x, y, z) => new T.Vector3(x, y, z), RAD = Math.PI / 180, GIRO = 47 * RAD, CAB = 8 * RAD, FOV = 27, tan = Math.tan(FOV / 2 * RAD), VEL = 2.5, Q = V3();
 const COL = ['#ff5a38', '#10bdaa', '#7a48ff', '#ff4f9a', '#ff9410', '#1f92ff'];
 const caramelo = c => plastico({ color: c, roughness: .3, brillo: 1, filo: '#ffffff', fuerza: .55, calor: .12 });
@@ -9,7 +10,7 @@ const rebote = x => x >= 1 ? 1 : x <= 0 ? 0 : 1 + 2.2 * Math.pow(x - 1, 3) + 1.2
 
 let P = null; // las piezas se hacen una vez y se reutilizan
 function piezas(M) {
-  if (P) return P; const L = M.geos.letras, R = creaRapi(M.geos.rapi), pj = new T.Group(), E = creaEstela(M, J.E.puesto.estela); pj.add(R.yo, E.o); pj.rotation.y = GIRO;
+  if (P) return P; const L = M.geos.letras, pj = new T.Group(), yo = protagonista(pj, () => P?.mide?.()), E = creaEstela(M, J.E.puesto.estela); pj.add(E.o); pj.rotation.y = GIRO;
   // rótulo, letras y botón: van pegados a la cámara
   const hud = new T.Group(); const sinNiebla = o => { o.traverse(q => { if (q.isMesh) { q.material.fog = false; q.castShadow = q.receiveShadow = false; } }); return o; };
   const logo = new T.Group(), amarillo = plastico({ color: '#ffd11c', roughness: .32, brillo: 1, filo: '#fff6c0', fuerza: .7, calor: .34 }), oscuro = plastico({ color: '#34175a', roughness: .5, filo: '#9a6bff', fuerza: .8 }); logo.add(new T.Mesh(L.rapi, amarillo), new T.Mesh(L.rapi_f, oscuro));
@@ -17,12 +18,13 @@ function piezas(M) {
   const vuelan = [...'ABCÑMZ'].map((c, i) => { const g = new T.Group(); g.add(new T.Mesh(L['l_' + c], caramelo(COL[i]))); return g; });
   const boton = new T.Group(), perfil = (r0, h, b) => { const p = [new T.Vector2(0, h)]; for (let i = 0; i <= 14; i++) { const a = i / 14 * Math.PI / 2; p.push(new T.Vector2(r0 - b + Math.sin(a) * b, h - b * .8 + Math.cos(a) * b * .8 - .0)); } p.push(new T.Vector2(r0, 0)); return new T.LatheGeometry(p.reverse(), 64); }, cap = new T.Group(), disco = new T.Mesh(perfil(1, .34, .26), plastico({ color: '#ffcb14', roughness: .28, brillo: 1, sombra: false, filo: '#fff6c0', fuerza: .7, calor: .32 })), pie = new T.Mesh(perfil(1.045, .24, .08), plastico({ color: '#e58a00', roughness: .4, sombra: false, filo: '#ffd070', fuerza: .4 })), aro = new T.Mesh(new T.RingGeometry(1.0, 1.15, 64), new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .55 })), tri = new T.Mesh(L.tri, plastico({ color: '#3a1766', roughness: .35, brillo: .6, sombra: false, filo: '#a070ff', fuerza: .5 }));
   for (const m of [disco, pie]) m.rotation.x = Math.PI / 2; tri.position.z = .37; tri.scale.setScalar(.72); aro.position.z = -.02; cap.add(disco, tri); cap.position.z = .10; boton.add(cap, pie, aro); hud.add(logo, lema, boton, ...vuelan); sinNiebla(hud);
-  return P = { R, E, pj, hud, logo, lema, placa, placaF, lt, vuelan, boton, cap };
+  return P = { yo, E, pj, hud, logo, lema, placa, placaF, lt, vuelan, boton, cap };
 }
-/* mundo visto en diagonal: qué tramo del camino entra en cámara a cada distancia */
-const vista = M => { const c = Math.cos(GIRO - Math.PI / 2), s = Math.sin(GIRO - Math.PI / 2); return {
-  ventana(cc, r) { const m = .83 * cc - (cc > -3 ? 7 : 3); return [m - 24, m + 24]; },
-  ve(a, y, b, rad) { const cam = M.cam, x = a * c + b * s, z = -a * s + b * c, dz = (cam.position.z - z) * Math.cos(CAB) + (cam.position.y - y) * Math.sin(CAB); if (dz < 1 - rad || dz > M.d + 32 + rad) return false; const q = Math.max(1, dz) * tan; return Math.abs(x - cam.position.x) < q * cam.aspect * 1.04 + rad * 1.05; } }; };
+/* qué parte del mundo entra en cámara: mira de frente, inclinada CAB hacia abajo */
+const vista = M => ({
+  ventana(c, r) { const { position: p, aspect } = M.cam, w = Math.max(.5, (p.z - c) * Math.cos(CAB) + (p.y + 1.5) * Math.sin(CAB)) * tan * aspect + r; return [p.x - w, p.x + w]; },
+  ve(s, y, c, r) { return M.cam.position.z - c > .6 - r; }, bajo(c) { const p = M.cam.position; return p.y - (p.z - c) * Math.tan(CAB + FOV / 2 * RAD); },
+});
 export const titulo = { sel: '.p-titulo', crea(el, M) {
   let m = null, W = 0, H = 0, u = 1, D = 4, vivo = true, t0 = 0, cam0 = V3(), sitios = {}, salto = -9, mira = V3(0, 0, 0), quiere = V3(0, 0, 0), pulsa = 0, hund = 0, X = 0, fase = 0;
   const uno = q => el.querySelector(q), cam = M.cam; el.classList.add('en3d', 'espera3d');
@@ -32,7 +34,7 @@ export const titulo = { sel: '.p-titulo', crea(el, M) {
     const rp = caja(uno('.corre-t')), ap = H > W, suelo = parseFloat(el.style.getPropertyValue('--suelo')) || 20, pies = H * (1 - suelo / 100 + (ap ? .006 : -.015));
     const vs = [...el.querySelectorAll('.vuelan i')].map(caja), techo = uno('.quien') || uno('.logo span'), tb = caja(techo), hueco = Math.min(...vs.map(c => c.w ? c.y - c.w * .75 : 1e4)) - (tb.y + tb.h / 2) - 12, sube3 = ap ? Math.max(0, Math.min(hueco, H * .055)) : 0; vs.forEach(c => { c.y -= sube3; });
     const encima = vs.filter(c => c.w && Math.abs(c.x - rp.x) < rp.w * .42).map(c => c.y + c.w * .62); // que ninguna letra le pise el casco
-    const alto = Math.min(rp.h * (ap ? 1.22 : 1.05), encima.length ? pies - Math.max(...encima) : 1e4), px = alto / Math.max(2.26, altoCon(J.E.puesto.casco) + .04), HU = H / px, d = HU / 2 / tan;
+    const alto = Math.min(rp.h * (ap ? 1.22 : 1.05), encima.length ? pies - Math.max(...encima) : 1e4), px = alto / Math.max(2.26, altoDe(J.E.puesto) + .04), HU = H / px, d = HU / 2 / tan;
     const nx = (rp.x + rp.w * .035) / W * 2 - 1, ny = -1 + 2 * (suelo / 100 + (ap ? -.012 : .03)); // dónde caen los pies
     const der = V3(1, 0, 0), arr = V3(0, Math.cos(CAB), -Math.sin(CAB)), atr = V3(0, Math.sin(CAB), Math.cos(CAB)); cam0 = atr.multiplyScalar(d).addScaledVector(der, -nx * d * tan * cam.aspect).addScaledVector(arr, -ny * d * tan); cam.position.copy(cam0); cam.near = .5; cam.far = d + 60; cam.updateProjectionMatrix(); cam.updateMatrixWorld(true); M.d = d;
     D = Math.min(4.5, d * .34); u = 2 * D * tan / H; m.hud.position.z = -D; m.hud.updateMatrixWorld(true);
@@ -41,11 +43,11 @@ export const titulo = { sel: '.p-titulo', crea(el, M) {
   }
   const toca = e => { const o = el.getBoundingClientRect(); quiere.set((e.clientX - o.left) / W * 2 - 1, 1 - (e.clientY - o.top) / H * 2, 0); const rp = caja(uno('.corre-t')); if (e.type === 'pointerdown' && Math.abs(e.clientX - o.left - rp.x) < rp.w * .5 && Math.abs(e.clientY - o.top - rp.y) < rp.h * .6 && M.t - salto > 1.1) { salto = M.t; J.fx.rizo(); J.chispas(e.clientX, e.clientY, { n: 26, vel: 460 }); } };
   el.addEventListener('pointerdown', toca); el.addEventListener('pointermove', toca); const bp = uno('.play'), baja = () => { pulsa = 1; }, sube = () => { pulsa = 0; }; bp.addEventListener('pointerdown', baja); addEventListener('pointerup', sube);
-  Promise.all([M.trae('letras'), M.trae('ropa')]).then(() => { if (!vivo) return; m = piezas(M); viste(m.R, J.E.puesto); m.E.pon(J.E.puesto.estela); M.E.add(m.pj); cam.add(m.hud); mide(); t0 = M.t; el.classList.remove('espera3d'); }, () => el.classList.remove('en3d', 'espera3d'));
+  Promise.all([M.trae('letras'), traePuesto(J.E.puesto)]).then(() => { if (!vivo) return; m = piezas(M); m.yo.mira(J.E.puesto); m.mide = mide; m.E.pon(J.E.puesto.estela); M.E.add(m.pj); cam.add(m.hud); mide(); t0 = M.t; el.classList.remove('espera3d'); }, () => el.classList.remove('en3d', 'espera3d'));
   document.fonts?.ready.then(() => vivo && mide());
   return { encuadre: { tipo: 'titulo', mesa: 4, sombra: 7, alto: 6, centro: [.4, .6, -.6], pon: mide }, salta() { salto = M.t; },
     cuadro(dt, t) {
-      if (!m || !W) return; const { R } = m, real = dt; X += dt * VEL; M.X = X; fase += dt * 4.6; const e = t - t0; mira.lerp(quiere, 1 - Math.exp(-dt * 6)); hund += (pulsa - hund) * Math.min(1, dt * 18);
+      if (!m || !W) return; const R = m.yo.mira(J.E.puesto); if (!R) return; X += dt * VEL; M.X = X; fase += dt * 4.6; const e = t - t0; mira.lerp(quiere, 1 - Math.exp(-dt * 6)); hund += (pulsa - hund) * Math.min(1, dt * 18);
       const s = (t - salto) / .85, en = s >= 0 && s < 1, h = en ? 4 * s * (1 - s) : 0; posa(R, 'correr', fase, t, dt, { x: mira.x * .8, y: -mira.y * .5, salto: h * .85, alza: h * .8, brio: .3 }); m.E.cuadro(dt, en ? null : Q.set(0, .16, -.34), { v: [0, 0, -VEL], e: .75 }); R.yo.rotation.y = en ? T.MathUtils.smootherstep(s, .05, .95) * Math.PI * 2 : 0; R.mira.value.set(-.10 + mira.x * .16 + .03 * Math.sin(t * .7), .02 + mira.y * .12); for (const w of R.ruedas) w.rotation.x += dt * VEL / .092;
       cam.position.copy(cam0).add(Q.set(Math.sin(t * .35) * .10 + mira.x * .16, Math.sin(t * .27) * .05 + mira.y * .08, 0)); cam.updateMatrixWorld(true);
       const L = sitios.logo, k = rebote(e / .7), z = rebote((e - .25) / .6); aHud(m.logo, L.x, L.y + 1.5); m.logo.scale.setScalar(Math.max(.001, L.f * u * .985 * k)); m.logo.rotation.set(-.10 + .03 * Math.sin(t * .8), -.10 + .10 * Math.sin(t * .55) + mira.x * .10, 3 * RAD); aHud(m.lema, sitios.lema.x, sitios.lema.y, .02); m.lema.scale.setScalar(Math.max(.001, z)); m.lema.rotation.set(-.06, -.08 + .08 * Math.sin(t * .55 + .4) + mira.x * .08, -1.5 * RAD);

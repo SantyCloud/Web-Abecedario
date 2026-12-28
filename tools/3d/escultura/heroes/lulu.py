@@ -7,12 +7,12 @@ def craneo(p):
 def quijada(p): return elip(p,(0,1.40,.245),(.31,.125,.25))
 cabeza0=lambda p:u(craneo(p),quijada(p),.05)
 YS=lambda x:1.474+1.0*x**2; YB=lambda x:1.376+3.2*x**2 # labio de arriba y de abajo: se juntan en x = ±.21
-def boca(p):
-    x,y=np.abs(p[:,0]),p[:,1]; d=inter((y-YS(x))/np.sqrt(1+(2.0*x)**2),(YB(x)-y)/np.sqrt(1+(6.4*x)**2),.02)
-    li=np.hypot(np.maximum(x-.275,0)+np.maximum(.17-x,0),y-YS(x)-.25*np.maximum(x-.22,0))-.0095 # la sonrisa sigue como una rayita
-    return np.where(p[:,2]>.0,np.maximum(np.minimum(d,li+.0),-(cabeza0(p)+np.where(d<li,.17,.022))),E_)
-cabeza=lambda p:resta(cabeza0(p),boca(p),.016)
-def abajo(v): x=np.abs(v[:,0]); return suave(-(v[:,1]-(YS(x)+YB(x))/2+.01),-.012,.012)*suave(v[:,2],.02,.26)*(1-suave(x,.13,.27))
+def labios(p): # la abertura vista de frente
+    x,y=np.abs(p[:,0]),p[:,1]; return inter((y-YS(x))/np.sqrt(1+(2.0*x)**2),(YB(x)-y)/np.sqrt(1+(6.4*x)**2),.02)
+boca=lambda p:np.where(p[:,2]>.0,np.maximum(labios(p),-(cabeza0(p)+.17)),E_)
+def dentro(p): c=cabeza0(p); return np.where(p[:,2]>.1,np.maximum(labios(p)-.010-np.clip((-c-.02)*.8,0,.05),c+.014),E_)
+cabeza=lambda p:resta(cabeza0(p),boca(p),.026)
+def abajo(v): x=np.abs(v[:,0]); return suave(-(v[:,1]-(YS(x)+YB(x))/2+.01),-.012,.012)*suave(v[:,2],.02,.26)*(1-suave(x,.09,.21))
 def mano(p):
     s=S(p); d=elip(s,(.405,1.045,.315),(.062,.066,.070))
     for a,b in(((.375,1.08,.34),(.352,1.115,.405)),((.40,1.085,.35),(.40,1.112,.432)),((.425,1.065,.35),(.448,1.078,.430)),((.44,1.025,.335),(.487,1.018,.392))): d=u(d,caps(s,a,b,.030,.027),.022)
@@ -28,8 +28,8 @@ def cinta(p):
         a,b=FI[i],FI[i+1]; e=b-a; L=np.linalg.norm(e); e=e/L; r=y-a; h=np.clip(r@e/L,0,1); c=r-(h*L)[:,None]*e; q0=largo(c); m=q0<d; d=np.where(m,q0,d); t=np.where(m,i+h,t); w=np.where(m,c@np.array([-e[1],e[0]]),w)
     R=np.where(w>0,np.interp(t,np.arange(49),RA),np.interp(t,np.arange(49),RB)); f=d-R-.014*np.cos(t*.98)*suave(d/np.maximum(R,.01),.4,1); return f,t,d/np.maximum(R,.01),w
 def aleta(p):
-    f,t,k,w=cinta(p); rizo=.034*suave(k,.35,1.05)*np.sin(t*.98); return inter(f*.8,np.abs(p[:,0]-rizo)-.020+.008*np.clip(k,0,1),.018)
-def filo(p): f,t,k,w=cinta(p); return -(f+.040)*.8 # el borde, más claro
+    f,t,k,w=cinta(p); rizo=.034*suave(k,.35,1.05)*np.sin(t*.98); return inter(f*.8,np.abs(p[:,0]-rizo)-.019+.004*np.clip(k,0,1),.018)
+def filo(p): f,t,k,w=cinta(p); return -(f+.050)*.8 # el borde, más claro
 # ---- branquias: tallo con flecos gorditos ----
 AG=[((.355,1.725,-.10),(.70,2.035,-.20),(-.20,.45,1.),.040),((.415,1.60,-.07),(.845,1.665,-.19),(.25,-.05,1.),.040),((.385,1.475,-.03),(.745,1.285,-.12),(.25,.25,1.),.036)]
 def rama(s,a,b,n,cur):
@@ -48,15 +48,16 @@ def dedonde(v):
     f,t,k,w=cinta(v); al=aleta(v); te=(t-16)/48*28*1.55; D.update(tramoscola(np.clip(te,3.3,28),al)); D['pecho']=al+.05*np.maximum(t-9,0); D['cadera']=al+.05*np.maximum(np.abs(t-15)-4,0); return D
 velo=lambda p:np.minimum(aleta(p),branquias(p))
 # ---- mallas ----
-manchas=lambda p:np.minimum.reduce([bola(S(p),(x,y,z),r) for x,y,z,r in((.235,1.30,-.02,.0),(.17,.93,-.30,.045),(.12,.86,-.50,.055),(.13,.70,-.66,.040),(.09,.80,-.80,.045),(.075,.72,-.96,.034),(.22,1.02,-.16,.040),(.145,1.14,-.22,.034))])
-piel([lambda v:np.minimum(np.maximum(panza(v),v[:,1]-1.36),E_),manchas,lambda v:boca(v)-.005],lambda v:elip(S(v),(.350,1.565,.26),(.110,.080,.11)),tri=11500)
-malla2('velo',velo,(-1.0,.40,-1.62),(1.0,2.2,.02),.0125,6800,[lambda v:np.minimum(tallos(v),np.where(aleta(v)<.02,E_,E_)),lambda v:np.where(branquias(v)<aleta(v),E_,filo(v))],dedonde,ao=lambda p:np.minimum(velo(p),todo(p)))
-rigida('lengua',lambda p:np.maximum(elip(p,(0,1.355,.36),(.165,.060,.125),rot('x',-10)),cabeza0(p)+.020),(-.2,1.25,.1),(.2,1.46,.6),.010,700)
-botones('pecas',cabeza,[(.275,1.605,.36,.019),(.335,1.590,.32,.017),(.322,1.640,.33,.015)])
+manchas=lambda p:np.minimum.reduce([bola(S(p),(x,y,z),r) for x,y,z,r in((.17,.93,-.30,.045),(.12,.86,-.50,.055),(.13,.70,-.66,.040),(.09,.80,-.80,.045),(.075,.72,-.96,.034),(.22,1.02,-.16,.040),(.145,1.14,-.22,.034))])
+piel([lambda v:np.minimum(np.maximum(panza(v),v[:,1]-1.36),E_),manchas,dentro],lambda v:elip(S(v),(.350,1.565,.26),(.110,.080,.11)))
+malla2('velo',branquias,(-1.02,1.10,-.42),(1.02,2.22,.10),.0118,6200,[lambda v:np.minimum(tallos(v),np.where(aleta(v)<.02,E_,E_)),lambda v:np.where(branquias(v)<aleta(v),E_,filo(v))],dedonde,ao=lambda p:np.minimum(velo(p),todo(p)),mas=[(aleta,(-.08,.38,-1.64),(.08,1.60,.06),.0085,4600)])
+rigida('lengua',lambda p:np.maximum(elip(p,(0,1.357,.365),(.112,.055,.118),rot('x',-10)),cabeza0(p)+.020),(-.2,1.25,.1),(.2,1.46,.6),.010,700)
+botones('pecas',cabeza,[(.275,1.607,.36,.019),(.335,1.592,.32,.017),(.322,1.642,.33,.015)],alto=.22)
+linea=[pega(cabeza,x,YS(x)+.25*max(x-.22,0)**1.0,.46) for x in np.linspace(.188,.292,9)]; hilos('boquita',[([l*V(k,1,1) for l in linea],[.0105,.0100,.0085,.0045]) for k in(1,-1)])
 v,N,t=malla(lambda p:elip(p,(0,0,0),(.5,.5,.5)),(-.6,)*3,(.6,)*3,.05,900) # (el ovillo, abajo)
 def ovillo(p):
-    r=np.hypot(p[:,1],p[:,2]); a=np.arctan2(p[:,1],p[:,2]); d=elip(p,(0,0,0),(.57,.74,.74)); R=.93+.030*np.cos(a*13); ri=.045*suave(r,.76,.95)*np.sin(a*13); f=inter((r-R)*.9,np.abs(p[:,0]-ri)-.034,.03); return u(d,f,.05)
+    r=np.hypot(p[:,1],p[:,2]); a=np.arctan2(p[:,1],p[:,2]); d=elip(p,(0,0,0),(.57,.74,.74)); R=.93+.030*np.cos(a*13); ri=.045*suave(r,.76,.95)*np.sin(a*13); f=inter((r-R)*.9,np.abs(p[:,0]-ri)-.034,.03); return u(d,f,.05)-.026*suave(-espira(p),-.022,.030)
 def espira(p):
     r=np.hypot(p[:,1],p[:,2]); a=np.arctan2(p[:,1],p[:,2]); g=(r/.27-a/(2*np.pi))%1; return np.maximum((np.abs(g-.5)-.17)*.25,np.maximum(r-.66,.05-r))
-rigida('ovillo',ovillo,(-.64,-1.02,-1.02),(.64,1.02,1.02),.019,5200,[espira,None or (lambda v:np.full(len(v),1.)),lambda v:.035-np.maximum(np.hypot(v[:,1],v[:,2])-.745,-.2)])
+rigida('ovillo',ovillo,(-.64,-1.02,-1.02),(.64,1.02,1.02),.017,5200,[espira,None or (lambda v:np.full(len(v),1.)),lambda v:.035-np.maximum(np.hypot(v[:,1],v[:,2])-.745,-.2)])
 guarda('lulu')

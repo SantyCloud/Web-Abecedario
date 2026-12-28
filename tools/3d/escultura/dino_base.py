@@ -153,7 +153,10 @@ def afina(v,t,Z,mide=2.6,mas=None):
     m=np.full(len(t),Z is None)
     for z in Z or (): a=z[t]; m|=(a.min(1)<0)&(a.max(1)>0)
     if mas is not None: m|=mas
-    A=np.sort(np.concatenate([t[m][:,[0,1]],t[m][:,[1,2]],t[m][:,[2,0]]]),1); A=np.unique(A,axis=0); A=A[largo(v[A[:,0]]-v[A[:,1]])>mide]; D={(a,b):len(v)+i for i,(a,b) in enumerate(A.tolist())}; w=np.concatenate([v,(v[A[:,0]]+v[A[:,1]])/2]); T_=[]
+    A=np.sort(np.concatenate([t[m][:,[0,1]],t[m][:,[1,2]],t[m][:,[2,0]]]),1); A=np.unique(A,axis=0); return parte(v,t,A[largo(v[A[:,0]]-v[A[:,1]])>mide])
+def parte(v,t,A):
+    """pone un punto en medio de esos lados y rehace sus triángulos"""
+    D={(a,b):len(v)+i for i,(a,b) in enumerate(A.tolist())}; w=np.concatenate([v,(v[A[:,0]]+v[A[:,1]])/2]); T_=[]
     for a,b,c in t.tolist():
         x,y,z=[D.get((min(p,q),max(p,q))) for p,q in((a,b),(b,c),(c,a))]
         for _ in range(3): # gira hasta un caso conocido
@@ -208,6 +211,7 @@ def malla_(f,lo,hi,paso,tri,B=4,zonas=()):
         v=v-np.clip(evalua(f,v),-paso,paso)[:,None]*grad_(f,v); v,t=rayas(v,t,zonas); v,t=afina(v,t,[z(v) for z in zonas],3.2)
         for z in zonas:
             v,t,_=recorta(v,t,z,f,.7,True) # el borde, cortado justo por la línea
+            A=np.sort(np.concatenate([t[:,[0,1]],t[:,[1,2]],t[:,[2,0]]]),1); A=np.unique(A,axis=0); b=np.abs(z(v))<.4; A=A[b[A].all(1)]; v,t=parte(v,t,A[np.abs(z(v[A].mean(1)))>.45]) # un lado que cruza una raya de borde a borde se vería como un hilo del otro color
             m=(np.abs(z(v))[t]<.4).all(1) # triángulos con las tres puntas en el borde: un punto en medio dice de qué color son
             if m.any(): c=t[m]; n=len(v)+np.arange(len(c)); v=np.concatenate([v,v[c].mean(1)]); t=np.concatenate([t[~m]]+[np.stack([c[:,i],c[:,(i+1)%3],n],-1) for i in range(3)])
     for _ in range(3): d=evalua(f,v); v=v-np.clip(d,-paso,paso)[:,None]*grad_(f,v)
@@ -217,7 +221,7 @@ class Dino:
     """c: piel · g: piel abajo (degradado) · v: color claro (barriga y morro) · acento: segundo color de la piel (rayas, pico…)"""
     def __init__(s,id,c,v=CREMA,g=None,acento=None,iris='#7a4dff',mejilla='#ff809a',dentro='#7c1b3f',filo=None,tri=4300,letra=None):
         s.__dict__.update(id=id,c=c,v=v,g=g,acento=acento,iris=iris,mejilla=mejilla,dentro=dentro,filo=filo or luz(c),tri=tri); s.L=letra or {'nn':'Ñ'}.get(id,id.upper())
-        s.partes=[];s.piezas=[];s.bocas=[];s.zc=[];s.za=[];s.ojos=[];s.medallas=[];s.sitio=None;s.sig=None;s.le=None;s.t0=time.time(); s.hu={'base':(None,(100,188,0)),'cuerpo':('base',(100,170,0))}
+        s.partes=[];s.piezas=[];s.bocas=[];s.zc=[];s.za=[];s.ojos=[];s.medallas=[];s.sitio=None;s.sig=None;s.brio=None;s.parpado=None;s.le=None;s.t0=time.time(); s.hu={'base':(None,(100,188,0)),'cuerpo':('base',(100,170,0))}
     def hueso(s,n,x,y,z=0,padre='cuerpo'):
         """articulación. Se mueven solas: cabeza, cola, cola2, brazoI, brazoD, alaI, alaD, capa, planta, cosaI, cosaD"""
         s.hu[n]=(padre,(x,y,z)); return n
@@ -301,6 +305,7 @@ class Dino:
         s.piezas.append(dict(t='b',c=color,p=c,r=r,h=hueso,n=fino,b=brillo,g=None,m=mira,s=False,tapa=tapa)); return s
     def pega(s,color,g,en=None,alto=.9,tri=None,brillo=False,zmin=None,sobre=None,hueso=None):
         """pegatina: una forma plana del dibujo puesta sobre la piel (motas, rayas, estrellas…), un pelo en relieve. Sobre una pieza: sobre=su volumen, hueso=el suyo"""
+        if sobre and not hueso: hueso='cabeza' if en else 'cuerpo' # se mueve de una vez con su pieza, no como la piel de debajo
         s.piezas.append(dict(t='p',c=color,g2=s._plano(g) if en else g,a=alto,tri=tri,b=brillo,g=None,zm=zmin,s=False,sobre=sobre,h=hueso)); return s
     def motas(s,color,L,en=None):
         for q in L: s.pega(color,el(*q),en)
@@ -340,9 +345,9 @@ class Dino:
                 zz=s.frente(X,Y,solo,en=True)[0]
                 if not np.isnan(zz): c=s._sale(V(X,Y,zz))[0]; n=grad_(solo,c[None])[0]; s.bola(os_,*(c-n*.35*Q),Q*k,Q*1.3*k,Q*.6*k,'cabeza',mira=n)
         return s
-    def ceja(s,color,x1,y1,x2,y2,a=2.3):
-        """ceja (en medidas de la cabeza) por delante de los ojos"""
-        f=lambda p:np.minimum.reduce([s.piel(p)]+[elip(p,c,q,_mira(d)) for c,q,d in s.ojos]); X,Y=np.linspace(x1,x2,3),np.linspace(y1,y2,3); Z=s.frente(X,Y,f,en=True); Z=np.where(np.isnan(Z),np.nanmin(Z)-5,Z)
+    def ceja(s,color,x1,y1,x2,y2,a=2.3,arco=0):
+        """ceja (en medidas de la cabeza) por delante de los ojos; arco: cuánto sube en medio (con arco y casi recta, cara simpática)"""
+        f=lambda p:np.minimum.reduce([s.piel(p)]+[elip(p,c,q,_mira(d)) for c,q,d in s.ojos]); X,Y=np.linspace(x1,x2,3),np.linspace(y1,y2,3)-V(0,arco,0); Z=s.frente(X,Y,f,en=True); Z=np.where(np.isnan(Z),np.nanmin(Z)-5,Z)
         return s.pieza(color,tubo([[x,y,a,z+.6] for x,y,z in zip(X,Y,Z)]),en='cabeza',tri=110)
     # ---- guardar ----
     def _pesos(s,v):
@@ -356,6 +361,22 @@ class Dino:
         if W.shape[1]<4: W=np.pad(W,((0,0),(0,4-W.shape[1])))
         o=np.argsort(-W,1)[:,:4]; w=np.take_along_axis(W,o,1); w/=np.maximum(w.sum(1,keepdims=True),1e-9); w=np.round(w*255); w[:,0]+=255-w.sum(1); return o,w
     def _rigido(s,n,h): W=np.zeros((n,len(s.hu))); W[:,list(s.hu).index(h)]=1; return s._junta(W)
+    def _visto(s,v,N,t,h,w,otras):
+        """quita los triángulos enterrados dentro de otra pieza: no se ven nunca. Si se mueven por separado, tienen que estar bien hondos"""
+        W=np.zeros((len(v),max(4,len(s.hu)))); np.put_along_axis(W,np.asarray(h,int),w/255.,1); den=np.zeros(len(t),bool)
+        def dentro(P,W): # qué puntos quedan dentro de la pieza (f, hueso b; sin hueso: la piel)
+            d=evalua(f,P); k=np.where(d<-1.6)[0]; r=np.zeros(len(P),bool)
+            if not len(k): return r
+            if b is None: a,c=s._pesos(P[k]); X=np.zeros((len(k),W.shape[1])); np.put_along_axis(X,a,c/255.,1); j=np.minimum(X,W[k]).sum(1); d[k[np.minimum.reduce([z(P[k]) for z in s.bz_]+[np.full(len(k),9.)])<3]]=9 # lo que asoma por la boca se queda
+            else: j=W[k][:,list(s.hu).index(b)]
+            r[k]=d[k]<np.where(j>.97,-1.6,-9.); return r
+        for f,b in otras:
+            m=dentro(v,W)[t].all(1)
+            for q in(V(1,1,1),V(1,1,0),V(0,1,1),V(1,0,1)): # y también el medio de cada triángulo y de sus lados: uno grande puede asomar
+                k=np.where(m)[0]
+                if len(k): q=(q/q.sum())[:,None]; m[k]=dentro((v[t[k]]*q).sum(1),(W[t[k]]*q).sum(1))
+            den|=m
+        t=t[~den]; k,t=np.unique(t,return_inverse=True); return v[k],N[k],np.reshape(t,(-1,3)),h[k],w[k]
     def _ajusta(s,x,y,f):
         """superficie lisa z = q(u,v) que mejor sigue a la piel en esos puntos (en medidas del modelo)"""
         z=s.frente(x,y,f); o=~np.isnan(z); X,Y=x[o].mean(),y[o].mean(); a,b=(x[o]-X)/100,-(y[o]-Y)/100; A=np.stack([a*0+1,a,b,a*a,a*b,b*b],-1); q=np.linalg.lstsq(np.concatenate([A,np.eye(6)*V(0,0,0,.25,.25,.25)]),np.r_[z[o]/100,np.zeros(6)],rcond=None)[0]; return X,Y,q,z[o]/100-A@q
@@ -365,14 +386,16 @@ class Dino:
             a,b=np.meshgrid(np.arange(0,200,5.),np.arange(60,190,5.)); m=g(a,b)<-1; X,Y,q,r=s._ajusta(a[m],b[m],s.piel); q[0]+=np.clip(r,0,None).max()*.75+vu/100
             z=(lambda X,Y,q:(lambda x,y:100*(q[0]+q[1]*(x-X)/100-q[2]*(y-Y)/100+q[3]*((x-X)/100)**2-q[4]*(x-X)*(y-Y)/1e4+q[5]*((y-Y)/100)**2)))(X,Y,q); MZ.append(inflada(g,z,gr,gr*1.3))
         sol=[q['f'] for q in s.piezas if q['t']=='f' and q['s']]+MZ+[(lambda c,r,d:(lambda p:elip(p,c,r,_mira(d))))(*o) for o in s.ojos]
-        todo=lambda p:np.minimum.reduce([s.piel(p)]+[f(p) for f in sol])
+        todo=lambda p:np.minimum.reduce([s.piel(p)]+[f(p) for f in sol]); SO=[(q['f'],q['h']) for q in s.piezas if q['t']=='f' and q['s']]+[(f,'cuerpo') for f in MZ] # los ojos no cuentan: la silueta no los lleva
         lo,hi=cajon(s.piel0); zona=lambda Z:(lambda v:np.minimum.reduce([z(v) for z in Z]) if Z else np.full(len(v),9.)); bz=[(lambda g,z:(lambda v:np.maximum(g(v[:,0],v[:,1]),z-v[:,2])))(g,z) for g,_,z in s.bocas]; ZO=[zona(s.zc),zona(s.za),zona(bz)]
         v,N,t=malla_(s.piel,lo,hi,1.7,s.tri,zonas=ZO); v,N,t=cara(v,N,t); den=[]
+        s.bz_=bz
         for b in s.bocas: v,t,d=s._abre_boca(v,N,t,*b); N=grad_(s.piel,v); den.append(d)
-        k,t=np.unique(t,return_inverse=True); v,N,t=v[k],N[k],np.reshape(t,(-1,3))
-        M=np.stack([-z(v)/K_ for z in ZO[:2]]+[np.full(len(v),-1.)]*2,-1); h,w=s._pesos(v); ao=sombra(todo,v,N,100.); G=[[(v,N,t,ao,M,h,w,s.c,s.g)],[]]
+        k,t=np.unique(t,return_inverse=True); v,N,t=v[k],N[k],np.reshape(t,(-1,3)); v,N,t,h,w=s._visto(v,N,t,*s._pesos(v),SO)
+        M=np.stack([-z(v)/K_ for z in ZO[:2]]+[np.full(len(v),-1.)]*2,-1); ao=sombra(todo,v,N,100.); G=[[(v,N,t,ao,M,h,w,s.c,s.g)],[]]
         for v,N,t,ao,q in den: h,w=s._pesos(q); G[0].append((v,N,t,ao,np.full((len(v),4),-1.),h,w,s.dentro,None))
         for q in s.piezas:
+            otras=[(f,b) for f,b in SO if f is not q.get('f') and not(q['t']=='m' and f is MZ[q['i']])]+[(s.piel0,None)] if q['s'] else []
             if q['t']=='b':
                 R=_mira(q['m']) if q['m'] is not None else np.eye(3); a,t=ICO[q['n']]; t=t if q['tapa'] is None else t[((a@V(*q['tapa']))[t]>-.62).any(1)]; k_,t=np.unique(t,return_inverse=True); a,t=a[k_],np.reshape(t,(-1,3)); v=(a*q['r'])@R.T+q['p']; N=(a/q['r'])@R.T; N/=largo(N)[:,None]
             else:
@@ -390,12 +413,15 @@ class Dino:
             if q.get('ry'):
                 r_=q['ry']; v,N,t=cara(v,N,t); z=lambda p:r_[1](p[:,0],p[:,1]); v,t=rayas(v,t,[z]); v,t,_=recorta(v,t,r_[1],f,.8); N=grad_(f,v); c=v[t].mean(1); de=r_[1](c[:,0],c[:,1])<0
                 for T_,co,g_ in((t[de],r_[0],None),(t[~de],q['c'],q['g'])):
-                    k,T_=np.unique(T_,return_inverse=True); v_,N_=v[k],N[k]; h,w=s._rigido(len(k),q['h']); G[q['b']].append((v_,N_,np.reshape(T_,(-1,3)),sombra(todo,v_,N_,100.),np.full((len(k),4),-1.),h,w,co,g_))
+                    k,T_=np.unique(T_,return_inverse=True); v_,N_,T_,h,w=s._visto(v[k],N[k],np.reshape(T_,(-1,3)),*s._rigido(len(k),q['h']),otras)
+                    if len(T_): G[q['b']].append((v_,N_,T_,sombra(todo,v_,N_,100.),np.full((len(v_),4),-1.),h,w,co,g_))
                 continue
-            v,N,t=cara(v,N,t); h,w=s._pesos(v) if q['t']=='p' and not q['h'] else s._rigido(len(v),q['h'])
+            v,N,t=cara(v,N,t); h,w=s._pesos(v) if q['t']=='p' and not q['h'] else s._rigido(len(v),q['h']); v,N,t,h,w=s._visto(v,N,t,h,w,otras)
+            if not len(t): print('  pieza enterrada',q['c']); continue
             if '-v' in sys.argv: print('  ',q['t'],q['c'],q.get('h','piel'),len(t))
             G[q['b']].append((v,N,t,sombra(todo,v,N,100.) if q['t']!='p' else np.clip(sombra(lambda p:np.minimum(todo(p),99),v+N*.5,N,100.)+.12,0,1),np.full((len(v),4),-1.),h,w,q['c'],q['g']))
-        ex=dict(zon=[s.v,s.acento or s.c],filo=s.filo,piel=s.c,iris=s.iris,hu=[[n,p,*[round(float(a),4) for a in _mod(V(*c))]] for n,(p,c) in s.hu.items()],ojos=[[round(float(a),4) for a in(*_mod(c),*(r/100),d[0],-d[1],d[2])] for c,r,d in s.ojos])
+        ex=dict(zon=[s.v,s.acento or s.c],filo=s.filo,piel=s.parpado or s.c,iris=s.iris,hu=[[n,p,*[round(float(a),4) for a in _mod(V(*c))]] for n,(p,c) in s.hu.items()],ojos=[[round(float(a),4) for a in(*_mod(c),*(r/100),d[0],-d[1],d[2])] for c,r,d in s.ojos])
+        if s.brio: ex['brio']=list(s.brio) # cuánto se mueve cada brazo (I, D) respecto a lo normal
         if s.le:
             x,y,hh,col,sube=s.le; a,b=np.meshgrid(np.linspace(-.42,.42,9)*hh,np.linspace(-.5,.5,9)*hh); f=lambda p:np.minimum.reduce([s.piel(p)]+[m(p) for m in MZ+([s.le_f] if s.le_f else [])]); X,Y,q,r=s._ajusta(x+a.ravel(),y+b.ravel(),f); q[0]+=sube/100+np.clip(r,0,None).max()*.6; ex['letra']=dict(c=s.L,x=round((X-100)/100,4),y=round((188-Y)/100,4),h=hh/100,col=col,q=[round(float(a),4) for a in q])
         x,y=s.sig or (s._sale(V(10,-4,0))[0][:2] if s.sitio else (100,90)); z=s.frente(np.array([x-14,x,x+14,x,x]),np.array([y,y,y,y-18,y+18]),todo); ex['sig']=[round((x-100)/100,3),round((188-y)/100,3),round(float(np.nanmax(z))/100+.03,3)]

@@ -6,7 +6,7 @@ let hechas = new Set(), va = false;
 const lista = () => {
   const J = globalThis.J, sig = J.siguiente?.() || 'a', p = J.E?.puesto || {}, q = ['abc', 'ropa', 'cosas', 'borron', 'dinos/' + sig];
   if (p.personaje && p.personaje !== 'rapi') q.unshift('heroe-' + p.personaje);
-  q.push('squishies/' + sig, 'trofeos'); return q;
+  q.push('squishies/' + sig, 'ropa2', 'trofeos'); return q;
 };
 export async function adelanta() {
   if (va || navigator.connection?.saveData) return; va = true;

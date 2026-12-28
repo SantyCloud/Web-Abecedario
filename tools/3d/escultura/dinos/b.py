@@ -1,5 +1,5 @@
 # Bubu: dino emplumado que parece un búho, con bufanda
-na,cr='#ff9a3a','#ffeccb'; D=Dino('b','#2794bd',v=cr,g='#17759e',acento=na,iris='#ff9d1f',tri=3300,mejilla='#ff8fa8'); c=D.c
+na,cr='#ff9a3a','#ffeccb'; D=Dino('b','#2794bd',v=cr,g='#17759e',acento=na,iris='#ff9d1f',tri=2850,mejilla='#ff8fa8'); c=D.c
 D.cola([[177,130,7],[170,152,10],[150,166,14],[120,164,20]],-13)
 pl=svg('M-9 8C-14 -12 -10 -30 0 -40C10 -30 14 -12 9 8Z')
 for a,k,z in((-18,c,-15),(42,c,-15),(12,na,-11)):
@@ -21,6 +21,6 @@ ro,ra='#ff5c4d',ORO; tz=lambda x,y:29+2.5*np.sin(y*.16); cae=svg('M66 114L88 118
 D.pieza(ro,inflada(cae,tz,4.6,6),'capa',g='#ef4440',tri=300)
 for q in('M54 142L94 148','M54 129L94 135'): D.pieza(ra,corte(inflada(cae,tz,5.2,6),extrude(trazo(q,5.4)),.5),'capa',tri=120)
 bu=[[62,106,7,4],[70,113,9,16],[84,118.5,10,25],[100,120,10.5,28],[117,118.5,10,25],[131,113,9,16],[138,106,7,4]]; T1,T2=tubo(bu),tubo([[x,y,q+.7,z] for x,y,q,z in bu])
-D.pieza(ro,T1,g='#ef4440',tri=520)
+D.pieza(ro,T1,g='#ef4440',tri=440)
 for q in('M76 98L70 132','M93 100L89 136','M110 100L113 136','M127 98L133 132'): D.pieza(ra,corte(T2,extrude(trazo(q,5.4)),.5),tri=130)
 D.guarda()

@@ -1,6 +1,6 @@
 import { T } from './piezas.js';
 import { carga } from './modelos.js';
-import { creaKit } from './mundos/base.js';
+import { creaKit, Siembra } from './mundos/base.js';
 /* El motor: un solo lienzo 3D por detrás de toda la página.
    - El juego sigue siendo HTML: decide qué hay, dónde y cuándo. El motor mira cada elemento [data-f3] y dibuja su figura
      justo ahí, siguiendo sus animaciones de CSS («espejo»). Así las reglas del juego no se tocan.
@@ -27,7 +27,7 @@ function entorno([abajo, medio, arriba]) {
   for (let i = 0; i < p.count; i++) { const y = p.getY(i) / 20, q = y < 0 ? a.clone().lerp(b, T.MathUtils.smoothstep(y, -.35, .02)) : b.clone().lerp(d, T.MathUtils.smoothstep(y, .0, .7)); c.set([q.r, q.g, q.b], i * 3); }
   g.setAttribute('color', new T.BufferAttribute(c, 3)); s.add(new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide })));
   for (const [x, y, z, w, h, i] of [[7, 9, 8, 7, 5, 9], [-10, 7, 5, 4, 8, 3.4], [2, 12, -8, 10, 4, 5]]) { const q = new T.Mesh(new T.PlaneGeometry(w, h), m('#fff6e0', i)); q.position.set(x, y, z); q.lookAt(0, 0, 0); s.add(q); }
-  const e = new T.PMREMGenerator(M.r), t = e.fromScene(s, .03).texture; e.dispose(); return t;
+  const e = new T.PMREMGenerator(M.r), t = e.fromScene(s, .03, .1, 100, { size: 128 }).texture; e.dispose(); s.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); }); return t; // 128 basta: solo da luz y brillos suaves, y ocupa la cuarta parte
 }
 const entornos = new Map(), cielos = new Map();
 const entornoDe = q => { const k = q.entorno.slice(0, 3).join(); if (!entornos.has(k)) entornos.set(k, entorno(q.entorno)); return entornos.get(k); };
@@ -54,7 +54,7 @@ M.ponMundo = n => {
   if (n === null || n === undefined) { M.mundo = null; M.nMundo = undefined; return null; }
   const q = M.mundos[n]; if (!hechos.has(n)) { M.dirSol.set(...q.ambiente.sol.dir).normalize(); const w = q.crea(creaKit({ solVista: M.dirSol.clone(), detalle: M.detalle, contraluz: q.ambiente.contraluz })); hechos.set(n, w); }
   const w = hechos.get(n); hechos.delete(n); hechos.set(n, w); while (hechos.size > 2) { const [v, x] = hechos.entries().next().value; hechos.delete(v); x.suelta(); }
-  w.ligera(!!M.ligera); M.mundo = w; M.nMundo = n; M.E.add(w.g, w.lejos); M.ambiente(q.ambiente); return w;
+  w.ligera(!!M.ligera); M.mundo = w; M.nMundo = n; M.E.add(w.g, w.lejos); M.ambiente(q.ambiente); if (M.W) M.colocaSol(); return w;
 };
 M.pintarEscena = (el, n, { brillo = 0 } = {}) => { const h = { el, n, brillo, px: 0 }; pideMundo = h; sucio = true; return el._escena = { mover(px) { h.px = px; }, medir() {}, quitar() { if (pideMundo === h) pideMundo = null; delete el._escena; } }; };
 
@@ -71,8 +71,8 @@ M.mide = () => {
 };
 /* balanceo: mueve la cámara sin mover el plano de juego */
 M.lente = (dx, dy) => { const { cam, enc, k, d } = M, n = .5, f = d + 70, w = M.W * k / 2, q = n / d; cam.near = n; cam.far = f; cam.position.set(M.ojo.x + dx, M.ojo.y + dy, d); const x = cam.position.x, y = cam.position.y; cam.projectionMatrix.makePerspective((-w - x) * q, (w - x) * q, (enc.alto * (1 - enc.suelo) - y) * q, (-enc.alto * enc.suelo - y) * q, n, f, cam.coordinateSystem); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); cam.updateMatrixWorld(true); };
-const vistaPlana = { ventana(c, r) { const q = Math.max(.02, (M.d - c) / M.d), w = M.W * M.k / 2 * q; return [M.cam.position.x * (1 - q) - w - r, M.cam.position.x * (1 - q) + w + r]; }, ve(s, y, c, r) { return M.d - c > .6 - r; } };
-M.colocaSol = () => { const s = M.sol, e = M.enc, m = Math.min(e.sombra || 9, Math.max(M.W * M.k / 2, e.alto / 2 || 5) + 1.5), c = s.shadow.camera; if (c.right !== m) { Object.assign(c, { left: -m, right: m, top: m, bottom: -m }); c.updateProjectionMatrix(); } const o = e.centro || [0, e.tipo === 'plano' ? Math.min(3, e.alto * .25) : .6, -.6]; s.target.position.set(...o); s.position.copy(s.target.position).addScaledVector(M.dirSol, 18); };
+const vistaPlana = { ventana(c, r) { const q = Math.max(.02, (M.d - c) / M.d), w = M.W * M.k / 2 * q; return [M.cam.position.x * (1 - q) - w - r, M.cam.position.x * (1 - q) + w + r]; }, ve(s, y, c, r) { return M.d - c > .6 - r; }, bajo(c) { const y = M.cam.position.y; return y - (y + M.enc.alto * M.enc.suelo) * (M.d - c) / M.d; } };
+M.colocaSol = () => { const s = M.sol, e = M.enc, m = Math.min(e.sombra || 9, Math.max(M.W * M.k / 2, e.alto / 2 || 5) + 1.5), c = s.shadow.camera; if (c.right !== m) { Object.assign(c, { left: -m, right: m, top: m, bottom: -m }); c.updateProjectionMatrix(); } const o = e.centro || [0, e.tipo === 'plano' ? Math.min(3, e.alto * .25) : .6, -.6]; s.target.position.set(...o); s.position.copy(s.target.position).addScaledVector(M.dirSol, 18); const q = Siembra.sol; q.d.copy(M.dirSol); q.o.copy(s.target.position); q.a.set(q.d.z, 0, -q.d.x).normalize(); q.b.crossVectors(q.d, q.a); q.m = m; q.v++; };
 
 /* ---------- figuras en espejo ---------- */
 /* Un tipo de figura: { capa: 'mundo' (en el paisaje, con sombra) | 'mesa' (siempre delante), ancla: [x, y] y unidad en la caja del dibujo
@@ -121,8 +121,9 @@ function sincroniza() {
     if (el.closest(PAPEL) && !el.closest('[data-vivo]')) { retrata(el); continue; }
     const par = el.dataset.par || '', e = espejos.get(el); if (e) e.cambia(par); else espejos.set(el, new Espejo(el, el.dataset.f3, par));
   }
-  const g = [...vivos.values()].filter(x => x.encuadre).at(-1), quiere = g ? (typeof g.encuadre === 'function' ? g.encuadre(M) : g.encuadre) : {}, j = JSON.stringify(quiere) + (quiere.pon ? quiere.pon.nombre || vivos.size : '');
-  if (j !== M.jEnc) { M.jEnc = j; M.enc = { ...ENCUADRE, ...(M.H > M.W ? {} : { alto: 7, ojo: 4.6 }), ...quiere }; M.mide(); }
+  if (!M.jEnc) { M.W = c.clientWidth || M.W; M.H = c.clientHeight || M.H; } // al girar el teléfono, el encuadre se elige ya con la medida nueva
+  const g = [...vivos.values()].filter(x => x.encuadre).at(-1), quiere = g ? (typeof g.encuadre === 'function' ? g.encuadre(M) : g.encuadre) : {}, j = JSON.stringify(quiere);
+  if (j !== M.jEnc || quiere.pon !== M.ponEnc) { M.jEnc = j; M.ponEnc = quiere.pon; M.enc = { ...ENCUADRE, ...(M.H > M.W ? {} : { alto: 7, ojo: 4.6 }), ...quiere }; M.mide(); }
   const w = [...vivos.values()].filter(x => x.mundo !== undefined).at(-1); if (pideMundo && !pideMundo.el.isConnected) pideMundo = null;
   if (w) { if (w.mundo !== null) M.ponMundo(w.mundo); } else if (pideMundo) M.ponMundo(pideMundo.n);
   M.hayFondo = !!w || !!pideMundo || !!g;
@@ -130,18 +131,19 @@ function sincroniza() {
 M.ensucia = () => { sucio = true; };
 
 /* ---------- fotos: la misma figura, quieta, para las listas ---------- */
-const fotos = new Map(), cola = []; let F = null;
-M.foto = (tipo, par = '', px = 256) => { const k = tipo + '|' + par + '|' + px; if (!fotos.has(k)) fotos.set(k, new Promise(ok => cola.push({ tipo, par, px, ok }))); return fotos.get(k); };
-function retrata(el) { const def = M.tipos[el.dataset.f3], par = el.dataset.par || '', im = el.querySelector('image'); if (!def.caja || !im || el.dataset.hecha === par || im.getAttribute('href') && !el.dataset.hecha && im.dataset.fija !== undefined) return; el.dataset.hecha = par; M.foto(el.dataset.f3, par).then(u => { if (el.dataset.par === par || !par) im.setAttribute('href', u); }); }
+const fotos = new Map(), listas = new Map(), cola = []; let F = null;
+M.foto = (tipo, par = '', px = M.tipos[tipo]?.px || 256, el = null) => { const k = tipo + '|' + par + '|' + px; if (!fotos.has(k)) fotos.set(k, new Promise(ok => cola.push({ tipo, par, px, ok, el })).then(u => { if (u) listas.set(k, u); else fotos.delete(k); return u; })); else if (el) { const c = cola.find(c => c.tipo === tipo && c.par === par && c.px === px); if (c) c.el = el; } return fotos.get(k); };
+M.fotoYa = (tipo, par = '') => listas.get(tipo + '|' + par + '|' + (M.tipos[tipo]?.px || 256)) || ''; // la foto, si ya está hecha
+function retrata(el) { const def = M.tipos[el.dataset.f3], par = el.dataset.par || '', im = el.querySelector('image'); if (!def.caja || !im || el.dataset.hecha === par || im.getAttribute('href') && !el.dataset.hecha && im.dataset.fija !== undefined) return; el.dataset.hecha = par; M.foto(el.dataset.f3, par, undefined, el).then(u => { if (u && (el.dataset.par === par || !par)) im.setAttribute('href', u); }); }
 async function revela() {
-  if (!cola.length || revela.va) return; revela.va = true; const { tipo, par, px, ok } = cola.shift(), def = M.tipos[tipo];
+  if (!cola.length || revela.va) return; revela.va = true; const { tipo, par, px, ok } = cola.splice(Math.max(0, cola.findIndex(c => c.el?.isConnected)), 1)[0], def = M.tipos[tipo];
   try {
-    await def.trae?.(par); const { r } = M; if (!F) { F = { E: new T.Scene(), cam: new T.PerspectiveCamera(16, 1, .5, 60) }; F.E.environment = entornoDe(M.mundos[0].ambiente); F.E.environmentIntensity = .6; const s = new T.DirectionalLight('#fff2d8', 3.2), c = new T.DirectionalLight('#ffe0b0', 1.4); s.position.set(3, 5, 6); c.position.set(-4, 3, -5); F.E.add(s, c, new T.HemisphereLight('#ffffff', '#c9b8e8', .5)); }
+    const q = def.trae?.(par), tarde = q && !q.hecho; if (tarde) await q; const { r } = M; if (!F) /* si ya está todo traído, la foto sale justo antes de pintar el cuadro y no cuesta más */ { F = { E: new T.Scene(), cam: new T.PerspectiveCamera(16, 1, .5, 60) }; F.E.environment = entornoDe(M.mundos[0].ambiente); F.E.environmentIntensity = .6; const s = new T.DirectionalLight('#fff2d8', 3.2), c = new T.DirectionalLight('#ffe0b0', 1.4); s.position.set(3, 5, 6); c.position.set(-4, 3, -5); F.E.add(s, c, new T.HemisphereLight('#ffffff', '#c9b8e8', .5)); }
     const [w, h] = def.caja, [ax, ay] = def.ancla || [w / 2, h / 2], n = Math.min(px, M.lienzo.width), al = Math.round(n * h / w); if (al > M.lienzo.height || !n) { cola.push({ tipo, par, px, ok }); return; }
     const fig = def.crea(par, M); fig.cambia?.(par, true); const g = new T.Group(); g.add(fig.o); g.position.set((ax - w / 2) / def.unidad, (h / 2 - ay) / def.unidad, 0); F.E.add(g); for (let i = 0; i < 6; i++) fig.cuadro?.(.05, 1.2, { op: 1, w: 1, h: 1, esc: 1, foto: true, t: 9 }, null);
     const hu = h / def.unidad; F.cam.aspect = w / h; F.cam.position.set(0, 0, hu / 2 / Math.tan(8 * RAD)); F.cam.updateProjectionMatrix();
     const v = new T.Vector4(), pr = r.getPixelRatio(), ex = r.toneMappingExposure; r.getViewport(v); r.toneMappingExposure = 1; r.setViewport(0, 0, n / pr, al / pr); r.setScissor(0, 0, n / pr, al / pr); r.setScissorTest(true); r.setClearColor(0, 0); r.clear(); const sh = r.shadowMap.autoUpdate; r.shadowMap.autoUpdate = false; r.render(F.E, F.cam); r.shadowMap.autoUpdate = sh;
-    const c = document.createElement('canvas'); c.width = n; c.height = al; c.getContext('2d').drawImage(M.lienzo, 0, M.lienzo.height - al, n, al, 0, 0, n, al); r.setScissorTest(false); r.setViewport(v); r.toneMappingExposure = ex; if (M.lienzo.style.visibility !== 'hidden' && !M.sinPintar && M.W) r.render(M.E, M.cam); /* la foto se hizo sobre este mismo lienzo: se vuelve a pintar la escena para que no se vea un instante en la esquina */ F.E.remove(g); fig.suelta?.(); ok(c.toDataURL('image/png'));
+    const c = document.createElement('canvas'); c.width = n; c.height = al; c.getContext('2d').drawImage(M.lienzo, 0, M.lienzo.height - al, n, al, 0, 0, n, al); r.setScissorTest(false); r.setViewport(v); r.toneMappingExposure = ex; if (tarde && M.lienzo.style.visibility !== 'hidden' && !M.sinPintar && M.W) r.render(M.E, M.cam); /* la foto se hizo sobre este mismo lienzo: se vuelve a pintar la escena para que no se vea un instante en la esquina */ F.E.remove(g); fig.suelta?.(); ok(c.toDataURL('image/png'));
   } catch (e) { console.warn('Sin foto', tipo, par, e); ok(''); } finally { revela.va = false; }
 }
 
@@ -152,7 +154,7 @@ export async function arranca({ base = '', caja, detalle = 1 }) {
   Object.assign(M, { base, caja, detalle }); const lienzo = M.lienzo = document.createElement('canvas'); lienzo.className = 'tresd'; lienzo.setAttribute('aria-hidden', 'true');
   const r = M.r = new T.WebGLRenderer({ canvas: lienzo, antialias: true, alpha: true, powerPreference: 'high-performance' }); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.toneMapping = T.NeutralToneMapping; r.setClearColor(0, 0);
   const E = M.E = new T.Scene(), cam = M.cam = new T.PerspectiveCamera(32, 1, .5, 90); E.add(cam); E.fog = new T.Fog('#bfe6a6', 10, 40);
-  M.dirSol = v3(1, 1, 1); const sol = M.sol = new T.DirectionalLight(); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); sol.shadow.normalBias = .035; sol.shadow.bias = -.0004; sol.shadow.radius = 3.2; Object.assign(sol.shadow.camera, { near: 1, far: 42 }); M.contra = new T.DirectionalLight(); M.relleno = new T.HemisphereLight(); E.add(sol, sol.target, M.contra, M.relleno);
+  M.dirSol = v3(1, 1, 1); const sol = M.sol = new T.DirectionalLight(); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); sol.shadow.normalBias = .035; sol.shadow.bias = -.0004; sol.shadow.radius = 3.2; Object.assign(sol.shadow.camera, { near: 1, far: 42 }); sol.shadow.camera.layers.enable(1); /* capa 1: piezas que solo hacen sombra */ M.contra = new T.DirectionalLight(); M.relleno = new T.HemisphereLight(); E.add(sol, sol.target, M.contra, M.relleno);
   const ci = M.ci = new T.Mesh(new T.PlaneGeometry(2, 2), new T.MeshBasicMaterial()); ci.frustumCulled = false; ci.renderOrder = -10; E.add(ci);
   // rayos de sol
   const rg = new T.PlaneGeometry(1, 1), rm = M.rm = new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, uniforms: { uT: { value: 0 }, uC: { value: new T.Color() }, uF: { value: .3 } }, vertexShader: 'varying vec2 u; varying float f; void main(){ u = uv; vec4 p = modelMatrix * vec4(position, 1.); f = modelMatrix[3].x * 3.; gl_Position = projectionMatrix * viewMatrix * p; }', fragmentShader: 'varying vec2 u; varying float f; uniform float uT, uF; uniform vec3 uC; void main(){ float a = pow(sin(u.x * 3.1416), 2.) * smoothstep(0., .45, u.y) * smoothstep(1., .8, u.y); gl_FragColor = vec4(uC * a * uF * (1. + .4 * sin(uT * .5 + f)), 1.); }' });
@@ -182,6 +184,6 @@ M.cuadro = (dt, real = dt) => {
   const algo = M.hayFondo || espejos.size > 0; M.lienzo.style.visibility = algo ? '' : 'hidden'; if (cola.length && !revela.va) revela();
   if (!algo || M.sinPintar) return; M.r.render(M.E, M.cam);
   /* si el aparato va justo, baja la finura antes que perder fluidez */
-  if (t > 2 && real < .25) { suma += real; if (++cuenta === 45) { const q = suma / 45; suma = cuenta = 0; if (q > .0235 && M.nivel < NIVELES.length - 1) ponNivel(M.nivel + 1); else if (q > .06 && ++lento > 4) { M.alAtascarse?.(); lento = 0; } else if (q < .05) lento = 0; } }
+  if (t > 2 && real < .25) { suma += real; if (++cuenta === 45) { const q = suma / 45; suma = cuenta = 0; if (q > .0235 && M.nivel < NIVELES.length - 1) { ponNivel(M.nivel + 1); M.r.render(M.E, M.cam); /* cambiar el tamaño borra el lienzo: sin esto se ve un destello */ } else if (q > .06 && ++lento > 4) { M.alAtascarse?.(); lento = 0; } else if (q < .05) lento = 0; } }
 };
 M.ponNivel = ponNivel; M.vivos = vivos; M.espejos = espejos;

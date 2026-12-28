@@ -19,11 +19,11 @@ export function abre(ab) {
 }
 const lin = c => new T.Color(c);
 /* Material de juguete: colores por zonas con el borde siempre nítido, sombra propia horneada y un filo de luz.
-   zonas: hasta 3 colores nítidos; difusa: una zona suave (mejillas). */
-export function plastico({ color, zonas = [], difusa, filo = '#ffd9b0', fuerza = .35, brillo = 0, sombra = true, calor = 0, ...o } = {}) {
+   zonas: hasta 3 colores nítidos; difusa: una zona suave (mejillas). hondo: sin brillos del sol dentro de los huecos (bocas). */
+export function plastico({ color, zonas = [], difusa, filo = '#ffd9b0', fuerza = .35, brillo = 0, sombra = true, calor = 0, hondo = false, ...o } = {}) {
   const M = brillo ? T.MeshPhysicalMaterial : T.MeshStandardMaterial, m = new M({ color, roughness: .55, metalness: 0, ...(brillo ? { clearcoat: brillo, clearcoatRoughness: .12 } : {}), ...o });
   const masc = zonas.length || difusa, U = { uFilo: { value: lin(filo).multiplyScalar(fuerza) }, uCalor: { value: calor } }; zonas.forEach((c, i) => c && (U['uZ' + i] = { value: lin(c) })); if (difusa) U.uD = { value: lin(difusa) };
-  m.customProgramCacheKey = () => ['pl', zonas.map(c => +!!c).join(''), !!difusa, sombra, !!calor].join();
+  m.customProgramCacheKey = () => ['pl', zonas.map(c => +!!c).join(''), !!difusa, sombra, !!calor, hondo].join();
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, U);
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n${sombra ? 'attribute float sombra; varying float vSo;' : ''}${masc ? 'attribute vec4 masc; varying vec4 vMa;' : ''}`)
@@ -31,7 +31,7 @@ export function plastico({ color, zonas = [], difusa, filo = '#ffd9b0', fuerza =
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nuniform vec3 uFilo; uniform float uCalor; ${sombra ? 'varying float vSo;' : ''}${masc ? 'varying vec4 vMa;' : ''}${zonas.map((c, i) => c ? `uniform vec3 uZ${i};` : '').join('')}${difusa ? 'uniform vec3 uD;' : ''}
       float zona(float d) { float w = fwidth(d) * .75 + .002; return smoothstep(-w, w, d); }`)
       .replace('#include <color_fragment>', `#include <color_fragment>\n${difusa ? 'diffuseColor.rgb = mix(diffuseColor.rgb, uD, smoothstep(-.1, .75, vMa.w) * .8);' : ''}${zonas.map((c, i) => c ? `diffuseColor.rgb = mix(diffuseColor.rgb, uZ${i}, zona(vMa.${'xyz'[i]}));` : '').join('\n')}`)
-      .replace('#include <aomap_fragment>', `${sombra ? 'reflectedLight.indirectDiffuse *= vSo; reflectedLight.indirectSpecular *= vSo * vSo; reflectedLight.directDiffuse *= mix(1., vSo, .45);' : ''}
+      .replace('#include <aomap_fragment>', `${sombra ? 'reflectedLight.indirectDiffuse *= vSo; reflectedLight.indirectSpecular *= vSo * vSo; reflectedLight.directDiffuse *= mix(1., vSo, .45);' + (hondo ? ' reflectedLight.directSpecular *= smoothstep(.45, .85, vSo);' : '') : ''}
         float fr = pow(1. - saturate(dot(normal, normalize(vViewPosition))), 3.); reflectedLight.indirectDiffuse += uFilo * fr * (.35 + .65 * saturate(normal.y * .5 + .5)) * ${sombra ? 'vSo' : '1.'} * diffuseColor.rgb * 2.;
         ${calor ? 'reflectedLight.indirectDiffuse += diffuseColor.rgb * diffuseColor.rgb * uCalor;' : ''}`);
   };

@@ -1,7 +1,8 @@
 import { T, mergeGeometries, RoundedBoxGeometry, TAU, C } from '../piezas.js';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { plastico } from '../modelos.js';
-import { creaRapi, creaEstela, viste as ponRopa, posa, CENTRO } from '../figuras/rapi.js';
+import { creaEstela, posa, CENTRO } from '../figuras/rapi.js';
+import { traePuesto, protagonista } from '../figuras/heroes.js';
 /* La carrera. Las reglas (posiciones, choques, puntos) siguen en js/juegos.js: aquí se lee cada cuadro dónde está cada objeto
    (su transform en píxeles) y se dibuja con volumen en el mismo sitio: pasarelas, fichas, rayos, rampa, rizo, trampolín, tinta
    y turbo. Rapi es uno solo y sigue a .corre y .giro. Lo repetido va en mallas instanciadas. */
@@ -82,13 +83,14 @@ function piezas(M) {
   const sol = []; for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; sol.push(en(extr(silueta([[-.13, 0], [.13, 0], [.03, .34], [-.03, .34]], .03), .08, .025, i % 2 ? '#ffd21e' : '#fff3b0', 2, 1), Math.cos(a) * 1.06, Math.sin(a) * 1.06, 0, 0, 0, a - Math.PI / 2)); }
   // estela: una cinta de seis colores que recuerda por dónde ha pasado Rapi
   const NC = 30, cg = new T.BufferGeometry(), ix = []; for (let c = 0; c < 6; c++) for (let i = 0; i < NC - 1; i++) { const o = c * NC * 2 + i * 2; ix.push(o, o + 1, o + 2, o + 2, o + 1, o + 3); } cg.setAttribute('position', new T.BufferAttribute(new Float32Array(NC * 36), 3)); cg.setAttribute('color', new T.BufferAttribute(new Float32Array(NC * 48), 4)); cg.setIndex(ix); const cinta = new T.Mesh(cg, new T.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: T.DoubleSide, fog: false })); cinta.frustumCulled = false; g.add(cinta);
-  const R = creaRapi(M.geos.rapi), estela = creaEstela(M), eje = new T.Group(), cen = new T.Group(), yaw = new T.Group(); yaw.add(R.yo); cen.add(yaw); eje.add(cen); g.add(eje, estela.o);
-  // la sombra de Rapi la echan unas bolas sencillas colgadas de los huesos: ahorra muchos triángulos
-  const nada = new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false }), bs = new T.SphereGeometry(1, 12, 8); for (const [h, x, y, z, a, b, c] of [['cabeza', 0, 1.78, -.02, .36, .36, .36], ['cabeza', 0, 1.52, .42, .2, .15, .24], ['cadera', 0, 1.02, -.02, .22, .34, .24], ['cola1', 0, .76, -.52, .12, .12, .3], ['cola3', 0, 1.05, -1.1, .13, .3, .16], ['piernaD', .2, .26, .05, .11, .27, .24], ['piernaI', -.2, .26, .05, .11, .27, .24]]) { const o = new T.Mesh(bs, nada); o.position.set(x, y, z).sub(R.pos[h]); o.scale.set(a, b, c); o.castShadow = o.userData.sombra = true; R.H[h].add(o); }
-  return P = { g, I, fichas, R, estela, eje, cen, yaw, cinta, NC, halo: suelto(mergeGeometries(sol), VB, false), rampa: suelto(rampa(), VB), muelle: suelto(muelle(), VB), cojin: suelto(cojin(), VB), placa: suelto(placa(), VB), aro: suelto(aro(), VB), rizo: suelto(new T.BufferGeometry(), VB), vias: new Map() };
+  const estela = creaEstela(M), eje = new T.Group(), cen = new T.Group(), yaw = new T.Group(); cen.add(yaw); eje.add(cen); g.add(eje, estela.o);
+  // el personaje elegido; su sombra la echan unas bolas sencillas colgadas de los huesos: ahorra muchos triángulos
+  const yo = protagonista(yaw, R => { if (!R.bolas) { R.bolas = true; sombra(R); } R.yo.traverse(o => { if (o.isMesh) o.castShadow = !!o.userData.sombra; }); });
+  const nada = new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false }), bs = new T.SphereGeometry(1, 12, 8), sombra = R => { for (const [h, x, y, z, a, b, c] of [['cabeza', 0, 1.78, -.02, .36, .36, .36], ['cabeza', 0, 1.52, .42, .2, .15, .24], ['cadera', 0, 1.02, -.02, .22, .34, .24], ['cola1', 0, .76, -.52, .12, .12, .3], ['cola3', 0, 1.05, -1.1, .13, .3, .16], ['piernaD', .2, .26, .05, .11, .27, .24], ['piernaI', -.2, .26, .05, .11, .27, .24]]) { const o = new T.Mesh(bs, nada); o.position.set(x, y, z).sub(R.pos[h]); o.scale.set(a, b, c); o.castShadow = o.userData.sombra = true; R.H[h].add(o); } };
+  return P = { g, I, fichas, yo, estela, eje, cen, yaw, cinta, NC, halo: suelto(mergeGeometries(sol), VB, false), rampa: suelto(rampa(), VB), muelle: suelto(muelle(), VB), cojin: suelto(cojin(), VB), placa: suelto(placa(), VB), aro: suelto(aro(), VB), rizo: suelto(new T.BufferGeometry(), VB), vias: new Map() };
 }
 const lee = e => { const s = e.style.transform, i = s.indexOf('('), j = s.indexOf(',', i); return [parseFloat(s.slice(i + 1)) || 0, parseFloat(s.slice(j + 1)) || 0]; };
-const ESTELAS = { polvo: ['#ffd75a', '#ffe98a', '#fff7d0', '#ffffff', '#fff7d0', '#ffe98a'], estrellas: ['#ffe45c', '#ffd21e', '#ff8fd0', '#ffe45c', '#ffb21e', '#ff8fd0'], burbujas: ['#d8f6ff', '#9fe6ff', '#6fd0ff', '#b8f0ff', '#8fdcff', '#d8f6ff'], arcoiris: ['#ff4b5c', '#ff9a2e', '#ffe03d', '#4fdc6b', '#38b6ff', '#a05cff'], fuego: ['#ffe45c', '#ffb21e', '#ff8a1f', '#ff6a1a', '#ff4a26', '#ffd21e'] };
+const ESTELAS = { polvo: ['#ffd75a', '#ffe98a', '#fff7d0', '#ffffff', '#fff7d0', '#ffe98a'], estrellas: ['#ffe45c', '#ffd21e', '#ff8fd0', '#ffe45c', '#ffb21e', '#ff8fd0'], burbujas: ['#d8f6ff', '#9fe6ff', '#6fd0ff', '#b8f0ff', '#8fdcff', '#d8f6ff'], arcoiris: ['#ff4b5c', '#ff9a2e', '#ffe03d', '#4fdc6b', '#38b6ff', '#a05cff'], fuego: ['#ffe45c', '#ffb21e', '#ff8a1f', '#ff6a1a', '#ff4a26', '#ffd21e'], corazones: ['#ffd3e8', '#ff9ccb', '#ff5aa6', '#ff8cc3', '#c79bff', '#ffc4e2'] };
 
 const carrera = { sel: '.pantalla.carrera, .etapa.carrera', crea(el, M) {
   const uno = q => el.querySelector(q), cosas = uno('.cosas'), corre = uno('.corre'), giro = uno('.giro'), vias = [...el.querySelectorAll('.railes i')], esc = uno('.paisaje')._escena;
@@ -106,7 +108,7 @@ const carrera = { sel: '.pantalla.carrera, .etapa.carrera', crea(el, M) {
   const viste = n => { if (n === n0 || !m) return; n0 = n; const q = PISTAS[n] || PISTAS[0]; if (!m.vias.has(n)) m.vias.set(n, [tramo(q), pin(new T.CylinderGeometry(.095, .115, 1, 12).translate(0, .5, 0), q.p), remate(q)]); [m.I.via.geometry, m.I.poste.geometry, m.I.remate.geometry] = m.vias.get(n); };
   /* la escena sale cuando está lista del todo; si tarda, mientras tanto se ve el dibujo */
   el.classList.add('en3d'); const tarda = setTimeout(() => el.classList.remove('en3d'), 1200);
-  Promise.all([M.trae('abc'), M.trae('rapi'), M.trae('ropa').catch(() => {})]).then(() => { const q = piezas(M); if (!vivo) return; m = q; m.g.visible = false; M.E.add(m.g); viste(M.nMundo || 0); ponRopa(m.R, puesto); m.R.yo.traverse(o => { if (o.isMesh) o.castShadow = !!o.userData.sombra; }); m.estela.pon(est); if (M.r.extensions.has('KHR_parallel_shader_compile')) return M.r.compileAsync(m.g, M.cam, M.E); M.r.compile(m.g, M.cam, M.E); }).then(() => { if (!vivo) return; clearTimeout(tarda); m.g.visible = true; el.classList.add('en3d'); }).catch(e => { console.warn('Carrera sin 3D', e); clearTimeout(tarda); el.classList.remove('en3d'); });
+  Promise.all([M.trae('abc'), traePuesto(puesto)]).then(() => { const q = piezas(M); if (!vivo) return; m = q; m.g.visible = false; M.E.add(m.g); viste(M.nMundo || 0); m.yo.mira(puesto); m.estela.pon(est); if (M.r.extensions.has('KHR_parallel_shader_compile')) return M.r.compileAsync(m.g, M.cam, M.E); M.r.compile(m.g, M.cam, M.E); }).then(() => { if (!vivo) return; clearTimeout(tarda); m.g.visible = true; el.classList.add('en3d'); }).catch(e => { console.warn('Carrera sin 3D', e); clearTimeout(tarda); el.classList.remove('en3d'); });
 
   const letraDe = e => { const q = (e.dataset.par || '').split('|')[0]; return M.geos.abc['l_' + q] ? q : ''; };
   const nueva = e => { const c = e.classList, tipo = c.contains('ficha') ? 'ficha' : c.contains('ray') ? 'ray' : c.contains('manchita') ? 'mancha' : c.contains('trampolin') ? 'tramp' : c.contains('rizo') ? 'rizo' : c.contains('rampa') ? 'rampa' : c.contains('flechas') ? 'turbo' : '', o = { e, tipo, t: 0, f: Math.random() * 6, x: 0, y: 0 };
@@ -156,7 +158,7 @@ const carrera = { sel: '.pantalla.carrera, .etapa.carrera', crea(el, M) {
 
   /* ---------- Rapi: uno solo, sigue a .corre (sitio) y a .giro (vuelta y pose) ---------- */
   function rapi(dt, t, { zr, tr, ra, u, dX, XX, empuje }) {
-    const { R, eje, cen, yaw } = m, [a, b] = lee(corre), pose = giro.dataset.pose || 'correr', ang = (parseFloat(giro.style.transform.slice(7)) || 0) * -RAD, x = X(a), y = Y(b), e = Math.min(S * k * 94 / 260 * 1.12, (pisos[1] - .2) / 2.2), PV = CENTRO, dts = Math.max(dt, .004);
+    const { eje, cen, yaw } = m, { R } = m.yo, [a, b] = lee(corre), pose = giro.dataset.pose || 'correr', ang = (parseFloat(giro.style.transform.slice(7)) || 0) * -RAD, x = X(a), y = Y(b), e = Math.min(S * k * 94 / 260 * 1.12, (pisos[1] - .2) / 2.2), PV = CENTRO, dts = Math.max(dt, .004);
     if (pose !== r.pose) { r.pose = pose; r.tPose = 0; } r.tPose += dt; const vy = clamp((y - r.y) / dts, -14, 14); r.vy += (vy - r.vy) * Math.min(1, dt * 24); const dist = Math.min(...pisos.map(p => Math.abs(p - y))), sep = pisos[1] || 1, vuelta = zr && y > .02 && Math.abs(Math.hypot(x - zr.x, y - zr.R) - zr.R) < .06, aire = !vuelta && (dist > sep * .06 || Math.abs(r.vy) > 1.6);
     if (r.aire && !aire && !vuelta) { r.vap -= 3.2; r.vdip -= 1.3; brota(7, { x, y: y + .08, z: .1, vel: 2.2, vy: .8, r: .15, dur: .45, g: 1, c: NUBE, crece: .6 }); } if (aire && !r.aire) r.vap += 2.4; r.aire = aire;
     /* subir por la rampa y al trampolín antes de que el juego lo lance */
@@ -183,4 +185,4 @@ const carrera = { sel: '.pantalla.carrera, .etapa.carrera', crea(el, M) {
 const cBlanco = C('#eafff0'), TONOS = ['#ffffff', '#f4ece6', '#ffffff', '#eee6e0', '#faf6f0'].map(C);
 export const guiones = [carrera];
 /* con el juego ya en marcha se van bajando las esculturas, para que la primera carrera empiece lista */
-export const inicia = M => { const v = setInterval(() => { if (!M.listo) return; clearInterval(v); setTimeout(() => { M.trae('abc').catch(() => {}); M.trae('ropa').catch(() => {}); }, 2500); }, 500); };
+export const inicia = M => { const v = setInterval(() => { if (!M.listo) return; clearInterval(v); setTimeout(() => { M.trae('abc').catch(() => {}); traePuesto(globalThis.J?.E?.puesto).catch(() => {}); }, 2500); }, 500); };

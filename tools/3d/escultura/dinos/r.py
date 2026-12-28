@@ -1,6 +1,6 @@
 # Rorro: dino robot con antena, tornillos, pinzas y cola de anillos
 c,o,r,N,cy='#d3dff4','#8fa3cc','#ff5148','#273264','#7af2ff'
-D=Dino('r',c,v=c,g='#b4c5e6',iris='#35e0ff',mejilla='#ff7f92',tri=2800)
+D=Dino('r',c,v=c,g='#b4c5e6',iris='#35e0ff',mejilla='#ff7f92',tri=2800); D.parpado='#5b78cf'
 def C(x,y,z,a,b,d,r,gira=0,eje='y'): R=rot(eje,-gira) if gira else None; return lambda p:caja(p,(x,y,z),(a,b,d),r,R)
 def disco(x,y,z,a,k,rr,g):
     """anillo macizo de la cola: eje a lo largo de la x girada g grados"""

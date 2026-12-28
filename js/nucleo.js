@@ -51,10 +51,18 @@ globalThis.J = globalThis.J || {};
     p.al(el, 'pointerdown', () => p.rearma(), { capture: true });
     return p;
   };
+  /* Colores de los mundos: 'aventura' (los de siempre) o 'rosita'. Lo lleva <html> como clase, y el motor 3D si está. */
+  J.ponTema = id => {
+    if (!J.temas.some(x => x.id === id)) id = 'aventura';
+    document.documentElement.classList.toggle('rosita', id === 'rosita');
+    if (J.E.tema !== id) { J.E.tema = id; J.guarda(); }
+    const M = J.tres?.M; if (M && M.tema !== id) M.ponTema?.(id);
+  };
+  J.ponTema(J.E.tema);
   let actual = null;
   J.pantallas = {};
   J.ir = (nombre, arg) => {
-    J.calla(); actual?.cerrar(); J.barra({});
+    J.calla(); actual?.cerrar(); J.barra({}); J.ponTema(J.E.tema); // el progreso puede haber llegado de otro aparato
     J.dondeEstoy = nombre;
     document.body.dataset.pantalla = nombre;
     actual = contexto($('#escena'), 'pantalla p-' + nombre); $('.cargando')?.remove();
@@ -103,6 +111,7 @@ globalThis.J = globalThis.J || {};
       if (J.tresd && J.chispa3d) J.chispa3d(g, q);
       else if (q.f === 'e') { g.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? q.s * 0.45 : q.s, k = i * Math.PI / 5; g.lineTo(Math.sin(k) * r, -Math.cos(k) * r); } g.fill(); }
       else if (q.f === 'c') { g.beginPath(); g.arc(0, 0, q.s, 0, 7); g.fill(); }
+      else if (q.f === 'h') { const s = q.s / 10; g.rotate(-q.a + Math.sin(q.a) * 0.35); g.beginPath(); g.moveTo(0, 10 * s); g.bezierCurveTo(-16 * s, -1 * s, -9 * s, -14 * s, 0, -5 * s); g.bezierCurveTo(9 * s, -14 * s, 16 * s, -1 * s, 0, 10 * s); g.fill(); }
       else g.fillRect(-q.s / 2, -q.s / 3, q.s * Math.abs(Math.cos(q.a * 2)) + 1, q.s * 0.66);
       g.restore();
     }
@@ -145,7 +154,9 @@ globalThis.J = globalThis.J || {};
     J.conAtras = false;
     if (document.querySelector('#mayores').open) document.querySelector('#mayores').close();
     else if (['mapa', 'historia', 'descanso'].includes(J.dondeEstoy)) { J.ir('titulo'); return; }
-    else if (J.dondeEstoy !== 'titulo') J.ir('mapa', { recien: true });
+    else if (J.dondeEstoy === 'titulo') return; // la próxima vez, sale del juego
+    else if (J.dondeEstoy === 'elige') { if (atras) atras(); else J.ir('titulo'); if (J.dondeEstoy === 'titulo') return; }
+    else J.ir('mapa', { recien: true });
     try { J.conAtras = true; history.pushState({ rapi: 1 }, ''); } catch {}
   });
 
@@ -158,6 +169,8 @@ globalThis.J = globalThis.J || {};
 
   /* ---------- Piezas comunes ---------- */
   J.heroe = (pose, extra = {}) => J.rapi({ pose, ...J.E.puesto, ...extra });
+  /* lo que enseña cada tarjeta del taller */
+  J.prenda = (tab, id) => (tab === 'estela' ? J.estela(id) : J.heroe('quieto', { [tab]: id }));
   J.may = id => J.L[id].may; J.min = id => J.L[id].min;
   /* Ficha redonda con una letra. forma: 'M' mayúscula, 'm' minúscula. */
   J.bola = (id, forma = 'M', clase = '', color = '') =>

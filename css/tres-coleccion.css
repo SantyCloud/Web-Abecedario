@@ -1,0 +1,72 @@
+/* Squishies: la vitrina «Mis squishies», el que sale del regalo y los de Mi mundo.
+   Lo primero vale también para el juego dibujado; lo que solo cambia en 3D va al final, bajo .tres. */
+.squishy { display: block; width: 100%; height: 100%; overflow: visible; }
+.squishy.sil { position: relative; } .squishy.sil i { position: absolute; inset: 0; background: linear-gradient(#b7a2ea, #8468c9); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+.squishy.sil b { position: absolute; inset: 0; display: grid; place-items: center; font: 400 calc(var(--foto, 84px) * .42)/1 var(--titulo); color: #fff; text-shadow: 0 2px 0 #4a2f8f8c; }
+.mimo { position: relative; display: block; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; } .mimo:active { cursor: grabbing; } .mimo > .squishy { transform-origin: 50% 91%; will-change: transform; }
+
+/* ---- pantalla ---- */
+.p-squishies { --m: #9a7bff; --a: #fbf6ff; --b: #dccfff; --tabla: #fffdf8; --tabla2: #c6b1f0; --canto1: #c8b2ff; --canto2: #ab90f5; background: radial-gradient(60% 34% at 50% 27%, #fff 0, #fff0 100%), linear-gradient(#a9dcff, #e3d2ff 45%, #ffd3e8); }
+.rosita .p-squishies { --m: #ff7fb2; --a: #fff6fa; --b: #ffd3e4; --tabla: #fffaf6; --tabla2: #ffb9d3; --canto1: #ffb6d2; --canto2: #ff92bb; background: radial-gradient(60% 34% at 50% 27%, #fff 0, #fff0 100%), linear-gradient(#ffc3dc, #ffdfe6 45%, #ffe9d6); }
+.mimos { position: absolute; inset: var(--barra) 0 0; display: grid; grid-template: 47% 1fr / 1fr; }
+.escaparate { position: relative; --mimo: min(52vw, calc(29.5 * var(--vh)), 420px); --pie: max(68px, 21%); }
+.escaparate .mimo { position: absolute; left: 50%; bottom: var(--pie); margin-left: calc(var(--mimo) * -.5); width: var(--mimo); }
+.escaparate .mimo::before { content: ''; position: absolute; left: 12%; right: 12%; bottom: -1%; height: 15%; border-radius: 50%; background: radial-gradient(closest-side, #6b3fa866, #6b3fa800); }
+.sq-llega { animation: sq-llega .85s both; } .vacia > .squishy { --foto: var(--mimo); }
+@keyframes sq-llega { 0% { transform: translateY(70%) scale(.3); animation-timing-function: cubic-bezier(.15, .7, .4, 1); } 42% { transform: translateY(-17%) scale(.94, 1.08); animation-timing-function: cubic-bezier(.6, 0, .9, .5); } 64% { transform: scale(1.17, .78); } 80% { transform: translateY(-5%) scale(.95, 1.06); } 92% { transform: scale(1.03, .97); } }
+.letras-s .gl { position: absolute; bottom: calc(var(--pie) + 16px); cursor: pointer; height: calc(var(--mimo) * .62); width: auto; } .letras-s .gl:first-child { right: calc(50% + var(--mimo) * .5); } .letras-s .gl:last-child { left: calc(50% + var(--mimo) * .5); } .letras-s .gl:first-child .gl-t { stroke: var(--coral); } .letras-s .gl:last-child .gl-t { stroke: var(--viol); }
+.palabra-s { position: absolute; left: 50%; bottom: calc(var(--pie) - 50px); translate: -50% 0; z-index: 2; min-height: 44px; padding: .1em .85em .18em; border-radius: 1em; background: #fff; font: 400 clamp(23px, calc(6 * var(--vmin)), 38px)/1.15 var(--titulo); white-space: nowrap; box-shadow: 0 5px 0 #2b154030; } .palabra-s em { font-style: normal; color: var(--coral); } .palabra-s[hidden] { display: none; }
+
+/* ---- la vitrina: una estantería con su tabla bajo cada fila ---- */
+.vitrina { position: relative; margin: 24px max(17px, var(--der)) calc(20px + var(--aba)) max(17px, var(--izq)); border-radius: 26px; background: linear-gradient(var(--a), var(--b)); box-shadow: 0 0 0 7px var(--m), 0 -2px 0 7px #ffffff8f, 0 -2px 0 7px var(--m), 0 7px 0 7px #2b154059, 0 7px 0 7px var(--m), 0 18px 26px 6px #2b154066; min-height: 0; }
+.vitrina h2 { position: absolute; z-index: 3; left: 50%; top: -27px; translate: -50% 0; display: flex; align-items: center; gap: .4em; white-space: nowrap; padding: .2em .7em .28em; border-radius: .6em; color: #fff; font-size: clamp(22px, calc(5.4 * var(--vmin)), 36px); text-shadow: 0 2px 0 #2b154059; background: linear-gradient(#ff9ac4, #ff5f9e 58%, #f2468a); box-shadow: inset 0 2px 0 #ffd3e6, inset 0 -3px 0 #d12f74, 0 0 0 3px #34175a, 0 6px 0 2px #34175a; }
+.vitrina h2 small { font: 700 .6em/1.2 var(--texto); padding: .1em .6em .14em; border-radius: 1em; background: #34175ab8; text-shadow: none; }
+.baldas { --foto: 84px; --fila: calc(var(--foto) + 54px); position: absolute; inset: 0; overflow: hidden auto; scrollbar-width: none; border-radius: inherit; display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); grid-auto-rows: var(--fila); align-content: start; padding: 20px 0 0; scroll-snap-type: y proximity; scroll-padding-top: 20px; -webkit-overflow-scrolling: touch;
+  box-shadow: inset 0 7px 9px -2px #2b154059, inset 0 0 0 2px #2b154014; }
+.baldas::-webkit-scrollbar { display: none; }
+/* la tabla se pinta en cada hueco, de lado a lado, para que siga a la fila al deslizar: tablero, canto de caramelo y puntilla de ondas */
+.sq { position: relative; padding: 0; border: 0; background: none; display: block; height: var(--fila); scroll-snap-align: start; }
+.sq::before { content: ''; position: absolute; left: -.5px; right: -.5px; bottom: 0; height: 48px; background: linear-gradient(var(--tabla2), var(--tabla) 11px) 0 0 / 100% 12px no-repeat, linear-gradient(#fff 0 2px, var(--canto1) 2px, var(--canto2) 22px) 0 12px / 100% 23px no-repeat, radial-gradient(circle at 50% 0, var(--canto2) 0 8.6px, #0000 9.2px) 50% 34px / calc(100% / 6) 10px repeat-x, radial-gradient(circle at 50% 0, #2b154038 0 7px, #2b154000 11.5px) 50% 36px / calc(100% / 6) 12px repeat-x; }
+.sq > .squishy { position: absolute; left: 50%; bottom: 36px; width: var(--foto); height: var(--foto); margin-left: calc(var(--foto) * -.5); transform-origin: 50% 93%; transition: transform .12s; z-index: 1; }
+.sq::after { content: ''; position: absolute; left: 50%; bottom: 35px; width: calc(var(--foto) * .8); height: 13px; margin-left: calc(var(--foto) * -.4); border-radius: 50%; background: radial-gradient(closest-side, #4a2a7a73, #4a2a7a00); }
+.sq:active > .squishy { transform: scale(1.12, .84); } .sq.sel > .squishy { animation: sq-late 1.5s infinite; }
+@keyframes sq-late { 0%, 40%, 100% { transform: none; } 50% { transform: scale(1.09, .88); } 64% { transform: translateY(-9%) scale(.96, 1.06); } 78% { transform: scale(1.05, .93); } 88% { transform: scale(.99, 1.02); } }
+.etiq { position: absolute; z-index: 2; left: 50%; bottom: 7px; translate: -50% 0; width: 36px; height: 31px; padding: 4px 6px 5px; border-radius: 11px; background: #fff; box-shadow: 0 3px 0 var(--c), 0 6px 6px #2b154038; } .etiq .gl { display: block; width: 100%; height: 100%; } .etiq .gl-t { stroke: var(--tinta); }
+.sq.resto { pointer-events: none; } .sq.resto::after { content: none; } .sq.aun .etiq { background: #f2ebfd; box-shadow: 0 3px 0 #a999cf; } .sq.aun .gl-t { stroke: #6d5a99; } .sq.aun::after { opacity: .5; } .sq.aun .squishy.sil { opacity: .8; transform: scale(.92); }
+/* la letra que ya domina: etiqueta dorada y destellos */
+.sq.oro .etiq { background: linear-gradient(#fff3a8, #ffcf2e 60%, #ffb81c); box-shadow: 0 3px 0 #c97a00, 0 0 0 2px #fff6c9, 0 6px 8px #c97a0066; }
+.sq.oro > .squishy { filter: drop-shadow(0 0 6px #ffe169); } .etiq::before, .etiq::after { content: none; }
+.sq.oro .etiq::before, .sq.oro .etiq::after { content: ''; position: absolute; width: 21px; height: 21px; background: radial-gradient(closest-side, #fff 18%, #fff0 60%), #fff; clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%); left: calc(var(--foto) * -.26); bottom: calc(var(--foto) * .95); animation: sq-destello 1.9s calc(var(--i) * -.37s) infinite; filter: drop-shadow(0 0 2px #ffb400) drop-shadow(0 0 2px #ffb400); } .sq.oro .etiq::after { left: auto; right: calc(var(--foto) * -.28); bottom: calc(var(--foto) * .55); animation-delay: calc(var(--i) * -.37s - .9s); }
+/* la elegida, en rosa (morada en Rosita), para no confundirla con las doradas */
+.sq.sel .etiq { background: linear-gradient(#ff9ac4, #ff4f97); scale: 1.1; } .rosita .sq.sel .etiq { background: linear-gradient(#b79aff, #7f55ee); } .sq.sel .gl-t { stroke: #fff; }
+@keyframes sq-destello { 0%, 45%, 100% { transform: scale(0) rotate(0); } 22% { transform: scale(1) rotate(45deg); } }
+
+/* ---- el que sale del regalo ---- */
+.premio .dentro.con-squishy { inset: 0; translate: none; } .con-squishy .mimo { position: absolute; pointer-events: auto; transform-origin: 50% 91%; } /* su sitio, el de la caja, lo pone J.premio */
+.premio .con-squishy ~ .rapi-lado { z-index: 4; pointer-events: none; }
+.premio .caja.se-va { animation: sq-se-va .4s .42s both; transform-origin: 50% 92%; pointer-events: none; } @keyframes sq-se-va { 25% { transform: scale(1.14, .8); } 100% { transform: scale(0); } }
+.sq-bota { animation: sq-bota 1.5s both; }
+@keyframes sq-bota { 0% { transform: translateY(-8%) scale(.15); animation-timing-function: cubic-bezier(.1, .75, .4, 1); } 30% { transform: translateY(-64%) scale(.95, 1.08) rotate(-9deg); animation-timing-function: cubic-bezier(.6, 0, .95, .55); } 54% { transform: none; } 58% { transform: scale(1.22, .72); } 71% { transform: translateY(-24%) scale(.95, 1.07) rotate(5deg); animation-timing-function: ease-in; } 82% { transform: scale(1.12, .86); } 90% { transform: translateY(-6%) scale(.98, 1.03); } 96% { transform: scale(1.03, .97); } }
+
+/* ---- Mi mundo: se aplastan al apretarlos y vuelven despacito ---- */
+.blanda > .squishy { transform-origin: 50% 93%; transition: transform 1s cubic-bezier(.25, 1.9, .45, 1); } .blanda[data-dedo] > .squishy { transform: scale(1.24, .68); transition: transform .16s ease-out; }
+.tres .blanda[data-dedo] > .squishy { transform: scale(1.06, .93); }
+
+/* ---- botón del mapa ---- */
+.menu .squishy { width: 46px; height: 46px; margin: -3px 0 -1px; } @media (max-width: 480px) { .menu [data-ir=squishies] span { letter-spacing: -.03em; } }
+
+/* ---- con el 3D encendido ---- */
+.tres .p-squishies { background: none; } .tres .escaparate .mimo::before { display: none; } .en3d .letras-s .gl { opacity: 0; }
+.tres .palabra-s { background: var(--pieza); box-shadow: var(--relieve), 0 5px 0 #a08bc9, 0 11px 13px -2px #2b154059; }
+
+/* ---- tamaños ---- */
+@media (orientation: landscape) {
+  .mimos { grid-template: 1fr / 48% 1fr; padding-left: calc(var(--izq) - 10px); } .escaparate { --mimo: min(23.5vw, calc(56 * var(--vh)), 460px); --pie: max(calc(62px + var(--aba)), 17%); }
+  .vitrina { margin: 26px calc(var(--der) + 9px) calc(20px + var(--aba)) 6px; }
+}
+@media (max-height: 500px) and (orientation: landscape) { .mimos { inset-block-start: calc(var(--barra) - 6px); } .baldas { --foto: 80px; } .vitrina { margin-top: 30px; margin-bottom: max(16px, var(--aba)); border-radius: 22px; } .vitrina h2 { top: -25px; } .menu .squishy { width: 34px; height: 34px; margin: -4px 0 -2px; } }
+@media (min-height: 501px) and (orientation: landscape) { .escaparate { --mimo: min(25.5vw, calc(50 * var(--vh)), 460px); --pie: 25%; } }
+@media (min-width: 700px) and (min-height: 600px) { .menu .squishy { width: 64px; height: 64px; } .baldas { --foto: 122px; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); padding-top: 34px; scroll-padding-top: 34px; } .vitrina { margin-top: 40px; border-radius: 34px; } .vitrina h2 { top: -36px; } .etiq { width: 44px; height: 33px; bottom: 6px; } .sq::before { background-size: 100% 12px, 100% 23px, calc(100% / 8) 10px, calc(100% / 8) 12px; } }
+@media (max-width: 380px) { .baldas { --foto: 77px; grid-template-columns: repeat(4, 1fr); } }
+.tres .etiq :is(.gl-l, .gl-b2) { stroke: none; }
+@media (prefers-reduced-motion: reduce) { .sq.sel > .squishy, .sq.oro .etiq::before, .sq.oro .etiq::after { animation: none; } }

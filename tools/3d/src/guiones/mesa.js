@@ -194,3 +194,5 @@ const carril = deCaja((w, h) => ({ r: h / 2, m: Math.max(4, h * .16), d: 5, g: 1
 });
 export const tipos = { bola, globo, naipe, tablero, pregunta, casilla, marcador, carril };
 export const guiones = [reventones];
+/* herramientas para otros guiones de letras (blandos.js) */
+export const taller = { tope, muelle, rebote, brinco, guarda, viva, honda, pasta, mate, velo, mancha, sombra, pinta, une, barre, canto, losa, caja, comba, pastilla, letraEn, malla, vacia, abc, deFrente, aMedida, VERDE, GRIS };

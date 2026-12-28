@@ -1,5 +1,5 @@
 # Aki: pterosaurio aviador, con gafas y bufanda al viento
-D=Dino('a','#ff5f45',acento='#ffd03c',iris='#19a89a'); c,al=D.c,'#ffd03c'
+D=Dino('a','#ff5f45',acento='#ffd03c',iris='#19a89a',tri=4100); c,al=D.c,'#ffd03c'
 D.cola([[58,177,3],[76,171,8],[96,160,14]],-12)
 D.torso(102,30,98,184,0,.95).mas(tubo([[100,92,14],[101,118,17]]),k=9)
 for x in(86,119): D.pie(x,10,.85,color='#ff9d2e')

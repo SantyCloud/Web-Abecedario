@@ -67,8 +67,17 @@ J.audio = J.audio || {};
     compra: () => arpegio([79, 84, 88], 0.08, { vol: 0.35 }),
     encaja: () => { tono(330, 330, 0.07, { tipo: 'square', vol: 0.16 }); tono(660, 660, 0.16, { vol: 0.4, en: 0.06 }); },
     sube: (n = 0) => tono(hz(60 + n), hz(60 + n), 0.09, { vol: 0.2 }),
+    /* squishies: f = fuerza 0..1. Cada apretón suena un poco distinto para que no canse. */
+    squish: (f = 0.6) => { // «chuish»: aire que sale de la espuma por un hueco que se cierra, un cuerpo blandito que baja y una burbujita al final
+      const r = 0.88 + Math.random() * 0.26, d = 0.15 + 0.09 * f; soplo(1500 * r, 430 * r, d, { vol: 0.42 + 0.4 * f, q: 5 }); soplo(520 * r, 1150 * r, 0.09, { vol: 0.2 + 0.2 * f, q: 7, en: d * 0.62 });
+      tono(420 * r, (190 - 50 * f) * r, d + 0.03, { tipo: 'sine', vol: 0.34 + 0.16 * f }); tono(360 * r, 720 * r, 0.05, { tipo: 'sine', vol: 0.1 + 0.08 * f, en: d * 0.8 }); },
+    /* pop it: «plop» al hundir una burbuja (n la hace más aguda) y «pic» cuando vuelve a salir */
+    popit: (n = 0) => { const r = 2 ** (PENTA[n % 5] / 12 + Math.floor(n / 5)); soplo(3200, 900, 0.03, { vol: 0.42, q: 0.8 }); tono(760 * r, 230 * r, 0.07, { tipo: 'sine', vol: 0.62 }); tono(392 * r, 408 * r, 0.13, { vol: 0.26, en: 0.02 }); tono(250 * r, 620 * r, 0.05, { tipo: 'sine', vol: 0.24, en: 0.06 }); },
+    infla: (n = 0) => { const r = 2 ** (n / 12); tono(190 * r, 430 * r, 0.07, { tipo: 'sine', vol: 0.32 }); soplo(900, 2400, 0.03, { vol: 0.12 }); },
+    despega: (f = 0.6) => { // se despega con un «plup» hacia arriba y tiembla como gelatina
+      const r = 0.9 + Math.random() * 0.22; soplo(420 * r, 1900 * r, 0.1, { vol: 0.2 + 0.16 * f, q: 4 }); tono(210 * r, (520 + 160 * f) * r, 0.12, { tipo: 'sine', vol: 0.42 }); [0, 1, 2].forEach(i => tono((560 - 30 * i) * r, (640 - 40 * i) * r, 0.06, { tipo: 'sine', vol: (0.17 - 0.05 * i) * (0.4 + f), en: 0.12 + i * 0.075 })); },
   };
-  const VIBRA = { bien: 18, mal: [28, 40, 28], golpe: 45, turbo: 30, encaja: 12, huevo: 15, pop: 12, fanfarria: [30, 50, 60] };
+  const VIBRA = { bien: 18, mal: [28, 40, 28], golpe: 45, turbo: 30, encaja: 12, huevo: 15, pop: 12, squish: 10, popit: 12, fanfarria: [30, 50, 60] };
   J.fx = new Proxy(fx, { get: (o, k) => (...a) => { if (VIBRA[k]) J.vibra?.(VIBRA[k]); if (ac && ac.state === 'running') try { o[k](...a); } catch {} } });
 
   /* ---------- Música: temas propios, por grados de la escala ----------

@@ -1,10 +1,10 @@
 # Vivi: dinita vaca con su cencerro
-D=Dino('v','#fbf7ff',v='#ffb3c6',g='#efe6ff',acento='#54426e',iris='#2f9df4',tri=3100,mejilla='#ff8fb0',filo='#ffffff'); m,cu='#54426e','#ffe3ab'
+D=Dino('v','#fbf7ff',v='#ffb3c6',g='#efe6ff',acento='#54426e',iris='#2f9df4',tri=3100,mejilla='#ff8fb0',filo='#ffffff'); D.parpado='#ffb3c6'; m,cu='#54426e','#ffe3ab'
 mancha=lambda x,y,a,k:poli([(x+a*(1+.18*np.sin(t*3+k))*np.cos(t),y+a*(1+.18*np.sin(t*3+k))*np.sin(t)) for t in np.arange(40)/40*2*np.pi])
 D.cola([[8,128,5],[20,148,10],[48,164,18],[80,158,24]],-14)
 D.torso(100,38,92)
 for x in(76,122): D.pie(x,12,uñas=m)
-D.brazo([[74,128,8,-4],[58,140,7,2],[62,152,6.5,8]],'I').brazo([[128,126,8,-4],[148,126,7,2],[158,114,6.5,6]],'D')
+D.brazo([[74,128,8,-4],[58,140,7,2],[62,152,6.5,8]],'I').brazo([[128,127,8,-4],[149,133,7,2],[164,125,6.5,6]],'D')
 D.za.append(lambda p:np.maximum(extrude(une(svg('M-10 100H30L22 146L-10 150Z'),mancha(48,154,9,1),mancha(68,146,13,1),mancha(135,160,12,2)))(p),1.5-D._patas(p)))
 D.cabeza('cera',92,78,1.02,0,z=10,ojos=dict(x=-8,y=-5,r=15.5,x2=27,y2=-7),boca=(4,19,44,18,12),nariz=(57,6,2.4,0),colorete=(-26,15),pest=TINTA,rasgos='#c24a74',morro='M-20 56C-26 30 -12 12 8 9C24 6 34 6 42 -2C50 -10 60 -12 80 -12V60H-20Z')
 D.tinta(D._plano(mancha(-20,-20,20,0)),0)

@@ -1,0 +1,48 @@
+/* Squishies (la estantería) y pop it. Lo primero vale para el juego dibujado; lo que el 3D pinta por su cuenta se vuelve transparente al final, bajo .tres. */
+.repisas { --marco: #ff9f43; --fondo: #fff1d6; --tabla: #ffb765; --canto: #e07f1f; --aire: #57c84d; position: absolute; left: 50%; translate: -50% 0; z-index: 2; display: grid; grid-template-columns: repeat(var(--c, 2), 1fr); grid-auto-rows: var(--f); padding-top: calc(var(--s) * .2); touch-action: none; }
+.repisas[data-n="1"] { --marco: #19b8c9; --fondo: #e0f8ff; --tabla: #5ad3de; --canto: #108a9a; --aire: #ff7a6b; } .repisas[data-n="2"] { --marco: #ff6fa8; --fondo: #fff0f6; --tabla: #ff9dc4; --canto: #d8447f; --aire: #ffb14a; }
+.repisas[data-n="3"] { --marco: #5a8dff; --fondo: #eaf1ff; --tabla: #8fb3ff; --canto: #3b62c9; --aire: #9fd6ff; } .repisas[data-n="4"] { --marco: #8a4dff; --fondo: #ece2ff; --tabla: #b18bff; --canto: #5c2bc4; --aire: #ff5fd0; }
+.rosita .repisas { --marco: #ff7eb8; --fondo: #fff3f8; --tabla: #ffb0d2; --canto: #d9558f; --aire: #c9a2ff; }
+.repisas::before { content: ''; position: absolute; inset: 0 calc(var(--s) * -.04) calc(var(--s) * -.05); border-radius: calc(var(--s) * .2); background: linear-gradient(var(--aire) 0 calc(var(--s) * .11), #2b154026 0 calc(var(--s) * .12), #0000 0), radial-gradient(120% 70% at 50% 30%, #fff, var(--fondo)); border: calc(var(--s) * .055) solid var(--marco); box-shadow: inset 0 0 0 3px #ffffff59, inset 0 calc(var(--s) * .16) calc(var(--s) * .1) #2b154026, 0 calc(var(--s) * .06) 0 var(--canto), 0 calc(var(--s) * .12) 18px #2b154040; }
+.celda { position: relative; display: grid; place-items: end center; padding-bottom: calc(var(--s) * .13); }
+.celda::after { content: ''; position: absolute; inset: auto 0 0; height: calc(var(--s) * .13); background: linear-gradient(#ffffff80 0 12%, #0000 0), linear-gradient(var(--tabla) 0 62%, var(--canto) 0); }
+.blando { position: relative; z-index: 1; width: var(--s); height: var(--s); touch-action: none; transform-origin: 50% 96%; }
+.blando::before { content: ''; position: absolute; left: 12%; right: 12%; bottom: 1%; height: 11%; border-radius: 50%; background: radial-gradient(closest-side, #2b15405e, #2b154000); }
+.blando > .squishy { position: relative; width: 100%; height: 100%; transform-origin: 50% 92%; }
+.chapita { --l: max(calc(var(--s) * .47), 50px); position: absolute; z-index: 2; left: 50%; bottom: calc(var(--s) * -.155); width: var(--l); height: calc(var(--l) * .9); margin-left: calc(var(--l) * -.5); border-radius: 28%; background: #fffdf6; border: calc(var(--l) * .075) solid var(--c); box-shadow: 0 5px 0 #2b154040, inset 0 -3px 0 #2b154014; display: grid; grid-template: 100% / 100%; place-items: center; transition: transform .5s cubic-bezier(.3, 2.2, .5, 1); }
+.chapita .gl { width: 74%; height: 74%; } .chapita .gl-t { stroke: var(--c); }
+.blando[data-dedo] > .chapita { transform: translateY(5%) scale(1.09, .93); transition-duration: .12s; }
+.blando.palido { opacity: .5; } .blando .manita { left: 56%; top: 44%; z-index: 4; }
+.blando.llega { animation: sq-cae .62s both; } .blando.sale { animation: sq-salta .34s cubic-bezier(.5, 0, .9, .5) both; pointer-events: none; } .blando.niega { animation: sq-niega .6s; } .blando.baila { animation: sq-baila .62s ease-in-out infinite; } .celda:nth-child(even) .baila { animation-delay: -.31s; }
+.blando.contento > .chapita { border-color: #12b768; } .blando.contento > .chapita .gl-t { stroke: #12b768; }
+@keyframes sq-cae { from { transform: translateY(calc(var(--s) * -.9)) scale(.7, 1.2); opacity: 0; } 45% { transform: scale(1.02, 1); opacity: 1; } 60% { transform: scale(1.16, .8); } 78% { transform: scale(.95, 1.06); } to { transform: none; } }
+@keyframes sq-salta { 25% { transform: scale(1.12, .84); } to { transform: translateY(calc(var(--s) * -.7)) scale(.5, .62); opacity: 0; } }
+@keyframes sq-niega { 15%, 55% { transform: translateX(-6%) rotate(-7deg); } 35%, 75% { transform: translateX(6%) rotate(7deg); } }
+@keyframes sq-baila { 0%, to { transform: rotate(-6deg) scale(1.05, .94); } 25% { transform: translateY(-9%) scale(.95, 1.06); } 50% { transform: rotate(6deg) scale(1.05, .94); } 75% { transform: translateY(-9%) scale(.95, 1.06); } }
+
+.popit { position: absolute; z-index: 2; touch-action: none; animation: asoma .5s cubic-bezier(.3, 1.5, .6, 1) both; } .popit > .molde { position: absolute; inset: 0; overflow: visible; filter: drop-shadow(0 10px 10px #2b154038); }
+.burb { position: absolute; width: calc(var(--p) * .99); height: calc(var(--p) * .99); translate: -50% -50%; border-radius: 50%; display: grid; grid-template: 100% / 100%; place-items: center; }
+.burb::before { content: ''; position: absolute; inset: 6%; border-radius: 50%; background: radial-gradient(circle at 34% 24%, #fffffff2 0 7%, #fff6 15%, #fff0 42%), radial-gradient(circle at 50% 42%, #fff0 52%, #2b154057 100%), var(--c); box-shadow: 0 0 0 calc(var(--p) * .03) #2b15402e, 0 calc(var(--p) * .05) calc(var(--p) * .05) #2b15403d; transition: transform .1s; }
+.burb .gl { position: relative; width: 56%; height: 56%; overflow: visible; filter: drop-shadow(0 0 1.5px #2b1540) drop-shadow(0 2px 0 #2b1540a6); } .burb .gl-t { stroke: #fff; }
+.hundida::before { background: radial-gradient(circle at 60% 78%, #d5ffe4 0 5%, #fff0 26%), radial-gradient(circle at 50% 58%, #fff0 45%, #04512b8c 100%), #12b768; box-shadow: 0 0 0 calc(var(--p) * .035) #a9ffcd, 0 0 calc(var(--p) * .16) #7dffb8, inset 0 calc(var(--p) * .1) calc(var(--p) * .1) #04512b8c; transform: scale(.95); }
+.hundida .gl { scale: .88; } .gusto .hundida::before { background: radial-gradient(circle at 60% 78%, #ffffffb3 0 5%, #fff0 26%), radial-gradient(circle at 50% 58%, #fff0 45%, #2b154099 100%), var(--c); box-shadow: 0 0 0 calc(var(--p) * .035) #fff9, inset 0 calc(var(--p) * .1) calc(var(--p) * .1) #2b154080; }
+.palida { opacity: .5; } .burb.rebota { animation: bur-rebota .6s; } .burb:active::before { transform: scale(.94); }
+@keyframes bur-rebota { 18% { transform: scale(.8); } 38% { transform: scale(1.14) rotate(-8deg); } 58% { transform: scale(.95) rotate(7deg); } 78% { transform: scale(1.04) rotate(-3deg); } }
+.popit.gusto { animation: pop-gusto .5s; } .popit.fiesta { animation: pop-fiesta .7s ease-in-out infinite; } @keyframes pop-gusto { 40% { transform: scale(1.05) rotate(-2deg); } 70% { transform: scale(.98) rotate(1.5deg); } } @keyframes pop-fiesta { 25% { transform: rotate(-2.5deg) scale(1.02); } 75% { transform: rotate(2.5deg) scale(1.02); } }
+/* el tiempo de jugar por gusto: una barra que se vacía donde estaba el marcador */
+.marcador.se-va { visibility: hidden; }
+.reloj { position: absolute; z-index: 8; left: 50%; translate: -50% 0; top: calc(var(--barra) + 8px); width: min(64vw, 340px); height: 28px; padding: 4px; border-radius: 16px; background: linear-gradient(#e9dffa, #fff); box-shadow: inset 0 3px 3px #2b15402e, 0 4px 0 #a08bc9, 0 10px 12px #2b154040; animation: asoma .3s cubic-bezier(.3, 1.6, .6, 1) both; }
+.reloj i { display: block; height: 100%; min-width: 20px; border-radius: 12px; background: linear-gradient(#ffffff8c 0 28%, #0000 0), linear-gradient(90deg, #ff6b8f, #ff9d3c, #ffd43a, #3ed4a0, #3aa6ff); background-size: 100% 100%, min(calc(64vw - 8px), 332px) 100%; box-shadow: inset 0 -3px 0 #2b15402e; }
+@media (max-height: 500px) and (orientation: landscape) { .reloj { top: calc(var(--arr) + 10px); width: 26vw; } }
+
+/* móvil apaisado: en las lecciones los pasos se arriman a la casa y dejan sitio al marcador en la misma barra */
+@media (max-height: 500px) and (orientation: landscape) { #centro:has(.pasos) { justify-content: flex-start; } }
+
+/* recreo */
+.juegos .squishy, .juegos .molde { width: 88px; height: 88px; margin: -8px -5px -2px; } .juegos .molde { filter: drop-shadow(0 3px 2px #2b154038); } .juegos .no :is(.squishy, .molde) { opacity: .4; }
+@media (min-width: 700px) and (min-height: 700px) { .juegos .squishy, .juegos .molde { width: 122px; height: 122px; margin: -10px -5px 0; } }
+
+/* con 3D, mueble, muñecos, carteles y burbujas los pinta el lienzo (guiones/blandos.js) */
+.tres .repisas::before, .tres .celda::after, .tres .blando::before, .tres .burb::before { content: none; }
+.tres .blando > .chapita { background: none; border-color: transparent !important; box-shadow: none; } .tres .chapita .gl, .tres .burb .gl { visibility: hidden; } .tres .popit .palida { opacity: 1; }
+.tres .burb.rebota { animation: none; }

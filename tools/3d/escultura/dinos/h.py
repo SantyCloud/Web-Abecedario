@@ -16,7 +16,7 @@ R=rot('z',-10); K=lambda f:(lambda p:f((p-V(-4,-25,0))@R))
 cap=lambda p:inter(np.abs(E(0,-6,0,45,47,45)(p)+1.6)-2.2,(p[:,1]-(.5+6*pico(np.arctan2(p[:,0],p[:,2])+.12,11)))*.62,1.6)
 D.pieza(ca,K(cap),en='cabeza',g=ca2,tri=1000,paso=1.3); li=D._local(K(E(0,-6,0,45.6,47.6,45.6)))
 for k,L in((vd,[[-22,-24,7.5],[12,-35,6.5]]),(mo,[[25,-14,5.8],[-3,-16,4.4]])):
-    for q in L: D.pega(k,D._plano(pon2(el(*q),-4,-25,1,-10)),sobre=li)
+    for q in L: D.pega(k,D._plano(pon2(el(*q),-4,-25,1,-10)),sobre=li,hueso='cabeza')
 # manitas agarradas al borde
 for x,a in((52,-6),(149,6)):
     z=32; s_=1 if x<100 else -1; D.pieza(D.c,junta(E(x,119,z,11,9.5,10),*[tubo([[x+d,118,4.2,z+6],[x+d+a*.1,126,4,z+11-abs(d)*.15-s_*d*-.25],[x+d+a*.1,131,3.4,z+9-s_*d*-.25]],n=2) for d in(-7,0,7)],k=2),g='#a566f5',tri=360)

@@ -28,8 +28,8 @@ function matOjos(iris, piel) {
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vL; uniform vec2 uMira; uniform float uCierra; uniform vec3 uIris, uPiel; float disco(vec2 p, float r) { float d = length(p) - r, w = fwidth(d) * .8 + .001; return 1. - smoothstep(-w, w, d); }')
       .replace('#include <color_fragment>', `vec2 q = vL.xy - uMira; float fre = step(0., vL.z), ir = disco(q, .77) * fre; vec3 iris = mix(vec3(.022, .006, .055), uIris * 1.15 + .02, smoothstep(.30, -.52, q.y)); iris = mix(iris, vec3(.022, .006, .055), smoothstep(.62, .77, length(q)));
         diffuseColor.rgb = mix(vec3(.96, .97, 1.), iris, ir); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.014, .004, .032), disco(q - vec2(0., .05), .47) * fre); diffuseColor.rgb *= mix(.66, 1., smoothstep(1., .55, vL.y));`)
-      .replace('#include <emissivemap_fragment>', `float luz = max(disco(q - vec2(-.24, .36), .245), disco(q - vec2(.30, -.30), .115)) * fre; float bp = 1. - 2.04 * uCierra - .12 * (1. - vL.x * vL.x) * uCierra, wp = fwidth(vL.y) + .001, tapa = uCierra < .01 ? 0. : smoothstep(bp - wp, bp + wp, vL.y);
-        diffuseColor.rgb *= 1. - luz; diffuseColor.rgb = mix(diffuseColor.rgb, uPiel * mix(.45, 1., smoothstep(bp, bp + .12, vL.y)), tapa); totalEmissiveRadiance += vec3(1.) * luz * (1. - tapa);`); };
+      .replace('#include <emissivemap_fragment>', `float luz = max(disco(q - vec2(-.24, .36), .245), disco(q - vec2(.30, -.30), .115)) * fre; float bp = 1. - 1.42 * uCierra - .22 * (1. - vL.x * vL.x) * uCierra, wp = fwidth(vL.y) + .001, raya = 1. - smoothstep(.05, .05 + wp * 2., abs(vL.y - bp)), tapa = uCierra < .01 ? 0. : max(smoothstep(bp - wp, bp + wp, vL.y), step(.8, uCierra)); // cerrado del todo: piel con la raya de las pestañas
+        diffuseColor.rgb *= 1. - luz; diffuseColor.rgb = mix(diffuseColor.rgb, uPiel * mix(1., .22, raya), tapa); totalEmissiveRadiance += vec3(1.) * luz * (1. - tapa);`); };
   return m;
 }
 /* la letra de caramelo, doblada para que siga la barriga: z = q0 + q1 u + q2 v + q3 u² + q4 uv + q5 v² */
@@ -72,7 +72,7 @@ function creaDino(par, M) {
     H.cuerpo.scale.set(1 + .010 * r, 1 + .016 * r, 1 + .016 * r); H.cuerpo.rotation.z = .022 * s(T_ * 1.15) * ale; H.cuerpo.position.x = (pos.cuerpo.x - pos.base.x) + .012 * s(T_ * 1.15) * ale;
     if (H.cabeza) H.cabeza.rotation.set(.05 * s(T_ * 1.7 + 1) * ale, .12 * s(T_ * .9 + .5) * ale, .07 * s(T_ * 1.35) * ale);
     if (H.cola) { const v = 1.2 + 1.6 * ale; H.cola.rotation.set(0, .16 * s(T_ * v) * ale, .10 * s(T_ * v + .6) * ale); H.cola2?.rotation.set(0, .24 * s(T_ * v - .8) * ale, .16 * s(T_ * v - .5) * ale); }
-    const sa = sal ? s(T_ * 20) * .4 : 0; H.brazoI?.rotation.set(0, 0, -(.10 * s(T_ * 2.6) * ale + sa)); H.brazoD?.rotation.set(0, 0, .10 * s(T_ * 2.6 + .7) * ale + sa);
+    const sa = sal ? s(T_ * 20) * .4 : 0, [bI, bD] = u.brio || [1, 1]; H.brazoI?.rotation.set(0, 0, -(.10 * s(T_ * 2.6) * ale + sa) * bI); H.brazoD?.rotation.set(0, 0, (.10 * s(T_ * 2.6 + .7) * ale + sa) * bD);
     const al = s(T_ * (3 + 3 * ale)) * .22 * ale + sa; H.alaI?.rotation.set(0, al * .9, -al * .35); H.alaD?.rotation.set(0, -al * .9, al * .35);
     H.capa?.rotation.set(0, .16 * s(T_ * 3.1) * ale, .09 * s(T_ * 2.2 + 1) * ale); H.planta?.rotation.set(.03 * s(T_ * 1.3) * ale, 0, .06 * s(T_ * 1.6) * ale); H.cosaI?.rotation.set(0, 0, .09 * s(T_ * 2) * ale); H.cosaD?.rotation.set(0, 0, .09 * s(T_ * 2 + 1.4) * ale);
     if (U) { const c = (T_ + 1) % cada, b = foto ? 0 : c < .17 ? s(c / .17 * Math.PI) : 0; U.uCierra.value = b; U.uMira.value.set(.06 + (foto ? 0 : .09 * s(T_ * .55)), -.03 + (foto ? 0 : .04 * s(T_ * .8 + 1))); }

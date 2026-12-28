@@ -30,7 +30,23 @@ globalThis.J = globalThis.J || {};
       base: '#ffc42b', mejilla: '#ff8f3a', cerca: '#ffd04a', claro: '#ffe277', sombra: '#f59a1c', lejos: '#e38a18', lejosSombra: '#c97012', ceja: '#93480c',
       raya: '#f0407a', rayaClaro: '#ff7fa4', rayaSombra: '#c92468', panza: '#fffae2', panzaSombra: '#ffdf98',
     },
+    rosa: {
+      base: '#ff78b8', mejilla: '#ff3f86', cerca: '#ff8cc3', claro: '#ffaad4', sombra: '#ee559f', lejos: '#dd4791', lejosSombra: '#c0357a', ceja: '#8f1a5c',
+      raya: '#a56bff', rayaClaro: '#d0adff', rayaSombra: '#8148e0', panza: '#fff3f6', panzaSombra: '#ffcfe0',
+    },
   };
+
+  /* Los amigos de Rapi: mismo dibujo con sus colores y su adorno en la cabeza (con otro color de la tienda, se tiñen como él) */
+  const AMIGOS = {
+    lulu: { base: '#ff9ccb', mejilla: '#ff5a9c', cerca: '#ffabd3', claro: '#ffc3e0', sombra: '#f27db4', lejos: '#e56ba6', lejosSombra: '#cd5590', ceja: '#a52a68', raya: '#ff4f93', rayaClaro: '#ff93bd', rayaSombra: '#d92f78', panza: '#fff1f7', panzaSombra: '#ffd3e6' },
+    capi: { base: '#cc8d58', mejilla: '#ff8f6a', cerca: '#d89b66', claro: '#e4ae7c', sombra: '#ae7040', lejos: '#9c6238', lejosSombra: '#82502c', ceja: '#5a3218', raya: '#a5673a', rayaClaro: '#c58553', rayaSombra: '#7d4a26', panza: '#ffe9c8', panzaSombra: '#eccb9c',
+      detras: '<g transform="translate(-2 -22)"><path fill="#9c6238" d="M94 58C84 44 96 30 110 36C122 41 122 58 112 66C104 70 97 66 94 58Z"/><path fill="#ffb59a" d="M100 56C96 48 102 41 109 45C115 49 114 57 109 61C105 62 102 60 100 56Z"/></g><path fill="#82502c" d="M168 14C168 0 182 -4 189 6C194 16 190 26 182 28Z"/>', cresta: 0 },
+    mimi: { base: '#cdaaff', mejilla: '#ff7ad0', cerca: '#d8baff', claro: '#e6d1ff', sombra: '#ab82ee', lejos: '#9a70e0', lejosSombra: '#8259c8', ceja: '#5b2fa8', raya: '#ff8fd0', rayaClaro: '#ffc2e8', rayaSombra: '#e060b0', panza: '#fff6ff', panzaSombra: '#ecd9fb',
+      detras: '<path fill="#ab82ee" d="M96 52C92 30 94 12 100 8C108 6 124 20 134 34Z"/><path fill="#ff9fd6" d="M103 40C101 28 102 20 105 18C110 18 118 26 123 34Z"/><path fill="#9a70e0" d="M164 24C172 12 184 0 190 2C196 6 196 24 192 40Z"/>', encima: '<path fill="#ffd23f" d="M196 50L226 14C229 11 231 13 230 17L214 62C208 60 200 56 196 50Z"/><path fill="none" stroke="#e59a00" stroke-width="3" stroke-linecap="round" d="M205 42L218 50M213 32L223 38"/>' },
+    draki: { base: '#3fa9ff', mejilla: '#ff8fb0', cerca: '#56b6ff', claro: '#86cdff', sombra: '#2487e6', lejos: '#1c78d2', lejosSombra: '#1562b4', ceja: '#0d3f86', raya: '#ffb52e', rayaClaro: '#ffd873', rayaSombra: '#e58a00', panza: '#fff3cf', panzaSombra: '#f3d79c',
+      detras: '<path fill="#ffe9bd" d="M100 50C84 40 76 22 82 6C84 2 88 3 89 7C92 20 104 30 122 34Z"/><path fill="#e8bf7c" d="M100 50C88 42 79 26 81 10C86 26 98 36 114 38Z"/>' },
+  };
+  const colores = o => (o.color === undefined || o.color === 'coral') && AMIGOS[o.personaje] || COLORES[o.color] || COLORES.coral;
 
   /* ---------- Piezas pequeñas ---------- */
   /* Pluma redondeada: nace en (0,0) y apunta hacia la izquierda, con largo L y ancho A. */
@@ -53,7 +69,9 @@ globalThis.J = globalThis.J || {};
     hielo: { bota: '#e9fbff', claro: '#ffffff', sombra: '#a9dcf7', puno: '#5cb8ff', punoSombra: '#2f8be6', plancha: '#2f8be6', planchaSombra: '#1c66c2' },
     neon: { bota: '#3a1d6e', claro: '#6b3fc0', sombra: '#26104d', puno: '#ff3fa4', punoSombra: '#d01c86', plancha: '#1de9ff', planchaSombra: '#0fb2e0', goma: '#ff3fa4', gomaClaro: '#ffc2e4', eje: '#fff36b', ejeSombra: '#ff3fa4', centro: '#ffffff' },
     cohete: { bota: '#f4f1fb', claro: '#ffffff', sombra: '#c4b8e2', puno: '#ff4b55', punoSombra: '#cf2747', plancha: '#4a3a78', planchaSombra: '#32265a', goma: '#4a3a78', gomaClaro: '#8d7cc4', eje: '#ffd23f', ejeSombra: '#f9a826', centro: '#ff4b55' },
+    corazones: { bota: '#ff5fa8', claro: '#ffa3cf', sombra: '#e03b88', puno: '#fff5fa', punoSombra: '#f3cfe2', plancha: '#b48cff', planchaSombra: '#8f62e6', goma: '#ff8fcb', gomaClaro: '#ffd3ea', eje: '#ffffff', ejeSombra: '#ffc4e2', centro: '#ff3f93' },
   };
+  const CORAZON = 'M0 10C-3 8 -11 3 -11 -3.5C-11 -8 -8 -10.5 -5 -10.5C-2.6 -10.5 -1 -9.4 0 -7.6C1 -9.4 2.6 -10.5 5 -10.5C8 -10.5 11 -8 11 -3.500C11 3 3 8 0 10Z';
   const FORMA_BOTA = 'M-14 -10L12 -10C12 -5 17 -4 25 -3.5C38 -2.5 44 5 43 13C43 15.5 41 17 38 17L-15 17C-19 17 -20.5 14.5 -20 11C-19.5 4 -14 0 -14 -10Z';
 
   const patin = (tipo, lejos) => {
@@ -70,6 +88,9 @@ globalThis.J = globalThis.J || {};
         <path fill="#cf2747" d="M-24 -4L-33 -13C-35 -9 -34 -3 -31 1Z"/><path fill="#4a3a78" d="M-32 -6L-26 -6L-26 8L-32 8C-33.5 4 -33.5 -2 -32 -6Z"/>
         <path fill="#ff4b55" d="M-28 -8C-16 -11 -2 -8 5 1C-2 10 -16 13 -28 10Z"/><path fill="#ff8d86" d="M-26 -5.5C-17 -8 -8 -6.5 -2 -3C-10 -3.5 -18 -3 -26 -2Z"/>`;
       adorno = `<path fill="#ff4b55" d="M28 -3.5C40 -1 44.5 6 43 13C43 15.5 41 17 38 17L30 17C24 11 23 3 28 -3.5Z"/><circle cx="8" cy="5" r="5.5" fill="#4a3a78"/><circle cx="8" cy="5" r="3.5" fill="#5cc8ff"/>`;
+    } else if (tipo === 'corazones') {
+      adorno = `<g fill="#fff5fa"><path transform="translate(-2 5) scale(.8)" d="${CORAZON}"/><path transform="translate(27 5.5) rotate(10) scale(.42)" d="${CORAZON}"/></g>`;
+      abajo = `<g fill="#ff7cc4" opacity=".3"><circle cx="-8" cy="24" r="14.5"/><circle cx="30" cy="24" r="14.5"/></g>`;
     } else if (tipo === 'amarillo') {
       adorno = `<g transform="translate(-2 5) rotate(12) scale(.68)"><path fill="#7a4dff" d="${rayoForma}"/></g>`;
     }
@@ -152,7 +173,32 @@ globalThis.J = globalThis.J || {};
 
   /* ---------- Cascos ----------
      Cada uno: { detras, delante } en las coordenadas de la cabeza. */
+  /* el casco liso de siempre en otros colores: claro, base, sombra, brillo y ribete */
+  const liso = (c1, c2, s, b, r) => {
+    const id = nuevoId(), g = nuevoId(), f = 'M89 78C83 40 112 14 147 14C173 14 193 27 200 43C202 49 198 52 193 50C168 42 130 48 105 82C100 89 90 87 89 78Z';
+    return `<clipPath id="${id}"><path d="${f}"/></clipPath><linearGradient id="${g}" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset=".6" stop-color="${c2}"/></linearGradient><path fill="url(#${g})" d="${f}"/>
+        <g clip-path="url(#${id})"><path fill="${s}" d="M84 88C104 56 156 26 208 38L208 62L98 96Z"/><path fill="${b}" d="M110 36C120 26 134 20 146 20C134 25 122 33 115 43C111 47 106 42 110 36Z"/></g><path fill="none" stroke="${r}" stroke-width="6" stroke-linecap="round" d="M94 80C119 46 164 38 196 46.5"/>`;
+  };
   const CASCOS = {
+    lazo: () => {
+      const ala = `<path fill="#ff3f95" d="M-3 -5C-15 -21 -36 -27 -46 -20C-52 -8 -51 9 -43 17C-31 19 -14 11 -3 5Z"/><path fill="#dd1f74" d="M-3 3C-18 7 -33 7 -48 3C-47.500 9 -46 14 -43 17C-31 19 -14 11 -3 5ZM-6 -2C-16 -9 -25 -12 -33 -12C-25 -7 -16 -3 -6 0Z"/><path fill="#ff9ccb" d="M-24 -17C-32 -20 -40 -20 -43 -16C-45 -11 -45.500 -6 -45 -2C-41 -9 -34 -14 -24 -17Z"/>`;
+      return { delante: `${liso('#ffbddd', '#ff94c8', '#f071ad', '#ffe6f2', '#ffffff')}<path fill="#ff5aa6" d="M146 16L128 41C133 40.500 137 41 141 43L153 20ZM152 16L172 34C166.500 34.500 163 36 160 39L148 20Z"/>
+        <g transform="translate(149 11) rotate(6)">${ala}<g transform="scale(-1 1)">${ala}</g><rect x="-9" y="-10" width="18" height="20" rx="7" fill="#ff7fba"/><path fill="#ffc6e1" d="M-5 -5C-4 -8 0 -9 3 -8C0 -6 -2 -3 -3 0C-5 0 -6 -2 -5 -5Z"/></g>` };
+    },
+    flores: () => {
+      const flor = (x, y, e, c1, c2) => `<g transform="translate(${x} ${y}) scale(${e})">${[0, 72, 144, 216, 288].map(a => `<ellipse transform="rotate(${a})" cy="-7.4" rx="5.800" ry="6.800" fill="${c1}"/>`).join('')}${[0, 72, 144, 216, 288].map(a => `<ellipse transform="rotate(${a})" cy="-5" rx="1.600" ry="3.600" fill="${c2}"/>`).join('')}<circle r="4.200" fill="#ffc62e"/><circle cx="-1" cy="-1.200" r="1.600" fill="#fff0a8"/></g>`;
+      const hoja = (x, y, g) => `<path fill="#3fbf66" transform="translate(${x} ${y}) rotate(${g})" d="M0 5C-7 0 -7 -9 0 -15C7 -9 7 0 0 5Z"/>`;
+      return { delante: `${liso('#fffaf2', '#fff0dd', '#ecd3c4', '#ffffff', '#ffb7d6')}<path fill="none" stroke="#3fbf66" stroke-width="6" stroke-linecap="round" d="M93 68C116 38 158 29 194 37"/>${hoja(108, 50, -52)}${hoja(134, 34, 10)}${hoja(158, 30, -24)}${hoja(178, 31, 34)}${hoja(99, 62, 10)}
+        ${flor(95, 66, .95, '#b78bff', '#8e5be8')}${flor(118, 44, 1.1, '#ffffff', '#ffd0e4')}${flor(146, 31, 1.25, '#ff6fb3', '#e23f8c')}${flor(171, 30, 1.02, '#ffffff', '#ffd0e4')}${flor(192, 35, .9, '#b78bff', '#8e5be8')}` };
+    },
+    unicornio: () => {
+      const mechon = (d, c1, c2, sombra) => `<path fill="${c1}" d="${d}"/><path fill="none" stroke="${c2}" stroke-width="2.600" stroke-linecap="round" d="${sombra}"/>`;
+      return { cresta: .8, delante: `${mechon('M104 62C84 74 74 92 80 114C72 112 70 104 71 98C62 118 74 134 90 132C82 120 88 108 98 98C108 88 112 74 110 62Z', '#8fe6dc', '#5cc7bd', 'M99 72C88 84 80 98 82 116')}${mechon('M112 34C92 38 78 56 80 78C74 78 70 74 69 69C64 88 76 100 92 96C86 86 92 74 104 66C114 58 120 44 118 34Z', '#ff9ccf', '#ea6bae', 'M106 42C92 52 84 66 86 84')}
+        ${liso('#ffffff', '#f8f0ff', '#dccdf3', '#ffffff', '#cdb0ff')}
+        <path fill="#fbf5ff" d="M122 30C116 14 118 -4 124 -11C136 -7 146 6 146 20Z"/><path fill="#ff9ccf" d="M127 22C123 11 124 0 127 -4C134 0 139 8 139.500 17Z"/>
+        <path fill="#ffd23f" d="M157 22L184 -24C186 -27 190 -26 189.500 -22L182 25C174 29 162 28 157 22Z"/><path fill="none" stroke="#f0982a" stroke-width="3" stroke-linecap="round" d="M164 11C170 15 178 15 183.500 12M170 0C175 4 181 4 185.500 1M176.500 -10C180 -7 184 -7 187 -9"/>
+        ${mechon('M138 14C118 14 100 28 98 50C104 48 108 44 110 40C108 52 114 60 124 58C120 50 124 40 134 34C146 28 152 20 150 14Z', '#b99bff', '#9370e6', 'M138 20C122 24 110 34 108 48')}${mechon('M150 14C140 20 134 30 138 43C142 40 144 37 145 34C147 42 154 45 162 42C156 38 156 31 162 26C168 21 166 15 162 13Z', '#ff9ccf', '#ea6bae', 'M154 19C147 24 143 31 145 39')}` };
+    },
     clasico: () => {
       const id = nuevoId(), g = nuevoId();
       const f = 'M89 78C83 40 112 14 147 14C173 14 193 27 200 43C202 49 198 52 193 50C168 42 130 48 105 82C100 89 90 87 89 78Z';
@@ -279,9 +325,9 @@ globalThis.J = globalThis.J || {};
       ${bocaAbierta('M157 97C174 109 200 112 226 104C229 103 231 105 229 108C221 116 206 120 191 118C173 116 159 109 153 101C152 98 154 95 157 97Z', 'M150 92L240 92L236 108C214 118 182 117 154 100Z', 'M0 0Z')}${comisura}`;
   };
 
-  const cabeza = (c, casco, caras) => {
+  const cabeza = (c, casco, caras, q = {}) => {
     const id = nuevoId(), g = nuevoId(), k = (CASCOS[casco] || CASCOS.clasico)();
-    return `${k.fondo || ''}<g class="r-cresta"><g${k.cresta ? ` transform="translate(${106 - 106 * k.cresta} ${84 - 84 * k.cresta}) scale(${k.cresta})"` : ''}>${pluma(108, 66, 34, 40, 22, c.raya, c.rayaSombra, c.rayaClaro)}${pluma(102, 104, -22, 34, 19, c.raya, c.rayaSombra, c.rayaClaro)}${pluma(101, 85, 6, 44, 23, c.raya, c.rayaSombra, c.rayaClaro)}</g></g>
+    return `${k.fondo || ''}${q.detras || ''}<g class="r-cresta"${q.cresta === 0 ? ' display="none"' : ''}><g${k.cresta ? ` transform="translate(${106 - 106 * k.cresta} ${84 - 84 * k.cresta}) scale(${k.cresta})"` : ''}>${pluma(108, 66, 34, 40, 22, c.raya, c.rayaSombra, c.rayaClaro)}${pluma(102, 104, -22, 34, 19, c.raya, c.rayaSombra, c.rayaClaro)}${pluma(101, 85, 6, 44, 23, c.raya, c.rayaSombra, c.rayaClaro)}</g></g>
       ${k.detras || ''}
       <clipPath id="${id}"><path d="${FORMA_CABEZA}"/></clipPath>
       <linearGradient id="${g}" x1="0" y1="0" x2=".55" y2="1"><stop offset="0" stop-color="${c.claro}"/><stop offset=".6" stop-color="${c.base}"/></linearGradient>
@@ -296,11 +342,11 @@ globalThis.J = globalThis.J || {};
       <ellipse cx="141" cy="104" rx="10" ry="6.5" fill="${c.mejilla}" opacity=".85"/>
       ${k.delante || ''}
       ${caras}
-      ${k.encima || ''}`;
+      ${k.encima || ''}${q.encima || ''}`;
   };
 
   /* ---------- Rapi dormido: hecho un ovillo ---------- */
-  const dormido = (c, casco, patines) => {
+  const dormido = (c, casco, patines, q) => {
     const id = nuevoId(), g = nuevoId(), t = nuevoId();
     const lomo = 'M24 196C16 144 66 104 118 108C172 112 206 154 206 196C206 220 188 226 160 226L66 226C40 226 28 216 24 196Z';
     const rabo = 'M34 164C22 182 14 206 32 218C44 229 80 229 120 229C150 229 176 228 196 226C204 225 204 214 196 213C164 212 128 210 100 206C76 202 60 194 58 182Z';
@@ -313,17 +359,19 @@ globalThis.J = globalThis.J || {};
       <clipPath id="${t}"><path d="${rabo}"/></clipPath><path fill="${c.base}" d="${rabo}"/><g clip-path="url(#${t})"><path fill="${c.sombra}" d="M10 200C40 222 120 222 210 220L210 234L10 234Z"/>
         <path fill="${c.raya}" d="M8 184C24 184 34 190 44 200L30 216C24 206 16 200 6 200ZM70 192C70 206 66 220 58 234L78 234C84 222 90 212 90 200ZM118 204C118 214 114 224 108 234L124 234C130 226 134 216 134 206ZM156 206C156 216 154 224 150 234L162 234C168 226 170 216 170 208Z"/></g>
       <g transform="translate(46 197) scale(.9)">${patin(patines, false)}</g>
-      <g class="r-siesta"><g transform="translate(28 96) rotate(5) scale(.88)">${cabeza(c, casco, `<g class="r-cara r-cara-dormir">${caraDe(c, 'dormir')}</g>`)}
+      <g class="r-siesta"><g transform="translate(28 96) rotate(5) scale(.88)">${cabeza(c, casco, `<g class="r-cara r-cara-dormir">${caraDe(c, 'dormir')}</g>`, q)}
         <g transform="translate(234 90)"><g class="r-pompa"><circle cx="9" cy="-3" r="12" fill="#bdeeff" opacity=".85"/><path fill="#fff" d="M1 -5C2 -10 6 -13 10 -13C8 -9 5 -6 1 -5Z"/></g></g></g></g>
       <g fill="none" stroke="#7a4dff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(204 88)">${[0, 1, 2].map(n => `<g class="r-zeta" style="--n:${n}"><path d="${z}"/></g>`).join('')}</g>`;
   };
 
   /* ---------- Rapi entero ---------- */
   const CARAS = ['quieto', 'correr', 'salto', 'fiesta', 'uy', 'habla'];
+  /* Solo la cara, para los botones donde se elige con quién jugar */
+  J.cara = id => { const c = colores({ personaje: id }); return pulir(`<svg class="retrato" viewBox="78 -6 170 170" aria-hidden="true" focusable="false"><path fill="${c.sombra}" d="M96 170C96 140 116 122 146 122C178 122 196 142 198 170Z"/><path fill="${c.panza}" d="M130 170C132 146 144 134 160 134C178 136 186 150 188 170Z"/>${cabeza(c, 'clasico', `<g>${caraDe(c, 'quieto')}</g>`, AMIGOS[id])}</svg>`); };
   J.rapi = (opts = {}) => {
-    const pose = opts.pose || 'quieto', c = COLORES[opts.color] || COLORES.coral;
+    const pose = opts.pose || 'quieto', c = colores(opts), q = AMIGOS[opts.personaje];
     const casco = CASCOS[opts.casco] ? opts.casco : 'clasico', patines = PATINES[opts.patines] ? opts.patines : 'amarillo';
-    if (pose === 'dormir') return pulir(`<svg class="rapi rapi-dormir" viewBox="0 0 260 240" aria-hidden="true" focusable="false">${dormido(c, casco, patines)}</svg>`);
+    if (pose === 'dormir') return pulir(`<svg class="rapi rapi-dormir" viewBox="0 0 260 240" aria-hidden="true" focusable="false">${dormido(c, casco, patines, q)}</svg>`);
     const caras = CARAS.map(p => `<g class="r-cara r-cara-${p}"${p === pose ? '' : ' display="none"'}>${caraDe(c, p)}</g>`).join('');
     return pulir(`<svg class="rapi rapi-${pose}" viewBox="0 0 260 240" aria-hidden="true" focusable="false">
       <g class="r-todo">
@@ -331,7 +379,7 @@ globalThis.J = globalThis.J || {};
         <g transform="translate(126 138)">${pierna(c, 'l', patines)}</g>
         <g class="r-torso">${cuerpo(c)}</g>
         <g transform="translate(103 140)">${pierna(c, 'c', patines)}</g>
-        <g class="r-torso"><g class="r-cabeza"><g transform="translate(17 3) scale(.9)">${cabeza(c, casco, caras)}</g></g>${casco === 'astronauta' ? `<g transform="translate(12 5) scale(.9)">${ARO}</g>` : ''}<g transform="translate(130 128)">${brazo(c, 'c')}</g></g>
+        <g class="r-torso"><g class="r-cabeza"><g transform="translate(17 3) scale(.9)">${cabeza(c, casco, caras, q)}</g></g>${casco === 'astronauta' ? `<g transform="translate(12 5) scale(.9)">${ARO}</g>` : ''}<g transform="translate(130 128)">${brazo(c, 'c')}</g></g>
       </g></svg>`);
   };
 
@@ -458,6 +506,7 @@ globalThis.J = globalThis.J || {};
   /* ==================== Estelas y rayito ==================== */
   const peque = d => `<svg class="particula" viewBox="0 0 40 40" aria-hidden="true" focusable="false">${d}</svg>`;
   const ESTELAS = {
+    corazones: () => peque(`<g transform="translate(18 21) rotate(-8) scale(1.500)"><path fill="#ff4f9a" d="${CORAZON}"/><path fill="#d92a78" d="M0 10C3 8 11 3 11 -3.500C11 -5 10.700 -6.300 10.200 -7.300C9 0 2 5 -4 7.200C-2.500 8.500 -1 9.400 0 10Z"/><path fill="#ffb3d5" d="M-8.500 -4C-8.500 -7 -6.500 -8.500 -4.500 -8.300C-6 -7 -7 -5 -7 -3C-7.500 -2.500 -8.500 -3 -8.500 -4Z"/></g><path fill="#b78bff" transform="translate(34 8) rotate(14) scale(.5)" d="${CORAZON}"/>`),
     polvo: () => peque('<path fill="#fff3dc" d="M8 30C2 29 1 20 8 18C6 9 17 5 21 11C27 5 37 10 34 18C41 21 38 31 31 30C27 35 21 34 19 31C15 34 10 34 8 30Z"/><path fill="#eccb9c" d="M8 30C4.500 29.4 2.7 26 3.4 23C8 27 14 26 17 23C21 28 29 28 33 22C35 22 36.5 21 37.2 20.5C39.500 25 37 30.7 31 30C27 35 21 34 19 31C15 34 10 34 8 30Z"/>'),
     estrellas: () => peque(`<g transform="translate(20 21) scale(1.9)"><path fill="#ffd23f" d="${ESTRELLA}"/><path fill="#ffa928" d="M6.700 6.4C7 8.1 5.5 9.1 4 8.3L0 6.3L-4 8.3C-5.5 9.1 -7 8.1 -6.7 6.4L-6.5 5.2C-2 5.4 4 3 6.8 -3.5L7.600 -3.4C9.400 -3.1 9.9 -1.4 8.7 -.2L6 2.5Z"/><path fill="#fff6c4" d="M-1.2 -5.5L-2.6 -2.6L-5.6 -2.1C-4 -4 -2.8 -5 -1.2 -5.5Z"/></g>`),
     burbujas: () => peque('<circle cx="18" cy="21" r="14" fill="#8be3ff" opacity=".6"/><path fill="#4db8ff" opacity=".6" d="M31.900 19A14 14 0 0 1 5 26C14 32 27 28 31.9 19Z"/><path fill="#fff" d="M8 20C8 14 12 10.5 17 10C13 13 11.5 16 11 20.5C10.700 22.5 8 22.5 8 20Z"/><circle cx="24" cy="27" r="1.8" fill="#fff"/><circle cx="34" cy="8" r="4.5" fill="#8be3ff" opacity=".8"/><circle cx="32.7" cy="6.7" r="1.4" fill="#fff"/>'),

@@ -63,7 +63,7 @@
 /* ---- taller: el estante es un cajón de juguete (el probador, en tres-premios.css) ---- */
 .tres .estante { --m: #7a4dff; --a: #fffaf0; --b: #f3e6ff; --canto: #b3a0da; margin: 14px max(17px, var(--der)) calc(22px + var(--aba)) 8px; border-radius: 28px; padding: 13px 11px 24px; }
 .tres .tabs button { background: var(--pieza); box-shadow: var(--relieve), 0 4px 0 var(--canto), 0 8px 8px -2px #2b154033; } .tres .tabs .sel { color: #fff; text-shadow: 0 2px 0 #3a14a866; background: linear-gradient(#a283ff, #7a4dff 60%, #6a3bf0); box-shadow: inset 0 2px 0 #d9ccff, inset 0 -3px 0 #5427cf, 0 4px 0 #3f1aa8, 0 8px 8px -2px #2b154040; }
-.tres .cosas-t button.sel { background: linear-gradient(#fff 0 42%, #d6fff5); box-shadow: var(--luz), 0 0 0 5px var(--turq), 0 6px 0 5px #2b154047, 0 6px 0 5px var(--turq), var(--suave); } .tres .cosas-t .caro { opacity: 1; background: linear-gradient(#efe8f9, #ddd1ee); } .tres .cosas-t .caro > svg { opacity: .55; }
+.tres .cosas-t button.sel { background: linear-gradient(#fff 0 42%, #d6fff5); box-shadow: var(--luz), 0 0 0 5px var(--turq), 0 6px 0 5px #2b154047, 0 6px 0 5px var(--turq), var(--suave); } .tres .cosas-t .caro { opacity: 1; background: linear-gradient(#efe8f9, #ddd1ee); } .tres .cosas-t .caro > svg { opacity: .7; } .tres .cosas-t > button > svg { display: block; margin: 0 auto; max-width: 100%; } .tres .prenda-casco { -webkit-mask: linear-gradient(#000 80%, #0000 98%); mask: linear-gradient(#000 80%, #0000 98%); } @media (max-width: 420px) { .tres .cosas-t { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); } }
 
 /* ---- mi mundo ---- */
 .tres .cajon { left: max(12px, var(--izq)); right: max(12px, var(--der)); bottom: calc(15px + var(--aba)); height: 104px; padding: 12px 14px; border-radius: 26px; scrollbar-width: none; background: linear-gradient(#fff1cf, #ffdc92); box-shadow: inset 0 5px 7px #2b154038, 0 0 0 6px #ff9a3d, 0 -2px 0 6px #ffffff8f, 0 -2px 0 6px #ff9a3d, 0 6px 0 6px #2b154059, 0 6px 0 6px #ff9a3d, 0 16px 22px 4px #2b154066; }
@@ -72,7 +72,7 @@
 
 /* ---- menú del mapa ---- */
 .tres .menu button { --t: #dff7d6; --canto: #79b765; background: linear-gradient(#fff, var(--t)); box-shadow: var(--luz), inset 0 -3px 0 #2b154014, 0 6px 0 var(--canto), 0 13px 14px -2px #2b154066; text-shadow: 0 1px 0 #fff; }
-.tres .menu button:nth-child(2) { --t: #ffd9e6; --canto: #d97a9f; } .tres .menu button:nth-child(3) { --t: #ffeeb0; --canto: #d79f24; } .tres .menu button:nth-child(4) { --t: #d5ebff; --canto: #6ea4da; } .tres .menu button:nth-child(5) { --t: #e5dbff; --canto: #9079d8; }
+.tres .menu button:nth-child(2) { --t: #ffd3e6; --canto: #e0749f; } .tres .menu button:nth-child(3) { --t: #ffdfc8; --canto: #df9460; } .tres .menu button:nth-child(4) { --t: #ffeeb0; --canto: #d79f24; } .tres .menu button:nth-child(5) { --t: #d5ebff; --canto: #6ea4da; } .tres .menu button:nth-child(6) { --t: #e5dbff; --canto: #9079d8; }
 .tres .menu button:active { transform: translateY(5px); box-shadow: var(--luz), inset 0 -3px 0 #2b154014, 0 1px 0 var(--canto); } .tres .menu .nuevo { box-shadow: var(--luz), 0 0 0 4px var(--sol), 0 6px 0 4px #c97a00, 0 13px 14px #2b154066; }
 
 /* ---- código ---- */

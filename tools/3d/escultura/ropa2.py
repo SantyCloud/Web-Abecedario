@@ -26,10 +26,10 @@ def lobulo(p):
     q=S((p-LC)@LR); d2=polig(q[:,0],q[:,1],LOB); r=np.hypot(q[:,0],q[:,1]); a=np.arctan2(q[:,1],q[:,0]); z=q[:,2]+.32*q[:,0]**2
     pl=sum(np.exp(-((a-g)/.085)**2) for g in(.33,-.02,-.30))*np.clip((r-.05)/.05,0,1)*np.clip((.31-r)/.14,0,1); return inflada(d2,z,.105-.030*pl,.10),d2
 nudo=lambda p:(lambda q:inflada(np.maximum(np.abs(q[:,0])-.070,np.abs(q[:,1])-.088)-.012,q[:,2]-.028,.105,.075))((p-LC)@LR)
-CI=marco(uno(0,.62,1)); COLAS=[(.0,.02),(.075,.02),(.235,-.215),(.150,-.190),(.105,-.262)]
-def colas(p): q=S((p-V(0,2.215,.18))@CI); return np.where(p[:,2]>.05,inter(np.abs(fuera(p)-.016)-.019,polig(q[:,0],q[:,1],COLAS)-.012,.016),E_)
-prenda('lazo',[casco,ribete,lambda p:np.minimum(lobulo(p)[0],colas(p)),nudo],(-.6,1.4,-.56),(.6,2.56,.6),.0125,10500,{},conCabeza(casco,lambda p:lobulo(p)[0],nudo))
-tinte('lazo',z=lambda v:np.where((lobulo(v)[0]<.012)&(casco(v)>.012),lobulo(v)[1]+.030,-1))
+CI=marco(uno(0,.62,1)); COLAS=[(.0,.02),(.080,.02),(.250,-.225),(.160,-.195),(.110,-.280)]
+def colas(p): q=S((p-V(0,2.215,.18))@CI); return np.where(p[:,2]>.05,inter(np.abs(fuera(p)-.016)-.027,polig(q[:,0],q[:,1],COLAS)-.012,.030),E_)
+prenda('lazo',[lambda p:lobulo(p)[0],nudo,colas],(-.56,1.98,-.12),(.56,2.56,.56),.0092,5200,{},lambda p:np.minimum.reduce([casco(p),lobulo(p)[0],nudo(p),colas(p)]))
+tinte('lazo',x=lambda v:np.where(lobulo(v)[0]<.010,lobulo(v)[1]+.028,-1))
 # ---- flores ----
 FL=[(-25,.135,.150,0,6),(17,.120,.125,1,40),(50,.115,.140,2,10),(84,.105,.120,0,30),(116,.105,.135,1,0),(148,.105,.120,2,20),(180,.105,.135,0,0),(-62,.110,.128,1,15),(-96,.105,.138,2,33),(-130,.105,.122,0,5),(-157,.10,.110,1,25)] # giro, altura, radio, color, vuelta
 def flor(p,az,c,r,g,petalos=True):
@@ -37,7 +37,7 @@ def flor(p,az,c,r,g,petalos=True):
     if not petalos: return elip(q,(0,0,.030),(r*.30,r*.30,r*.24))
     d=np.full(len(p),E_)
     for i in range(5):
-        a=i*2*np.pi/5; x=q[:,0]*np.cos(a)+q[:,1]*np.sin(a); y=-q[:,0]*np.sin(a)+q[:,1]*np.cos(a); s=np.stack([x-r*.56,y,q[:,2]-.10*r-.9*np.maximum(x,0)**2/r+.42*r*np.exp(-(y/(.10*r))**2)*.16],-1); d=u(d,elip(s,(0,0,0),(r*.47,r*.36,r*.20)),r*.05)
+        a=i*2*np.pi/5; x=q[:,0]*np.cos(a)+q[:,1]*np.sin(a); y=-q[:,0]*np.sin(a)+q[:,1]*np.cos(a); s=np.stack([x-r*.56,y,q[:,2]-.10*r-.9*np.maximum(x,0)**2/r+.42*r*np.exp(-(y/(.10*r))**2)*.16],-1); d=u(d,elip(s,(0,0,0),(r*.47,r*.435,r*.23)),r*.04)
     return d
 hojas=[]
 for az,c,g in((-44,.17,38),(-4,.215,-15),(34,.175,-50),(68,.17,25),(101,.17,-30),(133,.17,30),(165,.17,-20),(-79,.17,-30),(-113,.17,30),(-144,.17,-25)): o,n=punto(az,c-.05); R=marco(n,g); hojas.append((o,o+R[:,1]*.155+n*.045,n))
@@ -45,26 +45,38 @@ def verde(p):
     a=np.sqrt((fuera(p)-.006)**2+((corte(p)+.105)*.9)**2)-.030; d=a
     for o,b,n in hojas: d=np.minimum(d,hoja(p,o,b,.052,.022,n)[0])
     return d
-prenda('flores',[casco,ribete,verde],(-.62,1.4,-.62),(.62,2.40,.62),.0125,8500,{},conCabeza(casco,lambda p:np.minimum.reduce([flor(p,a,c,r,g) for a,c,r,_,g in FL])))
+todasF=lambda p:np.minimum.reduce([flor(p,a,c,r,g) for a,c,r,_,g in FL])
+prenda('hojas',[verde],(-.66,1.55,-.66),(.66,2.36,.66),.0115,3000,{},lambda p:np.minimum.reduce([casco(p),verde(p),todasF(p)]))
 petalos=lambda k:(lambda p:np.minimum.reduce([flor(p,a,c,r,g) for a,c,r,j,g in FL if j==k]))
-prenda('floresF',[petalos(0),petalos(1),petalos(2),lambda p:np.minimum.reduce([flor(p,a,c,r,g,False) for a,c,r,_,g in FL])],(-.72,1.55,-.72),(.72,2.36,.72),.0115,11000,{},lambda p:np.minimum(casco(p),np.minimum.reduce([flor(p,a,c,r,g) for a,c,r,_,g in FL])))
+prenda('flores',[petalos(0),petalos(1),petalos(2),lambda p:np.minimum.reduce([flor(p,a,c,r,g,False) for a,c,r,_,g in FL])],(-.72,1.55,-.72),(.72,2.38,.72),.011,7000,{},lambda p:np.minimum(casco(p),todasF(p)))
 # ---- unicornio ----
 OA,OB=V(.235,2.085,.03),V(.375,2.43,.045)
 oreja=lambda p:hoja(S(p),OA,OB,.095,.052,(-.25,.15,1))
 def rosita(p): d,t,x=oreja(p); return np.minimum(np.minimum(.055-np.abs(x)*.095,(t-.16)*.3),(.86-t)*.3)
-prenda('unicornio',[lambda p:u(casco(p),oreja(p)[0],.035),ribete],(-.58,1.4,-.56),(.58,2.48,.6),.0125,7200,{},conCabeza(casco))
-tinte('unicornio',y=lambda v:np.where((v[:,1]>2.05)&(casco(v)>.004)&(grad(lambda p:oreja(p)[0],v)[:,2]>.1),rosita(v),-1))
 HA,HD=V(0,2.150,.265),uno(0,.88,.48); HL=.47; HX=V(1,0,0); HY=np.cross(HD,HX)
 def cuerno2(p):
-    q=p-HA; h=q@HD; x,y=q@HX,q@HY; r=np.hypot(x,y); a=np.arctan2(y,x); t=np.clip(h/HL,0,1); R=.098*(1-t)**.86+.012; f=(a/(2*np.pi)+h/.118)%1; R=R*(1+.17*(np.sin(np.pi*f)**.7-.62)); return np.maximum(inter((r-R)*.80,h-HL,.02),-h-.05)
-prenda('cuerno',[cuerno2],(-.13,2.08,.18),(.13,2.62,.56),.0065,2600,{},lambda p:np.minimum(casco(p),cuerno2(p)))
+    q=p-HA; h=q@HD; x,y=q@HX,q@HY; r=np.hypot(x,y); a=np.arctan2(y,x); t=np.clip(h/HL,0,1); R=.098*(1-t)**.86+.012; f=(a/(2*np.pi)+h/.118)%1; R=R*(1+.17*(np.sqrt(np.sin(np.pi*f)**2+.02)-.62)); return np.maximum(inter((r-R)*.80,h-HL,.02),-h-.05)
+prenda('unicornio',[lambda p:oreja(p)[0],None,cuerno2],(-.44,2.02,-.08),(.44,2.62,.56),.0056,3400,{},lambda p:np.minimum.reduce([casco(p),oreja(p)[0],cuerno2(p)]))
+tinte('unicornio',x=lambda v:np.where((np.abs(v[:,0])>.15)&(grad(lambda p:oreja(p)[0],v)[:,2]>.1),rosita(v),-1))
+CC=V(0,1.765,-.015)
 def eje(t,x,l): # punto sobre el casco: t = 0 delante, 90 arriba, 180 nuca; x = hacia el lado (radianes); l = altura sobre el casco
-    t=np.radians(t); n=V(np.sin(x),np.sin(t)*np.cos(x),np.cos(t)*np.cos(x)); q=n*V(.462,.452,.485); m=n/V(.462,.452,.485); return V(0,1.765,-.015)+q+m/np.linalg.norm(m)*l
-def mechon(t,l,k,s=1.,g=1): # nace en el centro, cae hacia el lado l y termina en rizo
-    P0=[eje(t-6*g,-.05*l,.0),eje(t+4*g,.08*l,.085*k),eje(t+17*g,.30*l,.085*k),eje(t+30*g,.55*l*s,.055),eje(t+38*g,.80*l*s,.050),eje(t+33*g,.98*l*s,.10),eje(t+22*g,.95*l*s,.135)]; return spline(P0,22),np.interp(np.linspace(0,1,22),[0,.14,.34,.6,.82,1],[.050,.092*k,.100*k,.078*k,.048,.022])
-MECH=[[mechon(84,1,1.),mechon(128,-1,1.05),mechon(176,1,.95,.9)],[mechon(97,-1,1.05),mechon(140,1,1.05),mechon(66,1,.62,.62,-1)],[mechon(112,1,1.05),mechon(156,-1,1.),mechon(72,-1,.72,.70,-1)]]
-crin=lambda i:(lambda p:np.minimum.reduce([cadena(p,a,b)[0] for a,b in MECH[i]]))
-prenda('crin',[crin(0),crin(1),crin(2)],(-.66,1.40,-.78),(.66,2.46,.66),.0135,8500,{},lambda p:np.minimum(casco(p),np.minimum.reduce([crin(i)(p) for i in range(3)])))
+    t=np.radians(t); n=V(np.sin(x),np.sin(t)*np.cos(x),np.cos(t)*np.cos(x)); q=n*V(.462,.452,.485); m=n/V(.462,.452,.485); return CC+q+m/np.linalg.norm(m)*l
+PLANO=.25
+def estira(p): q=p-CC; return p+q/largo(q)[:,None]*(np.clip(fuera(p),-.1,.2)*PLANO)[:,None] # el pelo, aplastado contra el casco
+def mechon(*pasos,r=.085): # pasos (t, x, altura) desde la raíz a la punta; dos hebras que se juntan
+    c=estira(spline([eje(*q) for q in pasos],24)); d=np.gradient(c,axis=0); lado=np.cross(d,c-CC); lado/=largo(lado)[:,None]; g=np.linspace(0,1,24)
+    R=r*np.interp(g,[0,.12,.35,.65,.86,1],[.62,.92,1,.80,.48,.20]); return [(c+lado*(R*.48*k)[:,None],R*(.74 if k>0 else .66)) for k in(1,-1)]
+def lomo(t,l,k=1.,s=1.): return mechon((t-7,-.06*l,.0),(t+3,.08*l,.080*k),(t+16,.32*l,.080*k),(t+30,.58*l*s,.058),(t+40,.82*l*s,.055),(t+36,1.02*l*s,.085),(t+26,1.0*l*s,.110),r=.118*k)
+MECH=[[lomo(84,1),lomo(128,-1,1.05),lomo(176,1,.95,.9),mechon((78,-.03,.01),(63,-.16,.070),(48,-.13,.066),(37,.0,.058),(33,.15,.058),(39,.25,.075),r=.100)],
+      [lomo(97,-1,1.05),lomo(140,1,1.05),mechon((82,.06,.01),(66,.27,.070),(50,.37,.066),(39,.52,.058),(37,.68,.066),(45,.76,.090),r=.100)],
+      [lomo(112,1,1.05),lomo(156,-1),mechon((84,-.06,.01),(66,-.33,.070),(50,-.43,.066),(39,-.56,.058),(37,-.71,.066),(45,-.79,.090),r=.100)]]
+def crin(i):
+    def f(p):
+        q=estira(p); d=np.full(len(p),E_)
+        for m in MECH[i]: a,b=[cadena(q,c,r)[0] for c,r in m]; d=np.minimum(d,u(a,b,.045))
+        return d*.8
+    return f
+prenda('crin',[crin(0),crin(1),crin(2)],(-.66,1.34,-.84),(.66,2.46,.70),.0115,7000,{},lambda p:np.minimum(casco(p),np.minimum.reduce([crin(i)(p) for i in range(3)])))
 # ---- patines de corazones ----
 PT=(0,.352,.262); PN=(0,.80,.60)
 def corabota(p):
