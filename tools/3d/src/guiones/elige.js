@@ -117,7 +117,7 @@ const elige = { sel: '.elige', crea(el, M) {
   /* de una en una y sin prisa, las esculturas de los demás */
   (async () => { await new Promise(ok => setTimeout(ok, 700)); for (const x of J.personajes) { if (!vivo) return; try { await d.trae?.(HOLA(x.id)); } catch {} } })();
   const saludo = (x, t, k) => { const q = x.f.R?.H; if (!q || k < .01) return; const s = sin((t - saluda) * 11); q.brazoD.rotation.set(lerp(q.brazoD.rotation.x, -.25, k), lerp(q.brazoD.rotation.y, 0, k), lerp(q.brazoD.rotation.z, 1.18 + .06 * s, k)); q.anteD.rotation.set(lerp(q.anteD.rotation.x, -.30, k), lerp(q.anteD.rotation.y, .35, k), lerp(q.anteD.rotation.z, .55 + .42 * s, k)); q.manoD.rotation.z += k * .25 * s; q.cabeza.rotation.z += k * .10; q.mandibula.rotation.x += k * .16; };
-  return { mundo: 'elige', encuadre: M => (M.H > M.W ? { suelo: .30, alto: 10, ojo: 3.3, fov: 40, sombra: 7 } : { suelo: .28, alto: 7, ojo: 2.5, fov: 38, sombra: 6 }), mide: () => { W = 0; }, cuadro(dt, t) {
+  return { mundo: 'elige', tema() {}, encuadre: M => (M.H > M.W ? { suelo: .30, alto: 10, ojo: 3.3, fov: 40, sombra: 7 } : { suelo: .28, alto: 7, ojo: 2.5, fov: 38, sombra: 6 }), mide: () => { W = 0; }, cuadro(dt, t) {
     if (W !== M.W || H !== M.H) mide(); m.cesped.count = M.ligera ? 120 : 230; uT.value = t; mira.lerp(quiere, 1 - exp(-dt * 6));
     // ambiente: la ola
     const quiereT = J.E.tema === 'rosita' ? 1 : 0; if (quiereT !== tema) { uDe.value = tema; uA.value = tema = quiereT; tT = t; }
@@ -128,7 +128,7 @@ const elige = { sel: '.elige', crea(el, M) {
     if (hueco.dataset.brinca !== brinca) { brinca = hueco.dataset.brinca; tB = t; }
     const tira = (parseFloat(el.style.getPropertyValue('--tira')) || 0) * u; giro += ((tira / U) * .9 - giro) * min(1, dt * 10);
     if (dentro) {
-      const x = dentro, v = (t - x.t) / VUELA, vuela = v < 1, pose = vuela ? 'salto' : par.split('|')[0], p = [vuela ? 'salto' : pose === 'salto' ? 'fiesta' : pose, ...par.split('|').slice(1)].join('|'); if (p !== x.par) { x.par = p; x.f.cambia?.(p); x.k = min(1, 2.42 / altoDe({ casco: p.split('|')[1], personaje: x.id })); /* cuernos y sombreros altos, sin tocar el cartel */ } const Q = U * x.k;
+      const x = dentro, v = (t - x.t) / VUELA, vuela = v < 1, pose = vuela ? 'salto' : par.split('|')[0], p = [vuela ? 'salto' : pose === 'salto' ? 'fiesta' : pose, ...par.split('|').slice(1)].join('|'); if (p !== x.par) { x.par = p; x.f.cambia?.(p); x.k = min(1, 2.28 / altoDe({ casco: p.split('|')[1], personaje: x.id })); /* cuernos y sombreros altos, sin tocar el cartel */ } const Q = U * x.k;
       const k = lima(v), e = sua(k), b = lima((t - tB) / .7), en = b > 0 && b < 1; let y = 0; x.o.rotation.set(0, 0, 0);
       if (vuela) { A.copy(x.de.p).lerp(pies, e); y = 4 * k * (1 - k) * U * (H > W ? .75 : .6); x.o.position.set(A.x, A.y + y, A.z); x.o.scale.setScalar(lerp(x.de.e, Q, sua(lima(k * 1.25)))); x.o.rotation.y = (1 - e) * -TAU * (x.de.p.x > pies.x ? 1 : -1); }
       else { if (!x.caido) { x.caido = true; tG = t; saluda = t + 2.2; } y = en ? 4 * b * (1 - b) * .55 * U : 0; const z = lima((t - tG) / .55), ap = z < 1 ? exp(-z * 4) * cos(z * 17) * .26 : 0; x.o.position.set(pies.x + tira * .9, pies.y + y, pies.z); x.o.scale.set(Q * (1 + ap * .6), Q * (1 - ap), Q * (1 + ap * .6)); x.o.rotation.set(0, giro + (en ? sua(b) * TAU : 0), -tira / U * .22); }

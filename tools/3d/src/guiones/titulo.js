@@ -2,6 +2,7 @@ import { T } from '../piezas.js';
 import { plastico } from '../modelos.js';
 import { posa, creaEstela } from '../figuras/rapi.js';
 import { traePuesto, altoDe, protagonista } from '../figuras/heroes.js';
+import { tono, tira } from '../mundos/rosita.js';
 /* Portada: cámara propia, en diagonal sobre el camino. El logo, las letras, el personaje elegido y el botón se colocan donde los pone el CSS. */
 const V3 = (x, y, z) => new T.Vector3(x, y, z), RAD = Math.PI / 180, GIRO = 47 * RAD, CAB = 8 * RAD, FOV = 27, tan = Math.tan(FOV / 2 * RAD), VEL = 2.5, Q = V3();
 const COL = ['#ff5a38', '#10bdaa', '#7a48ff', '#ff4f9a', '#ff9410', '#1f92ff'];
@@ -13,10 +14,10 @@ function piezas(M) {
   if (P) return P; const L = M.geos.letras, pj = new T.Group(), yo = protagonista(pj, () => P?.mide?.()), E = creaEstela(M, J.E.puesto.estela); pj.add(E.o); pj.rotation.y = GIRO;
   // rótulo, letras y botón: van pegados a la cámara
   const hud = new T.Group(); const sinNiebla = o => { o.traverse(q => { if (q.isMesh) { q.material.fog = false; q.castShadow = q.receiveShadow = false; } }); return o; };
-  const logo = new T.Group(), amarillo = plastico({ color: '#ffd11c', roughness: .32, brillo: 1, filo: '#fff6c0', fuerza: .7, calor: .34 }), oscuro = plastico({ color: '#34175a', roughness: .5, filo: '#9a6bff', fuerza: .8 }); logo.add(new T.Mesh(L.rapi, amarillo), new T.Mesh(L.rapi_f, oscuro));
-  const lema = new T.Group(), placa = new T.Mesh(new T.BufferGeometry(), plastico({ color: '#ff5b3a', roughness: .38, brillo: .8, sombra: false, filo: '#ffd0a0', fuerza: .5 })), placaF = new T.Mesh(new T.BufferGeometry(), plastico({ color: '#34175a', roughness: .5, sombra: false, filo: '#9a6bff', fuerza: .6 })), lt = new T.Mesh(L.lema, plastico({ color: '#ffffff', roughness: .5, sombra: false, fuerza: .1, calor: .4 })); lema.add(placa, placaF, lt);
+  const logo = new T.Group(), amarillo = plastico({ color: tono('#ffd11c'), roughness: .32, brillo: 1, filo: tono('#fff6c0'), fuerza: .7, calor: .34 }), oscuro = plastico({ color: tono('#34175a'), roughness: .5, filo: '#9a6bff', fuerza: .8 }); logo.add(new T.Mesh(L.rapi, amarillo), new T.Mesh(L.rapi_f, oscuro));
+  const lema = new T.Group(), placa = new T.Mesh(new T.BufferGeometry(), plastico({ color: tono('#ff5b3a'), roughness: .38, brillo: .8, sombra: false, filo: tono('#ffd0a0'), fuerza: .5 })), placaF = new T.Mesh(new T.BufferGeometry(), plastico({ color: tono('#34175a'), roughness: .5, sombra: false, filo: '#9a6bff', fuerza: .6 })), lt = new T.Mesh(L.lema, plastico({ color: '#ffffff', roughness: .5, sombra: false, fuerza: .1, calor: .4 })); lema.add(placa, placaF, lt);
   const vuelan = [...'ABCÑMZ'].map((c, i) => { const g = new T.Group(); g.add(new T.Mesh(L['l_' + c], caramelo(COL[i]))); return g; });
-  const boton = new T.Group(), perfil = (r0, h, b) => { const p = [new T.Vector2(0, h)]; for (let i = 0; i <= 14; i++) { const a = i / 14 * Math.PI / 2; p.push(new T.Vector2(r0 - b + Math.sin(a) * b, h - b * .8 + Math.cos(a) * b * .8 - .0)); } p.push(new T.Vector2(r0, 0)); return new T.LatheGeometry(p.reverse(), 64); }, cap = new T.Group(), disco = new T.Mesh(perfil(1, .34, .26), plastico({ color: '#ffcb14', roughness: .28, brillo: 1, sombra: false, filo: '#fff6c0', fuerza: .7, calor: .32 })), pie = new T.Mesh(perfil(1.045, .24, .08), plastico({ color: '#e58a00', roughness: .4, sombra: false, filo: '#ffd070', fuerza: .4 })), aro = new T.Mesh(new T.RingGeometry(1.0, 1.15, 64), new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .55 })), tri = new T.Mesh(L.tri, plastico({ color: '#3a1766', roughness: .35, brillo: .6, sombra: false, filo: '#a070ff', fuerza: .5 }));
+  const boton = new T.Group(), perfil = (r0, h, b) => { const p = [new T.Vector2(0, h)]; for (let i = 0; i <= 14; i++) { const a = i / 14 * Math.PI / 2; p.push(new T.Vector2(r0 - b + Math.sin(a) * b, h - b * .8 + Math.cos(a) * b * .8 - .0)); } p.push(new T.Vector2(r0, 0)); return new T.LatheGeometry(p.reverse(), 64); }, cap = new T.Group(), disco = new T.Mesh(perfil(1, .34, .26), plastico({ color: tono('#ffcb14'), roughness: .28, brillo: 1, sombra: false, filo: tono('#fff6c0'), fuerza: .7, calor: .32 })), pie = new T.Mesh(perfil(1.045, .24, .08), plastico({ color: tono('#e58a00'), roughness: .4, sombra: false, filo: tono('#ffd070'), fuerza: .4 })), aro = new T.Mesh(new T.RingGeometry(1.0, 1.15, 64), new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .55 })), tri = new T.Mesh(L.tri, plastico({ color: tono('#3a1766'), roughness: .35, brillo: .6, sombra: false, filo: '#a070ff', fuerza: .5 }));
   for (const m of [disco, pie]) m.rotation.x = Math.PI / 2; tri.position.z = .37; tri.scale.setScalar(.72); aro.position.z = -.02; cap.add(disco, tri); cap.position.z = .10; boton.add(cap, pie, aro); hud.add(logo, lema, boton, ...vuelan); sinNiebla(hud);
   return P = { yo, E, pj, hud, logo, lema, placa, placaF, lt, vuelan, boton, cap };
 }
@@ -25,6 +26,7 @@ const vista = M => ({
   ventana(c, r) { const { position: p, aspect } = M.cam, w = Math.max(.5, (p.z - c) * Math.cos(CAB) + (p.y + 1.5) * Math.sin(CAB)) * tan * aspect + r; return [p.x - w, p.x + w]; },
   ve(s, y, c, r) { return M.cam.position.z - c > .6 - r; }, bajo(c) { const p = M.cam.position; return p.y - (p.z - c) * Math.tan(CAB + FOV / 2 * RAD); },
 });
+export const inicia = M => M.alTema.push(() => { tira(P); P = null; });
 export const titulo = { sel: '.p-titulo', crea(el, M) {
   let m = null, W = 0, H = 0, u = 1, D = 4, vivo = true, t0 = 0, cam0 = V3(), sitios = {}, salto = -9, mira = V3(0, 0, 0), quiere = V3(0, 0, 0), pulsa = 0, hund = 0, X = 0, fase = 0;
   const uno = q => el.querySelector(q), cam = M.cam; el.classList.add('en3d', 'espera3d');

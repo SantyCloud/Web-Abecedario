@@ -3,6 +3,7 @@ import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { plastico } from '../modelos.js';
 import { creaEstela, posa, CENTRO } from '../figuras/rapi.js';
 import { traePuesto, protagonista } from '../figuras/heroes.js';
+import { esRosita, tono, tira } from '../mundos/rosita.js';
 /* La carrera. Las reglas (posiciones, choques, puntos) siguen en js/juegos.js: aquí se lee cada cuadro dónde está cada objeto
    (su transform en píxeles) y se dibuja con volumen en el mismo sitio: pasarelas, fichas, rayos, rampa, rizo, trampolín, tinta
    y turbo. Rapi es uno solo y sigue a .corre y .giro. Lo repetido va en mallas instanciadas. */
@@ -27,6 +28,8 @@ function barre(via, caras) {
   for (const f of caras) for (let i = 0; i < via.length - 1; i++) { const co = f.c(i); for (let j = 0; j < f.p.length - 1; j++) { const q = [pt(via[i], f.p[j], f.n[j]), pt(via[i + 1], f.p[j], f.n[j]), pt(via[i + 1], f.p[j + 1], f.n[j + 1]), pt(via[i], f.p[j + 1], f.n[j + 1])]; a.fromArray(q[1][0]).sub(d.fromArray(q[0][0])); b.fromArray(q[2][0]).sub(d); const bien = a.cross(b).dot(d.fromArray(q[0][1])) > 0; for (const k of bien ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2]) { P.push(...q[k][0]); N.push(...q[k][1]); K.push(co.r, co.g, co.b); } } }
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); g.setAttribute('color', new T.Float32BufferAttribute(K, 3)); return g;
 }
+/* los juguetes de la pista, en rosita: morado, coral y amarillo pasan a lila, rosa y nata */
+const JUGUETE = { '#7a4dff': '#b58cff', '#6638f2': '#a478f5', '#ff5a38': '#ff5f9f', '#ffc81e': '#ffd3e6', '#ffdf5a': '#fff3f8', '#5a2fe0': '#9a6cf2', '#ff7a18': '#f77fb0', '#ff941f': '#ff9cc4', '#ffce1f': '#ffc9e0', '#e07a00': '#d9609f', '#3a1a8c': '#a8489a', '#19d977': '#ff6fae', '#ffd92e': '#ffe08f', '#9dffb5': '#eafff6' }, R = c => esRosita() ? JUGUETE[c] : c;
 const siempre = c => { const q = C(c); return () => q; }, alterna = (n, ...l) => { const q = l.map(C); return i => q[Math.floor(i / n) % q.length]; };
 
 /* ---------- colores de cada mundo: tablas, viga, barra de caramelo, postes ---------- */
@@ -34,6 +37,10 @@ const PISTAS = [
   { t: ['#e9ab66', '#d9924c'], v: '#8a4f2c', b: ['#ff5a38', '#fff6e6'], p: '#a8683c', r: '#ffc72e' }, { t: ['#fbe6bb', '#f1d197'], v: '#1aa3b4', b: ['#ff5668', '#ffffff'], p: '#ffc98a', r: '#ff7a4a' },
   { t: ['#a5623f', '#8f5034'], v: '#5a2c22', b: ['#ff5fa2', '#fff6ea'], p: '#ffe3ee', r: '#ffc72e' }, { t: ['#e3f5ff', '#c6e7fd'], v: '#6fb1ee', b: ['#ff4f6e', '#ffffff'], p: '#ffffff', r: '#ff4f6e' },
   { t: ['#c3b2ff', '#a993fb'], v: '#4a2fb0', b: ['#22e6d6', '#ff62cf'], p: '#8468f0', r: '#ffd23f' }];
+const PISTAS_ROSITA = [
+  { t: ['#f9cdc6', '#efb3b3'], v: '#a3567a', b: ['#ff5f9f', '#fff4f8'], p: '#c98299', r: '#ff9fcb' }, { t: ['#fff0e6', '#ffdccf'], v: '#9a78e8', b: ['#ff6fa8', '#ffffff'], p: '#ffb6c8', r: '#ff7db6' },
+  { t: ['#ffaad0', '#f790bd'], v: '#9a62d8', b: ['#8fe6ca', '#ffffff'], p: '#fff0f7', r: '#b48cf5' }, { t: ['#ffeef6', '#ffd3e6'], v: '#b48cf5', b: ['#ff4f93', '#ffffff'], p: '#fff6fa', r: '#ff6fae' },
+  { t: ['#d9c2ff', '#c3a4fb'], v: '#8a44b8', b: ['#8ff0cc', '#ff62b0'], p: '#b07ae8', r: '#ffb3d6' }];
 const LM = 1, PO = 4; // largo de un tramo de pasarela y separación de los postes
 const tramo = q => { const l = []; for (let i = 0; i < 2; i++) l.push(en(caja(.47, .15, 1.16, .05, q.t[i]), -.25 + i * .5, -.075, 0)); for (const z of [-.36, .36]) l.push(en(caja(LM, .15, .13, .03, q.v), 0, -.21, z)); for (let i = 0; i < 2; i++) l.push(en(torno([[0, -.25], [.06, -.245], [.09, -.215], [.09, .215], [.06, .245], [0, .25]], q.b[i], 10), -.25 + i * .5, -.10, .62, 0, 0, Math.PI / 2)); return mergeGeometries(l); };
 const remate = q => mergeGeometries([en(bola(.15, q.r, 14, 10), 0, .30, 0), en(palo(.075, .5, q.p, 10), 0, .1, 0), en(caja(.14, .14, .74, .04, q.v), 0, -.30, .38), en(caja(.26, .12, .26, .05, q.v), 0, -.30, 0)]);
@@ -44,30 +51,30 @@ const cantos = new Map(), canto = c => { if (!cantos.has(c)) cantos.set(c, plast
 
 /* ---------- rizo: cinta en espiral, un poco girada para que se vea por dentro ---------- */
 const PASO = .42, TORCE = .42, enRizo = (a, R) => { const x = Math.sin(a) * R / Math.cos(TORCE), z = PASO * (1 - a / Math.PI), s = Math.sin(TORCE), c = Math.cos(TORCE); return [x * c + z * s, z * c - x * s]; }; // ángulo → [x, z] desde el centro
-function rizo(R) {
-  const n = 80, w = .44, e = 1 / Math.cos(TORCE), zh = a => PASO * (1 - a / Math.PI), via = Array.from({ length: n + 1 }, (_, i) => { const a = i / n * TAU; return { x: Math.sin(a) * R * e, y: R - Math.cos(a) * R, z: zh(a), a }; }), en2 = (g, a, d, z) => en(g, Math.sin(a) * (R + d) * e, R - Math.cos(a) * (R + d), zh(a) + z);
-  const l = [barre(via, [plano(-w, 0, w, 0, alterna(4, '#7a4dff', '#6638f2')), plano(w, -.15, -w, -.15, alterna(5, '#ff5a38', '#fff6e6')), tubo(w, -.05, .135, alterna(5, '#ffc81e', '#ffdf5a'), 10), tubo(-w, -.05, .135, alterna(5, '#ffc81e', '#ffdf5a'), 10)])];
-  const f = silueta(punta(.20, .22, .14), .02); for (let i = 0; i < 15; i++) { const a = (i + .5) / 15 * TAU, g = extr(f, .06, .014, '#9dffb5', 1, 1); g.rotateX(-Math.PI / 2); g.rotateZ(a); l.push(en2(g, a, -.02, 0)); }
+function rizo(Ra) {
+  const n = 80, w = .44, e = 1 / Math.cos(TORCE), zh = a => PASO * (1 - a / Math.PI), via = Array.from({ length: n + 1 }, (_, i) => { const a = i / n * TAU; return { x: Math.sin(a) * Ra * e, y: Ra - Math.cos(a) * Ra, z: zh(a), a }; }), en2 = (g, a, d, z) => en(g, Math.sin(a) * (Ra + d) * e, Ra - Math.cos(a) * (Ra + d), zh(a) + z);
+  const l = [barre(via, [plano(-w, 0, w, 0, alterna(4, R('#7a4dff'), R('#6638f2'))), plano(w, -.15, -w, -.15, alterna(5, R('#ff5a38'), '#fff6e6')), tubo(w, -.05, .135, alterna(5, R('#ffc81e'), R('#ffdf5a')), 10), tubo(-w, -.05, .135, alterna(5, R('#ffc81e'), R('#ffdf5a')), 10)])];
+  const f = silueta(punta(.20, .22, .14), .02); for (let i = 0; i < 15; i++) { const a = (i + .5) / 15 * TAU, g = extr(f, .06, .014, R('#9dffb5'), 1, 1); g.rotateX(-Math.PI / 2); g.rotateZ(a); l.push(en2(g, a, -.02, 0)); }
   for (let i = 0; i < 26; i++) l.push(en2(bola(.075, ['#ffffff', '#ff62a8', '#35e0ff'][i % 3], 9, 7), (i + .5) / 26 * TAU, .06, w + .115));
-  for (const s of [-1, 1]) { const x = s * (R + .04) * e, z = zh(s > 0 ? Math.PI / 2 : Math.PI * 1.5); l.push(en(palo(.11, R + .1, '#ff5a38'), x, R / 2, z - .62), en(bola(.19, '#ffc81e'), x, R + .12, z - .62), en(torno([[0, .14], [.24, .14], [.34, .05], [.36, 0]].reverse(), '#5a2fe0', 20), x, 0, z - .62)); }
-  l.push(en(extr(silueta(ESTRELLA, .05), .26, .07, '#ffd92e'), 0, 2 * R + .46, 0, 0, -TORCE, 0, 1.15)); const g = mergeGeometries(l); g.rotateY(TORCE); return g;
+  for (const s of [-1, 1]) { const x = s * (Ra + .04) * e, z = zh(s > 0 ? Math.PI / 2 : Math.PI * 1.5); l.push(en(palo(.11, Ra + .1, R('#ff5a38')), x, Ra / 2, z - .62), en(bola(.19, R('#ffc81e')), x, Ra + .12, z - .62), en(torno([[0, .14], [.24, .14], [.34, .05], [.36, 0]].reverse(), R('#5a2fe0'), 20), x, 0, z - .62)); }
+  l.push(en(extr(silueta(ESTRELLA, .05), .26, .07, R('#ffd92e')), 0, 2 * Ra + .46, 0, 0, -TORCE, 0, 1.15)); const g = mergeGeometries(l); g.rotateY(TORCE); return g;
 }
 /* ---------- rampa (1 = 100 píxeles, como el resto de objetos de la pista) ---------- */
 const RAMPA = Array.from({ length: 19 }, (_, i) => { const t = i / 18, u = 1 - t; return { x: 3 * u * t * t * 1.4 + 3 * u * u * t * .8 + t * t * t * 1.92 - 1, y: 3 * u * u * t * .04 + 3 * u * t * t * .36 + t * t * t * .96, z: 0 }; }); RAMPA.forEach((p, i) => { const a = RAMPA[Math.max(0, i - 1)], b = RAMPA[Math.min(18, i + 1)]; p.a = Math.atan2(b.y - a.y, b.x - a.x); });
 const enRampa = x => { if (x <= -1 || x >= .92) return null; let i = 1; while (RAMPA[i].x < x) i++; const a = RAMPA[i - 1], b = RAMPA[i], t = (x - a.x) / (b.x - a.x); return [lerp(a.y, b.y, t), lerp(a.a, b.a, t)]; };
 function rampa() {
   const w = .52, s = new T.Shape(); s.moveTo(-1, -.02); RAMPA.forEach(p => s.lineTo(p.x, p.y - .07)); s.lineTo(.92, -.02); s.closePath();
-  const l = [extr(s, .86, .02, p => C(p.y < .05 ? '#ff7a18' : '#ff941f'), 1, 1), barre(RAMPA, [plano(-w, 0, w, 0, siempre('#ffce1f')), plano(w, -.09, -w, -.09, siempre('#e07a00')), tubo(w, -.04, .07, alterna(2, '#ff5a38', '#fff6e6')), tubo(-w, -.04, .07, alterna(2, '#ff5a38', '#fff6e6'))])];
-  const f = silueta(punta(.20, .24, .14), .02); for (const x of [-.45, -.02, .36, .68]) { const [y, a] = enRampa(x), g = extr(f, .05, .012, '#ff5a38', 1, 1); g.rotateX(-Math.PI / 2); g.rotateZ(a); l.push(en(g, x, y + .012, 0)); }
+  const l = [extr(s, .86, .02, p => C(p.y < .05 ? R('#ff7a18') : R('#ff941f')), 1, 1), barre(RAMPA, [plano(-w, 0, w, 0, siempre(R('#ffce1f'))), plano(w, -.09, -w, -.09, siempre(R('#e07a00'))), tubo(w, -.04, .07, alterna(2, R('#ff5a38'), '#fff6e6')), tubo(-w, -.04, .07, alterna(2, R('#ff5a38'), '#fff6e6'))])];
+  const f = silueta(punta(.20, .24, .14), .02); for (const x of [-.45, -.02, .36, .68]) { const [y, a] = enRampa(x), g = extr(f, .05, .012, R('#ff5a38'), 1, 1); g.rotateX(-Math.PI / 2); g.rotateZ(a); l.push(en(g, x, y + .012, 0)); }
   for (const [x, e] of [[.45, .16], [.72, .22]]) l.push(en(extr(silueta(ESTRELLA, .05), .08, .02, '#fff3c4', 2, 2), x, (enRampa(x)[0] - .07) * .48, .44, 0, 0, 0, e / .45)); return mergeGeometries(l);
 }
-function muelle() { const pts = []; for (let i = 0; i <= 56; i++) { const a = i / 56 * TAU * 3.25; pts.push(V(Math.cos(a) * .27, .08 + i / 56 * .28, Math.sin(a) * .27)); } return mergeGeometries([pin(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 72, .05, 7), '#f4eeff'), torno([[.56, 0], [.56, .05], [.5, .10], [0, .10]], '#5a2fe0', 28)]); }
-const cojin = () => mergeGeometries([torno([[0, 0], [.52, 0], [.62, .05], [.66, .12], [.62, .19], [.54, .225], [.5, .21]], '#ff5a38', 36), torno([[.51, .205], [.3, .215], [0, .22]], '#fff6e6', 36), en(extr(silueta(ESTRELLA, .05), .05, .015, '#ffc81e', 2, 2), 0, .225, 0, -Math.PI / 2, 0, 0, .72)]);
+function muelle() { const pts = []; for (let i = 0; i <= 56; i++) { const a = i / 56 * TAU * 3.25; pts.push(V(Math.cos(a) * .27, .08 + i / 56 * .28, Math.sin(a) * .27)); } return mergeGeometries([pin(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 72, .05, 7), '#f4eeff'), torno([[.56, 0], [.56, .05], [.5, .10], [0, .10]], R('#5a2fe0'), 28)]); }
+const cojin = () => mergeGeometries([torno([[0, 0], [.52, 0], [.62, .05], [.66, .12], [.62, .19], [.54, .225], [.5, .21]], R('#ff5a38'), 36), torno([[.51, .205], [.3, .215], [0, .22]], '#fff6e6', 36), en(extr(silueta(ESTRELLA, .05), .05, .015, R('#ffc81e'), 2, 2), 0, .225, 0, -Math.PI / 2, 0, 0, .72)]);
 /* ---------- mancha de tinta: gota con faldón ondulado y ojos que miran a Rapi ---------- */
 function mancha() { const g = new T.SphereGeometry(1, 30, 18), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(z, x), h = clamp((y + 1) / 2, 0, 1), f = Math.pow(1 - h, 2.2), r = .27 + .11 * f * (1 + .35 * Math.sin(a * 5 + .6)); p.setXYZ(i, x * r / .92, h * .54, z * r * .85 / .92); } g.deleteAttribute('uv'); g.computeVertexNormals(); return g; }
 const ojos = () => mergeGeometries([-.02, .19].flatMap((z, i) => [en(bola(.082, '#ffffff', 14, 10), -.13 + i * .19, .335, .175 + (i ? .02 : .0), 0, 0, 0, 1, 1.12, .8), en(bola(.043, '#1c0a33', 10, 8), -.155 + i * .19, .325, .235 + (i ? .02 : 0), 0, 0, 0, 1, 1.15, .6), en(bola(.016, '#ffffff', 6, 5), -.142 + i * .19, .35, .262 + (i ? .02 : 0))]).concat([en(pin(new T.TorusGeometry(.05, .013, 6, 12, Math.PI), '#1c0a33'), -.05, .19, .262, .25)]));
 /* ---------- turbo: placa con tres flechas y un aro de luz ---------- */
-const placa = () => mergeGeometries([en(caja(1.95, .09, 1.02, .04, '#3a1a8c', 2), 0, .02, 0), en(caja(2.05, .05, 1.12, .025, '#ffc81e', 2), 0, 0, 0)]), aro = () => mergeGeometries([pin(new T.TorusGeometry(1, .085, 12, 48), p => (Math.floor(((Math.atan2(p.y, p.x) + TAU) % TAU) / TAU * 16 + .001) % 2 ? cAro[0] : cAro[1])), ...Array.from({ length: 8 }, (_, i) => en(bola(.075, '#ffffff', 9, 7), Math.cos((i + .5) / 8 * TAU) * 1.0, Math.sin((i + .5) / 8 * TAU) * 1.0, .07))]), cAro = [C('#19d977'), C('#ffd92e')], flecha = () => { const g = extr(silueta(punta(.30, .36, .22), .03), .06, .018, '#fff', 2, 2); g.rotateX(-Math.PI / 2); return g; };
+const placa = () => mergeGeometries([en(caja(1.95, .09, 1.02, .04, R('#3a1a8c'), 2), 0, .02, 0), en(caja(2.05, .05, 1.12, .025, R('#ffc81e'), 2), 0, 0, 0)]), aro = () => mergeGeometries([pin(new T.TorusGeometry(1, .085, 12, 48), p => (Math.floor(((Math.atan2(p.y, p.x) + TAU) % TAU) / TAU * 16 + .001) % 2 ? C(R('#19d977')) : C(R('#ffd92e')))), ...Array.from({ length: 8 }, (_, i) => en(bola(.075, '#ffffff', 9, 7), Math.cos((i + .5) / 8 * TAU) * 1.0, Math.sin((i + .5) / 8 * TAU) * 1.0, .07))]), flecha = () => { const g = extr(silueta(punta(.30, .36, .22), .03), .06, .018, '#fff', 2, 2); g.rotateX(-Math.PI / 2); return g; };
 
 /* ---------- piezas: se hacen una vez ---------- */
 const inst = (g, m, n, { som = true, rec = false, col = false } = {}) => { const o = new T.InstancedMesh(g, m, n); o.count = 0; o.frustumCulled = false; o.castShadow = som; o.receiveShadow = rec; if (col) o.instanceColor = new T.InstancedBufferAttribute(new Float32Array(n * 3).fill(1), 3); return o; };
@@ -105,7 +112,7 @@ const carrera = { sel: '.pantalla.carrera, .etapa.carrera', crea(el, M) {
   const pon = (o, x, y, z, rx = 0, ry = 0, rz = 0, sx = 1, sy = sx, sz = sx, c) => { if (o.count >= o.instanceMatrix.count) return; D.position.set(x, y, z); D.rotation.set(rx, ry, rz); D.scale.set(sx, sy, sz); D.updateMatrix(); D.matrix.toArray(o.instanceMatrix.array, o.count * 16); if (c) c.toArray(o.instanceColor.array, o.count * 3); o.count++; };
   /* ---- medidas: las pone el juego (js/juegos.js, mide) ---- */
   const mide = () => { const s = vias[0].style.top + vias[1].style.top + corre.style.width + M.W + M.k; if (s === textos) return; textos = s; W = M.W; H = M.H; k = M.k; S = parseFloat(corre.style.width) || 100; tam = parseFloat(el.style.getPropertyValue('--bola')) || 80; pisos = [0, Y(parseFloat(vias[0].style.top)), Y(parseFloat(vias[1].style.top))]; };
-  const viste = n => { if (n === n0 || !m) return; n0 = n; const q = PISTAS[n] || PISTAS[0]; if (!m.vias.has(n)) m.vias.set(n, [tramo(q), pin(new T.CylinderGeometry(.095, .115, 1, 12).translate(0, .5, 0), q.p), remate(q)]); [m.I.via.geometry, m.I.poste.geometry, m.I.remate.geometry] = m.vias.get(n); };
+  const viste = n => { if (n === n0 || !m) return; n0 = n; const l = esRosita() ? PISTAS_ROSITA : PISTAS, q = l[n] || l[0]; if (!m.vias.has(n)) m.vias.set(n, [tramo(q), pin(new T.CylinderGeometry(.095, .115, 1, 12).translate(0, .5, 0), q.p), remate(q)]); [m.I.via.geometry, m.I.poste.geometry, m.I.remate.geometry] = m.vias.get(n); };
   /* la escena sale cuando está lista del todo; si tarda, mientras tanto se ve el dibujo */
   el.classList.add('en3d'); const tarda = setTimeout(() => el.classList.remove('en3d'), 1200);
   Promise.all([M.trae('abc'), traePuesto(puesto)]).then(() => { const q = piezas(M); if (!vivo) return; m = q; m.g.visible = false; M.E.add(m.g); viste(M.nMundo || 0); m.yo.mira(puesto); m.estela.pon(est); if (M.r.extensions.has('KHR_parallel_shader_compile')) return M.r.compileAsync(m.g, M.cam, M.E); M.r.compile(m.g, M.cam, M.E); }).then(() => { if (!vivo) return; clearTimeout(tarda); m.g.visible = true; el.classList.add('en3d'); }).catch(e => { console.warn('Carrera sin 3D', e); clearTimeout(tarda); el.classList.remove('en3d'); });
@@ -185,4 +192,4 @@ const carrera = { sel: '.pantalla.carrera, .etapa.carrera', crea(el, M) {
 const cBlanco = C('#eafff0'), TONOS = ['#ffffff', '#f4ece6', '#ffffff', '#eee6e0', '#faf6f0'].map(C);
 export const guiones = [carrera];
 /* con el juego ya en marcha se van bajando las esculturas, para que la primera carrera empiece lista */
-export const inicia = M => { const v = setInterval(() => { if (!M.listo) return; clearInterval(v); setTimeout(() => { M.trae('abc').catch(() => {}); traePuesto(globalThis.J?.E?.puesto).catch(() => {}); }, 2500); }, 500); };
+export const inicia = M => { M.alTema.push(() => { tira(P); P = null; }); const v = setInterval(() => { if (!M.listo) return; clearInterval(v); setTimeout(() => { M.trae('abc').catch(() => {}); traePuesto(globalThis.J?.E?.puesto).catch(() => {}); }, 2500); }, 500); };

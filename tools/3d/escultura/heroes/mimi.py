@@ -1,7 +1,7 @@
 # Mimi, gatita unicornio: orejas, cuernito en espiral, crin y cola de helado pastel, bigotes finos y boquita de gato
 HU+=['orejaD','orejaI','cuerno','crin1','crin2','mecD','mecI']
 def cara(p):
-    s=S(p); d=elip(p,(0,1.70,.0),(.40,.385,.40)); d=u(d,elip(p,(0,1.555,.07),(.462,.232,.345)),.13); d=u(d,elip(s,(.17,1.73,.27),(.17,.20,.12)),.06)
+    s=S(p); d=elip(p,(0,1.70,.0),(.40,.385,.40)); d=u(d,elip(p,(0,1.555,.07),(.462,.232,.345)),.13); d=u(d,elip(s,(.17,1.73,.27),(.17,.20,.12)),.06); d=u(d,elip(s,(.190,1.592,.292),(.165,.082,.152)),.05) # el moflete sube y abraza el ojo por abajo
     d=u(d,caps(s,(.36,1.535,.06),(.555,1.505,-.02),.090,.022),.08); return u(d,caps(s,(.33,1.455,.06),(.475,1.395,.0),.080,.020),.06) # mofletes con mechoncitos
 morro=lambda p:elip(S(p),(.074,1.512,.372),(.108,.080,.110))
 craneo=lambda p:u(cara(p),morro(p),.035)

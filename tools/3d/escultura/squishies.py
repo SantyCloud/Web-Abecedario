@@ -8,6 +8,11 @@ BOCAS={'sonrisa':(0,.10,0),'gato':(1,.105,0),'o':(2,.10,0),'abierta':(0,.12,1),'
 par_=lambda f,eje=100:junta(f,lambda p:f(p*V(-1,1,1)+V(2*eje,0,0))) # el mismo volumen a los dos lados
 espejo_=lambda g:une(g,espejo(g)) # la misma forma plana a los dos lados
 def plana(g): return lambda p:g(p[:,0],p[:,1]) # forma plana g(x,y) como zona de color que atraviesa todo
+def mole(x,y,z,rx,ry,rz,n=2.5,pera=0.):
+    """bola acolchada: cuanto mayor n, más cojín (2 = elipsoide); pera: cuánto se ensancha por abajo. De frente queda casi lisa"""
+    c,r=V(x,y,z),V(rx,ry,rz)
+    def f(p): q=np.abs(p-c)/r; w=1+pera*np.clip((p[:,1]-y)/ry,-1.2,1.2); q[:,0]/=w; q[:,2]/=w; k=np.maximum((q**n).sum(1),1e-9)**(1/n); return (k-1)*k**(n-1)/np.maximum(largo(q**(n-1)/r),1e-6)
+    return f
 def malla_blanda(f,lo,hi,paso,tri,Z=()):
     """malla de triángulos casi iguales (así se dobla bien al apachurrar): reparte puntos por la forma como celdas de panal. Más juntos delante, en lo pequeño y en los bordes de color"""
     lo,hi=V(*lo),V(*hi); n=np.ceil((hi-lo)/paso).astype(int)+1; ax=[lo[i]+paso*np.arange(n[i]) for i in range(3)]; D=evalua(f,np.stack(np.meshgrid(*ax,indexing='ij'),-1).reshape(-1,3)).reshape(n)
@@ -31,7 +36,7 @@ def malla_blanda(f,lo,hi,paso,tri,Z=()):
     N=grad_(f,v); c=np.cross(v[t[:,1]]-v[t[:,0]],v[t[:,2]]-v[t[:,0]]); mal=(c*N[t[:,0]]).sum(1)<0; t[mal]=t[mal][:,::-1]; return v,N,t
 class Squishy:
     """c: color · g: color de abajo (degradado) · k: cuánto se funden los bultos"""
-    def __init__(s,id,c,g=None,k=16,tri=2300): s.__dict__.update(id=id,k=k,F=[],P=[dict(c=c,g=g,f=s._cuerpo,tri=tri,z=[],b=0.)],X=[],ca=None,ex={},t0=time.time())
+    def __init__(s,id,c,g=None,k=16,tri=2300): s.__dict__.update(id=id,k=k,F=[],P=[dict(c=c,g=g,f=s._cuerpo,tri=tri,z=[],b=0.)],X=[],ca=None,pa=None,ex={},t0=time.time())
     def _cuerpo(s,p):
         d=np.full(len(p),999.)
         for f,k in s.F: d=u(d,f(p),k)
@@ -53,6 +58,12 @@ class Squishy:
     def cara(s,x=100,y=100,k=1.,boca='sonrisa',ojos=(.36,.098,.128),mofletes=(.55,-.12,.13,.8),rosa=None,by=-.13):
         """x,y: entre los ojos · k: tamaño · ojos: separación, ancho, alto · mofletes: x, y, tamaño, fuerza"""
         t,m,a=BOCAS[boca]; s.ca=dict(cara=[round((x-100)/U_,4),round((100-y)/U_,4),k,1],ojos=[*ojos,0],boca=[by,m,t,a],mof=list(mofletes),**({'rosa':rosa} if rosa else {})); return s
+    def panza(s,x=100,y=136,w=96,h=78): s.pa=(x,y,w/2,h/2); return s # hueco liso para una letra: se guarda su relieve (polinomio) y la figura la pega encima
+    def _relieve(s):
+        x,y,w,h=s.pa; a,b=[q.ravel() for q in np.meshgrid(np.linspace(0,1,9),np.linspace(-1,1,13))]; z=np.arange(100,-1,-1.); f=s.P[0]['f']
+        D=evalua(f,np.stack([np.repeat(x+a*w,len(z)),np.repeat(y-b*h,len(z)),np.tile(z,len(a))],-1)).reshape(len(a),-1)<0; v=np.stack([x+a*w,y-b*h,z[D.argmax(1)]],-1)
+        for _ in range(5): v[:,2]-=np.clip(evalua(f,v),-2,2)/np.maximum(grad_(f,v)[:,2],.35)
+        X=np.stack([a**(2*i)*b**j for i in range(3) for j in range(4)],-1); c=np.linalg.lstsq(X,v[:,2]/U_,rcond=None)[0]; print('  panza: error %.2f'%(np.abs(X@c-v[:,2]/U_).max()*U_)); return [round(float(q),4) for q in((x-100)/U_,(100-y)/U_,w/U_,h/U_,*c)]
     def guarda(s):
         todo=lambda p:np.minimum.reduce([q['f'](p) for q in s.P]); G=[]
         for q in s.P:
@@ -73,7 +84,8 @@ class Squishy:
             n=np.cumsum([0]+[len(a[0]) for a in L]); t=np.concatenate([a[2]+n[i] for i,a in enumerate(L)]); k,w=np.unique(t,return_inverse=True); G.append((np.concatenate([a[0] for a in L])[k],np.concatenate([a[1] for a in L])[k],np.reshape(w,(-1,3)),co,g,0.))
         v,N=np.concatenate([a[0] for a in G]),np.concatenate([a[1] for a in G]); n=np.cumsum([0]+[len(a[0]) for a in G]); t=np.concatenate([a[2]+n[i] for i,a in enumerate(G)])
         ao=sombra(todo,v,N,100.); fina=np.mean([np.clip(1+evalua(todo,v-N*h)/h,0,1) for h in(12,24,40)],0) # por dónde es fino y deja pasar la luz
-        dy=188-v[:,1].max(); dy=dy if dy>2 else 0.; v=v+V(0,dy,0); s.ca['cara'][1]=round(s.ca['cara'][1]-dy/U_,4) # que todos se apoyen en el suelo de la caja
+        dy=188-v[:,1].max(); dy=dy if dy>2 else 0.; v=v+V(0,dy,0); s.ca['cara'][1]=round(s.ca['cara'][1]-dy/U_,4)
+        if s.pa: s.ex['panza']=s._relieve(); s.ex['panza'][1]=round(s.ex['panza'][1]-dy/U_,4) # que todos se apoyen en el suelo de la caja
         M=np.stack([np.concatenate([np.full(len(a[0]),a[5]) for a in G]),0*fina,0*fina,fina],-1); w=(v-V(100,100,0))*V(1,-1,1)/U_
         P=Paquete(); P.mete('cuerpo',w,N*V(1,-1,1),t[:,::-1],np.clip(ao*.9+.1,0,1),M,col=[[len(a[0]),a[3],*([a[4]] if a[4] else [])] for a in G],**s.ca,**s.ex); os.makedirs(SAL,exist_ok=True); P.guarda(f'{SAL}/{s.id}.bin'); print(f'{s.id}: {time.time()-s.t0:.1f} s')
 def de(id):
@@ -275,5 +287,28 @@ def sandwich():
     S=Squishy('w','#f0b36c','#dd9350',tri=1500).mas(inflada(P(0,0),32,20,18),k=.1).zona('#fff4d6',P(0,0,-9),g='#ffe7b8')
     S.pieza('#a6e67f',inflada(P(12,-3,6,3.6,18),8,10,10),g='#77cc66',tri=1100).pieza('#ffd65e',inflada(P(21,-6,1),-6,8,8),g='#ffbf45',tri=280).pieza('#ff9fb4',inflada(P(29,-9,1,2,11),-18,8,8),tri=340)
     return S.pieza('#f0b36c',inflada(P(42,-14),-39,18,16),g='#dd9350',tri=460).cara(82,112,.92,'abierta',mofletes=(.50,-.13,.12,.8))
+# ---------- los mochis: bichitos sin nombre para el juego de buscar letras (la letra va en la panza) ----------
+# Los colores van por su papel (piel, tripa, adorno; con un 2, el de abajo): las tintas están en J.mochis (js/datos.js)
+def mochi(i,cuerpo,**o): return Squishy(f'mochi{i}','piel','piel2',tri=2300,**o).mas(cuerpo).zona('tripa',lambda x,y:((np.abs(x-100)/58)**2.8+(np.abs(y-136)/44)**2.8)**(1/2.8)*44-44,g='tripa2').panza()
+@de('mochi1')
+def gotita(): # gota con rulito
+    S=mochi(1,mole(100,122,0,80,64,58,2.4,.10)).mas(tubo([[100,84,42,0],[99,58,27,2],[102,39,16,4],[114,23,11.5,6],[128,22,9.5,8],[132,33,8.5,9]]),k=14)
+    return S.mas(par_(E(66,182,18,21,8,18)),par_(E(20,130,14,11,14,12)),k=8).cara(100,71,.88,'o')
+@de('mochi2')
+def bolita_(): # bolita con dos antenitas
+    S=mochi(2,mole(100,117,0,83,71,60,2.3,.04)).mas(par_(tubo([[76,58,9,0],[70,40,6.5,2],[65,29,6,4]])),k=8).pieza('adorno',par_(E(62,24,5,13,12.5,12)),g='adorno2',brillo=.35,tri=260)
+    return S.mas(par_(E(64,183,18,21,7.5,18)),k=8).cara(100,73,.88,'gato')
+@de('mochi3')
+def almohadita(): # almohadita con una bolita de color en cada esquina (del color de la piel parecería un oso)
+    S=mochi(3,mole(100,115,0,79,70,56,3.4)).mas(par_(E(39,60,0,14,14,16,45,'z')),par_(E(38,165,0,14,14,16,45,'z')),k=12)
+    return S.pieza('adorno',par_(E(27,49,2,13.5)),par_(E(26,172,4,13.5)),g='adorno2',tri=640).cara(100,71,.88)
+@de('mochi4')
+def flancito(): # flancito con brotecito
+    S=mochi(4,mole(100,119,0,77,69,58,3.1,.15)).pieza('adorno',tubo([[100,56,6.5,0],[100,42,5.5,2],[101,34,5.5,3]]),E(79,27,4,20,12,9,20,'z'),E(122,24,4,21,12.5,9,-26,'z'),g='adorno2',tri=420)
+    return S.cara(100,75,.88,'abierta')
+@de('mochi5')
+def monstruito(): # monstruito con un cuernito gordo de rayas
+    S=mochi(5,mole(100,118,0,79,70,60,2.5,.12)).pieza('adorno',tubo([[100,58,20,3],[100,45,15.5,4],[101,31,10,6],[102,21,6.5,7]]),g='adorno2',tri=300).zona('tripa',lambda x,y:np.abs(np.abs(y-38+(x-100)**2*.012)-7)-2.6,g='tripa2',en=-1,z=-99)
+    return S.mas(par_(tubo([[30,118,13,10],[15,102,11.5,14],[14,93,10,16]])),k=8).mas(par_(E(66,183,18,20,7.5,18)),k=8).cara(100,74,.88,'gato')
 if __name__=='__main__':
     for i in [a for a in sys.argv[1:] if a!='-v'] or HECHOS: HECHOS[i]().guarda()

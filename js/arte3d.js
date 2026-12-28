@@ -14,8 +14,6 @@ globalThis.J = globalThis.J || {};
   /* Figuras: [nombre de la función, tipo en el motor, función que hace el hueco]. Si el motor aún no tiene ese tipo, se queda el dibujo. */
   const nuevas = {}, figura = (nombre, tipo, hace) => { nuevas[nombre] = (...a) => (J.tres.M.tipos[tipo] ? hace(...a) : A[nombre](...a)); };
   figura('rapi', 'rapi', (o = {}) => J.hueco('rapi', (o.pose || 'quieto') + '|' + puesto(o), [260, 240], { clase: 'rapi rapi-' + (o.pose || 'quieto') }));
-  /* la cara de cada personaje: foto fija (TIPO=cara node tools/3d/fotos.mjs); si no llega, la dibujada */
-  nuevas.cara = id => `<svg class="retrato" viewBox="0 0 100 100" aria-hidden="true"><image href="3d/fotos/cara-${id}.webp" width="100" height="100" onerror="this.parentNode.outerHTML=J.originales.cara('${id}')"/></svg>`;
   figura('rapiBola', 'rapi', () => J.hueco('rapi', 'bola|' + puesto(J.E.puesto), [260, 240]));
   figura('estela', 'estela', (id = 'polvo') => J.hueco('estela', id, [40, 40], { clase: 'particula' }));
   J.parPrenda = (tab, id) => { const p = J.E.puesto; return [tab, id, ...(tab === 'casco' ? [p.color, p.personaje] : tab === 'color' ? [p.casco, p.personaje] : [])].map(x => x || 'rapi').join('|'); };
@@ -23,6 +21,7 @@ globalThis.J = globalThis.J || {};
   figura('borron', 'borron', (o = {}) => { const v = Math.max(0, Math.min(1, o.vida ?? 1)); return J.hueco('borron', [o.cara || (v < .15 ? 'disculpa' : v < .7 ? 'preocupado' : 'burlon'), v.toFixed(2), o.disfraz || ''].join('|'), [300, 300], { clase: 'borron' }); });
   figura('dino', 'dino', (id, { silueta = false, animado = false, clase = '' } = {}) => J.hueco('dino', id + (silueta ? '|sil' : ''), [200, 200], { clase: `dino${animado ? ' dino-vivo' : ''}${silueta ? ' dino-sil' : ''} ${clase}`, foto: `3d/fotos/dino-${id}${silueta ? '-sil' : ''}.webp`, nombre: silueta ? 'Dino misterioso' : J.L[id].dino }));
   figura('squishy', 'squishy', (id, { silueta = false } = {}) => J.hueco('squishy', id + (silueta ? '|sil' : J.nivel(id) === 3 ? '|brilla' : ''), [200, 200], { clase: 'squishy', nombre: silueta ? 'Squishy misterioso' : J.palabras[J.squishies[id]][0], dentro: silueta ? ' ' : A.squishy(id).replace(/^<svg[^>]*>|<\/svg>$/g, '') }));
+  figura('mochi', 'squishy', (forma, color, letra) => J.hueco('squishy', `mochi${forma}|${color}|${letra}`, [200, 200], { clase: 'squishy', dentro: A.mochi(forma, color, letra).replace(/^<svg[^>]*>|<\/svg>$/g, '') }));
   figura('huevo', 'huevo', (id, fase = 0) => J.hueco('huevo', id + '|' + fase, [160, 190], { clase: `huevo huevo-f${fase}`, nombre: 'Huevo' }));
   figura('regalo', 'regalo', (fase = 0) => J.hueco('regalo', String(fase), [200, 200], { clase: 'regalo regalo-f' + fase, nombre: 'Regalo' }));
   figura('trofeo', 'trofeo', (n = 0) => J.hueco('trofeo', String(n), [160, 160], { clase: 'trofeo trofeo-' + n, nombre: 'Trofeo' }));

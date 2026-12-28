@@ -345,6 +345,9 @@ globalThis.J = globalThis.J || {};
     : `<svg class="squishy" viewBox="0 0 200 200" aria-hidden="true"><image href="${FOTO(id)}" width="200" height="200" data-fija onerror="J.sinFoto(this,'${id}')"/></svg>`;
   J.sinFoto = async (im, id) => { im.onerror = null; im.removeAttribute('href'); im.setAttribute('href', J.tresd && await J.tres.foto('squishy', id) || 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 38 38">${J.dibujos[J.palabras[J.squishies[id]][1]]}</svg>`)); };
   J.squishy = J.fotoSquishy;
+  /* Mochi: un bichito sin nombre (forma 1..5, color de J.mochis) con una letra en la panza. */
+  J.fotoMochi = (forma, color, letra) => `<svg class="squishy" viewBox="0 0 200 200" aria-hidden="true"><image href="3d/fotos/mochi${forma}-${color}.webp" width="200" height="200" data-fija/>${letra ? J.glifo(letra, { grosor: 20 }).replace('<svg ', `<svg x="48" y="96" width="104" height="80" style="--tinta:${J.mochis[color].letra}" `) : ''}</svg>`;
+  J.mochi = J.fotoMochi;
   /* Apachurrar con uno o varios dedos. En la caja queda dataset.dedo = «x,y,fuerza» (−1..1, y hacia arriba) y dataset.dedos con todos, para la figura 3D;
      aquí la caja entera se estira, se tuerce y tiembla como gelatina, y dibujada además se aplasta. La fuerza crece mientras se aprieta y al arrastrar. */
   J.apachurra = (p, caja, { alApretar, alSoltar } = {}) => {
@@ -370,6 +373,8 @@ globalThis.J = globalThis.J || {};
     p.al(caja, 'pointerdown', e => { if (e.button > 0 || D.size > 4) return; baja(e.pointerId, ...lugar(e)); });
     p.al(window, 'pointermove', e => { const d = D.get(e.pointerId); if (!d) return; const [x, y] = lugar(e); d.r += Math.hypot(x - d.x, y - d.y); d.x = x; d.y = y; if (d.r > 0.5 && performance.now() - sono > 210) { d.r = 0; sono = performance.now(); J.fx.squish(0.3); } });
     for (const ev of ['pointerup', 'pointercancel']) p.al(window, ev, e => sube(e.pointerId));
+    const limpia = menos => [...D.keys()].forEach(id => { if (id !== menos) sube(id); }); // si el sistema se traga el final de un toque, que el dedo no se quede pegado
+    p.al(window, 'pointerdown', e => { if (e.isPrimary) limpia(e.pointerId); }, { capture: true }); p.al(document, 'visibilitychange', () => { if (document.hidden) limpia(); });
     const solo = () => { if (D.size) return; baja('solo', 0.1, -0.1); p.despues(600, () => sube('solo')); }; p.al(caja, 'click', e => { if (e.detail === 0) solo(); }); // teclado y demostración
     return { solo, get dedos() { return D.size; } };
   };
@@ -497,7 +502,7 @@ globalThis.J = globalThis.J || {};
   P.recreo = p => {
     J.barra({ salir: () => J.ir('mapa', { recien: true }), repite: () => J.di('comun:recreo') });
     const c = J.conocidas(), n = c.length;
-    const JUEGOS = [['squishy', 'Squishies', () => J.fotoSquishy(c.at(-1) || 'a'), 1], ['popit', 'Pop it', () => J.fotoPopit(), 1], ['carrera', 'Carrera', 'rocket', 1], ['globos', 'Globos', 'balloon', 1], ['traza', 'Escribir', 'pencil', 1], ['comilon', 'Dino comilón', 't-rex', 2], ['parejas', 'Parejas', 'game-die', 3], ['palabra', 'Letra perdida', 'open-book', 4], ['arma', 'Armar palabras', 'package', 7], ['puente', 'Puente ABC', 'locomotive', 10]];
+    const JUEGOS = [['squishy', 'Squishies', () => J.fotoMochi(1, 'rosa', J.may(c.at(-1) || 'a')), 1], ['popit', 'Pop pop', () => J.fotoPopit(), 1], ['carrera', 'Carrera', 'rocket', 1], ['globos', 'Globos', 'balloon', 1], ['traza', 'Escribir', 'pencil', 1], ['comilon', 'Dino comilón', 't-rex', 2], ['parejas', 'Parejas', 'game-die', 3], ['palabra', 'Letra perdida', 'open-book', 4], ['arma', 'Armar palabras', 'package', 7], ['puente', 'Puente ABC', 'locomotive', 10]];
     p.el.innerHTML = `<div class="hoja"><h2>Recreo</h2><div class="rejilla juegos">${JUEGOS.map(([k, t, d, min]) => { const va = n >= min || J.E.todo; return `<button data-j="${k}" class="${va ? 'ya' : 'no'}">${d.call ? d() : J.dibujo(d)}<b>${t}</b>${va ? '' : `<span class="falta">${J.ic.candado}${min} ${min === 1 ? 'letra' : 'letras'}</span>`}</button>`; }).join('')}</div></div>`;
     J.di('comun:recreo');
     p.al('.rejilla', 'click', e => { const b = e.target.closest('button'); if (!b) return; if (b.classList.contains('no')) { J.fx.mal(); J.anima(b, 'no-n', 400); J.di('comun:bloqueada'); return; } J.fx.turbo(); J.ir('suelto', { juego: b.dataset.j }); });

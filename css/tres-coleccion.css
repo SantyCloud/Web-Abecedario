@@ -15,7 +15,10 @@
 .sq-llega { animation: sq-llega .85s both; } .vacia > .squishy { --foto: var(--mimo); }
 @keyframes sq-llega { 0% { transform: translateY(70%) scale(.3); animation-timing-function: cubic-bezier(.15, .7, .4, 1); } 42% { transform: translateY(-17%) scale(.94, 1.08); animation-timing-function: cubic-bezier(.6, 0, .9, .5); } 64% { transform: scale(1.17, .78); } 80% { transform: translateY(-5%) scale(.95, 1.06); } 92% { transform: scale(1.03, .97); } }
 .letras-s .gl { position: absolute; bottom: calc(var(--pie) + 16px); cursor: pointer; height: calc(var(--mimo) * .62); width: auto; } .letras-s .gl:first-child { right: calc(50% + var(--mimo) * .5); } .letras-s .gl:last-child { left: calc(50% + var(--mimo) * .5); } .letras-s .gl:first-child .gl-t { stroke: var(--coral); } .letras-s .gl:last-child .gl-t { stroke: var(--viol); }
-.palabra-s { position: absolute; left: 50%; bottom: calc(var(--pie) - 50px); translate: -50% 0; z-index: 2; min-height: 44px; padding: .1em .85em .18em; border-radius: 1em; background: #fff; font: 400 clamp(23px, calc(6 * var(--vmin)), 38px)/1.15 var(--titulo); white-space: nowrap; box-shadow: 0 5px 0 #2b154030; } .palabra-s em { font-style: normal; color: var(--coral); } .palabra-s[hidden] { display: none; }
+.palabra-s { position: absolute; left: 50%; bottom: calc(var(--pie) - 50px); translate: -50% 0; z-index: 2; min-height: 44px; padding: .1em .85em .18em; border-radius: 1em; background: #fff; font: 400 clamp(23px, calc(6 * var(--vmin)), 38px)/1.15 var(--titulo); white-space: nowrap; box-shadow: 0 5px 0 #2b154030; } .palabra-s::after { content: ''; position: absolute; inset: -12px -14px -16px; } .palabra-s em { font-style: normal; color: var(--coral); } .palabra-s[hidden] { display: none; }
+
+/* zonas de toque para dedos torpes: la «l» y la «i» son muy finas */
+.letras-s::before, .letras-s::after { content: ''; position: absolute; bottom: var(--pie); width: 84px; height: calc(var(--mimo) * .72); cursor: pointer; } .letras-s::before { right: calc(50% + var(--mimo) * .5); } .letras-s::after { left: calc(50% + var(--mimo) * .5); }
 
 /* ---- la vitrina: una estantería con su tabla bajo cada fila ---- */
 .vitrina { position: relative; margin: 24px max(17px, var(--der)) calc(20px + var(--aba)) max(17px, var(--izq)); border-radius: 26px; background: linear-gradient(var(--a), var(--b)); box-shadow: 0 0 0 7px var(--m), 0 -2px 0 7px #ffffff8f, 0 -2px 0 7px var(--m), 0 7px 0 7px #2b154059, 0 7px 0 7px var(--m), 0 18px 26px 6px #2b154066; min-height: 0; }
@@ -64,7 +67,7 @@
   .mimos { grid-template: 1fr / 48% 1fr; padding-left: calc(var(--izq) - 10px); } .escaparate { --mimo: min(23.5vw, calc(56 * var(--vh)), 460px); --pie: max(calc(62px + var(--aba)), 17%); }
   .vitrina { margin: 26px calc(var(--der) + 9px) calc(20px + var(--aba)) 6px; }
 }
-@media (max-height: 500px) and (orientation: landscape) { .mimos { inset-block-start: calc(var(--barra) - 6px); } .baldas { --foto: 80px; } .vitrina { margin-top: 30px; margin-bottom: max(16px, var(--aba)); border-radius: 22px; } .vitrina h2 { top: -25px; } .menu .squishy { width: 34px; height: 34px; margin: -4px 0 -2px; } }
+@media (max-height: 500px) and (orientation: landscape) { .mimos { inset-block-start: calc(var(--barra) - 6px); } .baldas { --foto: 74px; } .vitrina { margin-top: 30px; margin-bottom: max(16px, var(--aba)); border-radius: 22px; } .vitrina h2 { top: -25px; } .menu .squishy { width: 34px; height: 34px; margin: -4px 0 -2px; } }
 @media (min-height: 501px) and (orientation: landscape) { .escaparate { --mimo: min(25.5vw, calc(50 * var(--vh)), 460px); --pie: 25%; } }
 @media (min-width: 700px) and (min-height: 600px) { .menu .squishy { width: 64px; height: 64px; } .baldas { --foto: 122px; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); padding-top: 34px; scroll-padding-top: 34px; } .vitrina { margin-top: 40px; border-radius: 34px; } .vitrina h2 { top: -36px; } .etiq { width: 44px; height: 33px; bottom: 6px; } .sq::before { background-size: 100% 12px, 100% 23px, calc(100% / 8) 10px, calc(100% / 8) 12px; } }
 @media (max-width: 380px) { .baldas { --foto: 77px; grid-template-columns: repeat(4, 1fr); } }

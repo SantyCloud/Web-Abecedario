@@ -1,6 +1,7 @@
 import { T, mergeGeometries, mergeVertices, RoundedBoxGeometry, TAU, C, mez, tinta } from '../piezas.js';
 import { plastico } from '../modelos.js';
 import { caramelo } from '../figuras/letras.js';
+import { esRosita, tono } from '../mundos/rosita.js';
 /* Comilón, puente y jefe. El juego (js/juegos.js) decide todo; aquí se le da cuerpo:
    - comilón: 'gloton' (dino con la boca de bisagra), 'plato' y 'cartel' (tablero con las dos letras en relieve)
    - puente: un cañón con río entre dos orillas y bloques de madera que caen en su hueco
@@ -8,7 +9,7 @@ import { caramelo } from '../figuras/letras.js';
 const V3 = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), azar = (a, b) => a + Math.random() * (b - a), sua = T.MathUtils.smoothstep, lim = T.MathUtils.clamp;
 const P = V3(), m4 = new T.Matrix4(), q4 = new T.Quaternion(), e3 = V3(), eu = new T.Euler(), col = new T.Color();
 const juguete = (color, o = {}) => plastico({ color, sombra: false, roughness: .38, brillo: .8, filo: '#ffffff', fuerza: .35, calor: .14, ...o });
-const una = f => { let v; return (...a) => v ||= f(...a); }; // lo compartido se hace una sola vez
+const unas = [], una = f => { let v; unas.push(() => { v = null; }); return (...a) => v ||= f(...a); }; // lo compartido se hace una sola vez
 /* ---------- geometría ---------- */
 const suaviza = g => { g.deleteAttribute('uv'); g.deleteAttribute('normal'); g = mergeVertices(g, 1e-3); g.computeVertexNormals(); return g; };
 const redondo = (w, h, r, F = T.Shape) => { const s = new F(), a = w / 2, b = h / 2; r = Math.min(r, a, b); s.moveTo(-a + r, -b); s.lineTo(a - r, -b); s.absarc(a - r, -b + r, r, -Math.PI / 2, 0); s.lineTo(a, b - r); s.absarc(a - r, b - r, r, 0, Math.PI / 2); s.lineTo(-a + r, b); s.absarc(-a + r, b - r, r, Math.PI / 2, Math.PI); s.lineTo(-a, -b + r); s.absarc(-a + r, -b + r, r, Math.PI, Math.PI * 1.5); return s; };
@@ -60,6 +61,13 @@ const TIERRAS = [
   { alfombra: ['#ffffff', '#cfe9ff'], roca: ['#8cc4f4', '#4a86d6'], rio: ['#0f4fa3', '#3aa6e6', '#eafcff'] },
   { alfombra: ['#c77dff', '#8a45ec'], roca: ['#5b37b4', '#36207f'], rio: ['#1d0c5a', '#4f25c4', '#5ff7ff'] },
 ];
+const TIERRAS_ROSITA = [
+  { alfombra: ['#8fe3c4', '#4fbfa2'], roca: ['#d99ab0', '#a85f86'], rio: ['#7d6be0', '#b8a6ff', '#ffffff'] },
+  { alfombra: ['#ffd3df', '#ff9fbd'], roca: ['#f2a3b4', '#c96a90'], rio: ['#7d7be0', '#8fdcef', '#ffffff'] },
+  { alfombra: ['#dcc2ff', '#b08cf0'], roca: ['#e58fbf', '#9a5bbf'], rio: ['#ee5f9f', '#ffa3cd', '#fff4fa'] },
+  { alfombra: ['#fff6fa', '#ffc4dd'], roca: ['#e79cc8', '#b06bbd'], rio: ['#6f52c4', '#b79af2', '#ffffff'] },
+  { alfombra: ['#ffa3d6', '#d95fab'], roca: ['#a04aa6', '#5f2a80'], rio: ['#6b2f96', '#c45fc0', '#ffd0ee'] },
+];
 /* roca con vetas onduladas que se repiten cada 24 */
 const rocaMat = una(() => { const m = new T.MeshStandardMaterial({ roughness: .78 }), U = m.userData.U = { uA: { value: new T.Color() }, uB: { value: new T.Color() } }; m.onBeforeCompile = s => { Object.assign(s.uniforms, U); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vL;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvL = position;');
   s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vL; uniform vec3 uA, uB;').replace('#include <color_fragment>', `float k = 6.28318 / 24., o = vL.y * 3.4 + .55 * sin(vL.x * k * 5. + vL.z) + .3 * sin(vL.x * k * 13. + vL.z * 2.), ve = smoothstep(.28, .4, sin(o)), pe = smoothstep(.86, .9, sin(vL.x * k * 11. + floor(o * .16) * 2.) * sin(vL.y * 4.1 + vL.x * k * 7.));
@@ -81,13 +89,13 @@ function goteo(L, z, semilla = 1) {
 const FONDO = -3.5, CUBO = .84; // dónde acaba el paisaje y empieza el cañón; fondo de un bloque
 const alfombraMat = una(() => juguete('#ffffff', { roughness: .62, brillo: 0, vertexColors: true, fuerza: .3 }));
 /* madera con veta, dibujada en el propio material */
-const maderaMat = una(() => { const m = plastico({ color: '#ffffff', sombra: false, vertexColors: true, roughness: .5, brillo: .35, filo: '#fff0c0', fuerza: .4, calor: .14 }), de = m.onBeforeCompile; m.onBeforeCompile = s => { de(s); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vL;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvL = position;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vL;').replace('#include <color_fragment>', '#include <color_fragment>\nfloat ho = sin(vL.y * 34. + sin(vL.x * 3.1 + vL.z * 2.) * 2.4 + sin(vL.x * 9.) * .5); diffuseColor.rgb *= mix(1., .87, smoothstep(.45, .85, ho)) ;'); }; m.customProgramCacheKey = () => 'madera'; return m; });
+const maderaMat = una(() => { const m = plastico({ color: '#ffffff', sombra: false, vertexColors: true, roughness: .5, brillo: .35, filo: tono('#fff0c0'), fuerza: .4, calor: .14 }), de = m.onBeforeCompile; m.onBeforeCompile = s => { de(s); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vL;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvL = position;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vL;').replace('#include <color_fragment>', '#include <color_fragment>\nfloat ho = sin(vL.y * 34. + sin(vL.x * 3.1 + vL.z * 2.) * 2.4 + sin(vL.x * 9.) * .5); diffuseColor.rgb *= mix(1., .87, smoothstep(.45, .85, ho)) ;'); }; m.customProgramCacheKey = () => 'madera'; return m; });
 const piezasPuente = una(() => {
-  const cara = C('#ffb648'), canto = C('#d9781c'), b = tinta(new RoundedBoxGeometry(1, 1, CUBO, 4, .075), (p, n) => mez(canto, cara, .3 + .7 * Math.max(n.z, n.y * .9))); b.translate(0, 0, -CUBO / 2);
-  const m = color(marco(.985, .985, .11, .095, .055, .018), '#a04d10'), cl = []; m.translate(0, 0, -.012); for (const x of [-1, 1]) for (const y of [-1, 1]) cl.push(color(bola(.026, x * .443, y * .443, .045, 1, 1, .6, 10), '#ffe9a8'));
+  const cara = C(tono('#ffb648')), canto = C(tono('#d9781c')), b = tinta(new RoundedBoxGeometry(1, 1, CUBO, 4, .075), (p, n) => mez(canto, cara, .3 + .7 * Math.max(n.z, n.y * .9))); b.translate(0, 0, -CUBO / 2);
+  const m = color(marco(.985, .985, .11, .095, .055, .018), tono('#a04d10')), cl = []; m.translate(0, 0, -.012); for (const x of [-1, 1]) for (const y of [-1, 1]) cl.push(color(bola(.026, x * .443, y * .443, .045, 1, 1, .6, 10), tono('#ffe9a8')));
   const bloque = junta([b, m, ...cl]); const luz = marco(1, 1, .13, .085, .1, .03); luz.translate(0, 0, -.05); const hueco = marco(.92, .92, .12, .05, .04, .012);
-  const poste = junta([color(new T.CylinderGeometry(.075, .09, 1.25, 12).translate(0, .42, 0), '#b9691f'), color(bola(.125, 0, 1.08, 0, 1, .85, 1, 14), '#ffcf4a'), color(new T.TorusGeometry(.085, .03, 8, 14).rotateX(Math.PI / 2).translate(0, .84, 0), '#fff2cf')]);
-  return { bloque, luz, hueco, poste, vidrio: losa(.9, .9, .1, .02, .005), oro: juguete('#ffd23f', { emissive: '#ff9d1a', emissiveIntensity: .5 }), cristal: new T.MeshBasicMaterial({ color: '#fff3a8', transparent: true, opacity: .3, depthWrite: false }), vacio: new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .55 }), cuerda: juguete('#f6deac', { roughness: .8, brillo: 0 }), letra: juguete('#3b1a70', { roughness: .3, brillo: 1, filo: '#b48bff', fuerza: .7, calor: .3 }) };
+  const poste = junta([color(new T.CylinderGeometry(.075, .09, 1.25, 12).translate(0, .42, 0), tono('#b9691f')), color(bola(.125, 0, 1.08, 0, 1, .85, 1, 14), tono('#ffcf4a')), color(new T.TorusGeometry(.085, .03, 8, 14).rotateX(Math.PI / 2).translate(0, .84, 0), tono('#fff2cf'))]);
+  return { bloque, luz, hueco, poste, vidrio: losa(.9, .9, .1, .02, .005), oro: juguete('#ffd23f', { emissive: '#ff9d1a', emissiveIntensity: .5 }), cristal: new T.MeshBasicMaterial({ color: '#fff3a8', transparent: true, opacity: .3, depthWrite: false }), vacio: new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .55 }), cuerda: juguete(tono('#f6deac'), { roughness: .8, brillo: 0 }), letra: juguete('#3b1a70', { roughness: .3, brillo: 1, filo: '#b48bff', fuerza: .7, calor: .3 }) };
 });
 /* la pared del fondo: baja desde el borde del paisaje hasta el río */
 function pared(alto, hondo) { const nx = 144, nz = 14, p = [], ix = [], k = TAU / 24; for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const x = -36 + i / 2, v = Math.max(0, j - 1) / (nz - 1), y0 = alto(x, FONDO); p.push(x, j ? y0 - .06 - v * (hondo + 1.5) : y0 - .02, FONDO + (j ? .1 + v * .5 + .22 * Math.sin(x * k * 7 + v * 5) * Math.sin(v * 3.1) + .14 * Math.sin(x * k * 17 + v * 9) * Math.sin(v * 3.1) : -.5)); }
@@ -110,7 +118,7 @@ const puente = { sel: '.puente', crea(el, M) {
   }
   function monta() {
     suelta(); for (const o of [...G.children]) if (o.userData.suyo) { G.remove(o); o.dispose?.(); } cañon.clear(); w = tablas[0].el.offsetWidth * k; rio = -lim(suelo * alto * .56, w * 1.7, 5.2);
-    const q = TIERRAS[M.nMundo ?? 0], n = tablas.length, U = rocaMat().userData.U, ru = rioMat().uniforms, mio = (g, m, som) => { const o = malla(mia(g), m, G, som); o.userData.suyo = true; return o; }; U.uA.value.set(q.roca[0]); U.uB.value.set(q.roca[1]); ru.uH.value.set(q.rio[0]); ru.uK.value.set(q.rio[1]); ru.uE.value.set(q.rio[2]);
+    const q = (esRosita() ? TIERRAS_ROSITA : TIERRAS)[M.nMundo ?? 0], n = tablas.length, U = rocaMat().userData.U, ru = rioMat().uniforms, mio = (g, m, som) => { const o = malla(mia(g), m, G, som); o.userData.suyo = true; return o; }; U.uA.value.set(q.roca[0]); U.uB.value.set(q.roca[1]); ru.uH.value.set(q.rio[0]); ru.uK.value.set(q.rio[1]); ru.uE.value.set(q.rio[2]);
     for (const t of tablas) { t.x = (t.el.offsetLeft + t.el.offsetWidth / 2) * k; t.g.scale.setScalar(w); t.h.scale.setScalar(w); t.h.position.set(t.x, -w / 2, -.02); t.giro = ((t.el.dataset.i * 37) % 7 - 3) * .006; }
     paso = n > 1 ? tablas[1].x - tablas[0].x : w; xi = tablas[0].x - paso / 2; xd = tablas[n - 1].x + paso / 2; const z0 = -CUBO * w - .08, tinte = (g, f = .5) => tinta(g, (p, nn) => mez(C(q.alfombra[1]), C(q.alfombra[0]), f + nn.y * .5 + p.y * .25));
     /* orillas: bloque de roca, tapa y glaseado colgando por delante y por el canto */
@@ -122,14 +130,14 @@ const puente = { sel: '.puente', crea(el, M) {
     }
     /* cuerdas y postes por detrás, y patas hasta el río */
     const cuerda = (y, com, z, g = .045) => { const pt = []; for (let i = -1; i <= n; i++) for (let j = 0; j < 5; j++) { const u = j / 5; pt.push(V3(xi + (i + u) * paso, y - com * 4 * u * (1 - u), z)); } pt.push(V3(xi + (n + 1) * paso, y, z)); return new T.TubeGeometry(new T.CatmullRomCurve3(pt), pt.length * 2, g, 6); };
-    const viga = new T.CylinderGeometry(.13, .13, (n + 2) * paso + 1, 12).rotateZ(Math.PI / 2).translate(xi + n * paso / 2, -.24, z0); mio(color(viga, '#a35a1c'), maderaMat());
+    const viga = new T.CylinderGeometry(.13, .13, (n + 2) * paso + 1, 12).rotateZ(Math.PI / 2).translate(xi + n * paso / 2, -.24, z0); mio(color(viga, tono('#a35a1c')), maderaMat());
     mio(junta([cuerda(.86, .2, z0), cuerda(.45, .12, z0), cuerda(-w * .3, .03, -CUBO * w * .5, .07), cuerda(-w * .78, .03, -CUBO * w * .5, .07)]), Z.cuerda);
     const ps = new T.InstancedMesh(Z.poste, maderaMat(), n + 3); for (let i = -1; i <= n + 1; i++) ps.setMatrixAt(i + 1, m4.makeTranslation(xi + i * paso, 0, z0)); ps.castShadow = true; ps.frustumCulled = false; ps.userData.suyo = true; G.add(ps);
     const hp = -rio - w * .2 + .4, zp = -.24 * w, palo = (x0, y0, x1, y1, z, g = .1) => { const l = Math.hypot(x1 - x0, y1 - y0), c = new T.CylinderGeometry(g, g * 1.08, l, 10); c.rotateZ(Math.atan2(y1 - y0, x1 - x0) - Math.PI / 2); c.translate((x0 + x1) / 2, (y0 + y1) / 2, z); return c; };
-    const pata = junta([...[zp, zp - .75].flatMap(z => [color(palo(0, -w * .2, 0, -w * .2 - hp, z, .13), '#a35a1c'), color(new T.TorusGeometry(.15, .045, 8, 16).rotateX(Math.PI / 2).translate(0, -w - .28, z), '#f6deac')]), color(palo(0, 0, 0, 1, 0, .1).rotateX(Math.PI / 2).translate(0, -w - .16, zp - .85), '#c4741f')]), np = Math.floor(n / 2) + 1, pa = new T.InstancedMesh(mia(pata), maderaMat(), np); for (let i = 0; i < np; i++) pa.setMatrixAt(i, m4.makeTranslation(xi + (i * 2 + 1) * paso, 0, 0)); pa.count = Math.floor(n / 2); pa.castShadow = true; pa.frustumCulled = false; pa.userData.suyo = true; G.add(pa); ru.uP.value.set(paso * 2, 0, zp); ru.uL.value.x = FONDO + .75; ru.uL.value.w = 1.1;
+    const pata = junta([...[zp, zp - .75].flatMap(z => [color(palo(0, -w * .2, 0, -w * .2 - hp, z, .13), tono('#a35a1c')), color(new T.TorusGeometry(.15, .045, 8, 16).rotateX(Math.PI / 2).translate(0, -w - .28, z), tono('#f6deac'))]), color(palo(0, 0, 0, 1, 0, .1).rotateX(Math.PI / 2).translate(0, -w - .16, zp - .85), tono('#c4741f'))]), np = Math.floor(n / 2) + 1, pa = new T.InstancedMesh(mia(pata), maderaMat(), np); for (let i = 0; i < np; i++) pa.setMatrixAt(i, m4.makeTranslation(xi + (i * 2 + 1) * paso, 0, 0)); pa.count = Math.floor(n / 2); pa.castShadow = true; pa.frustumCulled = false; pa.userData.suyo = true; G.add(pa); ru.uP.value.set(paso * 2, 0, zp); ru.uL.value.x = FONDO + .75; ru.uL.value.w = 1.1;
     /* meta: banderines y bandera de rayo en la orilla de llegada */
     const mastil = color(new T.CylinderGeometry(.07, .09, 3, 12).translate(0, 1.5, 0), '#ffffff'), tela = new T.PlaneGeometry(1.25, .8, 14, 4); tela.translate(.66, 2.5, 0); { const p = tela.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, .13 * Math.sin(p.getX(i) * 5)); tela.computeVertexNormals(); }
-    const bandera = mio(junta([mastil, color(bola(.15, 0, 3.05, 0, 1, 1, 1, 14), '#ffd23f'), color(tela, '#ff5a3d')]), banderaMat()); bandera.position.set(xd + 1.5, 0, -1.5);
+    const bandera = mio(junta([mastil, color(bola(.15, 0, 3.05, 0, 1, 1, 1, 14), '#ffd23f'), color(tela, tono('#ff5a3d'))]), banderaMat()); bandera.position.set(xd + 1.5, 0, -1.5);
     /* pared del fondo y río */
     const a = M.mundo?.alto || (() => 0), pa2 = pared(a, -rio), go = goteo(24, .12, 11), go3 = [0, 1, 2].map(i => { const g = go.clone().translate(-36 + i * 24, 0, 0), p = g.attributes.position; for (let j = 0; j < p.count; j++) p.setXYZ(j, p.getX(j), p.getY(j) + a(p.getX(j), FONDO) + .05, p.getZ(j) + FONDO + .12); return g; }); go.dispose();
     const m = malla(mia(pa2), rocaMat(), cañon, false), gg = malla(mia(tinte(junta(go3), .55)), alfombraMat(), cañon, false); m.frustumCulled = gg.frustumCulled = false; const ag = malla(mia(new T.PlaneGeometry(80, 30).rotateX(-Math.PI / 2)), rioMat(), cañon, false); ag.position.set(0, rio, FONDO + 15); ag.userData.quieto = true;
@@ -165,7 +173,7 @@ const banderaMat = una(() => juguete('#ffffff', { vertexColors: true, side: T.Do
 
 /* =====================================================================================================================
    CARTEL DE LETRAS: va en la capa de mesa, pegado a su caja de HTML (1 = su ancho) */
-const oroMat = una(() => juguete('#ffcb12', { roughness: .3, brillo: 1, filo: '#fff6c0', fuerza: .6, calor: 0, emissive: '#ffb800', emissiveIntensity: .30 })), cremaMat = una(() => juguete('#fffcf5', { roughness: .5, brillo: .5, fuerza: .1, calor: .42 }));
+const oroMat = una(() => juguete(tono('#ffcb12'), { roughness: .3, brillo: 1, filo: tono('#fff6c0'), fuerza: .6, calor: 0, emissive: tono('#ffb800'), emissiveIntensity: .30 })), cremaMat = una(() => juguete(tono('#fffcf5'), { roughness: .5, brillo: .5, fuerza: .1, calor: .42 }));
 /* tablero dorado con las letras de caramelo en el sitio de los trazos del HTML. par: 'N|n' */
 const TINTES = ['#ff5a38', '#7a48ff'];
 const cartel = { capa: 'mesa', caja: [100, 100], ancla: [50, 50], unidad: 100, reserva: 1, clave: par => par, trae: () => cartel.M.trae('abc'), crea(par, M) {
@@ -280,4 +288,4 @@ const tintaMat2 = una(() => { const m = tintaMat().clone(); m.onBeforeCompile = 
 
 export const tipos = { cartel, plato, gloton };
 export const guiones = [puente, comilon, jefe];
-export const inicia = M => { cartel.M = M; };
+export const inicia = M => { cartel.M = M; M.alTema.push(() => unas.forEach(f => f())); };

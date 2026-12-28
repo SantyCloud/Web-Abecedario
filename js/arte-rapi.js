@@ -346,11 +346,11 @@ globalThis.J = globalThis.J || {};
   };
 
   /* ---------- Rapi dormido: hecho un ovillo ---------- */
+  const zetas = `<g fill="none" stroke="#7a4dff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(204 88)">${[0, 1, 2].map(n => `<g class="r-zeta" style="--n:${n}"><path d="M-7 -8L7 -8L-6 8L7 8"/></g>`).join('')}</g>`;
   const dormido = (c, casco, patines, q) => {
     const id = nuevoId(), g = nuevoId(), t = nuevoId();
     const lomo = 'M24 196C16 144 66 104 118 108C172 112 206 154 206 196C206 220 188 226 160 226L66 226C40 226 28 216 24 196Z';
     const rabo = 'M34 164C22 182 14 206 32 218C44 229 80 229 120 229C150 229 176 228 196 226C204 225 204 214 196 213C164 212 128 210 100 206C76 202 60 194 58 182Z';
-    const z = 'M-7 -8L7 -8L-6 8L7 8';
     return `<g class="r-ovillo"><clipPath id="${id}"><path d="${lomo}"/></clipPath><linearGradient id="${g}" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="${c.claro}"/><stop offset=".5" stop-color="${c.base}"/></linearGradient>
         <path fill="url(#${g})" d="${lomo}"/><g clip-path="url(#${id})"><path fill="${c.sombra}" d="M110 226C140 200 150 150 140 100L220 100L220 230Z" opacity=".8"/>
         <path fill="${c.raya}" d="M34 134C48 142 58 154 74 156C68 142 62 130 60 112ZM66 104C76 116 86 130 102 134C98 120 98 108 100 92ZM16 170C30 170 40 178 54 176C46 164 38 158 28 148Z"/></g></g>
@@ -361,15 +361,23 @@ globalThis.J = globalThis.J || {};
       <g transform="translate(46 197) scale(.9)">${patin(patines, false)}</g>
       <g class="r-siesta"><g transform="translate(28 96) rotate(5) scale(.88)">${cabeza(c, casco, `<g class="r-cara r-cara-dormir">${caraDe(c, 'dormir')}</g>`, q)}
         <g transform="translate(234 90)"><g class="r-pompa"><circle cx="9" cy="-3" r="12" fill="#bdeeff" opacity=".85"/><path fill="#fff" d="M1 -5C2 -10 6 -13 10 -13C8 -9 5 -6 1 -5Z"/></g></g></g></g>
-      <g fill="none" stroke="#7a4dff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(204 88)">${[0, 1, 2].map(n => `<g class="r-zeta" style="--n:${n}"><path d="${z}"/></g>`).join('')}</g>`;
+      ${zetas}`;
   };
 
   /* ---------- Rapi entero ---------- */
   const CARAS = ['quieto', 'correr', 'salto', 'fiesta', 'uy', 'habla'];
-  /* Solo la cara, para los botones donde se elige con quién jugar */
-  J.cara = id => { const c = colores({ personaje: id }); return pulir(`<svg class="retrato" viewBox="78 -6 170 170" aria-hidden="true" focusable="false"><path fill="${c.sombra}" d="M96 170C96 140 116 122 146 122C178 122 196 142 198 170Z"/><path fill="${c.panza}" d="M130 170C132 146 144 134 160 134C178 136 186 150 188 170Z"/>${cabeza(c, 'clasico', `<g>${caraDe(c, 'quieto')}</g>`, AMIGOS[id])}</svg>`); };
+  /* Solo la cara, para los botones donde se elige con quién jugar: foto fija (TIPO=cara node tools/3d/fotos.mjs) y, si no llega, la dibujada */
+  J.cara = id => `<svg class="retrato" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><image href="3d/fotos/cara-${id}.webp" width="100" height="100" onerror="this.parentNode.outerHTML=J.caraDibujada('${id}')"/></svg>`;
+  J.caraDibujada = id => { const c = colores({ personaje: id }); return pulir(`<svg class="retrato" viewBox="78 -6 170 170" aria-hidden="true" focusable="false"><path fill="${c.sombra}" d="M96 170C96 140 116 122 146 122C178 122 196 142 198 170Z"/><path fill="${c.panza}" d="M130 170C132 146 144 134 160 134C178 136 186 150 188 170Z"/>${cabeza(c, 'clasico', `<g>${caraDe(c, 'quieto')}</g>`, AMIGOS[id])}</svg>`); };
+  /* Los amigos salen en foto (3d/fotos/heroe-<id>-<pose>.webp: TIPO=heroe node tools/3d/fotos.mjs). La foto va con la ropa de siempre: si estrena
+     casco, color o patines, si se pide {dibujo: true} (la tienda) o si no llega, sale su dibujo, que sí se viste. */
+  const POSES_F = ['quieto', 'correr', 'salto', 'fiesta', 'uy', 'dormir'], sinFoto = new Set(), deSerie = o => Object.entries({ casco: 'clasico', color: 'coral', patines: 'amarillo' }).every(([k, v]) => (o[k] || v) === v);
+  J.sinHeroe = (im, personaje, pose) => { sinFoto.add(personaje); const s = im.closest('svg'); if (s) s.outerHTML = J.rapi({ personaje, pose }); };
+  const deFoto = (id, pose) => { const f = POSES_F.includes(pose) ? pose : 'quieto';
+    return `<svg class="rapi rapi-${pose}" viewBox="0 0 260 240" aria-hidden="true" focusable="false"><g class="${f === 'dormir' || f === 'quieto' ? 'r-ovillo' : 'r-todo'}"><image href="3d/fotos/heroe-${id}-${f}.webp" x="-8" y="-20" width="220" height="264" onerror="J.sinHeroe(this,'${id}','${pose}')"/></g>${f === 'dormir' ? zetas : ''}</svg>`; };
   J.rapi = (opts = {}) => {
     const pose = opts.pose || 'quieto', c = colores(opts), q = AMIGOS[opts.personaje];
+    if (q && !opts.dibujo && deSerie(opts) && !sinFoto.has(opts.personaje)) return deFoto(opts.personaje, pose);
     const casco = CASCOS[opts.casco] ? opts.casco : 'clasico', patines = PATINES[opts.patines] ? opts.patines : 'amarillo';
     if (pose === 'dormir') return pulir(`<svg class="rapi rapi-dormir" viewBox="0 0 260 240" aria-hidden="true" focusable="false">${dormido(c, casco, patines, q)}</svg>`);
     const caras = CARAS.map(p => `<g class="r-cara r-cara-${p}"${p === pose ? '' : ' display="none"'}>${caraDe(c, p)}</g>`).join('');

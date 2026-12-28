@@ -13,7 +13,7 @@ export const ENCUADRE = { tipo: 'plano', suelo: .2, alto: 10, ojo: 6, fov: 32, m
 /* Dentro de estas zonas de papel no hay 3D en vivo: se pone una foto de la figura. */
 const PAPEL = '.hoja, .estante, .cajon, .tablero, .arrastra, #barra, dialog, .menu, .fondos, .codigo, .panel';
 
-export const M = { tipos: {}, guiones: [], mundos: [], listo: false, activa: false, t: 0, dt: 0, W: 0, H: 0, k: 1, d: 10, enc: { ...ENCUADRE }, mundo: null, velo: 0, X: 0, geos: {}, azar: Math.random };
+export const M = { tipos: {}, guiones: [], mundos: [], temas: {}, tema: 'aventura', alTema: [], listo: false, activa: false, t: 0, dt: 0, W: 0, H: 0, k: 1, d: 10, enc: { ...ENCUADRE }, mundo: null, velo: 0, X: 0, geos: {}, azar: Math.random };
 
 /* ---------- carga de esculturas (una vez cada archivo) ---------- la promesa lleva .hecho cuando ya está, para no esperar un cuadro */
 const traidos = new Map();
@@ -42,7 +42,7 @@ M.ambiente = (a, b = a, t = 0) => {
   E.environment = entornoDe(M.amb); E.environmentIntensity = mezN(a.entorno[3], b.entorno[3], t); M.r.toneMappingExposure = mezN(a.exposicion || 1, b.exposicion || 1, t);
   if (!cielos.has(M.amb)) cielos.set(M.amb, CIELO(M.amb)); M.ci.material = cielos.get(M.amb);
   const y = M.amb.rayos; M.rayos.visible = !!y; if (y) { M.rm.uniforms.uC.value.set(y[0]); M.rm.uniforms.uF.value = y[1]; }
-  const p = M.amb.polvo; M.polvo.visible = !!p; if (p) { const u = M.pm.uniforms; u.uC.value.set(p.color); u.uCae.value = p.cae || 0; u.uDer.value = p.deriva || 0; u.uTam.value = p.tam || 1; u.uOp.value = p.fuerza ?? .9; M.pm.blending = p.solido ? T.NormalBlending : T.AdditiveBlending; M.polvo.geometry.setDrawRange(0, Math.min(200, p.n || 70)); }
+  const p = M.amb.polvo; M.polvo.visible = !!p; if (p) { const u = M.pm.uniforms; u.uC.value.set(p.color); u.uCae.value = p.cae || 0; u.uDer.value = p.deriva || 0; u.uTam.value = p.tam || 1; u.uOp.value = p.fuerza ?? .9; u.uFor.value = p.forma || 0; u.uC2.value.set(p.color2 || p.color); M.pm.blending = p.solido ? T.NormalBlending : T.AdditiveBlending; M.polvo.geometry.setDrawRange(0, Math.min(200, p.n || 70)); }
 };
 
 /* ---------- mundos ---------- */
@@ -55,6 +55,15 @@ M.ponMundo = n => {
   const q = M.mundos[n]; if (!hechos.has(n)) { M.dirSol.set(...q.ambiente.sol.dir).normalize(); const w = q.crea(creaKit({ solVista: M.dirSol.clone(), detalle: M.detalle, contraluz: q.ambiente.contraluz })); hechos.set(n, w); }
   const w = hechos.get(n); hechos.delete(n); hechos.set(n, w); while (hechos.size > 2) { const [v, x] = hechos.entries().next().value; hechos.delete(v); x.suelta(); }
   w.ligera(!!M.ligera); M.mundo = w; M.nMundo = n; M.E.add(w.g, w.lejos); M.ambiente(q.ambiente); if (M.W) M.colocaSol(); return w;
+};
+/* Cambia los colores de todo: 'aventura' o 'rosita' (M.temas[id] = los cinco mundos de cada uno). Suelta los mundos hechos, las figuras guardadas y las
+   pantallas vivas, y el cuadro siguiente los hace de nuevo. Un guion con tema() sabe cambiar solo; los de alTema (cosas hechas una vez) reciben el aviso. */
+M.ponTema = id => {
+  if (!M.temas[id]) id = 'aventura'; if (M.tema === id) return; M.tema = id; const otro = new Set(Object.keys(M.temas[id]).map(k => isNaN(k) ? k : +k)); Object.assign(M.mundos, M.temas[id]); if (!M.r) { for (const f of M.alTema) f(id); return; }
+  for (const [g, x] of [...vivos]) if (!x.tema) { vivos.delete(g); try { x.cierra?.(); } catch (e) { console.error(e); } } else x.tema(id);
+  if (otro.has(M.nMundo)) { M.E.remove(M.mundo.g, M.mundo.lejos); M.mundo = null; M.nMundo = undefined; } for (const [n, w] of [...hechos]) if (otro.has(n)) { hechos.delete(n); w.suelta(); }
+  for (const [q, m] of [...cielos]) if (m !== M.ci.material) { cielos.delete(q); m.dispose(); }
+  for (const e of espejos.values()) e.cierra(); espejos.clear(); for (const l of libres.values()) for (const f of l) f.suelta?.(); libres.clear(); for (const f of M.alTema) f(id); M.jEnc = null; sucio = true;
 };
 M.pintarEscena = (el, n, { brillo = 0 } = {}) => { const h = { el, n, brillo, px: 0 }; pideMundo = h; sucio = true; return el._escena = { mover(px) { h.px = px; }, medir() {}, quitar() { if (pideMundo === h) pideMundo = null; delete el._escena; } }; };
 
@@ -161,7 +170,13 @@ export async function arranca({ base = '', caja, detalle = 1 }) {
   const rayos = M.rayos = new T.Group(); for (const [x, y, z, w, h] of [[-3.2, 3.4, -5, 1.1, 13], [-1.2, 3.2, -6.5, 1.9, 14], [1.2, 3.6, -4.2, .8, 12], [3.4, 3, -6, 2.2, 14], [5.6, 3.4, -5, 1.2, 13]]) { const m = new T.Mesh(rg, rm); m.position.set(x, y, z); m.scale.set(w, h, 1); m.rotation.z = -.52; rayos.add(m); } E.add(rayos);
   // polvo: polen, burbujas, chispas o nieve, según el mundo
   const np = 200, pp = new Float32Array(np * 3), pf = new Float32Array(np); for (let i = 0; i < np; i++) { pp.set([Math.random() * 16 - 8, Math.random() * 10 - .5, Math.random() * 9 - 5], i * 3); pf[i] = Math.random() * 6.3; } const pg = new T.BufferGeometry(); pg.setAttribute('position', new T.BufferAttribute(pp, 3)); pg.setAttribute('f', new T.BufferAttribute(pf, 1));
-  const pm = M.pm = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uT: { value: 0 }, uP: { value: 20 }, uC: { value: new T.Color() }, uCae: { value: 0 }, uDer: { value: 0 }, uTam: { value: 1 }, uOp: { value: 1 }, uX: { value: 0 } }, vertexShader: 'attribute float f; uniform float uT, uP, uCae, uDer, uTam, uX; varying float a; void main(){ vec3 p = position; p.x = mod(p.x + 8. - uT * uDer - uX * .7, 16.) - 8.; p.y = mod(p.y + .5 - uT * uCae * (.7 + .3 * sin(f * 5.)), 10.) - .5; p.y += sin(uT * .7 + f) * .3; p.z += cos(uT * .5 + f * 2.) * .3; vec4 q = modelViewMatrix * vec4(p, 1.); a = .45 + .55 * sin(uT * 1.6 + f * 3.); gl_PointSize = uP * uTam * (1. + .8 * sin(f)) / -q.z; gl_Position = projectionMatrix * q; }', fragmentShader: 'varying float a; uniform vec3 uC; uniform float uOp; void main(){ float d = length(gl_PointCoord - .5); float o = a * smoothstep(.5, .1, d) * uOp; gl_FragColor = vec4(uC * (o > 0. ? 1. : 0.), o); }' }); const polvo = M.polvo = new T.Points(pg, pm); polvo.frustumCulled = false; E.add(polvo);
+  const pm = M.pm = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uT: { value: 0 }, uP: { value: 20 }, uC: { value: new T.Color() }, uCae: { value: 0 }, uDer: { value: 0 }, uTam: { value: 1 }, uOp: { value: 1 }, uX: { value: 0 }, uFor: { value: 0 }, uC2: { value: new T.Color() } }, vertexShader: 'attribute float f; uniform float uT, uP, uCae, uDer, uTam, uX; varying float a, h; void main(){ h = f; vec3 p = position; p.x = mod(p.x + 8. - uT * uDer - uX * .7, 16.) - 8.; p.y = mod(p.y + .5 - uT * uCae * (.7 + .3 * sin(f * 5.)), 10.) - .5; p.y += sin(uT * .7 + f) * .3; p.z += cos(uT * .5 + f * 2.) * .3; vec4 q = modelViewMatrix * vec4(p, 1.); a = .45 + .55 * sin(uT * 1.6 + f * 3.); gl_PointSize = uP * uTam * (1. + .8 * sin(f)) / -q.z; gl_Position = projectionMatrix * q; }', fragmentShader: `varying float a, h; uniform vec3 uC, uC2; uniform float uOp, uFor, uT; void main(){ vec2 q = gl_PointCoord - .5; float o;
+    if (uFor < .5) o = a * smoothstep(.5, .1, length(q)) * uOp;
+    else { /* 1 pétalo · 2 corazón · 3 estrella: dan vueltas mientras caen */ float g = h * 4. + sin(uT * (.5 + .2 * sin(h * 7.)) + h * 9.) * (uFor > 1.5 ? .5 : 2.2), s = sin(g), c = cos(g), v = uFor > 1.5 ? 1. : .45 + .55 * abs(sin(uT * .9 + h * 5.)); q = mat2(c, -s, s, c) * q * 2.3; q.x /= v; float d;
+      if (uFor < 1.5) { d = length(q * vec2(1.5 + .55 * q.y, 1.)) - .92; d = max(d, .20 - length(q - vec2(0., 1.02))); } else if (uFor < 2.5) { vec2 k = vec2(abs(q.x), .28 - q.y * 1.05); d = k.x + k.y > 1. ? length(k - vec2(.25, .75)) - .3535 : sqrt(min(dot(k - vec2(0., 1.), k - vec2(0., 1.)), dot(k - .5 * max(k.x + k.y, 0.), k - .5 * max(k.x + k.y, 0.)))) * sign(k.x - k.y); }
+      else { float e = atan(q.x, -q.y), r = .66 + .17 * cos(e * 5.); d = length(q) - r; }
+      o = smoothstep(.06, -.06, d) * uOp; }
+    gl_FragColor = vec4(mix(uC, uC2, step(0., sin(h * 11.))) * (o > 0. ? 1. : 0.), o); }` }); const polvo = M.polvo = new T.Points(pg, pm); polvo.frustumCulled = false; E.add(polvo);
   lienzo.addEventListener('webglcontextlost', e => { e.preventDefault(); M.perdido = true; clearTimeout(M.tPerdido); M.tPerdido = setTimeout(() => M.perdido && M.alMorir?.(), 4000); }); lienzo.addEventListener('webglcontextrestored', () => { M.perdido = false; clearTimeout(M.tPerdido); entornos.clear(); if (M.amb) M.ambiente(M.amb); });
   caja.prepend(lienzo); let nv = 0; try { nv = Math.max(0, Math.min(4, (+localStorage.getItem('rapi-3d-nivel') || 0) - 1)); } catch {} M.dpr = 2; ponNivel(nv);
   new MutationObserver(l => { if (l.some(m => m.type === 'attributes' || [...m.addedNodes, ...m.removedNodes].some(n => n.nodeType === 1 && !n.classList.contains('sonda')))) sucio = true; }).observe(caja, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-f3', 'data-par', 'data-suyo'] });

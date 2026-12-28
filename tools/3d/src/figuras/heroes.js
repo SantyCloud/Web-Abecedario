@@ -3,11 +3,12 @@ import { M } from '../motor.js';
 import { lulu } from './heroes/lulu.js';
 import { mimi } from './heroes/mimi.js';
 import { capi } from './heroes/capi.js';
+import { draki } from './heroes/draki.js';
 /* Con quién se juega. Todos llevan el esqueleto, las poses, los cascos y los patines de Rapi (figuras/rapi.js); cada amigo es
    un archivo de heroes/ (colores, ojos, articulaciones de más) y una escultura 3d/heroe-<id>.bin (escultura/heroes/<id>.py).
      await traeHeroe(id, M); const R = creaHeroe(id, M); algo.add(R.yo); viste(R, J.E.puesto); … posa(R, …) … R.suelta()
    Un personaje que no existe, o cuya escultura no llega, es Rapi: nunca falta el protagonista. */
-const AMIGOS = { lulu, mimi, capi };
+const AMIGOS = { lulu, mimi, capi, draki };
 const COMUN = ['casco', 'ribete', 'rayo', 'bota', 'rayobota', 'puno', 'chasis', 'rueda'], hechos = new Map(), geos = new Map();
 /* el personaje de un par «pose|casco|color|patines|estela|personaje» o de lo que lleva puesto */
 export const quien = p => { const id = typeof p === 'string' ? p.split('|')[5] : p?.personaje; return AMIGOS[id] ? id : 'rapi'; };

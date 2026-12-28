@@ -170,7 +170,7 @@ globalThis.J = globalThis.J || {};
   /* ---------- Piezas comunes ---------- */
   J.heroe = (pose, extra = {}) => J.rapi({ pose, ...J.E.puesto, ...extra });
   /* lo que enseña cada tarjeta del taller */
-  J.prenda = (tab, id) => (tab === 'estela' ? J.estela(id) : J.heroe('quieto', { [tab]: id }));
+  J.prenda = (tab, id) => (tab === 'estela' ? J.estela(id) : J.heroe('quieto', { [tab]: id, dibujo: true }));
   J.may = id => J.L[id].may; J.min = id => J.L[id].min;
   /* Ficha redonda con una letra. forma: 'M' mayúscula, 'm' minúscula. */
   J.bola = (id, forma = 'M', clase = '', color = '') =>
@@ -179,7 +179,7 @@ globalThis.J = globalThis.J || {};
   J.bien = () => 'comun:bien' + (1 + Math.floor(Math.random() * 10));
   J.casi = () => 'comun:casi' + (1 + Math.floor(Math.random() * 4));
   J.anima = (el, clase, ms = 600) => { el.classList.remove(clase); void el.offsetWidth; el.classList.add(clase); setTimeout(() => el.classList.remove(clase), ms); };
-  J.señala = el => { if (!el?.isConnected) return; const h = J.n(`<i class="manita">${J.ic.mano}</i>`, el); setTimeout(() => h.remove(), 2600); };
+  J.señala = el => { if (!el?.isConnected) return; el.querySelector(':scope > .manita')?.remove(); const h = J.n(`<i class="manita">${J.ic.mano}</i>`, el); setTimeout(() => h.remove(), 2600); };
   J.palabraHTML = (pal, id) => {
     const t = J.palabras[pal][0], l = J.min(id), sin = t.normalize('NFD').replace(/[\u0300-\u0302\u0304-\u036f]/g, '').normalize('NFC');
     const i = sin.indexOf(l);

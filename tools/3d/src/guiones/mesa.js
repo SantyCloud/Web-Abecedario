@@ -1,15 +1,16 @@
 import { T, mergeGeometries, mergeVertices } from '../piezas.js';
 import { plastico } from '../modelos.js';
+import { tono } from '../mundos/rosita.js';
 /* Juegos de letras: globos, parejas, palabra, arma y calienta. Todo son figuras en espejo: el HTML manda (sitio, clases y toques)
    y aquí se dibuja la ficha, el globo, la carta o el tablero. Tipos y su par:
    bola «letra|color» · globo «letra|color|globo/burbuja/planeta» · naipe «letra|M/m» · tablero «color del marco» · casilla «letra»
    pregunta «letra, voz o nada» (el cartel de la pregunta) · marcador «letra» (cuenta los <i class=si>) · carril «» (barra que se llena)
    Las cajas con marco se hacen a la medida del elemento, con su cara en z = 0 para que el dibujo del HTML case encima. */
 const PI = Math.PI, C = c => new T.Color(c), V2 = (x, y) => new T.Vector2(x, y), hsl = {}, VERDE = '#12b768', GRIS = '#a79db8';
-let M = null; export const inicia = m => { M = m; };
+let M = null; export const inicia = m => { M = m; M.alTema.push(() => guardas.forEach(g => g.clear())); };
 const tope = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), muelle = (dt, v) => 1 - Math.exp(-dt * v);
 const rebote = x => x >= 1 ? 1 : x <= 0 ? 0 : 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2), brinco = x => x > 0 && x < 1 ? Math.sin(x * PI * 3) * (1 - x) * (1 - x) : 0;
-const guarda = f => { const m = new Map(); return (...a) => { const k = a.join('|'); if (!m.has(k)) m.set(k, f(...a)); return m.get(k); }; };
+const guardas = [], guarda = f => { const m = new Map(); guardas.push(m); return (...a) => { const k = a.join('|'); if (!m.has(k)) m.set(k, f(...a)); return m.get(k); }; };
 /* color vivo para que la letra blanca resalte, y su sombra */
 const viva = guarda(c => { const q = C(c); q.getHSL(hsl); return '#' + q.setHSL(hsl.h, Math.min(1, hsl.s * 1.08), Math.min(.6, hsl.l) - (hsl.h > .04 && hsl.h < .55 ? .06 : .01)).getHexString(); });
 const honda = guarda(c => { const q = C(c); q.getHSL(hsl); return '#' + q.setHSL(hsl.h, Math.min(1, hsl.s), hsl.l * .42).getHexString(); });
@@ -139,7 +140,7 @@ const reventones = { sel: '.cielo', crea(el, M) {
 
 /* ---------- cartas de parejas ---------- */
 const TONO = { M: '#ff6a45', m: '#7a4dff', si: '#10bd8a', dorso: '#ffffff' };
-const gNaipe = guarda(k => { const g = .075, c = C(TONO[k]), a = [[0, -g + .03, 1, 0, c], ...canto(0, g, .045, c)], cara = losa(.86, .86, .12, .03, .018, k === 'si' ? '#dcffe8' : '#fffdf6', g + .016), dorso = losa(.86, .86, .12, .03, .018, '#6a35ee', g + .016), aro = losa(.62, .62, .31, .03, .018, '#8a5cff', g + .03), r = pinta(rayo(g + .03).scale(1.12, 1.12, 1), '#ffde2e');
+const gNaipe = guarda(k => { const g = .075, c = C(TONO[k]), a = [[0, -g + .03, 1, 0, c], ...canto(0, g, .045, c)], cara = losa(.86, .86, .12, .03, .018, k === 'si' ? '#dcffe8' : '#fffdf6', g + .016), dorso = losa(.86, .86, .12, .03, .018, tono('#6a35ee'), g + .016), aro = losa(.62, .62, .31, .03, .018, tono('#8a5cff'), g + .03), r = pinta(rayo(g + .03).scale(1.12, 1.12, 1), '#ffde2e');
   return une([barre(1, 1, .17, a), cara, ...[barre(1, 1, .17, a), dorso, aro, r].map(q => q.rotateY(PI))]); });
 const naipe = {
   capa: 'mesa', caja: [110, 110], ancla: [55, 55], unidad: 100, clave: () => '', reserva: 6, trae: abc,
@@ -161,18 +162,18 @@ const naipe = {
 const deCaja = (estilo, al, z = 0) => ({ capa: 'mesa', caja: [120, 120], ancla: [60, 60], unidad: 100, clave: par => par, reserva: 2, trae: abc, crea(par) {
   const o = new T.Group(), g = new T.Group(), c = malla(null, mate(1)), s = sombra(); s.position.z = -.01; c.position.z = z; g.add(c); o.add(s, g); const mide = aMedida([c, s], (w, h) => { const e = estilo(w, h, par); return [caja(w, h, e), mancha(w * .98, h * .98, e.r, e.som || 14).translate(0, -(e.som || 14) * .75, -e.g)]; }), mas = al?.(g, par);
   return { o, g, ...mas, cuadro(dt, t, info, el) { if (!el) return; mide(el); mas?.cuadro?.(dt, t, info, el); deFrente(o, info, .6); } }; } });
-const tablero = deCaja((w, h, par) => { const q = Math.min(w, h); return { r: Math.min(q * .28, 34), m: tope(q * .075, 7, 14), d: 7, g: tope(q * .14, 14, 26), marco: par || '#ffc21a', cara: '#fbfaff' }; });
+const tablero = deCaja((w, h, par) => { const q = Math.min(w, h); return { r: Math.min(q * .28, 34), m: tope(q * .075, 7, 14), d: 7, g: tope(q * .14, 14, 26), marco: tono(par || '#ffc21a'), cara: tono('#fbfaff') }; });
 const VOZ = guarda(() => { const f = new T.Shape(); f.moveTo(-.40, -.13); f.lineTo(-.40, .13); f.lineTo(-.24, .13); f.lineTo(.01, .33); f.lineTo(.01, -.33); f.lineTo(-.24, -.13); f.closePath(); const o = [0, 1].map(i => new T.TorusGeometry(.17 + i * .15, .042, 10, 22, PI * .62).rotateZ(-PI * .31).translate(.06, 0, .06)), puntas = [0, 1].flatMap(i => [-1, 1].map(s => { const r = .17 + i * .15, a = s * PI * .31; return new T.SphereGeometry(.042, 10, 8).translate(.06 + Math.cos(a) * r, Math.sin(a) * r, .06); }));
   return une([new T.ExtrudeGeometry(f, { depth: .05, bevelSize: .045, bevelThickness: .04, bevelSegments: 5 }).translate(0, 0, .02), ...o, ...puntas].map(g => pinta(g, '#7a43ff'))); });
 /* cartel de la pregunta: altavoz, letra o el dibujo del HTML encima */
-const pregunta = deCaja((w, h) => { const q = Math.min(w, h); return { r: q * .24, m: tope(q * .075, 9, 16), d: 8, g: tope(q * .16, 16, 30), marco: '#8a5cff', cara: '#fbfaff', som: 18 }; }, g => {
+const pregunta = deCaja((w, h) => { const q = Math.min(w, h); return { r: q * .24, m: tope(q * .075, 9, 16), d: 8, g: tope(q * .16, 16, 30), marco: tono('#8a5cff'), cara: tono('#fbfaff'), som: 18 }; }, g => {
   const v = malla(VOZ(), mate()), l = malla(null, pasta(viva('#ff6b4a'), 1)); g.add(v, l); v.visible = l.visible = false; let que = null, t0 = 0, pulso = 0, mio = null; const baja = () => { pulso = .16; }; let hund = 0;
   return { cambia(par) { if (que === par) return; que = par; t0 = M.t; const r = par.length === 1 && letraEn(par, 'c', { alto: .62, ancho: .66, diag: .84 }); if (r) l.geometry = r.l; l.visible = !!r; v.visible = par === 'voz'; },
     cuadro(dt, t, info, el) { if (el !== mio) { mio = el; el.addEventListener('pointerdown', baja); } pulso -= dt; hund += ((pulso > 0 ? 1 : 0) - hund) * muelle(dt, 22); const k = rebote((t - t0) / .45), la = v.visible ? 1 + .05 * Math.sin(t * 5) : 1; g.scale.setScalar((.9 + .1 * k) * (1 - .06 * hund)); v.scale.setScalar(Math.max(.001, k * la * .66)); l.scale.setScalar(Math.max(.001, k)); v.rotation.y = l.rotation.y = .16 * Math.sin(t * 1.3); } };
 }); pregunta.clave = () => '';
 /* casilla: hueco hundido; al ponerse «puesta» llega volando su ficha desde la bola que se ha tocado */
 const gFicha = guarda(() => { const c = C(VERDE); return une([barre(1, 1, .2, [[0, -.12, 1, 0, c.clone().multiplyScalar(.6)], ...canto(0, .06, .09, c)])]); }), cogidas = new WeakSet();
-const casilla = deCaja((w, h) => ({ r: w * .24, m: Math.max(3.5, w * .085), d: 4, g: .5, marco: '#8a5cff', cara: '#cdbcff', som: 3 }), (g, par) => {
+const casilla = deCaja((w, h) => ({ r: w * .24, m: Math.max(3.5, w * .085), d: 4, g: .5, marco: tono('#8a5cff'), cara: tono('#cdbcff'), som: 3 }), (g, par) => {
   const f = new T.Group(), a = malla(gFicha(), mate()), r = par && letraEn(par, 'f', { real: .66, borde: .035 }), l = malla(r?.l, pasta('#ffffff', 1)), b = malla(r?.b, pasta(honda(VERDE), 1)); l.position.z = b.position.z = .055; f.add(a, l, b); g.add(f); f.visible = false; let t0 = 0, x0 = 0, y0 = 0, e0 = 1;
   return { cambia(_, nuevo) { if (nuevo) t0 = 0; }, cuadro(dt, t, info, el) {
     const si = el.classList.contains('puesta'); f.visible = si; if (!si) { t0 = 0; return; } const h = info.prop || 1;
@@ -181,14 +182,14 @@ const casilla = deCaja((w, h) => ({ r: w * .24, m: Math.max(3.5, w * .085), d: 4
 }, .03);
 
 /* ---------- marcador y barra ---------- */
-const marcador = deCaja((w, h) => ({ r: h / 2, m: 3.5, d: 4, g: 12, marco: '#ffffff', cara: '#cdbcf5', som: 8 }), (g, par) => {
+const marcador = deCaja((w, h) => ({ r: h / 2, m: 3.5, d: 4, g: 12, marco: '#ffffff', cara: tono('#cdbcf5'), som: 8 }), (g, par) => {
   const N = 12, r = letraEn(par, 'm', { alto: .56, ancho: .62, diag: .74, sup: comba(.5, .2, 2.6), borde: .02 }), d = new T.InstancedMesh(pastilla(.5, .2, 2.6, 24, 8), pasta('#ffffff'), N), l = new T.InstancedMesh(r?.l || vacia, pasta('#ffffff', 1), N), m = new T.Matrix4(), c = new T.Color(), si0 = [], NO = C('#f6f0ff'), LN = C('#6a4bb5'), SI = C(VERDE), BL = C('#ffffff'); for (const x of [d, l]) { x.frustumCulled = false; x.count = 0; x.setColorAt(0, c); g.add(x); } let hechos = -1;
   return { cambia(_, nuevo) { if (nuevo) { si0.length = 0; hechos = -1; } }, cuadro(dt, t, info, el) { const W = el.offsetWidth, H = el.offsetHeight, is = el.children, n = Math.min(N, is.length); let k = 0, vivo = hechos < 0;
     for (let i = 0; i < n; i++) if (is[i].classList.contains('si')) { k++; if (!si0[i]) { si0[i] = t; } if (t - si0[i] < .8) vivo = true; } if (!vivo && k === hechos) return; hechos = k; d.count = l.count = n;
     for (let i = 0; i < n; i++) { const e = is[i], q = si0[i] ? t - si0[i] : 9, s = e.offsetWidth / W * (1 + .55 * brinco(q / .7)), x = (e.offsetLeft + e.offsetWidth / 2 - W / 2) / W, y = -(e.offsetTop + e.offsetHeight / 2 - H / 2) / W; m.makeScale(s, s, s).setPosition(x, y, si0[i] ? .004 : -.004); d.setMatrixAt(i, m); l.setMatrixAt(i, m); d.setColorAt(i, si0[i] ? SI : NO); l.setColorAt(i, si0[i] ? BL : LN); }
     for (const x of [d, l]) { x.instanceMatrix.needsUpdate = true; x.instanceColor.needsUpdate = true; } } };
 });
-const carril = deCaja((w, h) => ({ r: h / 2, m: Math.max(4, h * .16), d: 5, g: 14, marco: '#ffffff', cara: '#6b4a9a', som: 10 }), g => {
+const carril = deCaja((w, h) => ({ r: h / 2, m: Math.max(4, h * .16), d: 5, g: 14, marco: '#ffffff', cara: tono('#6b4a9a'), som: 10 }), g => {
   const b = new T.CapsuleGeometry(1, .001, 8, 18).rotateZ(PI / 2), p = b.attributes.position, x0 = Float32Array.from({ length: p.count }, (_, i) => p.getX(i)); pinta(b, '#ffb20f'); const m = malla(b, mate()); g.add(m); let ant = -1; const A = C('#ffd21f'), B = C('#ff5a2e'), c = new T.Color();
   return { cuadro(dt, t, info, el) { const i = el.firstElementChild, W = el.offsetWidth, r = el.offsetHeight * .33, lar = i.offsetWidth / (el.clientWidth || 1), q = Math.round(lar * 400); m.visible = lar > .01; if (q === ant || !m.visible) return; ant = q; const L = Math.max(0, (W - el.offsetHeight) * lar) / r, k = b.attributes.color; for (let j = 0; j < p.count; j++) { const x = x0[j] + (x0[j] > 0 ? L : 0); p.setX(j, x); c.copy(A).lerp(B, tope(x / ((W - el.offsetHeight) / r))); k.setXYZ(j, c.r, c.g, c.b); } p.needsUpdate = k.needsUpdate = true; m.frustumCulled = false; m.scale.set(r / W, r / W, r / W * .7); m.position.set(-(W - el.offsetHeight) / 2 / W, 0, .006); } };
 });

@@ -71,7 +71,7 @@ J.audio = J.audio || {};
     squish: (f = 0.6) => { // «chuish»: aire que sale de la espuma por un hueco que se cierra, un cuerpo blandito que baja y una burbujita al final
       const r = 0.88 + Math.random() * 0.26, d = 0.15 + 0.09 * f; soplo(1500 * r, 430 * r, d, { vol: 0.42 + 0.4 * f, q: 5 }); soplo(520 * r, 1150 * r, 0.09, { vol: 0.2 + 0.2 * f, q: 7, en: d * 0.62 });
       tono(420 * r, (190 - 50 * f) * r, d + 0.03, { tipo: 'sine', vol: 0.34 + 0.16 * f }); tono(360 * r, 720 * r, 0.05, { tipo: 'sine', vol: 0.1 + 0.08 * f, en: d * 0.8 }); },
-    /* pop it: «plop» al hundir una burbuja (n la hace más aguda) y «pic» cuando vuelve a salir */
+    /* pop pop: «plop» al hundir una burbuja (n la hace más aguda) y «pic» cuando vuelve a salir */
     popit: (n = 0) => { const r = 2 ** (PENTA[n % 5] / 12 + Math.floor(n / 5)); soplo(3200, 900, 0.03, { vol: 0.42, q: 0.8 }); tono(760 * r, 230 * r, 0.07, { tipo: 'sine', vol: 0.62 }); tono(392 * r, 408 * r, 0.13, { vol: 0.26, en: 0.02 }); tono(250 * r, 620 * r, 0.05, { tipo: 'sine', vol: 0.24, en: 0.06 }); },
     infla: (n = 0) => { const r = 2 ** (n / 12); tono(190 * r, 430 * r, 0.07, { tipo: 'sine', vol: 0.32 }); soplo(900, 2400, 0.03, { vol: 0.12 }); },
     despega: (f = 0.6) => { // se despega con un «plup» hacia arriba y tiembla como gelatina

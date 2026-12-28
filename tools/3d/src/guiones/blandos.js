@@ -1,11 +1,11 @@
 import { T } from '../piezas.js';
 import { plastico } from '../modelos.js';
 import { taller } from './mesa.js';
-/* Squishies y pop it. El HTML manda (sitio, clases y toques); aquí se dibujan:
+/* Squishies y pop pop. El HTML manda (sitio, clases y toques); aquí se dibujan:
    repisas «mundo»: el mueble de juguetería, hecho a la medida de su caja (data-cols dice cuántos muñecos por balda) ·
-   chapita «letra|color»: la plaquita de delante de cada muñeco · popit «figura|v/h»: la silicona con sus doce burbujas (la silueta sale de js/moldes.js).
-   Los muñecos son la figura squishy (figuras/squishy.js). */
-const { tope, muelle, rebote, brinco, guarda, viva, honda, pasta, mate, mancha, velo, pinta, une, barre, canto, losa, caja, comba, letraEn, malla, vacia, abc, deFrente, VERDE, GRIS } = taller;
+   popit «figura|v/h»: la silicona con sus doce burbujas (la silueta sale de js/moldes.js).
+   Los muñecos, con su letra en la panza, son la figura squishy (figuras/squishy.js). */
+const { tope, muelle, rebote, brinco, guarda, viva, honda, pasta, mate, mancha, velo, pinta, une, barre, canto, losa, comba, letraEn, malla, vacia, abc, deFrente, VERDE, GRIS } = taller;
 const PI = Math.PI, C = c => new T.Color(c), V2 = (x, y) => new T.Vector2(x, y), BLANCO = C('#ffffff');
 let M = null; export const inicia = m => { M = m; };
 const sombraDe = (g, o = .42) => { const m = new T.Mesh(g, velo('#1a0c33', o, 0)); m.renderOrder = 2; return m; };
@@ -51,23 +51,7 @@ const repisas = {
   },
 };
 
-/* ---------- la chapita con la letra ---------- */
-const gChapa = guarda(c => caja(1, .9, { r: .27, m: .085, d: .05, g: .13, marco: c, cara: '#fffdf6' }));
-const chapita = {
-  capa: 'mesa', caja: [120, 110], ancla: [60, 55], unidad: 100, clave: () => '', reserva: 6, trae: abc,
-  crea() {
-    const o = new T.Group(), g = new T.Group(), a = malla(null, mate(1)), l = malla(null), b = malla(null, pasta('#ffffff', 1)), s = sombraDe(mancha(.98, .88, .27, .12), .4), halo = malla(mancha(1.06, .96, .3, .2), velo('#7dffb8', .9, 1)); halo.position.z = -.12; halo.renderOrder = 3; s.position.set(0, -.07, -.14); g.add(s, halo, a, l, b); o.add(g);
-    let color = '', puesto = '', si = 0, mal = 0; const viste = c => { if (c === puesto) return; puesto = c; a.geometry = gChapa(c); l.material = pasta(c, 1); };
-    return { o,
-      cambia(par, nuevo) { const [c, q] = par.split('|'), r = letraEn(c, 'k', { alto: .56, ancho: .62, diag: .78, borde: .03, y0: .005 }); if (r) { l.geometry = r.l; b.geometry = r.b; } b.visible = false; color = viva(q); if (nuevo) si = mal = 0; viste(color); },
-      cuadro(dt, t, info, el) {
-        const k = el?.parentElement.classList, feliz = k?.contains('contento'), gris = k?.contains('palido'); if (feliz) si += dt; else si = 0; mal = k?.contains('niega') ? mal + dt : 0; viste(feliz ? VERDE : gris ? GRIS : color); halo.visible = !!feliz;
-        g.position.z = 1.2; g.scale.setScalar(.965 + .3 * brinco(si / .7)); g.rotation.set(-.12 + .03 * Math.sin(t * 1.3 + info.px), .05 * Math.sin(t * 1.1 + info.py) + (mal ? .4 * Math.sin(mal * 30) * tope(1 - mal * 1.8) : 0), .015 * Math.sin(t * .9 + info.px)); deFrente(o, info);
-      } };
-  },
-};
-
-/* ---------- pop it ---------- */
+/* ---------- pop pop ---------- */
 /* la silicona: el borde barrido con canto redondo, un cordón por dentro y la cara de delante con doce agujeros. En pasos, con el centro en 0,0 */
 const tono = guarda(c => '#' + C(c).lerp(C(viva(c)), /^#ffd/.test(c) ? .25 : .6).getHexString()); // el amarillo, sin ensuciarlo
 const R0 = .425, G = .26; // radio del agujero y grosor
@@ -121,5 +105,5 @@ const popit = {
       suelta() { cuerpo.geometry.dispose(); k?.dispose(); } };
   },
 };
-export const tipos = { repisas, chapita, popit };
+export const tipos = { repisas, popit };
 export const guiones = [];

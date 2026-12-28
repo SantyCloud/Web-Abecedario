@@ -4,6 +4,7 @@ import { creaKit } from '../mundos/base.js';
 import { caramelo } from '../figuras/letras.js';
 import { nube, NUBE } from '../mundos/superficies.js';
 import { basta, sencilla, sinDentro } from '../mundos/aligera.js';
+import { tono, tira } from '../mundos/rosita.js';
 /* El mapa de aventura: una sola isla larga con los cinco mundos, vista desde arriba en ángulo. El suelo se curva hacia el fondo
    (como un rodillo), así siempre hay horizonte y solo se dibuja lo cercano. El HTML manda: el scroll mueve la cámara y cada botón
    .nodo se recoloca sobre su pedestal. a = a lo largo del viaje, b = a lo ancho; de pie el viaje viene hacia la cámara (a = z, b = x)
@@ -66,6 +67,8 @@ function piezasDe(M, n) {
 
 /* ---------- la isla: camino, relieve, mar y adornos para unas medidas dadas ---------- */
 let guardada = null; // la última isla, para volver al mapa sin rehacerla
+/* al cambiar los colores de los mundos se hace todo de nuevo */
+export const inicia = M => M.alTema.push(() => { guardada?.suelta(); guardada = null; tira(ADORNOS.map(a => a?.l)); ADORNOS.length = 0; mCartel.color.set(tono('#3a1a66')); mMarco.color.set(tono('#ffc61f')); mPalo.color.set(tono('#b86a35')); });
 class Isla {
   constructor(M, d) {
     Object.assign(this, d, { M, trozos: new Map(), g: new T.Group(), siembras: [] }); const { nodos, ap } = this; this.col = TIERRA.map((q, n) => { const o = { cosmos: q.cosmos || 0 }, t = { ...q, ...(M.mundos[n].tierra || {}) }; for (const k of CLAVES) { o[k] = C(t[k]); if (this.cerrado[n] && k !== 'nube') o[k].lerp(SOMBRIO, k === 'agua' || k === 'hondo' ? .3 : .40); } return o; });

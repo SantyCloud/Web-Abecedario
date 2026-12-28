@@ -1,4 +1,4 @@
-/* Moldes del pop it: silueta, burbujas y cara de cada figura. Los usan el dibujo (js/juegos.js) y el 3D (guiones/blandos.js).
+/* Moldes del pop pop: silueta, burbujas y cara de cada figura. Los usan el dibujo (js/juegos.js) y el 3D (guiones/blandos.js).
    J.molde('dino', alto) → { w, h, r, borde: [[x, y]…], hoyos: [[x, y] × 12], ojos, boca, mofletes, colores (de y0 a y1), d }
    Medidas en pasos (1 = de una burbuja a la de al lado), con el origen arriba a la izquierda. alto: para pantallas en vertical.
    La silueta es la unión blanda de un círculo por burbuja y unos trazos sueltos (cola, patas, púas…). */

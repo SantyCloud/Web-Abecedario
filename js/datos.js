@@ -106,6 +106,12 @@ globalThis.J = globalThis.J || {};
   /* Un squishy por letra: se gana al aprenderla y su palabra empieza por ella (o la lleva dentro). Las palabras ya tienen voz. */
   J.squishies = { a: 'abeja', e: 'elefante', i: 'iman', o: 'oso', u: 'unicornio', m: 'mono', p: 'pulpo', s: 'sandia', l: 'luna', t: 'tortuga', d: 'delfin', n: 'nube', f: 'foca', r: 'rana', c: 'conejo',
     b: 'ballena', g: 'gato', h: 'helado', j: 'jirafa', nn: 'pina', v: 'vaca', q: 'queso', z: 'zorro', y: 'yoyo', k: 'koala', x: 'taxi', w: 'sandwich' };
+  /* Los mochis llevan la letra en la panza en el juego de los squishies: bichitos sin nombre, para no enseñar «jirafa con L». Hay cinco formas y estas tintas:
+     piel, tripa y adorno (arriba y abajo) y la letra, siempre oscura sobre la tripa clara. */
+  J.mochis = Object.fromEntries(Object.entries({
+    rosa: '#ffc0da #ff94c0 #fffafc #ffe9f2 #ff7fb2 #f4609b #b3125f', melocoton: '#ffd0ac #ffa97c #fffbf5 #ffeedd #ff9a63 #f57c45 #b03a08', limon: '#fff0a0 #ffd662 #fffef4 #fff6d2 #ffc53d #f7a82a #8a4b00',
+    menta: '#b4f2d6 #7cdcb4 #f8fffb #e0f9ee #4fcf9f #2fb588 #056648', cielo: '#b5e1ff #82bffb #f8fdff #e0f1ff #5aa9f7 #3f8dea #0d4fae', lila: '#dccaff #b99cfb #fcfaff #ede4ff #a37df5 #8a60ea #5a22b8', coral: '#ffb9b3 #ff8d8b #fffaf9 #ffe6e3 #ff7470 #ee5659 #b01530',
+  }).map(([k, t]) => { const [piel, piel2, tripa, tripa2, adorno, adorno2, letra] = t.split(' '); return [k, { piel, piel2, tripa, tripa2, adorno, adorno2, letra }]; }));
 
   /* Taller: cosas que se compran con rayitos o se ganan a los jefes. */
   J.tienda = {

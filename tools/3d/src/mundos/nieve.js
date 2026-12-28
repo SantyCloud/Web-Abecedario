@@ -99,8 +99,8 @@ export function crea(K) {
   /* nada tapa a los iglús ni a los muñecos de nieve */
   const libre = l => l.filter(({ s, c }) => ![[1, 3.2, -9], [27, 3.4, -9.5], [-2.5, 1.4, -4], [21.6, 1.4, -4.5], [11.4, 1.4, -4.2], [36, 1.4, -4.4]].some(([x, r, z]) => c < -1.4 && c > z && Math.abs(((s - x + 72) % 48) - 24) < r));
   // camino
-  const tramo = f => Array.from({ length: 12 }, (_, i) => ({ s: i * 4 + 2, c: 0, y: 0, ry: 0, ...f })); K.pon(bloque(), hielo, tramo(), { sombra: false }); K.pon(goteo(), jug, tramo({ y: .01 }), { sombra: false, fina: true });
-  K.pon(flecha(), new T.MeshBasicMaterial({ vertexColors: true }), Array.from({ length: 24 }, (_, i) => ({ s: Math.floor(i / 3) * 6 + (i % 3) * .52 + .4, c: 0, y: .0, ry: 0, e: .6 })), { sombra: false });
+  const tramo = f => Array.from({ length: 12 }, (_, i) => ({ s: i * 4 + 2, c: 0, y: 0, ry: 0, ...f })); K.pon(bloque(), hielo, tramo(), { sombra: false, tono: 'cuarzo' }); K.pon(goteo(), jug, tramo({ y: .01 }), { sombra: false, fina: true, tono: 'cuarzo' });
+  K.pon(flecha(), new T.MeshBasicMaterial({ vertexColors: true }), Array.from({ length: 24 }, (_, i) => ({ s: Math.floor(i / 3) * 6 + (i % 3) * .52 + .4, c: 0, y: .0, ry: 0, e: .6 })), { sombra: false, tono: 'rosal' });
   const mt = monton([[0, 0, 0, .5], [.46, -.02, .06, .36], [-.44, -.03, .03, .38], [.06, -.02, .3, .34]]), mtS = basta(monton([[0, 0, 0, .5], [.46, -.02, .06, .36], [-.44, -.03, .03, .38]], 8), .2); K.pon(mt, jug, [...K.fila(50, -1.32, -1.16, () => ({ e: az(.4, .8), dy: -.02 })), ...K.fila(18, 1.7, 3.4, () => ({ e: az(.45, 1), dy: -.05 }))], { sombra: false }); K.pon(mt, jug, [...libre(K.fila(38, -8, -2, () => ({ e: az(.7, 1.7), dy: -.08 })))], { sombra: mtS });
   // cristales
   const ra = racimo('#1f9be8', '#a8f4ff'), rb = racimo('#7a45f0', '#e6b8ff'); K.pon(ra, gema, [{ s: 2.6, c: 1.9, e: .8 }, ...K.fila(8, 1.6, 2.9, () => ({ e: az(.5, .95) })), ...libre(K.fila(14, -4.6, -1.8, () => ({ e: az(.8, 1.5) })))], { sombra: basta(ra, .12) }); K.pon(rb, gema, [...K.fila(7, 1.6, 2.8, () => ({ e: az(.45, .85) })), ...libre(K.fila(12, -5, -1.8, () => ({ e: az(.7, 1.35) })))], { sombra: basta(rb, .12) });
@@ -111,8 +111,8 @@ export function crea(K) {
   K.pon(valla(), jug, [[7.2, -2.6], [9.3, -2.6], [33.4, -2.5], [38.6, -2.7], [18.4, -2.5]].map(([s, c]) => ({ s, c, ry: az(-.08, .08), dy: -.02 })), { sombra: vS });
   const ar = arbusto(); K.pon(ar, K.verde, [...K.fila(9, 1.9, 3.2, () => ({ e: az(.4, .6) })), ...libre(K.fila(18, -5, -2.2, () => ({ e: az(.7, 1.15) })))], { sombra: basta(ar, .17) });
   // abetos de cerca, de media distancia y del fondo
-  K.pon(abeto(4.6, 1.5, 5, 24), jug, [{ s: -4.7, c: -6.2, e: 1.12 }, { s: 5.3, c: -7.6, e: 1 }, { s: 14, c: -6.4, e: 1.1 }, { s: 23.4, c: -7.4, e: 1.05 }, { s: 33, c: -6.6, e: 1.15 }, { s: 39.5, c: -7, e: 1 }], { sombra: abetoS(4.6, 1.5, 5) });
-  K.pon(abeto(2.6, .95, 4, 18), jug, libre(K.fila(18, -9, -4.6, () => ({ e: az(.7, 1.1) }))), { sombra: abetoS(2.6, .95, 4) }); K.pon(abeto(3.8, 1.3, 4, 12, .16), jug, K.fila(22, -14, -9.5, () => ({ e: az(.6, 1.1), dy: -.1 })), { sombra: false }); K.pon(abeto(3.8, 1.3, 4, 10, .42), jug, K.fila(22, -20, -15, () => ({ e: az(.6, 1.15), dy: -.1 })), { sombra: false });
+  K.pon(abeto(4.6, 1.5, 5, 24), jug, [{ s: -4.7, c: -6.2, e: 1.12 }, { s: 5.3, c: -7.6, e: 1 }, { s: 14, c: -6.4, e: 1.1 }, { s: 23.4, c: -7.4, e: 1.05 }, { s: 33, c: -6.6, e: 1.15 }, { s: 39.5, c: -7, e: 1 }], { sombra: abetoS(4.6, 1.5, 5), tono: 'abeto' });
+  K.pon(abeto(2.6, .95, 4, 18), jug, libre(K.fila(18, -9, -4.6, () => ({ e: az(.7, 1.1) }))), { sombra: abetoS(2.6, .95, 4), tono: 'abeto' }); K.pon(abeto(3.8, 1.3, 4, 12, .16), jug, K.fila(22, -14, -9.5, () => ({ e: az(.6, 1.1), dy: -.1 })), { sombra: false, tono: 'abeto' }); K.pon(abeto(3.8, 1.3, 4, 10, .42), jug, K.fila(22, -20, -15, () => ({ e: az(.6, 1.15), dy: -.1 })), { sombra: false, tono: 'malva' });
   // montañas: unas avanzan, otras están en el horizonte
   K.pon(pico(8, 5.2, 1), mont, [{ s: 6.5, c: -24, e: 1, ry: .4, dy: -.5 }, { s: 20, c: -26, e: 1.15, ry: 2.1, dy: -.5 }, { s: 35, c: -24, e: .95, ry: 4, dy: -.5 }], { sombra: false, recibe: false }); K.pon(pico(6.2, 4.6, 3), mont, [{ s: -3.6, c: -24, e: 1.05, ry: 1, dy: -.5 }, { s: 13.4, c: -23, e: .85, ry: 3, dy: -.5 }, { s: 28, c: -23.5, e: 1, ry: 5, dy: -.5 }], { sombra: false, recibe: false });
   // copos grandes que caen girando
@@ -123,6 +123,6 @@ export function crea(K) {
 export const tierra = { a: '#b9d6fa', b: '#ffffff', camino: '#86d2ff', borde: '#4d8fe0' };
 export function adornosMapa(K) {
   const jug = esmalte(K, { roughness: .55, luz: .08, filo: '#cfe6ff', fuerza: .35 }), gema = esmalte(K, { roughness: .16, luz: .34, fuerza: .7, plano: true });
-  return [{ geo: abeto(3.4, 1.2, 4, 16), mat: jug, e: [.7, 1.15], sombra: true, n: 14 }, { geo: abeto(2, .8, 3, 14), mat: jug, e: [.7, 1.1], sombra: true, n: 12 }, { geo: monton([[0, 0, 0, .5], [.46, -.02, .06, .36], [-.44, -.03, .03, .38]]), mat: jug, e: [.5, 1.2], sombra: true, n: 16 },
+  return [{ geo: abeto(3.4, 1.2, 4, 16), mat: jug, tono: 'abeto', e: [.7, 1.15], sombra: true, n: 14 }, { geo: abeto(2, .8, 3, 14), mat: jug, tono: 'malva', e: [.7, 1.1], sombra: true, n: 12 }, { geo: monton([[0, 0, 0, .5], [.46, -.02, .06, .36], [-.44, -.03, .03, .38]]), mat: jug, e: [.5, 1.2], sombra: true, n: 16 },
     { geo: racimo('#1f9be8', '#a8f4ff'), mat: gema, e: [.6, 1.2], sombra: true, n: 8 }, { geo: racimo('#7a45f0', '#e6b8ff', 4), mat: gema, e: [.5, 1], sombra: true, n: 6 }, { geo: arbusto(), mat: K.verde, e: [.6, 1], sombra: true, n: 8 }, { geo: muneco('#3f5bd8', '#ffc933', '#f0412f'), mat: jug, e: [.9, 1.1], sombra: true, n: 2 }, { geo: iglu(), mat: jug, e: [.7, .85], sombra: true, n: 1 }];
 }

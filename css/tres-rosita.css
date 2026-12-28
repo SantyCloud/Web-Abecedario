@@ -1,0 +1,47 @@
+/* «Rosita»: la interfaz en rosa, lila, melocotón y menta. Todo cuelga de html.rosita (la pone J.ponTema).
+   Primero el dibujo (:not(.tres)); después, bajo .tres, la interfaz de juguete. Los paisajes: js/rosita.js (dibujo) y tools/3d/src/mundos/rosita.js.
+   No se tocan los colores que significan algo (verde = bien, gris = no) ni los rayitos, que siguen siendo de oro. */
+html.rosita { --sol: #ff86bd; --sol2: #d9609f; --papel: #fff7fa; --oro: #ffd23f; --filo: #d98fb6; --filo2: #f8d3e4; --ciruela: #7a2468; --rosa: linear-gradient(#ff98c6, #f8559b 58%, #ec3f89); }
+.rosita:not(.tres) .btn.si, .rosita:not(.tres) .p-titulo .play { background: #f8559b; color: #fff; box-shadow: 0 7px 0 #b92c70; }
+.rosita:not(.tres) #barra #b-voz { background: #ff86bd; } .rosita:not(.tres) #rayitos, .rosita:not(.tres) .zona h2, .rosita:not(.tres) .p-niveles h3 { background: var(--ciruela); }
+.rosita:not(.tres) .logo b { color: #ff82ba; -webkit-text-stroke-color: var(--ciruela); filter: drop-shadow(0 9px 0 var(--ciruela)); } .rosita:not(.tres) .logo span { background: #9a6cf2; box-shadow: 0 6px 0 var(--ciruela); }
+.rosita .gema path { fill: var(--oro); } .rosita :is(.monton, .nombre-d em) { color: var(--oro); } .rosita .nodo.es::before { background: radial-gradient(#ffd9ea 30%, #ffd9ea00 70%); }
+.rosita:not(.tres) .hoja { background: #ffd9c9; } .rosita:not(.tres) .p-abc .hoja { background: #cdf5e6; } .rosita:not(.tres) .p-recreo .hoja { background: #ffcbe0; } .rosita:not(.tres) .p-entrar .hoja { background: #e3d2ff; } .rosita:not(.tres) .p-niveles .hoja, .rosita:not(.tres) .p-codigo { background: #b58cf5; }
+.rosita:not(.tres) .taller { background: #f6a8cd; } .rosita:not(.tres) .premio { background: #ee6aa6; } .rosita .espera3d, .rosita .cargando3d { background: linear-gradient(#c9a6ff, #ffc4dd 70%, #fff0e6); } .rosita:not(.tres) .orilla { background: linear-gradient(#ff9fc9 0 22px, #a85f86 22px); }
+.rosita:not(.tres) .rampa { background: linear-gradient(90deg, #ff86bd, #ffc9e0); } .rosita:not(.tres) .trampolin::before { background: repeating-linear-gradient(12deg, #fff 0 6px, #b48cf5 6px 13px); } .rosita:not(.tres) .railes b { background: repeating-linear-gradient(90deg, #fff 0 52px, #ff86bd 52px 104px); }
+.rosita:not(.tres) .tabla.puesta { background: linear-gradient(#ffdbe7, #ffb0cc); border-color: #d9709f; box-shadow: 0 9px 0 #a8487a; } .rosita:not(.tres) .atras { background: linear-gradient(150deg, #ff8cc2, #d9559a); }
+
+/* ---- 3D: letreros, botones y barra ---- */
+.rosita.tres { --canto: #e3a5c5; --pieza: linear-gradient(#fff 0 42%, #fff0f6 100%); --relieve: var(--luz), inset 0 -3px 0 var(--filo2); --suave: 0 11px 15px -3px #6b1f5847; }
+.rosita.tres :is(.hoja > h2, .codigo h2, .puerta h2, .panel header h2) { text-shadow: 0 2px 0 #4f2a9c99; background: linear-gradient(#c3a6ff, #9a6cf2 58%, #8655e2); box-shadow: inset 0 2px 0 #e6d8ff, inset 0 -3px 0 #6f3fcb, 0 0 0 3px var(--ciruela), 0 7px 0 2px var(--ciruela), 0 14px 14px #6b1f5840; }
+.rosita.tres .hoja > h2 small { background: #6a2a86b8; box-shadow: inset 0 2px 0 #3d1450; }
+.rosita.tres :is(.p-niveles h3, .zona h2, #rayitos) { background: linear-gradient(#b9529c, #8f3380 55%, #6f2063); box-shadow: inset 0 2px 0 #f0a3d4, inset 0 -3px 0 #4d1246, 0 5px 0 #430e3d, 0 10px 12px -2px #6b1f5859; }
+.rosita.tres .btn { box-shadow: var(--relieve), 0 7px 0 var(--filo), 0 15px 18px -3px #6b1f5859; } .rosita.tres .btn:active { box-shadow: var(--relieve), 0 1px 0 var(--filo); }
+.rosita.tres .btn.si { color: #fff; background: radial-gradient(90% 60% at 50% 0, #ffd6e8a6 0, #ffd6e800 100%), var(--rosa); text-shadow: 0 2px 0 #a81f6199; box-shadow: inset 0 2px 0 #ffd9ea, inset 0 -4px 0 #cf2c76, 0 7px 0 #9e1f5c, 0 15px 18px -3px #6b1f5866; } .rosita.tres .btn.si:active { box-shadow: inset 0 2px 0 #ffd9ea, inset 0 -4px 0 #cf2c76, 0 1px 0 #9e1f5c; }
+.rosita.tres :is(.codigo .otro, .panel .otro-codigo, .cierra, .codigo-b, .mayores-b, .quien) { box-shadow: var(--relieve), 0 4px 0 var(--filo), 0 9px 12px -2px #6b1f5859; }
+.rosita.tres :is(#barra button, .p-mapa .mayores-b, .p-mapa .niveles-b) { box-shadow: var(--relieve), 0 5px 0 var(--filo), 0 10px 12px -2px #6b1f5859; } .rosita.tres :is(#barra button, .p-mapa .mayores-b, .p-mapa .niveles-b):active { box-shadow: var(--relieve), 0 1px 0 var(--filo); } .rosita.tres .p-mapa .niveles-b { color: #a04fd0; }
+.rosita.tres #barra #b-voz { color: #fff; background: var(--rosa); box-shadow: inset 0 2px 0 #ffd9ea, inset 0 -3px 0 #cf2c76, 0 5px 0 #9e1f5c, 0 10px 12px -2px #6b1f5859; } .rosita.tres #barra #b-voz:active { box-shadow: inset 0 2px 0 #ffd9ea, inset 0 -3px 0 #cf2c76, 0 1px 0 #9e1f5c; }
+.rosita.tres .pasos { background: linear-gradient(#ffdbe9, #fff); box-shadow: inset 0 3px 3px #6b1f582e, 0 0 0 3px #fff, 0 5px 0 3px var(--filo), 0 11px 12px #6b1f5840; } .rosita.tres .pasos .va { background: linear-gradient(#ffb0d2, #ff6fae); box-shadow: inset 0 2px 0 #ffe3ef, 0 2px 0 #c43c7f; }
+.rosita.tres .quien-b { background: var(--pieza); } .rosita.tres :is(.quien-b:not(.nuevo-p), .flecha-e) { box-shadow: var(--relieve), 0 5px 0 var(--filo), 0 11px 14px -2px #6b1f5859; } .rosita.tres .flecha-e { color: #d93f8a; background: var(--pieza); } .rosita.tres .tema-e:not(.sel) i:first-child { box-shadow: 0 5px 0 var(--filo), 0 12px 13px -2px #6b1f5866; }
+
+/* ---- bandejas, fichas y tarjetas ---- */
+.rosita.tres :is(.hoja, .estante) { --m: #ffa78c; --a: #fff6ef; --b: #ffdccb; background: linear-gradient(var(--a), var(--b)); } .rosita.tres .p-album .hoja { --canto: #e8a68f; }
+.rosita.tres .p-abc .hoja { --m: #63d3b6; --a: #f4fffb; --b: #c9f4e5; --canto: #86cfba; } .rosita.tres .p-recreo .hoja { --m: #ff86bd; --a: #fff5f9; --b: #ffcce1; --canto: #e58db5; } .rosita.tres .p-entrar .hoja { --m: #a77cf5; --a: #f7f0ff; --b: #e0d0ff; --canto: #b79be8; }
+.rosita.tres .p-niveles .hoja { --m: #ff86bd; --a: #d3b6ff; --b: #b488f2; } .rosita.tres .estante { --m: #ff86bd; --a: #fffcfa; --b: #ffe8f2; --canto: #e3a5c5; }
+.rosita.tres .p-niveles section { box-shadow: inset 0 4px 5px #ffffff80, inset 0 -5px 0 #6b1f581f, 0 5px 0 #6b1f5859, 0 11px 12px #6b1f5840; }
+.rosita.tres .nivel.es { box-shadow: var(--relieve), 0 0 0 5px #f8559b, 0 5px 0 5px #b92c70, var(--suave); } .rosita.tres .menu .nuevo { box-shadow: var(--luz), 0 0 0 4px #f8559b, 0 6px 0 4px #b92c70, 0 13px 14px #6b1f5866; }
+.rosita.tres .letras .sel { background: linear-gradient(#ffe0ee, #ffa9ce); box-shadow: inset 0 2px 0 #fff3f8, inset 0 -3px 0 #f583b5, 0 5px 0 #2b154052, 0 5px 0 var(--c), 0 9px 9px -2px #6b1f5840; }
+.rosita.tres .tabs .sel { text-shadow: 0 2px 0 #4f2a9c66; background: linear-gradient(#c3a6ff, #9a6cf2 60%, #8655e2); box-shadow: inset 0 2px 0 #e6d8ff, inset 0 -3px 0 #6f3fcb, 0 4px 0 #55309f, 0 8px 8px -2px #6b1f5840; } .rosita.tres .cosas-t .caro { background: linear-gradient(#fdeef5, #f3d6e5); }
+.rosita.tres .cajon { background: linear-gradient(#fff6ef, #ffdccb); box-shadow: inset 0 5px 7px #6b1f5833, 0 0 0 6px #ff86bd, 0 -2px 0 6px #ffc4de, 0 6px 0 6px #c9558c, 0 16px 22px 4px #6b1f5866; } .rosita.tres .fondos button { box-shadow: inset 0 4px 4px #ffffff99, inset 0 -5px 5px #6b1f5833, 0 4px 0 var(--filo), 0 9px 10px #6b1f5859; }
+.rosita .menu button { --t: #d3f8ea; --canto: #6cc7ac; } .rosita .menu button:nth-child(2) { --t: #ffd0e4; --canto: #e0709f; } .rosita .menu button:nth-child(3) { --t: #ffddcf; --canto: #ea9779; } .rosita .menu button:nth-child(4) { --t: #fff0cc; --canto: #e3b765; } .rosita .menu button:nth-child(5) { --t: #dfe5ff; --canto: #929fe4; } .rosita .menu button:nth-child(6) { --t: #eedcff; --canto: #b287e6; }
+
+/* ---- juegos ---- */
+.rosita.tres .carrera .marcador { background: linear-gradient(#ff9cc8, #f0609f 55%, #d8488a); } .rosita.tres .carrera .marcador i, .rosita.tres .carrera .marcador .si { background: #8a2766; box-shadow: inset 0 3px 4px #4a0f38, 0 1px 0 #ffffff59; } .rosita.tres .carrera .marcador i:not(.si) .gl-t { stroke: #ffc9e2; }
+.rosita.tres :is(.motor, .vida):not([data-f3]) { background: linear-gradient(#5a1450, #8f3380); box-shadow: inset 0 4px 5px #4a0f3880, 0 5px 0 var(--filo), 0 11px 13px #6b1f5845; } .rosita.tres :is(.monton, .nombre-d) { -webkit-text-stroke-color: var(--ciruela); } .rosita.tres .monton { filter: drop-shadow(0 7px 0 #5a1450) drop-shadow(0 12px 10px #5a145080); } .rosita.tres .nombre-d { filter: drop-shadow(0 6px 0 var(--ciruela)) drop-shadow(0 12px 10px #5a145080); }
+.rosita.tres .dos > i { -webkit-text-stroke-color: var(--ciruela); }
+
+/* ---- zona de mayores ---- */
+.rosita.tres #mayores { background: linear-gradient(#fffcfa, #fff0f6); box-shadow: inset 0 3px 0 #fff, 0 0 0 7px #ff86bd, 0 -2px 0 7px #ffc4de, 0 7px 0 7px #c9558c, 0 20px 40px 6px #4a0f3899; } .rosita.tres #mayores::backdrop { background: #5a145099; } .rosita.tres .panel h3 { color: #a33a86; }
+.rosita.tres .cuentas button { text-shadow: 0 2px 0 #4f2a9c66; background: linear-gradient(#c3a6ff, #9a6cf2 60%, #8655e2); box-shadow: inset 0 2px 0 #e6d8ff, inset 0 -3px 0 #6f3fcb, 0 5px 0 #55309f, 0 10px 11px -2px #6b1f5859; } .rosita.tres .panel section { box-shadow: inset 0 -3px 0 var(--filo2), 0 3px 0 #eec3d8, 0 8px 12px #6b1f581f; }
+.rosita.tres .panel :is(input:not([type=checkbox]), select) { border-color: #eec3d8; background: #fffafc; } .rosita.tres .dias i { background: linear-gradient(90deg, #ff98c6, #ec3f89); }
+@media (orientation: portrait) { .rosita.tres .taller { background: linear-gradient(#0000 42%, #f58fbf 52%, #dc6ba3); } }

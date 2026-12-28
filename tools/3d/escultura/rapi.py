@@ -61,7 +61,7 @@ COD=[((.38,1.03,.03),(.50,.99,-.17),.05),((.375,1.0,.03),(.47,.86,-.13),.045)]
 def codo(p): s=S(p); return np.minimum.reduce([hoja(s,a,b,w,.022,(.3,.6,0))[0] for a,b,w in COD])
 # ---- dentadura y lengua ----
 def dientes(p):
-    c=cabeza0(p); b=boca(p); arriba=boca(p+V(0,.046,0)); banda=np.maximum(np.maximum(c+.012,-(c+.085)),np.maximum(b+.0,-arriba)); banda=np.maximum(banda,.12-p[:,2]) # tira blanca bajo el labio
+    c=cabeza0(p); b=boca(p); arriba=boca(p+V(0,.046,0)); banda=inter(inter(c+.012,-(c+.085),.014),inter(b,-arriba,.014),.014); banda=inter(banda,.12-p[:,2],.014) # tira blanca bajo el labio, de cantos redondos
     s=S(p); col=caps(s,(.160,1.42,.62),(.157,1.372,.632),.024,.007); return u(np.maximum(banda,-(p[:,1]-1.33)),col,.012)-.006
 def lengua(p): return np.maximum(u(elip(p,(0,1.315,.42),(.155,.05,.27),rot('x',-6)),elip(p,(0,1.33,.60),(.12,.05,.10)),.05),cabeza0(p)+.03)
 # ---- patín (uno, centrado en el tobillo derecho x=0) ----
@@ -106,15 +106,15 @@ simple('casco',casco,(-.55,1.4,-.56),(.55,2.28,.56),PASO*.8,6500,None,lambda p:n
 simple('ribete',ribete,(-.55,1.4,-.6),(.55,2.15,.6),PASO*.6,3600)
 simple('rayo',rayo,(-.2,1.85,.1),(.2,2.28,.5),PASO*.3,1500)
 simple('rayobota',rayobota,(.03,.2,-.1),(.18,.46,.2),PASO*.25,900)
-def raya(L):
+def raya(L): # la vena clara del centro de cada pluma
     def f(v):
         R=[hoja(S(v),a,b,w,.046,n) for a,b,w,n in L]; D=np.stack([r[0] for r in R]); k=D.argmin(0); t=np.stack([r[1] for r in R])[k,np.arange(len(v))]; x=np.stack([r[2] for r in R])[k,np.arange(len(v))]
-        return (np.abs(np.abs(x)-.36)-.15*np.sin(np.pi*np.clip(t*1.12-.12,0,1))+.02)*.12
+        return (np.abs(x)-.40*np.sin(np.pi*np.clip(t*1.06-.10,0,1))**.8+.03)*.12
     return f
-simple('plumas',plumas,(-.6,1.25,-1.15),(.6,2.42,-.2),PASO*.7,5200,[raya([(a,b,w,(1,.25,.2)) for a,b,w in PLU])],todo)
+simple('plumas',plumas,(-.6,1.25,-1.15),(.6,2.42,-.2),PASO*.7,6200,[raya([(a,b,w,(1,.25,.2)) for a,b,w in PLU])],todo)
 simple('punta',punta,(-.4,1.1,-1.5),(.4,1.72,-1.1),PASO*.6,2600,[raya([(a,b,w,(0,.15,1)) for a,b,w in PUN])])
 simple('codo',lambda p:np.where(p[:,0]>0,codo(p),E_),(.3,.78,-.25),(.6,1.1,.1),PASO*.5,1000)
-if hay('dientes'): v,N,t=malla(dientes,(-.36,1.28,.08),(.36,1.62,.92),PASO*.55,3000); P.mete('dientes',v,N,t,np.full(len(v),.92))
+if hay('dientes'): v,N,t=malla(dientes,(-.36,1.28,.08),(.36,1.62,.92),PASO*.45,3600); P.mete('dientes',v,N,t,np.full(len(v),.92))
 simple('lengua',lengua,(-.25,1.2,.1),(.25,1.45,.85),PASO*.7,900)
 simple('bota',bota,(-.18,.16,-.24),(.18,.54,.4),PASO*.6,4200,[lambda v:np.abs(v[:,1]-.215)-.021],lambda p:np.minimum(bota(p),puno(p)))
 simple('puno',puno,(-.18,.4,-.2),(.18,.55,.17),PASO*.7,1000)

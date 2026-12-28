@@ -6,7 +6,7 @@ const huesos = { orejaD: ['cabeza', .262, 2.00, -.03], orejaI: ['cabeza', -.262,
 const PLIEGUE = { clasico: [0, 1, 0, 1, 0], pirata: [.10, 1.05, .20, 1, .10], rey: [.06, 1, .10, 1, .06], mago: [.06, 1, .02, 1, .02], lazo: [.62, 1.05, -.03, .9, .16], astronauta: [0, .8, 0, .78, 0], unicornio: [0, .001, 0, .001, 0] };
 const pastel = { pluma: '#cdaeff', plumas: ['#ff9fd2', '#8fdcff', '#a5f0d0'] };
 export const mimi = {
-  id: 'mimi', huesos, ojos: { iris: ['#6a1fa8', '#f08bff'], ceja: [.72, .8, .72], pestanas: true, grande: 1.13 }, alto: c => ({ astronauta: 0, unicornio: 0, pirata: 2.7, lazo: 2.7 }[c] ?? 2.6),
+  id: 'mimi', huesos, ojos: { iris: ['#6a1fa8', '#f08bff'], ceja: [.72, .8, .72], pestanas: true, grande: 1.18 }, alto: c => ({ astronauta: 0, unicornio: 0, pirata: 2.7, lazo: 2.7 }[c] ?? 2.6),
   piezas: [['cuerno', 'cuerno', 'cuerno', 1], ['cabeza', 'nariz', 'nariz'], ['cabeza', 'boquita', 'linea'], ['cabeza', 'bigotes', 'bigote']],
   pintura: pinta(
     { piel: '#dcc8ff', panza: '#f8f0ff', raya: '#f8f0ff', boca: '#861a49', ...pastel, mejilla: '#ff8ec4', filo: '#ffffff', ceja: '#8a5bd6', mas: (c, plastico, luz) => ({
@@ -15,6 +15,7 @@ export const mimi = {
     c => ({ piel: mezcla(c.piel, '#ffffff', .30), panza: '#ffffff', raya: c.pluma, pluma: c.pluma, plumas: ['#ff9fd2', c.claro, mezcla(c.piel, '#ffffff', .62)], mejilla: c.mejilla, filo: c.filo, ceja: c.ceja })),
   gorro(R, casco) { R.pliegue = PLIEGUE[casco] || PLIEGUE.clasico; },
   mueve(R, { pose, fase, t, dt, v }) {
+    if (pose === 'quieto' || pose === 'correr') for (const o of R.parp) o.rotation.x = max(o.rotation.x, -.80); // mirada dulce: el párpado, un pelín bajo
     const m = R.mem ||= { y: 0, cae: muelle(110, 8), vuela: muelle(70, 8), oreja: muelle(160, 11) }, y = R.yo.position.y, vy = dt > .004 ? max(-3, min(3, (y - m.y) / dt)) : 0, { H } = R; m.y = y;
     const corre = pose === 'correr', q = t % 3.1, tic = q < .28 ? sin(q / .28 * Math.PI * 2) * .22 : 0, [abre, eo, so, ec, sc] = R.pliegue;
     const o = m.oreja.va(corre ? -.30 : pose === 'uy' ? -.55 : pose === 'dormir' ? -.45 : pose === 'fiesta' || pose === 'salto' ? .12 : 0, dt), c = m.cae.va(-vy * .16, dt), z = m.vuela.va(corre ? .55 : .0, dt);

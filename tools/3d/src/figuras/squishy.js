@@ -1,7 +1,10 @@
 import { T } from '../piezas.js';
+import { plastico } from '../modelos.js';
+import { taller } from '../guiones/mesa.js';
 /* Squishies: muñequitos de espuma que se apachurran con el dedo y vuelven despacito. par = «id», «id|sil» (sombra con «?») o «id|brilla».
    3d/squishies/<id>.bin (hecho con escultura/squishies.py) trae una sola malla; los colores y la cara van en userData; masc = (nacarado, –, –, lo fino que es).
    Todo el apachurre ocurre en el sombreador de vértices: se hunde bajo el dedo, se ensancha alrededor (mismo volumen) y rebota.
+   «mochi1..5|color|letra»: los bichitos sin nombre del juego de buscar letras. Los colores salen de J.mochis y la letra, de abc.bin, va pegada a la panza y se aplasta con ella.
    La cara también la pinta el material, sobre la forma en reposo: por eso se arruga con la espuma. 1 unidad = 90 de la caja; centro en 0,0,0. */
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), col = new T.Color(), col2 = new T.Color(), pinza = (x, a, b) => Math.max(a, Math.min(b, x));
 
@@ -18,6 +21,7 @@ vec3 blando(vec3 p) {
   vec3 A = mix(d * .85, vec3(0., -.93, 0.), smoothstep(.5, 0., d.y)), m = q - A; q = A + mix(m * vec3(ax, ay, 1. / (ax * ay)), m * i + vec3(e, 0.) * dot(m.xy, e) * (s - i), w);
   float y = clamp((q.y + 1.) * .5, 0., 1.4); q.xy += uL.xy * y * y; q.y -= dot(uL.xy, uL.xy) * y * .35; return q;
 }`;
+const NORMAL = p => `vec3 objectNormal = normal, pB = blando(${p}); { vec3 a = normalize(abs(normal.y) < .8 ? cross(normal, vec3(0., 1., 0.)) : cross(normal, vec3(1., 0., 0.))), b = cross(normal, a); objectNormal = normalize(cross(blando(${p} + a * .015) - pB, blando(${p} + b * .015) - pB)); }`;
 const CARA = `
 uniform vec4 uCara, uOjos, uBoca, uMof; uniform vec3 uGesto, uRosa; uniform vec2 uMira;
 float seg(vec2 p, vec2 a, vec2 b) { vec2 q = p - a, e = b - a; return length(q - e * clamp(dot(q, e) / dot(e, e), 0., 1.)); }
@@ -26,16 +30,16 @@ float arco(vec2 p, float g, float r) { vec2 c = vec2(sin(g), cos(g)); p.x = abs(
 `;
 function material(sil) {
   const m = new T.MeshStandardMaterial({ color: '#fff', vertexColors: true, roughness: .52, metalness: 0 });
-  const U = m.userData.U = { uP: { value: [new T.Vector4(), new T.Vector4()] }, uD: { value: [V(0, 0, -1), V(0, 0, -1)] }, uG: { value: new T.Vector4(0, 0, -1, 0) }, uL: { value: V() }, uAire: { value: 0 }, uT: { value: 0 }, uBri: { value: 0 }, uSil: { value: 0 },
+  const U = m.userData.U = { uP: { value: [new T.Vector4(), new T.Vector4()] }, uD: { value: [V(0, 0, -1), V(0, 0, -1)] }, uG: { value: new T.Vector4(0, 0, -1, 0) }, uL: { value: V() }, uAire: { value: 0 }, uT: { value: 0 }, uBri: { value: 0 }, uPal: { value: 0 }, uSil: { value: 0 },
     uCara: { value: new T.Vector4(0, 0, 1, 1) }, uOjos: { value: new T.Vector4(.34, .1, .125, .24) }, uBoca: { value: new T.Vector4(-.13, .1, 0, 0) }, uMof: { value: new T.Vector4(.52, -.13, .13, .8) }, uGesto: { value: V() }, uRosa: { value: new T.Color('#ff6f95') }, uMira: { value: new T.Vector2() } };
   m.customProgramCacheKey = () => 'squishy';
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, U);
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nattribute float sombra; attribute vec4 masc; varying vec4 vR, vMa; varying float vHoyo; ${BLANDO}`)
-      .replace('#include <beginnormal_vertex>', `vec3 objectNormal = normal, pB = blando(position); { vec3 a = normalize(abs(normal.y) < .8 ? cross(normal, vec3(0., 1., 0.)) : cross(normal, vec3(1., 0., 0.))), b = cross(normal, a); objectNormal = normalize(cross(blando(position + a * .015) - pB, blando(position + b * .015) - pB)); }
+      .replace('#include <beginnormal_vertex>', `${NORMAL('position')}
         vR = vec4(position, sombra); vMa = masc; vHoyo = 0.; for (int i = 0; i < 2; i++) { vec3 e = position - uP[i].xyz; vHoyo += uP[i].w * exp(-dot(e, e) * 8.); } vHoyo = normal.z < -.1 ? -1. : vHoyo;`)
       .replace('#include <begin_vertex>', 'vec3 transformed = pB;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec4 vR, vMa; varying float vHoyo; uniform float uT, uBri, uSil; float gFina = 0.; vec3 gCol = vec3(1.); ${CARA}
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec4 vR, vMa; varying float vHoyo; uniform float uT, uBri, uSil, uPal; float gFina = 0.; vec3 gCol = vec3(1.); ${CARA}
       float zona(float d) { float w = fwidth(d) * .75 + .002; return smoothstep(-w, w, d); }`)
       .replace('#include <lights_physical_pars_fragment>', T.ShaderChunk.lights_physical_pars_fragment.replace('vec3 irradiance = dotNL * directLight.color;', // la luz da la vuelta a la forma y entra por lo fino
         `float nl = dot(geometryNormal, directLight.direction); vec3 wr = vec3(.60, .50, .48), irradiance = saturate((nl + wr) / (1. + wr)) * directLight.color * .84; reflectedLight.directDiffuse += gCol * gCol * directLight.color * (saturate(-nl) * gFina * .16 + .035);`))
@@ -54,7 +58,7 @@ function material(sil) {
             float bo = zona(-(ab < .25 ? dB : dD)), le = zona(kA * .75 - length(b - vec2(0., -1.0 * kA))); bo *= step(.001, k); diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(.030, .008, .035), mix(vec3(.22, .012, .045), vec3(1., .20, .27), le), step(.25, ab)), bo); tin = max(tin, bo); }
           if (uSil > .5) { vec2 q = f / .72, c = q - vec2(0., .24); float d = min(min(arco(vec2(c.x * .954 - c.y * .301, c.x * .301 + c.y * .954), 2.05, .26), min(seg(q, vec2(.184, .056), vec2(.02, -.10)), seg(q, vec2(.02, -.10), vec2(0., -.24)))) - .09, length(q - vec2(0., -.53)) - .115); bri = zona(-d); } }
         if (uSil > .5) diffuseColor.rgb = vec3(.072, .038, .235);
-        diffuseColor.rgb *= 1. - bri; gCol = diffuseColor.rgb;`)
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.62, .57, .74), uPal * .6); diffuseColor.rgb *= 1. - bri; gCol = diffuseColor.rgb;`)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor - .22 * uBri - .32 * vMa.x, .14, ojo);')
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nif (ojo > 0.) { vec3 tx = normalize(vec3(1., 0., 0.) - normal * normal.x), ty = cross(normal, tx); normal = normalize(mix(normal, normalize(normal * .8 + (tx * oUV.x + ty * oUV.y) * .75), ojo)); }')
       .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += vec3(1.) * bri;')
@@ -69,24 +73,37 @@ function material(sil) {
 /* la sombra en el suelo también se apachurra */
 function matSombra(U) { const m = new T.MeshDepthMaterial(); m.customProgramCacheKey = () => 'squishysombra'; m.onBeforeCompile = s => { Object.assign(s.uniforms, U); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + BLANDO).replace('#include <begin_vertex>', 'vec3 transformed = blando(position);'); }; return m; }
 
+/* la letra de la panza: el mismo apachurre que el cuerpo. uSalto: de dónde crece (la panza) y cuánto */
+function matLetra(U, uSalto, o) { const m = plastico({ color: '#ffffff', roughness: .36, brillo: .7, filo: '#ffffff', fuerza: .2, calor: .16, ...o }), antes = m.onBeforeCompile; m.fog = false; m.customProgramCacheKey = () => 'mochiletra';
+  m.onBeforeCompile = s => { antes(s); Object.assign(s.uniforms, U, { uSalto }); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform vec4 uSalto;\n' + BLANDO).replace('#include <beginnormal_vertex>', 'vec3 pR = uSalto.xyz + (position - uSalto.xyz) * uSalto.w;\n' + NORMAL('pR')).replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed = pB;'); }; return m; }
+
 /* ---------- las esculturas ---------- */
 const traidos = new Map(), hechos = new Map();
 /* Si una escultura falta, la promesa no falla: saldrá una bolita con cara. */
 export function traeSquishy(id, M) { if (!traidos.has(id)) { const p = M.trae('squishies/' + id).catch(() => null).then(() => { p.hecho = true; }); traidos.set(id, p); } return traidos.get(id); }
-function pinta(g) { // color de cada trozo, con su degradado de arriba abajo
+/* un mochi sin su escultura o sin las letras no sale: se queda la foto con la letra que ya hay en el HTML */
+const mochis = new Map(), esMochi = id => id.startsWith('mochi'), tinta = c => globalThis.J.mochis[c] || globalThis.J.mochis.rosa;
+function traeMochi(id, M) { if (!mochis.has(id)) { const p = Promise.all([M.trae('squishies/' + id), M.trae('abc')]).then(() => { p.hecho = true; }, e => { mochis.delete(id); throw e; }); mochis.set(id, p); } return mochis.get(id); }
+function pinta(g, t = {}) { // color de cada trozo, con su degradado de arriba abajo
   const p = g.attributes.position, c = new Float32Array(p.count * 3); let i = 0;
-  for (const [n, a, b] of g.userData.col) { let lo = 1e9, hi = -1e9; for (let j = i; j < i + n; j++) { const y = p.getY(j); lo = Math.min(lo, y); hi = Math.max(hi, y); } col.set(a); col2.set(b || a);
+  for (const [n, a, b] of g.userData.col) { let lo = 1e9, hi = -1e9; for (let j = i; j < i + n; j++) { const y = p.getY(j); lo = Math.min(lo, y); hi = Math.max(hi, y); } col.set(t[a] || a); col2.set(t[b] || b || t[a] || a);
     for (let j = i; j < i + n; j++) { const k = T.MathUtils.smoothstep(1 - (p.getY(j) - lo) / (hi - lo), .15, 1); c[j * 3] = col.r + (col2.r - col.r) * k; c[j * 3 + 1] = col.g + (col2.g - col.g) * k; c[j * 3 + 2] = col.b + (col2.b - col.b) * k; } i += n; }
   g.setAttribute('color', new T.BufferAttribute(c, 3)); return g;
 }
 function bolita(id) { const g = new T.SphereGeometry(1, 44, 30), n = g.attributes.position.count, h = [...id].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) * 47 % 360; g.scale(.98, .86, .8); g.setAttribute('sombra', new T.Float32BufferAttribute(new Float32Array(n).fill(1), 1)); g.setAttribute('masc', new T.Float32BufferAttribute(new Float32Array(n * 4).map((_, i) => i % 4 === 3 ? .1 : 0), 4)); const c = l => '#' + col.setHSL(h / 360, .85, l).getHexString(); g.userData = { col: [[n, c(.74), c(.64)]], cara: [0, -.02, 1, 1] }; return g; }
+function geoMochi(id, c, M) { const k = id + '|' + c; if (!hechos.has(k)) { const G = M.geos['squishies/' + id].cuerpo, g = new T.BufferGeometry(); for (const a of ['position', 'normal', 'sombra', 'masc']) g.setAttribute(a, G.attributes[a]); g.setIndex(G.index); g.userData = G.userData; hechos.set(k, pinta(g, tinta(c))); } return hechos.get(k); }
+/* la letra sobre la panza: su relieve es un polinomio que trae la escultura */
+const relieve = ([x0, y0, w, h, ...c]) => (x, y) => { const a = ((x - x0) / w) ** 2, b = (y - y0) / h; let z = 0; for (let i = 2; i >= 0; i--) z = z * a + c[i * 4] + b * (c[i * 4 + 1] + b * (c[i * 4 + 2] + b * c[i * 4 + 3])); return z + .02; };
+const letraMochi = (id, c, pa) => taller.letraEn(c, id, { alto: .80, ancho: 1.03, diag: 1.13, y0: pa[1], sup: relieve(pa), borde: .034 });
 function geoDe(id, M) { if (!hechos.has(id)) { const G = M.geos['squishies/' + id], g = G?.cuerpo || bolita(id); pinta(g); if (!G) return g; hechos.set(id, g); } return hechos.get(id); }
 
 /* ---------- el muñeco ---------- */
 const muelle = (o, k, meta, w, z, dt) => { o['v' + k] += (w * w * (meta - o[k]) - 2 * z * w * o['v' + k]) * dt; o[k] += o['v' + k] * dt; };
-export function creaSquishy(id, M, { sil = false, brilla = false } = {}) {
-  const g = geoDe(id, M), u = g.userData, mat = material(), U = mat.userData.U, o = new T.Group(), malla = new T.Mesh(g, mat); o.add(malla); malla.castShadow = true; malla.receiveShadow = false; malla.frustumCulled = false; malla.customDepthMaterial = matSombra(U);
+export function creaSquishy(id, M, { sil = false, brilla = false, color, letra } = {}) {
+  const mochi = esMochi(id), g = mochi ? geoMochi(id, color, M) : geoDe(id, M), u = g.userData, mat = material(), U = mat.userData.U, o = new T.Group(), malla = new T.Mesh(g, mat); o.add(malla); malla.castShadow = true; malla.receiveShadow = false; malla.frustumCulled = false; malla.customDepthMaterial = matSombra(U);
   if (u.cara) U.uCara.value.fromArray(u.cara); if (u.ojos) U.uOjos.value.fromArray(u.ojos); if (u.boca) U.uBoca.value.fromArray(u.boca); if (u.mof) U.uMof.value.fromArray(u.mof); if (u.rosa) U.uRosa.value.set(u.rosa);
+  const pa = u.panza, uSalto = { value: new T.Vector4(0, pa?.[1] || 0, pa?.[4] || 0, 1) }, dice = { color, letra, animo: '', t: 0 }, letras = mochi ? [matLetra(U, uSalto), matLetra(U, uSalto, { brillo: .3 })].map(m => { const q = new T.Mesh(taller.vacia, m); q.frustumCulled = false; malla.add(q); return q; }) : [];
+  const viste = () => { const c = dice.animo === 'contento' ? '#0fa65c' : dice.animo === 'palido' ? '#8c80a8' : tinta(dice.color).letra; letras[0].material.color.set(c); letras[1].material.color.set(taller.honda(c)); U.uPal.value = dice.animo === 'palido' ? 1 : 0; };
   const p = g.attributes.position, n = g.attributes.normal, P = U.uP.value, D = U.uD.value, G = U.uG.value, fase = Math.random() * 6.3, cada = 2.8 + Math.random() * 2;
   /* e: estado. s aplastado; lx, ly inclinación (muelles); ap carita apretada; feliz al soltar; suelto: segundos desde que se soltó */
   const e = { s: 0, vs: 0, lx: 0, vlx: 0, ly: 0, vly: 0, feliz: 0, ap: 0, t: fase, suelto: 9 }, a = V(), b = V(), eje = V(0, 0, -1);
@@ -105,10 +122,16 @@ export function creaSquishy(id, M, { sil = false, brilla = false } = {}) {
       q.F = f;
     },
     suelta(k) { for (const q of k === undefined ? Q : [Q[k]]) if (q.on) { q.on = false; q.F = 0; if (!Q[0].on && !Q[1].on) { e.suelto = 0; e.vs -= 3 * yo.hundido; } } },
-    cambia(q = {}) { U.uSil.value = q.sil ? 1 : 0; U.uBri.value = q.brilla ? 1 : 0; },
+    cambia(q = {}) {
+      U.uSil.value = q.sil ? 1 : 0; U.uBri.value = q.brilla ? 1 : 0; if (!mochi) return;
+      Object.assign(dice, { color: q.color, letra: q.letra, animo: '', t: 0 }); malla.geometry = geoMochi(id, q.color, M); const r = q.letra && letraMochi(id, q.letra, pa); letras[0].geometry = r ? r.l : taller.vacia; letras[1].geometry = r ? r.b : taller.vacia; viste();
+    },
+    /* cómo le va a la letra: '' | 'contento' (verde y da un saltito) | 'palido' */
+    animo(a) { if (mochi && a !== dice.animo) { dice.animo = a; dice.t = 0; viste(); } },
     limpia() { Object.assign(e, { s: 0, vs: 0, lx: 0, vlx: 0, ly: 0, vly: 0, feliz: 0, ap: 0, suelto: 9 }); for (const q of Q) { q.on = false; q.F = 0; } P[0].w = P[1].w = 0; },
     cuadro(dt, t, quieto) {
-      U.uT.value = t; if (quieto) { yo.limpia(); U.uAire.value = 0; U.uGesto.value.set(0, 0, 0); G.w = 0; U.uL.value.set(0, 0, 0); return; }
+      U.uT.value = t; if (mochi) { dice.t += dt; uSalto.value.w = 1 + (dice.animo === 'contento' ? .22 * taller.brinco(dice.t / .7) : 0); }
+      if (quieto) { yo.limpia(); U.uAire.value = 0; U.uGesto.value.set(0, 0, 0); G.w = 0; U.uL.value.set(0, 0, 0); return; }
       dt = Math.min(dt, .05); e.t += dt; e.suelto += dt; const on = Q[0].on || Q[1].on, v = 1 - Math.exp(-dt * 16); let mx = 0, my = 0;
       Q.forEach((q, i) => { const c = P[i], h = c.w; if (!q.on) { c.w = Math.max(0, h - (h * (h > .72 ? 2.6 : .8) + .12) * dt); return; } // vuelve deprisa al principio y luego despacito, como la espuma
         c.x += (q.C.x - c.x) * v; c.y += (q.C.y - c.y) * v; c.z += (q.C.z - c.z) * v; D[i].lerp(q.d, v).normalize(); c.w += (q.F - h) * (1 - Math.exp(-dt * (h < q.F * .6 ? 17 : 5))); mx += (q.x - q.x0) * .45; my += (q.y - q.y0) * .3; });
@@ -120,16 +143,17 @@ export function creaSquishy(id, M, { sil = false, brilla = false } = {}) {
       const c = e.t % cada, pa = on || e.suelto < 2 || c > .18 ? 0 : Math.sin(c / .18 * Math.PI); U.uGesto.value.set(e.ap, e.feliz, pa); U.uMira.value.set(Math.sin(e.t * .6) * .05, Math.sin(e.t * .9 + 1) * .03);
       malla.rotation.set(Math.sin(e.t * .8 + 1) * .025, Math.sin(e.t * .65) * .10, Math.sin(e.t * 1.05) * .022);
     },
-    libera() { mat.dispose(); malla.customDepthMaterial.dispose(); } };
-  yo.cambia({ sil, brilla }); return yo;
+    libera() { mat.dispose(); letras.forEach(q => q.material.dispose()); malla.customDepthMaterial.dispose(); } };
+  yo.cambia({ sil, brilla, color, letra }); return yo;
 }
 
 /* ---------- la figura ---------- lee data-dedo="x,y,fuerza" (o data-dedos="x,y,f;x,y,f", dos dedos) de su elemento o del más cercano que lo tenga */
-const partes = par => { const [id, que] = par.split('|'); return [id, { sil: que === 'sil', brilla: que === 'brilla' }]; };
-export const squishy = { capa: 'mundo', caja: [200, 200], ancla: [100, 100], unidad: 90, reserva: 1, clave: par => par.split('|')[0], trae: par => traeSquishy(par.split('|')[0], squishy.M),
-  crea(par, M) { const s = creaSquishy(partes(par)[0], M); let antes = ''; return { o: s.o, s, cambia(q, al) { s.cambia(partes(q)[1]); if (al) { s.limpia(); antes = ''; } },
+const partes = par => { const [id, que, letra] = par.split('|'); return [id, esMochi(id) ? { color: que, letra } : { sil: que === 'sil', brilla: que === 'brilla' }]; };
+export const squishy = { capa: 'mundo', caja: [200, 200], ancla: [100, 100], unidad: 90, reserva: 1, clave: par => par.split('|')[0], trae: par => (esMochi(par) ? traeMochi : traeSquishy)(par.split('|')[0], squishy.M),
+  crea(par, M) { const [id, q0] = partes(par), s = creaSquishy(id, M, q0), mochi = esMochi(id); let antes = ''; return { o: s.o, s, cambia(q, al) { s.cambia(partes(q)[1]); if (al) { s.limpia(); antes = ''; } },
     cuadro(dt, t, info, el) { const k = info.prop ? .47 * Math.min(1, info.prop) : 1, q = el?.closest?.('[data-dedo]')?.dataset, d = q ? q.dedos || q.dedo : ''; s.o.scale.setScalar(k);
       if (d !== antes) { antes = d; const l = d ? d.split(';').slice(0, 2) : []; for (const i of [0, 1]) if (l[i]) { const [x, y, f] = l[i].split(',').map(Number); s.aprieta(x * 1.11, y * 1.11, f || 0, i); } else s.suelta(i); }
+      if (mochi && el) { const c = el.parentElement?.classList; s.animo(c?.contains('contento') ? 'contento' : c?.contains('palido') ? 'palido' : ''); taller.deFrente(s.o, info, .8); }
       s.cuadro(dt, t, info.foto); }, suelta() { s.libera(); } }; } };
 export const tipos = { squishy };
 export const inicia = M => { squishy.M = M; };

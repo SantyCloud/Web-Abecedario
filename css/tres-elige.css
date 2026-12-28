@@ -42,6 +42,7 @@
 /* ---- en dibujo: cielo, prado y peana ---- */
 html:not(.tres) .elige { background: radial-gradient(130% 34% at 78% 74%, #7ccf46 0 70%, #0000 70.3%), radial-gradient(120% 34% at 10% 80%, #4fb957 0 70%, #0000 70.3%), linear-gradient(#5cc8ff, #dff5ff 60%, #8fdc4a 60%); }
 html.rosita:not(.tres) .elige { background: radial-gradient(130% 34% at 78% 74%, #ff9dc9 0 70%, #0000 70.3%), radial-gradient(120% 34% at 10% 80%, #cfa4ff 0 70%, #0000 70.3%), linear-gradient(#d9b8ff, #ffe0ef 60%, #ffb3d6 60%); }
+html:not(.tres) .heroe-e { height: min(55%, 80vw); } /* sitio para la mandarina, el cuerno… bajo el cartel */
 html:not(.tres) .heroe-e::before { content: ''; position: absolute; left: 4%; right: 4%; bottom: -9%; height: 20%; border-radius: 50%; background: radial-gradient(closest-side, #fff6dc 0 72%, #ffc93a 73% 80%, #ff5fa2 81%); box-shadow: 0 16px 0 #c93a78, 0 26px 14px #2b154040; } html:not(.tres) .heroe-e > svg { position: relative; }
 
 /* ---- en 3D ---- */

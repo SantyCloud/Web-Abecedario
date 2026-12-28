@@ -1,5 +1,6 @@
 import { T, mergeVertices } from '../piezas.js';
 import { plastico } from '../modelos.js';
+import { tono, tira } from '../mundos/rosita.js';
 /* Conocer y trazar la letra. Las reglas siguen en js/juegos.js: aquí solo se lee lo que dice la página y se pinta en 3D.
    - conoce: tablero con las dos letras en relieve, la tinta de Borrón que las tapa y las cartas sorpresa que se dan la vuelta.
    - traza: tablero con el surco de la letra; una canica marca dónde va el dedo y detrás crece un tubo de caramelo.
@@ -15,7 +16,7 @@ const losa = (w, h, r, z, e, hueco = 0) => { const f = redondo(T.Shape, w - 2 * 
 const mat = (color, { luz = 0, ...o } = {}) => { const m = plastico({ color, roughness: .34, brillo: .8, sombra: false, filo: '#ffffff', fuerza: .4, calor: .18, ...o }); m.emissive.set(color).multiplyScalar(luz); m.fog = false; return m; }; // luz: brillo propio, para que el color no se apague en ningún mundo
 let F = null; // lo que no cambia entre letras se hace una vez
 function fijas() {
-  if (F) return F; const m = { oro: mat('#ffcf14', { luz: .44, filo: '#fff6c0' }), rayo: mat('#ffd81c', { roughness: .25, luz: .42, filo: '#ffffff' }), nata: mat('#fff4dc', { roughness: .6, brillo: 0, calor: 0, luz: .34 }), palo: mat('#ff6b4a', { filo: '#ffd0a0' }), coral: mat('#ff5a38', { sombra: true, roughness: .28, brillo: 1 }), viol: mat('#7646ff', { sombra: true, roughness: .28, brillo: 1 }), turq: mat('#14c9b2', { luz: .12 }), dorso: mat('#7440f2', { calor: .25 }), verde: mat('#4df08c', { roughness: .22, brillo: 1, calor: .5 }), blanco: mat('#ffffff', { roughness: .3 }), negro: mat('#1c0b33', { roughness: .15, brillo: 1, calor: 0 }), lima: mat('#9be015', { calor: .6 }), rosa: mat('#ff5fc0', { calor: .5 }) };
+  if (F) return F; const m = { oro: mat(tono('#ffcf14'), { luz: .44, filo: tono('#fff6c0') }), rayo: mat('#ffd81c', { roughness: .25, luz: .42, filo: '#ffffff' }), nata: mat(tono('#fff4dc'), { roughness: .6, brillo: 0, calor: 0, luz: .34 }), palo: mat(tono('#ff6b4a'), { filo: tono('#ffd0a0') }), coral: mat('#ff5a38', { sombra: true, roughness: .28, brillo: 1 }), viol: mat('#7646ff', { sombra: true, roughness: .28, brillo: 1 }), turq: mat('#14c9b2', { luz: .12 }), dorso: mat(tono('#7440f2'), { calor: .25 }), verde: mat('#4df08c', { roughness: .22, brillo: 1, calor: .5 }), blanco: mat('#ffffff', { roughness: .3 }), negro: mat('#1c0b33', { roughness: .15, brillo: 1, calor: 0 }), lima: mat('#9be015', { calor: .6 }), rosa: mat('#ff5fc0', { calor: .5 }) };
   const f = new T.Shape(); [[1.5, 6], [-4.2, -1], [-.7, -1], [-1.5, -6], [4.2, 1], [.7, 1]].forEach(([x, y], i) => f[i ? 'lineTo' : 'moveTo'](x, y)); f.closePath(); const rayo = lisa(new T.ExtrudeGeometry(f, { depth: 1.2, bevelSize: .9, bevelThickness: .9, bevelSegments: 4, curveSegments: 2 })); rayo.translate(0, 0, -.6);
   const a = new T.Shape(); [[-9, -3.6], [1, -3.6], [1, -9], [12, 0], [1, 9], [1, 3.6], [-9, 3.6]].forEach(([x, y], i) => a[i ? 'lineTo' : 'moveTo'](x, y)); a.closePath(); const flecha = lisa(new T.ExtrudeGeometry(a, { depth: 2, bevelSize: 1.5, bevelThickness: 1.6, bevelSegments: 5, curveSegments: 2 }));
   return F = { m, rayo, flecha, esf: new T.SphereGeometry(1, 28, 18), aro: new T.TorusGeometry(1, .16, 10, 36), raya: new T.CapsuleGeometry(.95, 5, 3, 8), palo: new T.CylinderGeometry(1, 1, 1, 18), onda: new T.RingGeometry(.86, 1, 40) };
@@ -44,7 +45,7 @@ function tubo(q, r, X, Y, M = 16) {
    distancia y hacia dónde queda el trazo (dg); el relieve, la sombra y los colores se calculan por píxel: siempre nítidos. */
 const fondo = R => R * .62;
 function matPlaca(R) {
-  const m = plastico({ color: '#ffe9b4', roughness: .45, brillo: .5, sombra: false, filo: '#ffffff', fuerza: .25 }), a = m.onBeforeCompile; m.fog = false; m.customProgramCacheKey = () => 'placa' + R;
+  const m = plastico({ color: tono('#ffe9b4'), roughness: .45, brillo: .5, sombra: false, filo: '#ffffff', fuerza: .25 }), a = m.onBeforeCompile; m.fog = false; m.customProgramCacheKey = () => 'placa' + R;
   m.onBeforeCompile = s => { a(s); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 dg; varying vec3 vG;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvG = dg;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nuniform mat3 normalMatrix; varying vec3 vG; const float R = ${R.toFixed(2)}; float hondo(float d) { float q = clamp((d - R + 1.) / 5.4, 0., 1.); return -${fondo(R).toFixed(2)} * (1. - smoothstep(R * .5, R, d)) + 1.7 * pow(sin(q * 3.14159), 2.); }`)
       .replace('#include <color_fragment>', '#include <color_fragment>\nfloat dS = vG.x; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.), zona(2.7 - abs(dS - R - 1.7))); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.062, .022, .27), zona(R - .7 - dS)); float soS = dS < R ? mix(.95, .5, smoothstep(R * .25, R * .95, dS)) : 1. - .3 * smoothstep(R + 3.4, R + 4.6, dS) * (1. - smoothstep(R + 4.6, R + 10., dS)); diffuseColor.rgb *= soS;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * .32;')
@@ -151,3 +152,4 @@ const conoce = { sel: '.conoce', crea(el, M) {
     cierra() { vivo = false; M.E.remove(g); if (m) m.tab.children.forEach(o => o.geometry.dispose()); cartas.forEach(c => M.E.remove(c.o)); geoC?.forEach(x => x.dispose()); } };
 } };
 export const guiones = [conoce, traza];
+export const inicia = M => M.alTema.push(() => { tira(F); F = null; });
