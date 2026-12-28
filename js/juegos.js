@@ -289,7 +289,7 @@ globalThis.J = globalThis.J || {};
     J.preparaVoz(id, 'comun', ...J.mundos[mundo].letras);
     /* La primera vez no sale ninguna letra hasta que Rapi termina de explicarlo. */
     if (novato) espera = 1e9;
-    p.di(novato ? 'comun:i_carrera' : '', `${id}:atrapa`).then(() => { if (novato) { espera = 0; J.E.sabeCorrer = true; J.guarda(); p.despues(700, () => { const b = puerta?.os.find(o => o.id === id); if (b && !b.visto) J.señala(b.e); }); } });
+    p.di(novato ? 'comun:i_carrera' + (J.E.puesto.personaje === 'rapi' ? '' : '2') : '', `${id}:atrapa`).then(() => { if (novato) { espera = 0; J.E.sabeCorrer = true; J.guarda(); p.despues(700, () => { const b = puerta?.os.find(o => o.id === id); if (b && !b.visto) J.señala(b.e); }); } });
     await new Promise(ok => { resolver = ok; });
   };
 

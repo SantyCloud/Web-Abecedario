@@ -176,6 +176,12 @@
  {
   "voz": "mx",
   "pack": "comun",
+  "id": "i_carrera2",
+  "texto": "¡A correr! Toca arriba o abajo."
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
   "id": "i_globos",
   "texto": "¡Explota los globos!"
  },
@@ -430,6 +436,12 @@
   "pack": "comun",
   "id": "descanso",
   "texto": "¡Uf, cuánto hemos corrido! Rapi necesita descansar. ¡Tú también! ¿Jugamos luego?"
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
+  "id": "descanso2",
+  "texto": "¡Uf, cuánto hemos corrido! ¿Jugamos luego?"
  },
  {
   "voz": "mx",

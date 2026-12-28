@@ -68,7 +68,7 @@ globalThis.J = globalThis.J || {};
           <span class="fig">${ya ? J.dino(id) : J.huevo(id, Math.min(2, J.E.letras[id]?.paso || 0))}</span><span class="placa">${J.glifo(J.may(id), { grosor: 18 })}</span>${es ? `<span class="aqui">${J.heroe('quieto')}</span>` : ''}</button>`; }).join('')}
         <button class="nodo jefe-n ${finPend && n === 4 ? 'ya es' : J.E.jefes[n] ? 'ya' : J.jefeAbierto(n) ? 'va es' : 'no'}" data-jefe="${n}" style="left:${pts[N - 1][0]}%;top:${pts[N - 1][1]}%" aria-label="Jefe Borrón"><span class="fig">${J.E.jefes[n] ? J.trofeo(n) : J.borron({ vida: 0.8, cara: 'burlon', disfraz: m.disfraz })}</span></button></section>`;
     }).join('')}</div>
-    <button class="mayores-b" aria-label="Zona de mayores">${J.ic.ajustes}</button><button class="niveles-b" aria-label="Niveles">${J.ic.niveles}</button><nav class="menu">${[['album', 'sauropod', 'Mis dinos'], ['mundo', 'artist-palette', 'Mi mundo'], ['taller', 'crown', 'Taller'], ['recreo', 'soccer-ball', 'Recreo'], ['abc', 'open-book', 'ABC']].map(([k, d, t]) => `<button data-ir="${k}">${J.dibujo(d)}<span>${t}</span></button>`).join('')}</nav>`;
+    <button class="mayores-b" aria-label="Zona de mayores">${J.ic.ajustes}</button><button class="niveles-b" aria-label="Niveles">${J.ic.niveles}</button><nav class="menu">${[['album', 'sauropod', 'Mis dinos'], ['squishies', '', 'Squishies'], ['mundo', 'artist-palette', 'Mi mundo'], ['taller', 'crown', 'Taller'], ['recreo', 'soccer-ball', 'Recreo'], ['abc', 'open-book', 'ABC']].map(([k, d, t]) => `<button data-ir="${k}">${d ? J.dibujo(d) : J.fotoSquishy(J.squishyNuevo || 'c')}<span>${t}</span></button>`).join('')}</nav>`;
     p.al('.mayores-b', 'click', () => J.mayores()); p.al('.niveles-b', 'click', () => { J.fx.toque(); J.ir('niveles'); });
     const tira = p.el.querySelector('.tira');
     p.el.querySelectorAll('.zona').forEach((z, n) => {
@@ -88,7 +88,7 @@ globalThis.J = globalThis.J || {};
     });
     p.al('.menu', 'click', e => { const b = e.target.closest('button'); if (!b) return; J.fx.toque(); J.ir(b.dataset.ir); });
     const compra = Object.entries(J.tienda).some(([t, xs]) => xs.some(x => !J.E.tiene[t].includes(x.id) && x.precio <= J.E.rayitos)), bTaller = p.el.querySelector('[data-ir=taller]');
-    bTaller.classList.toggle('nuevo', compra);
+    bTaller.classList.toggle('nuevo', compra); p.el.querySelector('[data-ir=squishies]').classList.toggle('nuevo', !!J.squishyNuevo); // acaba de ganar uno: que vaya a verlo
     p.ayuda(() => { centra(true); J.di(que); J.señala(guia); }, 9000);
 
     /* Primera visita del día con letras aprendidas: repaso corto con premio. */
@@ -184,9 +184,10 @@ globalThis.J = globalThis.J || {};
         let q = p.hijo(); await J.juegos.conoce(q, { id }); q.cerrar();
         q = p.hijo(); await J.juegos.traza(q, { id }); q.cerrar();
       } else { const q = p.hijo(); await J.juegos[plan[k]](q, { id }); q.cerrar(); }
-      if (!repetida) { J.ficha(id).paso = k + 1; if (k < 3) J.E.debe = k === 1 ? 'rayitos' : 'pegatina'; J.guarda(); }
+      const regala = k === 1 ? 'rayitos' : k || repetida ? 'pegatina' : 'squishy:' + id; // la primera prueba de una letra nueva trae su squishy
+      if (!repetida) { J.ficha(id).paso = k + 1; if (k < 3) J.E.debe = regala; J.guarda(); }
       J.centro(pasosHTML(k + 1, id)); J.repite(null);
-      if (k < 3) { const q = p.hijo(); await J.premio(q, k === 1 ? 'rayitos' : 'pegatina'); q.cerrar(); }
+      if (k < 3) { const q = p.hijo(); await J.premio(q, regala); q.cerrar(); }
       else { const q = p.hijo(); await J.nacimiento(q, id, repetida); q.cerrar(); }
     }
     const fin = J.mundos[n].letras.every(J.rescatada) && !J.E.jefes[n];
@@ -206,7 +207,12 @@ globalThis.J = globalThis.J || {};
       if (n === 3) ok();
     }));
     J.E.debe = ''; p.ayuda(null); caja.innerHTML = J.regalo(2); caja.classList.add('abierta'); J.fx.fanfarria(); J.confeti(110);
-    if (tipo === 'pegatina') {
+    const sq = tipo.startsWith('squishy:') ? tipo.slice(8) : '';
+    if (J.squishies[sq]) { /* sale botando de la caja, cae en su sitio y ya se puede apachurrar */
+      caja.classList.add('se-va'); dentro.classList.add('con-squishy'); J.squishyNuevo = sq;
+      dentro.innerHTML = `<button class="mimo bota" aria-label="Squishy: ${J.palabras[J.squishies[sq]][0]}">${J.squishy(sq)}</button>`; J.apachurra(p, dentro.firstElementChild);
+      [620, 1010, 1260].forEach((ms, i) => p.despues(ms, () => J.fx.squish(0.8 - i * 0.25))); J.vuelaRayitos(caja, 3); await p.di(`${sq}:de_${J.squishies[sq]}`);
+    } else if (tipo === 'pegatina') {
       const x = J.nuevaPegatina(); dentro.innerHTML = `<div class="pega sale" ${J.f3('pega', x)}>${J.dibujo(x)}</div>`;
       J.vuelaRayitos(caja, 3); await p.di('comun:pegatina');
     } else {
@@ -272,6 +278,63 @@ globalThis.J = globalThis.J || {};
     J.confeti(260); J.fx.fanfarria(); await q.di('comun:final'); await q.di('comun:final_borron'); J.confeti(200); await siguiente(q); J.ir('mapa', { recien: true });
   };
 
+  /* ============ Squishies ============ */
+  /* La foto de su figura, también en dibujo. Si no llega, el dibujo de su palabra. */
+  const FOTO = id => `3d/fotos/squishy-${id}.webp`;
+  J.fotoSquishy = (id, { silueta = false } = {}) => silueta ? `<span class="squishy sil"><i style="-webkit-mask-image:url(${FOTO(id)});mask-image:url(${FOTO(id)})"></i><b>?</b></span>`
+    : `<svg class="squishy" viewBox="0 0 200 200" aria-hidden="true"><image href="${FOTO(id)}" width="200" height="200" data-fija onerror="J.sinFoto(this,'${id}')"/></svg>`;
+  J.sinFoto = (im, id) => { im.onerror = null; im.setAttribute('href', 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 38 38">${J.dibujos[J.palabras[J.squishies[id]][1]]}</svg>`)); };
+  J.squishy = J.fotoSquishy;
+  /* Apachurrar con uno o varios dedos. En la caja queda dataset.dedo = «x,y,fuerza» (−1..1, y hacia abajo) y dataset.dedos con todos, para la figura 3D;
+     aquí la caja entera se estira, se tuerce y tiembla como gelatina, y dibujada además se aplasta. La fuerza crece mientras se aprieta y al arrastrar. */
+  J.apachurra = (p, caja, { alApretar, alSoltar } = {}) => {
+    const D = new Map(), s = [1, 0, 0, 1, 0, 0], v = [0, 0, 0, 0, 0, 0], cede = x => x / (1 + Math.abs(x)), blando = J.tresd ? [0.05, 0.07] : [0.17, 0.25]; let pesa = 0, anda = false, sono = 0, veces = 0;
+    const lugar = e => { const r = caja.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1]; };
+    const paso = dt => {
+      const l = [...D.values()], m = [1, 0, 0, 1, 0, 0]; let f = 0;
+      for (const d of l) { d.t += dt; d.f = Math.min(1, 0.45 + 0.4 * (1 - Math.exp(-d.t * 2.4)) + 0.3 * Math.hypot(d.x - d.x0, d.y - d.y0)); f = Math.max(f, d.f); m[4] += (d.x - d.x0) / l.length; m[5] += (d.y - d.y0) / l.length; }
+      if (l.length) {
+        const q = l.at(-1), dice = d => `${Math.max(-1, Math.min(1, d.x)).toFixed(2)},${Math.max(-1, Math.min(1, d.y)).toFixed(2)},${d.f.toFixed(2)}`; caja.dataset.dedo = dice(q); caja.dataset.dedos = l.map(dice).join(';');
+        let a = Math.atan2(m[5], m[4]), k = 1 + 0.3 * cede(Math.hypot(m[4], m[5])), g = 0; // un dedo: se estira hacia donde tira
+        if (l.length > 1) { const [b, c] = l, u = [c.x - b.x, c.y - b.y], o = [c.x0 - b.x0, c.y0 - b.y0], w = Math.hypot(...o) || 1; a = Math.atan2(u[1], u[0]); k = Math.max(0.62, Math.min(1.42, 1 + ((Math.hypot(...u) || w) / w - 1) * 0.6)); g = a - Math.atan2(o[1], o[0]); g = 0.6 * Math.atan2(Math.sin(g), Math.cos(g)); a -= g; } // dos: pellizca, estira y tuerce
+        const h = 1 / Math.pow(k, 0.7), x = Math.cos(a), y = Math.sin(a), A = k * x * x + h * y * y, B = (k - h) * x * y, C = k * y * y + h * x * x, X = Math.cos(g), Y = Math.sin(g);
+        m[0] = X * A - Y * B; m[1] = Y * A + X * B; m[2] = X * B - Y * C; m[3] = Y * B + X * C; m[4] = 0.34 * cede(m[4]); m[5] = 0.3 * cede(m[5]);
+      }
+      pesa += (f - pesa) * Math.min(1, dt * (f > pesa ? 14 : 2.4)); const [K, R] = l.length ? [340, 27] : [190, 8.5]; let quieto = !l.length && pesa < 0.004;
+      for (let i = 0; i < 6; i++) { v[i] += ((m[i] - s[i]) * K - v[i] * R) * dt; s[i] += v[i] * dt; if (Math.abs(v[i]) > 0.01 || Math.abs(m[i] - s[i]) > 0.002) quieto = false; }
+      const c = caja.firstElementChild, W = caja.offsetWidth / 2, u = 1 + blando[0] * pesa, w = 1 - blando[1] * pesa; if (!c) return anda = false;
+      c.style.transform = quieto ? '' : `matrix(${[s[0] * u, s[1] * u, s[2] * w, s[3] * w].map(n => n.toFixed(4)).join()},${(s[4] * W).toFixed(1)},${(s[5] * W).toFixed(1)})`; if (quieto) return anda = false;
+    };
+    const baja = (id, x, y) => { D.set(id, { x, y, x0: x, y0: y, t: 0, f: 0.45, r: 0 }); veces++; J.fx.squish(0.6); sono = performance.now(); if (!anda) { anda = true; p.cuadro(paso); } alApretar?.(veces); };
+    const sube = id => { const d = D.get(id); if (!d) return; D.delete(id); if (!D.size) { delete caja.dataset.dedo; delete caja.dataset.dedos; } J.fx.despega(d.f); alSoltar?.(d, D.size); };
+    p.al(caja, 'pointerdown', e => { if (e.button > 0 || D.size > 4) return; baja(e.pointerId, ...lugar(e)); });
+    p.al(window, 'pointermove', e => { const d = D.get(e.pointerId); if (!d) return; const [x, y] = lugar(e); d.r += Math.hypot(x - d.x, y - d.y); d.x = x; d.y = y; if (d.r > 0.5 && performance.now() - sono > 210) { d.r = 0; sono = performance.now(); J.fx.squish(0.3); } });
+    for (const ev of ['pointerup', 'pointercancel']) p.al(window, ev, e => sube(e.pointerId));
+    const solo = () => { if (D.size) return; baja('solo', 0.1, -0.1); p.despues(600, () => sube('solo')); }; p.al(caja, 'click', e => { if (e.detail === 0) solo(); }); // teclado y demostración
+    return { solo, get dedos() { return D.size; } };
+  };
+
+  /* Mis squishies: la vitrina con los 27 y, delante, uno grande para apretar. */
+  P.squishies = p => {
+    const mios = J.alfabeto.filter(J.tieneSquishy), ult = [J.squishyNuevo, J.squishySel, ...J.letras.map(l => l.id).reverse()].find(x => x && J.tieneSquishy(x)); let id = '', turno = 0, hablo = 0; J.squishyNuevo = '';
+    const di = () => { if (id) { hablo = performance.now(); J.di(`${id}:de_${J.squishies[id]}`); } };
+    J.barra({ salir: () => J.ir('mapa', { recien: true }), repite: ult && di });
+    p.el.innerHTML = `<div class="mimos"><div class="escaparate"><div class="letras-s"></div><button class="mimo"></button><button class="palabra-s"></button></div>
+      <div class="vitrina" data-suyo><h2>Mis squishies <small>${mios.length} de 27</small></h2><div class="baldas">${J.alfabeto.map((x, i) => { const ya = J.tieneSquishy(x); return `<button class="sq ${ya ? 'ya' : 'no'} ${ya && J.nivel(x) === 3 ? 'brilla' : ''}" data-id="${x}" style="--c:${J.COLOR[i % 6]};--i:${i % 7}" aria-label="${J.may(x)}: ${ya ? J.palabras[J.squishies[x]][0] : 'squishy por descubrir'}">${J.fotoSquishy(x, { silueta: !ya })}<b class="etiq">${J.glifo(J.may(x), { grosor: 18 })}</b></button>`; }).join('')}</div></div></div>`;
+    const caja = p.el.querySelector('.mimo'), baldas = p.el.querySelector('.baldas'), pal = p.el.querySelector('.palabra-s'), let2 = p.el.querySelector('.letras-s');
+    const mano = J.apachurra(p, caja, { alApretar: n => { if (n % 7 === 0 && performance.now() - hablo > 9000 && !J.hablando()) di(); }, alSoltar: () => { if (!J.tresd) J.chispasEn(caja, { n: 5, forma: 'c', colores: ['#ff9ecb', '#ffd1e6', '#c9b2ff', '#fff'], vel: 260 }); } });
+    const elige = async (x, habla = true) => {
+      const yo = ++turno; p.el.querySelectorAll('.sq').forEach(b => b.classList.toggle('sel', b.dataset.id === x)); id = J.squishySel = x;
+      const trae = J.tresd && J.tres.M.tipos.squishy?.trae?.(x); if (trae && !trae.hecho) await Promise.race([trae, new Promise(ok => setTimeout(ok, 900))]).catch(() => {}); if (!p.vivo || yo !== turno) return;
+      const w = J.squishies[x]; caja.innerHTML = J.squishy(x); caja.setAttribute('aria-label', 'Apachurrar: ' + J.palabras[w][0]); caja.classList.toggle('brilla', J.nivel(x) === 3); pal.innerHTML = J.palabraHTML(w, x); let2.dataset.l = J.may(x) + J.min(x); let2.innerHTML = J.glifo(J.may(x), { linea: true }) + J.glifo(J.min(x), { linea: true });
+      J.anima(caja, 'llega', 900); p.despues(430, () => J.fx.squish(0.5)); if (habla) di();
+    };
+    p.al(baldas, 'click', e => { const b = e.target.closest('.sq'); if (!b) return; const x = b.dataset.id; if (b.classList.contains('no')) { J.fx.toque(); J.anima(b, 'no-n', 400); J.di(`${x}:nombre`); return; } J.fx.salto(); J.anima(b, 'brinca', 500); elige(x); });
+    p.al(pal, 'click', () => { J.fx.toque(); J.anima(pal, 'late', 400); if (id) J.di(J.vozPalabra(J.squishies[id])); });
+    if (ult) { elige(ult); const b = p.el.querySelector('.sq.sel'); baldas.scrollTop = b.offsetTop - baldas.clientHeight / 2 + b.offsetHeight / 2; } else { caja.innerHTML = J.squishy('a', { silueta: true }); caja.classList.add('vacia'); pal.hidden = true; J.di('a:nombre'); }
+    p.ayuda(() => { if (ult) mano.solo(); J.señala(caja); }, 9000);
+  };
+
   /* ============ Mis dinos ============ */
   P.album = p => {
     J.barra({ salir: () => J.ir('mapa', { recien: true }), repite: () => J.di('comun:album') });
@@ -325,13 +388,13 @@ globalThis.J = globalThis.J || {};
     p.el.innerHTML = `<div class="paisaje"></div><div class="tablero" data-vivo></div><div class="fondos">${J.mundos.map((m, n) => J.E.todo || !n || J.E.jefes[n - 1] ? `<button data-n="${n}" style="background:${J.escena[n].cielo}" aria-label="${m.nombre}"></button>` : '').join('')}</div><div class="cajon"></div>`;
     const tab = p.el.querySelector('.tablero'), cajon = p.el.querySelector('.cajon'), paisaje = p.el.querySelector('.paisaje');
     const fondo = () => { paisaje.innerHTML = ''; J.pintarEscena(paisaje, J.E.fondoMundo, { suelo: true }); }; fondo();
-    const figura = k => k.startsWith('dino:') ? J.dino(k.slice(5)) : J.dibujo(k);
+    const esS = k => k.startsWith('squishy:'), figura = k => k.startsWith('dino:') ? J.dino(k.slice(5)) : esS(k) ? J.squishy(k.slice(8)) : J.dibujo(k);
     const pintaCajon = () => {
       const usadas = {}; J.E.mundo.forEach(o => { usadas[o.k] = (usadas[o.k] || 0) + 1; });
-      const todo = [...Object.entries(J.E.pegatinas), ...J.conocidas().map(id => ['dino:' + id, 1])].filter(([k, c]) => c > (usadas[k] || 0));
+      const todo = [...J.alfabeto.filter(J.tieneSquishy).map(id => ['squishy:' + id, 1]), ...Object.entries(J.E.pegatinas), ...J.conocidas().map(id => ['dino:' + id, 1])].filter(([k, c]) => c > (usadas[k] || 0));
       cajon.innerHTML = todo.map(([k, c]) => `<div class="pega" data-k="${k}">${figura(k)}${c - (usadas[k] || 0) > 1 ? `<b>${c - (usadas[k] || 0)}</b>` : ''}</div>`).join('') || (J.E.mundo.length ? '' : '<p>Gana pegatinas jugando y pégalas aquí.</p>');
     };
-    const pintaTab = () => { tab.innerHTML = J.E.mundo.map((o, i) => `<div class="pegada" ${o.k.startsWith('dino:') ? '' : J.f3('pega', o.k)} data-i="${i}" style="left:${o.x * 100}%;top:${o.y * 100}%">${figura(o.k)}</div>`).join(''); };
+    const pintaTab = () => { tab.innerHTML = J.E.mundo.map((o, i) => `<div class="pegada${esS(o.k) ? ' blanda' : ''}" ${o.k.includes(':') ? '' : J.f3('pega', o.k)} data-i="${i}" style="left:${o.x * 100}%;top:${o.y * 100}%">${figura(o.k)}</div>`).join(''); };
     pintaCajon(); pintaTab(); J.di('comun:mimundo');
     p.al('.fondos', 'click', e => { const b = e.target.closest('button'); if (b) { J.E.fondoMundo = +b.dataset.n; J.guarda(); J.fx.toque(); fondo(); } });
     let a = null; /* arrastre en curso */
@@ -403,7 +466,7 @@ globalThis.J = globalThis.J || {};
     J.n(`<div class="siesta"><div>${J.heroe('dormir')}</div><div class="dos">${boton('grande si', J.ic.si, 'Descansar')}${boton('mas', J.ic.seguir, 'Una más')}</div></div>`, p.el);
     const [a, b] = p.el.querySelectorAll('.btn');
     p.al(a, 'click', async () => { J.fx.bien(); await p.di('comun:adios'); J.ir('titulo'); }); p.al(b, 'click', () => { J.fx.toque(); seguir(); });
-    J.di('comun:descanso');
+    J.di('comun:descanso' + (J.E.puesto.personaje === 'rapi' ? '' : '2'));
   };
 
   /* ============ Zona de mayores ============ */
