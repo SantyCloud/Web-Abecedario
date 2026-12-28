@@ -6,7 +6,7 @@
   addEventListener('dblclick', e => e.preventDefault());
   addEventListener('gesturestart', e => e.preventDefault());
   document.querySelector('#mayores').addEventListener('close', () => J.cierraMayores());
-  J.ir('titulo');
+  J.arranca3d().then(() => J.ir('titulo'));
   /* La voz se va bajando mientras mira la portada; cada letra trae la suya. */
   setTimeout(() => J.preparaVoz('comun', J.siguiente() || 'a'), 300);
   /* Si jugó en otro aparato con el mismo código, se trae lo nuevo. */

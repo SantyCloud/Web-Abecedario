@@ -1,0 +1,25 @@
+import { M, arranca } from './motor.js';
+import { T } from './piezas.js';
+import * as selva from './mundos/selva.js';
+import * as playa from './mundos/playa.js';
+import * as volcan from './mundos/volcan.js';
+import * as nieve from './mundos/nieve.js';
+import * as espacio from './mundos/espacio.js';
+import { rapi } from './figuras/rapi.js';
+import { letra } from './figuras/letras.js';
+import * as borron from './figuras/borron.js';
+import * as dinos from './figuras/dinos.js';
+import * as cosas from './figuras/cosas.js';
+import { titulo } from './guiones/titulo.js';
+import * as carrera from './guiones/carrera.js';
+import * as mapa from './guiones/mapa.js';
+import * as mesa from './guiones/mesa.js';
+import * as duelo from './guiones/duelo.js';
+import * as trazo from './guiones/trazo.js';
+import * as premios from './guiones/premios.js';
+/* Aquí se apunta todo: mundos, figuras y guiones. El juego lo usa a través de J.tres. */
+M.mundos = [selva, playa, volcan, nieve, espacio];
+Object.assign(M.tipos, { rapi, letra }, borron.tipos, dinos.tipos, cosas.tipos, ...[carrera, mapa, mesa, duelo, trazo, premios].map(x => x.tipos || {})); letra.M = M;
+M.guiones.push(titulo, ...carrera.guiones, ...mapa.guiones, ...mesa.guiones, ...duelo.guiones, ...trazo.guiones, ...premios.guiones);
+for (const x of [borron, dinos, cosas, carrera, mapa, mesa, duelo, trazo, premios]) x.inicia?.(M);
+globalThis.J = globalThis.J || {}; J.tres = { M, T, arranca, foto: M.foto, pintarEscena: M.pintarEscena };

@@ -1,8 +1,9 @@
 import * as T from 'three';
-import { plastico } from './modelos.js';
+import { plastico } from '../modelos.js';
 const V = (x, y, z) => new T.Vector3(x, y, z);
 const HUESOS = { cadera: [null, 0, .86, -.07], pecho: ['cadera', 0, 1.08, 0], cabeza: ['pecho', 0, 1.42, .02], mandibula: ['cabeza', 0, 1.44, .1], brazoD: ['pecho', .205, 1.19, .03], anteD: ['brazoD', .36, 1.03, .06], manoD: ['anteD', .40, 1.04, .27], brazoI: ['pecho', -.205, 1.19, .03], anteI: ['brazoI', -.36, 1.03, .06], manoI: ['anteI', -.40, 1.04, .27],
   musloD: ['cadera', .2, .84, 0], piernaD: ['musloD', .2, .64, .05], musloI: ['cadera', -.2, .84, 0], piernaI: ['musloI', -.2, .64, .05], cola1: ['cadera', 0, .80, -.36], cola2: ['cola1', 0, .71, -.72], cola3: ['cola2', 0, .765, -1.04], cola4: ['cola3', 0, .97, -1.21] };
+/* El muñeco: esqueleto, ojos y patines. */
 export function creaRapi(G) {
   const yo = new T.Group(), H = {}, pos = {}, lista = [];
   for (const [k, [pa, x, y, z]] of Object.entries(HUESOS)) { const b = new T.Bone(); b.name = k; pos[k] = V(x, y, z); if (pa) { b.position.copy(pos[k]).sub(pos[pa]); H[pa].add(b); } else b.position.copy(pos[k]); H[k] = b; lista.push(b); }
@@ -40,3 +41,26 @@ export function creaRapi(G) {
   yo.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); parp.forEach(p => { p.castShadow = false; });
   return { yo, H, mira, parp, ojos, ruedas, pies, pos, cuerpo };
 }
+
+/* patinar: una pierna empuja mientras la otra lleva el peso */
+const Q = new T.Vector3();
+export function patina(R, f, t, extra) {
+  const H = R.H, S = Math.sin(f), k = (a, b, x) => a + (b - a) * x, emp = x => { const s = Math.max(0, Math.sin(x)); return s * s * (3 - 2 * s); };
+  for (const [l, d, x] of [['D', 1, emp(f)], ['I', -1, emp(f + Math.PI)]]) { const m = k(-.42, .62, x), n = k(.62, .55, x), z = k(.03, .30, x) * d; H['muslo' + l].rotation.set(m, 0, z); H['pierna' + l].rotation.x = n; R.pies[l].rotation.set(-(m + n) + k(0, .42, x) - H.cadera.rotation.x, 0, -z * .8 - H.cadera.rotation.z); }
+  H.cadera.rotation.set(.16, S * .10, S * .07); H.cadera.position.x = S * .07; H.pecho.rotation.set(.10 + .03 * Math.sin(2 * f), -S * .20, -S * .05); H.cabeza.rotation.set(-.23 + .035 * Math.sin(2 * f + .6) + extra.y * .18, S * .07 - .30 + extra.x * .3, -S * .03 + .05 * Math.sin(t * .9));
+  for (const [l, d] of [['D', 1], ['I', -1]]) { H['brazo' + l].rotation.set(-.15 + d * S * .55, 0, d * (.18 + .10 * Math.sin(2 * f)) + extra.alza * d * 1.3); H['ante' + l].rotation.set(-.35 + d * S * .28 - extra.alza * .7, 0, 0); H['mano' + l].rotation.x = Math.sin(f * 2 + d) * .15; }
+  [1, 2, 3, 4].forEach(i => H['cola' + i].rotation.set(.05 * Math.sin(2 * f - i * .7) - .05, -S * .05 + .19 * Math.sin(f - i * .75), 0));
+  H.mandibula.rotation.x = .02 + .05 * Math.max(0, Math.sin(t * 2.1)) + extra.alza * .12; const c = t % 3.7, b = c < .16 ? Math.sin(c / .16 * Math.PI) : 0; R.parp.forEach(p => { p.rotation.x = -1.1 + 2.5 * b; });
+  R.yo.position.y = 0; R.yo.updateMatrixWorld(true); let y = 9; for (const l of ['D', 'I']) for (const z of [-.10, .215]) { Q.set(0, .008 - .45, z); R.pies[l].localToWorld(Q); if (R.yo.parent) R.yo.parent.worldToLocal(Q); y = Math.min(y, Q.y); } R.yo.position.y = -y + extra.salto; R.yo.updateMatrixWorld(true);
+}
+
+/* ---------- la figura que usa el espejo ---------- par = pose|casco|color|patines|estela */
+const GIROS = { quieto: 38, correr: 52, salto: 50, uy: 30, fiesta: 28, dormir: 40, bola: 60 };
+export const rapi = {
+  caja: [260, 240], ancla: [133, 229], unidad: 94, reserva: 2,
+  trae: () => Promise.resolve(),
+  crea(par, M) {
+    const R = creaRapi(M.geos.rapi), o = new T.Group(); o.add(R.yo); let pose = 'quieto', fase = 0;
+    return { o, R, cambia(p) { [pose] = p.split('|'); }, cuadro(dt, t, info) { const corre = pose === 'correr'; fase += dt * (corre ? 7 : 1.6); patina(R, fase, t, { x: .2, y: 0, salto: 0, alza: pose === 'fiesta' ? 1 : pose === 'salto' ? .7 : 0 }); R.mira.value.set(-.05, .02); if (corre) for (const w of R.ruedas) w.rotation.x += dt * 24; o.rotation.y = (info.izq ? -1 : 1) * GIROS[pose] * Math.PI / 180; } };
+  },
+};

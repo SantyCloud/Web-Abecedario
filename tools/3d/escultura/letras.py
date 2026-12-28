@@ -1,7 +1,8 @@
-import json,numpy as np,time; from sdf import *; from fontTools.ttLib import TTFont; from PIL import Image,ImageDraw,ImageFont; from scipy.ndimage import distance_transform_edt as edt,map_coordinates,gaussian_filter
-T0=time.time(); P=Paquete(); TR=json.load(open('trazos.json')); PAL=None
+import json,numpy as np,time,os,sys; from sdf import *; from fontTools.ttLib import TTFont; from PIL import Image,ImageDraw,ImageFont; from scipy.ndimage import distance_transform_edt as edt,map_coordinates,gaussian_filter
+AQUI=os.path.dirname(os.path.abspath(__file__)); SAL=sys.argv[1] if len(sys.argv)>1 else AQUI+'/../../../3d'; T0=time.time(); P=Paquete(); TR=json.load(open(AQUI+'/trazos.json')); PAL=None
 # letras de caramelo: los mismos trazos con los que el niño aprende a escribir, hechos tubo gordo. Alto = 1
-for c,d in TR.items():
+for c in 'ABCÑMZ':
+    d=TR[c];
     cx=d['w']/2; pts=[(np.array(t)-V(cx,50))*V(1,-1)/100 for t in d['t']]; A=np.concatenate([t[:-1] for t in pts]); B=np.concatenate([t[1:] for t in pts]); r=.135
     def f(p):
         q=p[:,:2]; D=np.full(len(p),9.)
@@ -11,9 +12,9 @@ for c,d in TR.items():
     lo=np.minimum(A.min(0),B.min(0))-.17; hi=np.maximum(A.max(0),B.max(0))+.17
     v,N,t=malla(f,(*lo,-.18),(*hi,.18),.026,1500); P.mete('l_'+c,v,N,t,sombra(f,v,N,.8))
 # rótulos con la letra del juego
-F=TTFont('../../fonts/lilita-one-latin-400-normal.woff2'); F.flavor=None; F.save('lilita.ttf')
+F=TTFont(AQUI+'/../../../fonts/lilita-one-latin-400-normal.woff2'); F.flavor=None; F.save('/tmp/lilita.ttf')
 def texto(s,px,kern=0):
-    f=ImageFont.truetype('lilita.ttf',px); x=[];X=0
+    f=ImageFont.truetype('/tmp/lilita.ttf',px); x=[];X=0
     for ch in s: x.append(X); X+=f.getlength(ch)+kern*px
     im=Image.new('L',(int(X)+px,int(px*1.8)),0); g=ImageDraw.Draw(im)
     for ch,a in zip(s,x): g.text((a+px//2,px*.3),ch,fill=255,font=f)
@@ -31,4 +32,4 @@ v,N,t=malla(f3,(-w3-.06,-h3-.06,-.08),(w3+.06,h3+.06,.08),.022,13000); P.mete('l
 # botón de jugar
 tri=[(-.30,.42),(-.30,-.42),(.46,0)]; f4=lambda p:relieve(polig(p[:,0],p[:,1],tri)-.10,p[:,2],.10,.07,.04)
 v,N,t=malla(f4,(-.5,-.6,-.2),(.66,.6,.2),.03,1100); P.mete('tri',v,N,t)
-P.guarda('out/letras.bin'); print(round(time.time()-T0,1),'s')
+P.guarda(SAL+'/letras.bin'); print(round(time.time()-T0,1),'s')
