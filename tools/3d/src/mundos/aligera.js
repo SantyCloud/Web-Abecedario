@@ -38,3 +38,23 @@ export function sencilla(g, c, hojas = true) {
   const sale = [], ya = new Set(); for (let i = 0; i < ix.length; i += 3) { if (sobra(raiz(ix[i]))) continue; const [x, y, z] = [va[ix[i]], va[ix[i + 1]], va[ix[i + 2]]]; if (x === y || y === z || x === z) continue; const m = Math.min(x, y, z), t = x === m ? x + ',' + y + ',' + z : y === m ? y + ',' + z + ',' + x : z + ',' + x + ',' + y; if (ya.has(t)) continue; ya.add(t); sale.push(vb[ix[i]], vb[ix[i + 1]], vb[ix[i + 2]]); }
   const o = new T.BufferGeometry(), at = (t, m, f) => o.setAttribute(t, new T.Float32BufferAttribute(su.flatMap(f), m)); at('position', 3, s => { const l = pos[s[0]]; return [l[0] / l[3], l[1] / l[3], l[2] / l[3]]; }); at('normal', 3, s => { const l = Math.hypot(s[1], s[2], s[3]) || 1; return [s[1] / l, s[2] / l, s[3] / l]; }); at('color', 3, s => [s[4] / s[8], s[5] / s[8], s[6] / s[8]]); at('viento', 1, s => [s[7] / s[8]]); o.setIndex(sale); return mucha ? quita(o, () => 0) : o;
 }
+/* La misma malla con muchos menos triángulos, para que haga la sombra en lugar de la buena (también con huesos: comparte todos los datos y solo
+   cambia qué puntos une; los de cada casilla se van a uno de ellos, sin mezclar los que mueve otro hueso) */
+const ralas = new WeakMap(), mRala = new T.MeshBasicMaterial(), mRala2 = new T.MeshBasicMaterial({ side: T.DoubleSide });
+function rala(g, k) {
+  if (ralas.has(g)) return ralas.get(g); g.boundingSphere || g.computeBoundingSphere(); const { position: p, skinIndex: h, skinWeight: w } = g.attributes, c = g.boundingSphere.radius * k, ix = g.index.array, va = new Uint32Array(p.count), casillas = new Map(), sale = [];
+  for (let i = 0; i < p.count; i++) { let b = 0; if (w) { let m = -1; for (let j = 0; j < 4; j++) { const q = w.getComponent(i, j); if (q > m) { m = q; b = h.getComponent(i, j); } } } const t = b + ':' + Math.round(p.getX(i) / c) + ',' + Math.round(p.getY(i) / c) + ',' + Math.round(p.getZ(i) / c); let j = casillas.get(t); if (j === undefined) casillas.set(t, j = i); va[i] = j; }
+  for (let i = 0; i < ix.length; i += 3) { const a = va[ix[i]], b = va[ix[i + 1]], d = va[ix[i + 2]]; if (a !== b && b !== d && a !== d) sale.push(a, b, d); }
+  const o = new T.BufferGeometry(); for (const n of ['position', 'skinIndex', 'skinWeight']) if (g.attributes[n]) o.setAttribute(n, g.attributes[n]); o.setIndex(sale); o.boundingSphere = g.boundingSphere; ralas.set(g, o); return o;
+}
+/* una sola malla de sombra para varias piezas quietas entre sí: [[geometría, x, y, z]] (se guarda: no la quites de memoria) */
+export function sombraJunta(l, k = .1) {
+  const P = [], I = []; for (const [g0, x = 0, y = 0, z = 0] of l) { const g = g0.index ? rala(g0, k) : g0, p = g.attributes.position, nuevo = new Map(), de = i => { let j = nuevo.get(i); if (j === undefined) { nuevo.set(i, j = P.length / 3); P.push(p.getX(i) + x, p.getY(i) + y, p.getZ(i) + z); } return j; }; const n = g.index ? g.index.count : p.count; for (let i = 0; i < n; i++) I.push(de(g.index ? g.index.array[i] : i)); }
+  const o = new T.BufferGeometry(); o.setAttribute('position', new T.Float32BufferAttribute(P, 3)); o.setIndex(I); return o;
+}
+export const mallaSombra = g => { const s = new T.Mesh(g, mRala); s.userData.rala = true; s.layers.set(1); s.castShadow = true; return s; };
+export function sombraRala(o, k = .06) {
+  if (!(o.geometry.index?.count > 4500)) return; let s = o.userData.som;
+  if (!s) { const g = rala(o.geometry, k); if (g.index.count > o.geometry.index.count * .6) return; const d = o.material.side === T.DoubleSide || o.material.shadowSide === T.DoubleSide, m = d ? mRala2 : mRala; s = o.userData.som = o.isSkinnedMesh ? new T.SkinnedMesh(g, m) : new T.Mesh(g, m); s.userData.rala = true; s.layers.set(1); s.frustumCulled = o.frustumCulled; if (o.isSkinnedMesh) s.bind(o.skeleton, o.bindMatrix); o.add(s); }
+  s.castShadow = true; o.castShadow = false;
+}

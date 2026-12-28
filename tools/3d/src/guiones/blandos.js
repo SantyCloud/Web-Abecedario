@@ -8,7 +8,7 @@ import { taller } from './mesa.js';
 const { tope, muelle, rebote, brinco, guarda, viva, honda, pasta, mate, mancha, velo, pinta, une, barre, canto, losa, comba, letraEn, malla, vacia, abc, deFrente, VERDE, GRIS } = taller;
 const PI = Math.PI, C = c => new T.Color(c), V2 = (x, y) => new T.Vector2(x, y), BLANCO = C('#ffffff');
 let M = null; export const inicia = m => { M = m; };
-const sombraDe = (g, o = .42) => { const m = new T.Mesh(g, velo('#1a0c33', o, 0)); m.renderOrder = 2; return m; };
+const sombraDe = (g, o = .42, c = '#1a0c33') => { const m = new T.Mesh(g, velo(c, o, 0)); m.renderOrder = 2; return m; };
 
 /* ---------- el mueble ---------- */
 const ESTILO = [
@@ -42,7 +42,7 @@ const repisas = {
       const w = el.offsetWidth, h = el.offsetHeight, c = +el.dataset.cols || 2, tema = M.tema || globalThis.J.E.tema, n = [w, h, c, tema].join(); if (!w || n === k) return; k = n; const e = getComputedStyle(el), s = parseFloat(e.getPropertyValue('--s')), f = parseFloat(e.getPropertyValue('--f')), r = Math.ceil(el.children.length / c), q = ESTILO[tema === 'rosita' ? 5 : +par] || ESTILO[0], u = 1 / w;
       for (const x of [g, atras]) if (x.geometry !== vacia) x.geometry.dispose(); g.geometry = mueble({ w, h, s, c, r, f, q }).scale(u, u, u); atras.geometry = mancha(w * 1.1, h * 1.04, s * .2, s * .16).translate(0, -s * .14, -s * .56); atras.geometry.scale(u, u, u); for (const x of atras.geometry.attributes.a.array.keys()) atras.geometry.attributes.a.array[x] *= u;
       pies.children.forEach(x => x.geometry.dispose()); pies.clear(); // sombra de cada muñeco en su balda
-      for (let i = 0; i < el.children.length; i++) { const x = ((i % c + .5) / c - .5) * w, y = h / 2 - s * TOLDO - f * (Math.floor(i / c) + 1) + s * .124, m = sombraDe(mancha(s * .74, s * .46, s * .23, s * .13).rotateX(-PI / 2).translate(x, y, -s * .02).scale(u, u, u), .5), a = m.geometry.attributes.a.array; for (const j of a.keys()) a[j] *= u; pies.add(m); }
+      for (let i = 0; i < el.children.length; i++) { const x = ((i % c + .5) / c - .5) * w, y = h / 2 - s * TOLDO - f * (Math.floor(i / c) + 1) + s * .124, m = sombraDe(mancha(s * .74, s * .46, s * .23, s * .13).rotateX(-PI / 2).translate(x, y, -s * .2).scale(u, u, u), .46, '#4a1238'), a = m.geometry.attributes.a.array; for (const j of a.keys()) a[j] *= u; pies.add(m); }
     };
     return { o, cambia(_, nuevo) { if (nuevo) k = ''; }, cuadro(dt, t, info, el) {
       if (!el) return; mide(el); deFrente(o, info, .5);

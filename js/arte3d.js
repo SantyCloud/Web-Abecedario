@@ -5,7 +5,7 @@ globalThis.J = globalThis.J || {};
   const A = {}; // las funciones originales, las dibujadas
   /* Hueco para una figura. foto: imagen fija para las listas (si no hay, el motor le hace una). dentro: dibujo de reserva. */
   J.hueco = (tipo, par, caja, { clase = '', foto = '', dentro = '', nombre = '' } = {}) => {
-    const [w, h] = caja; return `<svg class="${clase}" viewBox="0 0 ${w} ${h}" data-f3="${tipo}" data-par="${J.esc(par)}" ${nombre ? `role="img" aria-label="${J.esc(nombre)}"` : 'aria-hidden="true"'} focusable="false" overflow="visible">${dentro || `<image ${foto ? `href="${foto}" data-fija` : ''} width="${w}" height="${h}"/>`}</svg>`;
+    const [w, h] = caja; return `<svg class="${clase}" viewBox="0 0 ${w} ${h}" data-f3="${tipo}" data-par="${J.esc(par)}" ${nombre ? `role="img" aria-label="${J.esc(nombre)}"` : 'aria-hidden="true"'} focusable="false" overflow="visible">${dentro || `<image ${foto ? `href="${foto}" data-fija onerror="J.sinHueco(this)"` : ''} width="${w}" height="${h}"/>`}</svg>`;
   };
   /* Atributos para que una caja de HTML tenga figura: <button ${J.f3('globo', 'B|#f00')}>. Sin 3D no estorban. */
   J.f3 = (tipo, par = '') => `data-f3="${tipo}" data-par="${J.esc(par)}"`;
@@ -44,24 +44,34 @@ globalThis.J = globalThis.J || {};
   /* las pantallas de papel (listas, código) enseñan alrededor el mundo por el que va */
   for (const k of ['album', 'niveles', 'abc', 'recreo', 'codigo', 'entrar']) { const hace = J.pantallas[k]; J.pantallas[k] = (p, a) => { const r = hace(p, a); if (J.tresd && p.vivo) { const f = document.createElement('div'); f.className = 'paisaje'; p.el.prepend(f); J.pintarEscena(f, J.L[J.siguiente()]?.mundo ?? 4); } return r; }; }
   J.nuevas3d = nuevas; // cada figura nueva se apunta aquí
+  /* Si una escultura no llega (sin red), su hueco enseña el dibujo de siempre: nadie se queda sin Borrón ni sin regalo. */
+  const dibuja = {
+    rapi: ([pose, casco, color, patines, estela, personaje]) => (pose === 'bola' ? A.rapiBola() : A.rapi({ pose, casco, color, patines, estela, personaje })), estela: ([id]) => A.estela(id),
+    borron: ([cara, vida, disfraz]) => A.borron({ cara, vida: +vida, disfraz }), huevo: ([id, fase]) => A.huevo(id, +fase), regalo: ([fase]) => A.regalo(+fase), trofeo: ([n]) => A.trofeo(+n),
+    prenda: ([tab, id]) => (tab === 'estela' ? A.estela(id) : A.rapi({ pose: 'quieto', ...J.E.puesto, [tab]: id, dibujo: true })),
+  };
+  J.reserva = (el, par) => { const h = el.tagName === 'svg' && dibuja[el.dataset.f3]?.(par.split('|')); if (h) el.innerHTML = h.replace(/^\s*<svg[^>]*>|<\/svg>\s*$/g, ''); };
+  J.sinHueco = im => { const s = im.closest('svg'), [id, sil] = s.dataset.par.split('|'); im.removeAttribute('href'); if (s.dataset.f3 === 'dino') s.innerHTML = A.dino(id, { silueta: !!sil }).replace(/^\s*<svg[^>]*>|<\/svg>\s*$/g, ''); else J.reserva(s, s.dataset.par); }; // la foto de una lista no llega
   J.pon3d = si => { if (si === J.tresd) return; J.tresd = si; for (const k in nuevas) if (si) { A[k] ||= J[k]; J[k] = nuevas[k]; } else if (A[k]) J[k] = A[k]; document.documentElement.classList.toggle('tres', si); ponIconos(si); if (J.tres) J.tres.M.activa = si; };
   J.originales = A;
   /* 3D sí o no en este aparato: ?3d y ?2d mandan; luego lo que elijan los mayores; luego, si ya falló aquí o no tiene WebGL 2, dibujo. */
   const CLAVE = 'rapi-graficos', lee = () => { try { return localStorage.getItem(CLAVE) || ''; } catch { return ''; } };
-  J.graficos = (v, recarga) => { if (v === undefined) return lee() === 'dibujo' || lee() === 'lento' ? 'dibujo' : '3d'; try { localStorage.setItem(CLAVE, v); } catch { /* sin memoria: vale para esta vez */ } if (recarga) location.replace(location.pathname); };
+  /* si un día fue lento (teléfono caliente, sin batería), «lento» lleva la fecha y a la semana se vuelve a probar en 3D; igual en index.html */
+  const dibujado = v => v === 'dibujo' || v.startsWith('lento') && Date.now() - (+v.slice(6) || 0) < 6048e5;
+  J.graficos = (v, recarga) => { if (v === undefined) return dibujado(lee()) ? 'dibujo' : '3d'; try { localStorage.setItem(CLAVE, v); } catch { /* sin memoria: vale para esta vez */ } if (recarga) location.replace(location.pathname); };
   const puede = () => { try { const c = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }); c?.getExtension('WEBGL_lose_context')?.loseContext(); return !!c; } catch { return false; } };
   J.quiere3d = () => /[?&]3d\b/.test(location.search) || (!/[?&]2d\b/.test(location.search) && J.graficos() === '3d' && puede());
   /* Carga el motor antes de la portada. Si algo falla o tarda demasiado, el juego sale dibujado. */
   J.arranca3d = async () => {
     if (!J.quiere3d()) return false;
-    const caja = document.querySelector('#escena'); caja.classList.add('cargando3d');
+    const caja = document.querySelector('#escena'); caja.classList.add('cargando3d'); let tarde = false;
     try {
       const tope = new Promise((_, no) => setTimeout(() => no(Error('tarda demasiado')), 25000));
       const va = (async () => {
         if (!J.tres) await new Promise((si, no) => { const s = document.createElement('script'); s.src = 'js/3d.js' + J.V; s.onload = si; s.onerror = () => no(Error('no carga')); document.head.append(s); });
-        await J.tres.arranca({ caja });
+        if (tarde) return; await J.tres.arranca({ caja }); if (tarde) { J.tres.M.activa = false; J.tres.M.lienzo.remove(); } // llega cuando ya se juega dibujado: que no se encienda por detrás
       })();
-      await Promise.race([va, tope]); const vuelve = () => { J.pon3d(false); if (J.dondeEstoy) J.ir(['titulo', 'mapa'].includes(J.dondeEstoy) ? J.dondeEstoy : 'mapa', { recien: true }); }; J.tres.M.alMorir = vuelve; J.tres.M.alAtascarse = () => { J.graficos('lento'); vuelve(); }; J.pon3d(true); setTimeout(() => traeCosas([...new Set([...J.pegatinas, ...Object.values(J.palabras).map(p => p[1])])]), 6000); return true;
-    } catch (e) { console.warn('Sin 3D:', e); J.pon3d(false); return false; } finally { caja.classList.remove('cargando3d'); }
+      await Promise.race([va, tope]); const vuelve = () => { J.pon3d(false); if (J.dondeEstoy) J.ir(['titulo', 'mapa'].includes(J.dondeEstoy) ? J.dondeEstoy : 'mapa', { recien: true }); }; J.tres.M.alMorir = vuelve; J.tres.M.alAtascarse = () => { J.graficos('lento:' + Date.now()); const fin = setInterval(() => { if (!J.tresd) clearInterval(fin); else if (['titulo', 'mapa'].includes(J.dondeEstoy)) { clearInterval(fin); vuelve(); } }, 400); /* que acabe antes lo que está haciendo */ }; J.pon3d(true); setTimeout(() => traeCosas([...new Set([...J.pegatinas, ...Object.values(J.palabras).map(p => p[1])])]), 6000); return true;
+    } catch (e) { console.warn('Sin 3D:', e); tarde = true; J.pon3d(false); return false; } finally { caja.classList.remove('cargando3d'); }
   };
 }

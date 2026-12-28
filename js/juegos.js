@@ -313,6 +313,7 @@ globalThis.J = globalThis.J || {};
       os.push({ e, id: b, c, x: (c + 0.5) * W / cols + az(-0.1, 0.1) * T, y: alto ?? H + T * 0.8, v: H * az(0.085, 0.12), f: az(0, 6), T });
     };
     const H0 = cielo.clientHeight; [0.75, 0.55, 0.9].forEach(q => crea(H0 * q));
+    let W0 = cielo.clientWidth, A0 = H0; p.al(window, 'resize', () => { const W = cielo.clientWidth, H = cielo.clientHeight; if (!W || !H) return; const k = Math.max(1, H / A0); for (const o of os) { o.x = Math.min(W - o.T * 0.62, Math.max(o.T * 0.62, o.x * W / W0)); o.y *= k; o.v *= k; } W0 = W; A0 = H; }); // al girar el teléfono, ninguno se queda fuera de la pantalla
     let listo; const fin = new Promise(ok => { listo = ok; });
     const parar = p.cuadro(dt => {
       t += dt; sinBuena -= dt;
@@ -375,7 +376,7 @@ globalThis.J = globalThis.J || {};
     };
     const corazones = (o, n) => J.chispasEn(o.e, { n, forma: 'h', colores: ROSAS, vel: 300 });
     const aprieta = o => {
-      if (o.sale) return;
+      if (o.sale || !o.id) return; // o aún no ha caído en su sitio
       if (o.hecho || fin) { o.t = 0; corazones(o, 5); J.fx.rayito(o.k++); return; }
       if (o.id === id) {
         o.hecho = true; o.mimo = !mimado; mimado = true; o.t = 0; hechos++; fallos = 0; marcas[hechos - 1].classList.add('si'); J.anota(id, true); os.forEach(q => { if (q !== o && q.mimo) q.mimo = false; });
@@ -475,7 +476,7 @@ globalThis.J = globalThis.J || {};
     caja.innerHTML = ops.map((w, i) => `<button class="plato" ${J.f3('plato', i)} data-w="${w}" aria-label="${J.palabras[w][0]}">${J.imagen(w)}<b class="${leer ? '' : 'oculta'}">${J.esc(J.palabras[w][0])}</b></button>`).join('');
   };
   /* Dibujos que también se llaman de otra forma, o que suenan a otra letra: no valen de trampa para ella. */
-  const OTRO = { yate: 'bl', taxi: 'c', boxeo: 'g', flor: 'g', diente: 'm', naranja: 'm', huevo: 'w', fuego: 'w', serpiente: 'vc', bota: 'z', jarron: 'fv' };
+  const OTRO = { yate: 'bl', taxi: 'c', boxeo: 'g', flor: 'g', diente: 'm', naranja: 'm', huevo: 'w', fuego: 'w', serpiente: 'vc', bota: 'z', jarron: 'fv', oveja: 'b', mono: 'c', tomate: 'j', cohete: 'n', helado: 'n' }; // borrego, chango, jitomate, nave, nieve
   const malasPalabras = (id, n, usadas = []) => {
     const l = J.L[id], nor = w => J.palabras[w][0].normalize('NFD').replace(/[\u0300-\u0302\u0304-\u036f]/g, '').normalize('NFC');
     const sirve = w => { const t = nor(w); return !OTRO[w]?.includes(id) && !t.includes(l.min) && !J.suenaIgual(id, t[0]) && !('aeiou'.includes(id) && t[0] === 'h') && !usadas.includes(w); };
@@ -645,9 +646,9 @@ globalThis.J = globalThis.J || {};
     const fila = p.el.querySelector('.fila'), ops = p.el.querySelector('.opciones'), ini = Math.max(0, desde);
     fila.innerHTML = `<i class="orilla"></i>` + A.slice(ini, hasta).map((x, i) => `<div class="tabla" data-i="${ini + i}">${J.glifo(J.may(x), { grosor: 18 })}</div>`).join('') + `<i class="orilla"></i><i class="corredor">${J.heroe('correr')}</i>`;
     const tablas = [...fila.querySelectorAll('.tabla')], rapi = fila.querySelector('.corredor');
-    const ponte = i => { const t = tablas[i]; rapi.style.left = t.offsetLeft + t.offsetWidth / 2 + 'px'; const w = fila.parentElement.clientWidth; fila.style.transform = `translateX(${Math.min(0, w * 0.42 - t.offsetLeft)}px)`; };
+    let va = 0; const ponte = i => { va = i; const t = tablas[i]; rapi.style.left = t.offsetLeft + t.offsetWidth / 2 + 'px'; const w = fila.parentElement.clientWidth; fila.style.transform = `translateX(${Math.min(0, w * 0.42 - t.offsetLeft)}px)`; };
     const pistas = Math.max(2, llega); for (let i = 0; i < pistas; i++) tablas[i].classList.add('puesta');
-    ponte(pistas - 1);
+    ponte(pistas - 1); p.al(window, 'resize', () => ponte(va)); // al girar el teléfono, el hueco sigue a la vista
     J.preparaVoz('comun', ...A.slice(ini, ini + 6));
     const recuerda = i => [Math.max(ini, i - 2), i - 1].filter((v, j, a) => a.indexOf(v) === j).map(j => `${A[j]}:nombre`);
     await p.di('comun:i_puente', ...recuerda(ini + pistas));
@@ -695,7 +696,7 @@ globalThis.J = globalThis.J || {};
       J.toque(ops, e => {
         const b = e.target.closest('.bola'); if (!b || pausa || b.classList.contains('gastado')) return;
         if (b.dataset.id === id) { ab.abort(); p.ayuda(null); b.classList.add('acierta'); if (!fallos) J.anota(id, true); ok({ boton: b, fallos }); }
-        else { pausa = true; p.despues(700, () => { pausa = false; }); fallos++; J.fx.mal(); J.anima(b, 'no', 500); b.classList.add('gastado'); J.anota(id, false, b.dataset.id); alFallar?.(); J.di(`${b.dataset.id}:esa`, tipo === 'nombre' ? `${id}:${orden}` : ''); if (fallos >= 2) J.señala(ops.querySelector(`[data-id="${id}"]`)); }
+        else { pausa = true; p.despues(700, () => { pausa = false; }); fallos++; J.fx.mal(); J.anima(b, 'no', 500); b.classList.add('gastado'); J.anota(id, false, b.dataset.id); alFallar?.(); J.di(`${b.dataset.id}:esa`, tipo === 'nombre' ? `${id}:${orden}` : tipo === 'hermana' ? 'comun:hermana' : J.vozPalabra(w)); if (fallos >= 2) J.señala(ops.querySelector(`[data-id="${id}"]`)); }
       }, { signal: ab.signal });
     });
   };

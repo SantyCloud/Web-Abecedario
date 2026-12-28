@@ -3,3 +3,5 @@
 .en3dm .nodo .fig { visibility: hidden; animation: none; } .en3dm .nodo.pinta .fig { visibility: visible; inset: 4% 14% 34%; }
 .en3dm .zona h2 { opacity: 0; pointer-events: none; } /* el nombre va pintado en el cartel 3D */
 .en3dm .nodo .manita { left: 58%; top: 16%; }
+/* tumbado, la isla de la cámara del iPhone no tapa la primera letra ni el último jefe: el mapa empieza y acaba dentro de la zona segura */
+.tres .p-mapa:not(.alto) .tira::before, .tres .p-mapa:not(.alto) .tira::after { content: ''; flex: none; width: env(safe-area-inset-left, 0px); } .tres .p-mapa:not(.alto) .tira::after { width: env(safe-area-inset-right, 0px); }

@@ -15,6 +15,7 @@ const comun = {
   elige_jefe: '¡Es Borrón! Tócalo para quitarle las letras.',
   elige_fin: '¡Ya están todas! Toca el dino que quieras para jugar.',
   elige_puente: '¡El puente del abecedario está listo! Toca el trofeo que brilla.',
+  elige_quien: 'Toca uno para saludarlo.', // al elegir personaje: es el final de «album»
   hay_compra: '¡Tienes muchos rayitos! Ya puedes comprar algo en mi taller.',
   bloqueada: '¡Todavía no! Primero rescata las letras de antes.',
   // Aciertos
@@ -28,6 +29,7 @@ const comun = {
   i_traza: 'Pon el dedo sobre Rapi y sigue la pista.',
   i_traza2: 'Empieza en el punto que brilla.',
   i_carrera: '¡A correr! Toca arriba o abajo para mover a Rapi.',
+  i_carrera2: '¡A correr! Toca arriba o abajo.', // con otro personaje: es la anterior, cortada antes de «Rapi»
   i_globos: '¡Explota los globos!',
   i_comilon: 'Este dino tiene mucha hambre. ¡Dale de comer!',
   i_parejas: 'Busca la letra grande y su hermana pequeña.',
@@ -68,6 +70,7 @@ const comun = {
   final_borron: 'Perdón por tragarme las letras. ¿Me enseñas a leerlas?',
   // Descanso
   descanso: '¡Uf, cuánto hemos corrido! Rapi necesita descansar. ¡Tú también! ¿Jugamos luego?',
+  descanso2: '¡Uf, cuánto hemos corrido! ¿Jugamos luego?', // con otro personaje: la misma sin «Rapi necesita descansar»
   adios: '¡Hasta pronto!',
 };
 

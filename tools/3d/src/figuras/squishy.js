@@ -80,7 +80,7 @@ function matLetra(U, uSalto, o) { const m = plastico({ color: '#ffffff', roughne
 /* ---------- las esculturas ---------- */
 const traidos = new Map(), hechos = new Map();
 /* Si una escultura falta, la promesa no falla: saldrá una bolita con cara. */
-export function traeSquishy(id, M) { if (!traidos.has(id)) { const p = M.trae('squishies/' + id).catch(() => null).then(() => { p.hecho = true; }); traidos.set(id, p); } return traidos.get(id); }
+export function traeSquishy(id, M) { if (!traidos.has(id)) { const p = M.trae('squishies/' + id).catch(() => { traidos.delete(id); }).then(() => { p.hecho = true; }); traidos.set(id, p); } return traidos.get(id); }
 /* un mochi sin su escultura o sin las letras no sale: se queda la foto con la letra que ya hay en el HTML */
 const mochis = new Map(), esMochi = id => id.startsWith('mochi'), tinta = c => globalThis.J.mochis[c] || globalThis.J.mochis.rosa;
 function traeMochi(id, M) { if (!mochis.has(id)) { const p = Promise.all([M.trae('squishies/' + id), M.trae('abc')]).then(() => { p.hecho = true; }, e => { mochis.delete(id); throw e; }); mochis.set(id, p); } return mochis.get(id); }

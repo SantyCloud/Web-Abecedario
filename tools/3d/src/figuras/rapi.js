@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { plastico } from '../modelos.js';
 import { M } from '../motor.js';
+import { sombraRala, sombraJunta, mallaSombra } from '../mundos/aligera.js';
 /* Rapi, el protagonista: esqueleto, ropa, poses y estelas. Para usarlo en un guion:
      const R = creaRapi(M.geos.rapi); algo.add(R.yo); viste(R, J.E.puesto);      // mira a +z, pies en y = 0, mide 2,2
      cada cuadro: posa(R, pose, fase, t, dt, { x, y, salto, alza, brio, rueda, mareo })  → mezcla sola al cambiar de pose
@@ -89,20 +90,20 @@ const EJES = [-.10, .215];
 /* luz de las ruedas de corazones */
 const HALO = () => new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, uniforms: { uF: { value: .5 } }, vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'varying vec2 u; uniform float uF; void main(){ float r = length(u); gl_FragColor = vec4(1., .55, .86, smoothstep(1., .45, r) * smoothstep(.40, .50, r) * uF); }' });
 export function zapato(G, tipo) {
-  const c = new T.Group(), q = (PATINES[tipo] || PATINES.amarillo)(G), ruedas = []; for (const [g, m, s] of q.p) { const o = new T.Mesh(g, m); o.castShadow = !!s; o.receiveShadow = true; c.add(o); }
-  if (q.r) { const g = geo('eje' + (q.g || ''), () => junta(q.g ? G.P[q.g] : G.rueda, [[-.082, 0, 0, true], [.082, 0, 0]])); for (const z of EJES) { const r = new T.Mesh(g, q.r); r.position.set(0, .10, z); r.castShadow = true; c.add(r); ruedas.push(r); } }
+  const c = new T.Group(), q = (PATINES[tipo] || PATINES.amarillo)(G), ruedas = []; som = []; for (const [g, m, s] of q.p) { const o = new T.Mesh(g, m); if (s && g) som.push([g]); o.receiveShadow = true; c.add(o); }
+  if (q.r) { const g = geo('eje' + (q.g || ''), () => junta(q.g ? G.P[q.g] : G.rueda, [[-.082, 0, 0, true], [.082, 0, 0]])); for (const z of EJES) { const r = new T.Mesh(g, q.r); r.position.set(0, .10, z); som.push([g, 0, .10, z]); c.add(r); ruedas.push(r); } }
   if (q.ll) { const [s, e, l] = q.ll, [g, m] = llama(G), f = new T.Mesh(g, m); f.position.set(...s); f.rotation.set(-Math.PI / 2 - .12, Math.PI / 2, 0); f.userData = { e, l }; c.add(f); c.userData.llama = f; }
   if (q.halo) { const h = new T.Mesh(geo('halo', () => { const s = new T.BufferGeometry(), P = [], U = []; for (const z of EJES) for (const x of [-.135, .135]) for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) { P.push(x, .10 + b * .2, z + a * .2); U.push(a, b); } s.setAttribute('position', new T.Float32BufferAttribute(P, 3)); s.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); return s; }), mat('halo', HALO)); h.renderOrder = 2; c.add(h); }
-  c.userData.ruedas = ruedas; return c;
+  const ms = mallaSombra(geo('som:' + tipo, () => sombraJunta(som, .16))); c.traverse(o => { if (o !== c) o.userData.som = ms; }); c.add(ms); c.userData.ruedas = ruedas; return c; // la sombra del patín, de una sola pieza
 }
 
 /* ---------- el muñeco ---------- */
 export function creaRapi(G, Q = null) {
   const yo = new T.Group(), H = {}, pos = {}, lista = [], c0 = pinturas('coral', Q), tinte = [];
   for (const [k, [pa, x, y, z]] of Object.entries({ ...HUESOS, ...Q?.huesos })) { const b = new T.Bone(); b.name = k; pos[k] = V(x, y, z); if (pa) { b.position.copy(pos[k]).sub(pos[pa]); H[pa].add(b); } else b.position.copy(pos[k]); H[k] = b; lista.push(b); }
-  const cuerpo = new T.SkinnedMesh(G.cuerpo, c0.piel); cuerpo.add(H.cadera); cuerpo.updateMatrixWorld(true); const esq = new T.Skeleton(lista), viste1 = (o, k) => { o.bind(esq); o.frustumCulled = false; o.castShadow = o.receiveShadow = true; yo.add(o); tinte.push([o, k]); return o; }; viste1(cuerpo, 'piel');
+  const cuerpo = new T.SkinnedMesh(G.cuerpo, c0.piel); cuerpo.add(H.cadera); cuerpo.updateMatrixWorld(true); const esq = new T.Skeleton(lista), viste1 = (o, k) => { o.bind(esq); o.frustumCulled = false; o.castShadow = o.receiveShadow = true; sombraRala(o); yo.add(o); tinte.push([o, k]); return o; }; viste1(cuerpo, 'piel');
   const velo = G.velo && viste1(new T.SkinnedMesh(G.velo, c0.pluma), 'pluma'); // aletas, branquias, crin…: otra piel con los mismos huesos
-  const pon = (h, g, m, s) => { const o = new T.Mesh(g, m); o.position.copy(pos[h]).negate(); o.castShadow = !!s; o.receiveShadow = true; H[h].add(o); return o; };
+  const pon = (h, g, m, s) => { const o = new T.Mesh(g, m); o.position.copy(pos[h]).negate(); o.castShadow = !!s; o.receiveShadow = true; if (s) sombraRala(o, .08); H[h].add(o); return o; };
   const de = (h, g, k, s) => { const o = pon(h, g, c0[k], s); tinte.push([o, k]); return o; }, plumas = G.plumas && de('cabeza', G.plumas, 'pluma', 1); if (G.punta) de('cola4', G.punta, 'pluma', 1); for (const [h, g, k, s] of Q?.piezas || []) de(h, G[g], k, s); if (G.dientes) pon('cabeza', G.dientes, mat('diente', { color: '#ffffff', roughness: .3, fuerza: .1, calor: .25 })); pon('mandibula', G.lengua, mat('lengua', { color: '#ff5b8a', roughness: .4, fuerza: .1 }));
   if (G.codo) { de('anteD', G.codo, 'codo'); const ci = de('anteI', G.codo, 'codo'); ci.scale.x = -1; ci.position.x = -pos.anteI.x; }
   // ojos: el iris se dibuja en el propio material y mira hacia donde se le diga. uOjo: tamaño de la pupila, espiral de mareo y su giro
@@ -131,11 +132,11 @@ export function creaRapi(G, Q = null) {
 /* Cambia la ropa en caliente. Solo se construye lo que se pone por primera vez. */
 export function viste(R, { casco = R.puesto.casco || 'clasico', color = R.puesto.color || 'coral', patines = R.puesto.patines || 'amarillo' } = {}) {
   const { G, H, pos } = R; G.P = M.geos.ropa; if (!CASCOS[casco]) casco = 'clasico'; if (!COLORES[color]) color = 'coral'; if (!PATINES[patines]) patines = 'amarillo'; R.quiere = { casco, color, patines };
-  const falta = x => !G.P || NUEVA.has(x) && !G.P.lazo; if (falta(casco) || falta(patines)) { if (!R.pide) { R.pide = true; traeRopa([casco, patines]).then(() => { R.pide = false; viste(R, R.quiere); }, () => {}); } if (falta(casco)) casco = R.puesto.casco || 'clasico'; if (falta(patines)) patines = R.puesto.patines || 'amarillo'; } // la ropa llega aparte: mientras, lo que llevaba
+  const falta = x => x !== 'clasico' && x !== 'amarillo' && (!G.P || NUEVA.has(x) && !G.P.lazo); if (falta(casco) || falta(patines)) { if (!R.pide) { R.pide = true; traeRopa([casco, patines]).then(() => { R.pide = false; viste(R, R.quiere); }, () => { R.pide = false; }); } if (falta(casco)) casco = R.puesto.casco || 'clasico'; if (falta(patines)) patines = R.puesto.patines || 'amarillo'; } // la ropa llega aparte: mientras, lo que llevaba
   const q = R.puesto;
   if (q.color !== color) { const c = pinturas(color, R.Q); for (const [o, k] of R.tinte) o.material = c[k]; if (R.bola) R.bola.children[0].material = c.ovillo; }
   if (q.casco !== casco) {
-    const d = CASCOS[casco]; if (!R.cascos[casco]) { const g = R.cascos[casco] = new T.Group(); g.position.copy(pos.cabeza).negate(); H.cabeza.add(g); for (const [ge, m, s, p, e] of d.hace(G, G.P)) { const o = new T.Mesh(ge, m); o.castShadow = !!s; o.receiveShadow = !p; if (p) { o.position.set(...p); o.scale.setScalar(e); o.renderOrder = 3; } g.add(o); } if (d.aro) { const o = R.aro = new T.Mesh(G.P.aro, mat('aro', { color: '#ffffff', zonas: ['#ff6a3c', '#c4b8ea'], roughness: .35, brillo: .7, filo: '#d8ccff', fuerza: .4 })); o.position.copy(pos.pecho).negate(); o.castShadow = true; H.pecho.add(o); } }
+    const d = CASCOS[casco]; if (!R.cascos[casco]) { const g = R.cascos[casco] = new T.Group(); g.position.copy(pos.cabeza).negate(); H.cabeza.add(g); for (const [ge, m, s, p, e] of d.hace(G, G.P)) { const o = new T.Mesh(ge, m); o.castShadow = !!s; if (s) sombraRala(o, .08); o.receiveShadow = !p; if (p) { o.position.set(...p); o.scale.setScalar(e); o.renderOrder = 3; } g.add(o); } if (d.aro) { const o = R.aro = new T.Mesh(G.P.aro, mat('aro', { color: '#ffffff', zonas: ['#ff6a3c', '#c4b8ea'], roughness: .35, brillo: .7, filo: '#d8ccff', fuerza: .4 })); o.position.copy(pos.pecho).negate(); o.castShadow = true; H.pecho.add(o); } }
     for (const k in R.cascos) R.cascos[k].visible = k === casco; if (R.aro) R.aro.visible = !!d.aro;
     R.Q?.gorro?.(R, casco); if (R.plumas) { const [e, g] = d.plumas || [1, 0], b = [0, 1.72, -.30]; R.plumas.scale.setScalar(e); R.plumas.rotation.x = g; const s = sin(g), c = cos(g); R.plumas.position.set(0, b[1] - e * (b[1] * c - b[2] * s), b[2] - e * (b[1] * s + b[2] * c)).sub(pos.cabeza); }
   }
@@ -210,7 +211,7 @@ export function posa(R, pose, fase = 0, t = 0, dt = 0, extra) {
   /* apoyar las ruedas en el suelo */
   const { yo } = R, es = v('est'), su = v('suelo'), bo = v('bola'); yo.position.y = 0; yo.scale.set(1 / Math.sqrt(es), es, 1 / Math.sqrt(es)); yo.updateMatrixWorld(true); let y = 9; if (su > .01) for (const l of ['D', 'I']) for (const z of [-.13, .245]) { Q.set(0, .008 - .45, z); R.pies[l].localToWorld(Q); if (yo.parent) yo.parent.worldToLocal(Q); y = min(y, Q.y); } else y = 0; yo.position.y = -y * su + v('alto') + e.salto;
   /* ovillo */
-  if (bo > .02 && !R.bola && R.G.P) ovillo(R); if (R.bola) { const si = bo > .02; R.bola.visible = si; R.cuerpo.visible = bo < .6; if (si) { const s = .55 + .45 * bo + .16 * sin(bo * Math.PI); R.bola.scale.setScalar(bo > .4 ? s : .001); R.vuelta += dt * e.rueda; R.bola.rotation.x = R.vuelta; R.bola.position.y = CENTRO - (yo.position.y - e.salto) * bo; if (bo > .4) R.cuerpo.visible = false; } if (R.velo) R.velo.visible = R.cuerpo.visible; }
+  if (bo > .02 && !R.bola && (R.G.ovillo || (R.G.P ||= M.geos.ropa))) ovillo(R); if (R.bola) { const si = bo > .02; R.bola.visible = si; R.cuerpo.visible = bo < .6; if (si) { const s = .55 + .45 * bo + .16 * sin(bo * Math.PI); R.bola.scale.setScalar(bo > .4 ? s : .001); R.vuelta += dt * e.rueda; R.bola.rotation.x = R.vuelta; R.bola.position.y = CENTRO - (yo.position.y - e.salto) * bo; if (bo > .4) R.cuerpo.visible = false; } if (R.velo) R.velo.visible = R.cuerpo.visible; }
   R.Q?.mueve?.(R, { pose, fase, t, dt, e, v }); adornos(R, pose, t, dt, e, v); yo.updateMatrixWorld(true);
 }
 /* estrellas de mareo, zetas y pompa de dormir */
@@ -234,7 +235,7 @@ export const rapi = {
   crea(par, _, R = creaRapi(M.geos.rapi)) {
     const o = new T.Group(); o.add(R.yo); let pose = 'quieto', fase = 0, giro = null, visto = -9, E = null, est = '';
     return { o, R, suelta() { R.suelta(); E?.suelta(); },
-      cambia(p, nuevo) { const [q, casco, color, patines, es] = p.split('|'); est = es; pose = POSES[q] ? q : 'quieto'; viste(R, { casco, color, patines }); if (nuevo) { if (M.t - visto > .3) { R.pose = null; giro = null; } R.cuerpo.castShadow = R.cuerpo.receiveShadow = true; } },
+      cambia(p, nuevo) { const [q, casco, color, patines, es] = p.split('|'); est = es; pose = POSES[q] ? q : 'quieto'; viste(R, { casco, color, patines }); if (nuevo) { if (M.t - visto > .3) { R.pose = null; giro = null; } R.cuerpo.castShadow = R.cuerpo.receiveShadow = true; sombraRala(R.cuerpo); } },
       cuadro(dt, t, info) { // giro corregido por la perspectiva: se ve igual a la izquierda que a la derecha
         visto = M.t; const corre = pose === 'correr', g = (info.izq ? -1 : 1) * GIROS[pose] * RAD - lado(info); fase += dt * (corre ? 9.5 : 2); giro = giro === null ? g : lerp(giro, g, min(1, dt * 9)); o.rotation.y = giro; if (info.foto) o.scale.setScalar(min(1, 2.4 / altoCon(R.puesto.casco, R.Q))); // los sombreros altos, enteros en la foto
         posa(R, pose, fase, t, dt, { mareo: true, fija: info.foto, rueda: 9, salto: pose === 'salto' ? .12 + .03 * sin(t * 5) : 0 });
@@ -254,11 +255,15 @@ export const ESTELAS = {
   corazones: { g: () => M.geos.ropa.corazon, m: () => mat('e:corazon', { color: '#ff4f9a', roughness: .26, brillo: 1, filo: '#ffe0ee', fuerza: .7, calor: .4 }), colores: [[1, 1, 1], [1, 4, 1.9], [.62, 1.7, 2.6]], cada: .055, vida: .9, tam: [.22, .50], sube: 1.0, cae: -1.1, abre: .8, gira: 0, recto: .4, onda: .35, u: 33, y: 0 },
 };
 const N = 46, m4 = new T.Matrix4(), q4 = new T.Quaternion(), eu = new T.Euler(), pv = V(0, 0, 0), sv = V(1, 1, 1), vd = V(1, 0, 0), va = V(0, 0, 0), EX = V(1, 0, 0), EY = V(0, 1, 0), kc = new T.Color();
+/* el polvillo de siempre no adelanta la descarga del armario, que frenaría lo demás: espera un rato a que lo traiga adelanta.js */
+const sinPrisa = async () => { for (let i = 0; i < 60 && !M.geos.ropa; i++) await new Promise(ok => setTimeout(ok, 250)); return M.trae('ropa'); };
+/* ¿esto es del armario (3d/ropa.bin)? El casco clásico, los patines amarillos y los colores no lo necesitan; el polvo llega solo un poco después */
+export const deRopa = x => x === 'bola' || x !== 'clasico' && x in CASCOS || x !== 'amarillo' && x in PATINES || x !== 'polvo' && x in ESTELAS;
 /* Estela detrás de los patines. const E = creaEstela(M, J.E.puesto.estela); padre.add(E.o); cada cuadro:
    E.cuadro(dt, punto, { v: [vx, vy, vz], fuerza: 0..1, e: tamaño }) → punto: talones en el espacio del padre (null: no echa más); v: cómo se aleja lo ya echado. E.pon(tipo) la cambia. E.suelta() al terminar. */
 export function creaEstela(_ = M, tipo = 'polvo') {
   const o = new T.Group(), l = []; let im = null, d = null, falta = 0, cual = '', vivo = true, n = 0;
-  const E = { o, pon(id) { if (!ESTELAS[id]) id = 'polvo'; if (id === cual) return; cual = id; traeRopa([id]).then(() => { if (!vivo || cual !== id) return; l.length = 0; if (im) { o.remove(im); im.dispose(); } d = ESTELAS[id]; const c = d.cinta; im = new T.InstancedMesh(c ? geo('tramo', () => new T.CapsuleGeometry(.5, 1, 4, 10).rotateZ(Math.PI / 2)) : d.g(), c ? mat('e:tramo', { color: '#ffffff', roughness: .35, brillo: .6, sombra: false, filo: '#ffffff', fuerza: .4, calor: .25 }) : d.m(), c ? 132 : N); if (c || d.colores) im.instanceColor = new T.InstancedBufferAttribute(new Float32Array(396), 3); im.frustumCulled = false; im.count = 0; o.add(im); }); },
+  const E = { o, pon(id) { if (!ESTELAS[id]) id = 'polvo'; if (id === cual) return; cual = id; (id === 'polvo' ? sinPrisa() : traeRopa([id])).then(() => { if (!vivo || cual !== id) return; l.length = 0; if (im) { o.remove(im); im.dispose(); } d = ESTELAS[id]; const c = d.cinta; im = new T.InstancedMesh(c ? geo('tramo', () => new T.CapsuleGeometry(.5, 1, 4, 10).rotateZ(Math.PI / 2)) : d.g(), c ? mat('e:tramo', { color: '#ffffff', roughness: .35, brillo: .6, sombra: false, filo: '#ffffff', fuerza: .4, calor: .25 }) : d.m(), c ? 132 : N); if (c || d.colores) im.instanceColor = new T.InstancedBufferAttribute(new Float32Array(396), 3); im.frustumCulled = false; im.count = 0; o.add(im); }, () => {}); },
     cuadro(dt, p, { v = [-5, 0, 0], fuerza = 1, e = 1 } = {}) {
       if (!im) return; for (let i = l.length; i--;) { const q = l[i]; q.t += dt; if (q.t > q.vida) { l.splice(i, 1); continue; } q.vy -= (d.cae || 0) * dt * e; q.x += (v[0] + q.vx) * dt; q.y += (v[1] + q.vy) * dt; q.z += (v[2] + q.vz) * dt; }
       if (p && fuerza > .02) { falta += dt; const cada = d.cada / fuerza; while (falta > cada) { falta -= cada; if (l.length < (d.cinta ? 22 : N)) { const r = () => Math.random() * 2 - 1, a = d.cinta ? 0 : 1; l.push({ x: p.x + v[0] * falta + a * r() * .05 * e, y: p.y + v[1] * falta + a * r() * .05 * e, z: p.z + v[2] * falta + a * r() * .10 * e, vx: a * r() * .3 * e, vy: a * (d.sube || 0) * (.6 + .4 * r()) * e, vz: a * r() * (d.abre || 0) * e, t: falta, vida: d.vida * (a ? .8 + .2 * r() : 1), g: r() * 3, w: r() * (d.gira || 0), s: .8 + .2 * r(), n: n++ }); } } }

@@ -69,6 +69,11 @@ globalThis.J = globalThis.J || {};
     J.pantallas[nombre](actual, arg);
   };
 
+  /* El toque que cierra una pantalla («Seguir» responde al bajar el dedo) no pulsa, al levantarlo, lo que ha aparecido debajo en la siguiente. */
+  let bajo = null;
+  addEventListener('pointerdown', () => { bajo = actual; }, { capture: true });
+  addEventListener('click', e => { if (e.detail && bajo && bajo !== actual) { e.stopPropagation(); e.preventDefault(); } }, { capture: true });
+
   /* ---------- Barra superior ---------- */
   let repetir = null, atras = null;
   J.barra = ({ salir, repite, centro = '', rayitos = true, ver = true }) => {
@@ -100,6 +105,8 @@ globalThis.J = globalThis.J || {};
   let ps = [], anda = false, W = 0, H = 0;
   const mide = () => { const r = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; lienzo.width = W * r; lienzo.height = H * r; g.setTransform(r, 0, 0, r, 0, 0); };
   addEventListener('resize', mide); mide();
+  /* al girar, el teléfono puede avisar antes de haber recolocado las muescas: un momento después se mide otra vez */
+  let giro = 0; addEventListener('resize', e => { if (!e.isTrusted) return; clearTimeout(giro); giro = setTimeout(() => dispatchEvent(new Event('resize')), 400); });
   const COLORES = ['#ffd23f', '#ff6b4a', '#19c3b1', '#7a4dff', '#ff5fa2', '#fff'];
   const pinta = t => {
     const dt = Math.min(0.04, (t - pinta.t) / 1000 || 0.016); pinta.t = t;
@@ -143,9 +150,9 @@ globalThis.J = globalThis.J || {};
   /* ---------- Teléfono ---------- */
   J.vertical = () => innerHeight > innerWidth;
   J.vibra = ms => { try { if (!J.quieto) navigator.vibrate?.(ms); } catch {} };
-  /* Pantalla completa al tocar «jugar» (Android; en iPhone, «Añadir a pantalla de inicio»). */
+  /* Pantalla completa al tocar «jugar» (Android; en iPhone, «Añadir a pantalla de inicio»). En iPad no: Safari pone una X flotante arriba a la izquierda, donde está el botón de la casa. */
   J.inmersion = () => {
-    try { if (matchMedia('(pointer: coarse)').matches && !document.fullscreenElement) document.documentElement.requestFullscreen?.({ navigationUI: 'hide' })?.catch(() => {}); } catch {}
+    try { if (!/Apple/.test(navigator.vendor) && matchMedia('(pointer: coarse)').matches && !document.fullscreenElement) document.documentElement.requestFullscreen?.({ navigationUI: 'hide' })?.catch(() => {}); } catch {}
     /* El botón «atrás» del teléfono vuelve al mapa en vez de cerrar el juego. */
     try { if (!J.conAtras) { J.conAtras = true; history.pushState({ rapi: 1 }, ''); } } catch {}
   };
@@ -156,6 +163,7 @@ globalThis.J = globalThis.J || {};
     else if (['mapa', 'historia', 'descanso'].includes(J.dondeEstoy)) { J.ir('titulo'); return; }
     else if (J.dondeEstoy === 'titulo') return; // la próxima vez, sale del juego
     else if (J.dondeEstoy === 'elige') { if (atras) atras(); else J.ir('titulo'); if (J.dondeEstoy === 'titulo') return; }
+    else if (J.dondeEstoy === 'calentamiento' && atras) atras(); // si no, el mapa lo volvería a abrir
     else J.ir('mapa', { recien: true });
     try { J.conAtras = true; history.pushState({ rapi: 1 }, ''); } catch {}
   });

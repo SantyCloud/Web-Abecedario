@@ -192,4 +192,5 @@ const carrera = { sel: '.pantalla.carrera, .etapa.carrera', crea(el, M) {
 const cBlanco = C('#eafff0'), TONOS = ['#ffffff', '#f4ece6', '#ffffff', '#eee6e0', '#faf6f0'].map(C);
 export const guiones = [carrera];
 /* con el juego ya en marcha se van bajando las esculturas, para que la primera carrera empiece lista */
-export const inicia = M => { M.alTema.push(() => { tira(P); P = null; }); const v = setInterval(() => { if (!M.listo) return; clearInterval(v); setTimeout(() => { M.trae('abc').catch(() => {}); traePuesto(globalThis.J?.E?.puesto).catch(() => {}); }, 2500); }, 500); };
+export const ensaya = M => [piezas(M).g];
+export const inicia = M => { M.alTema.push(() => { tira(P); P = null; }); }; // lo que necesita lo va trayendo adelanta.js

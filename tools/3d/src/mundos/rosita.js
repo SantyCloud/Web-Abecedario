@@ -44,7 +44,7 @@ const MANO = Object.fromEntries(Object.entries({
   '#b48cf5': '#7a3dff #5b2be0', '#dcaeff': '#7a45ff', '#e0609f': '#5522d6', '#8a2f72': '#2a0f86', '#ffd27a': '#ffc21c', '#ff9cc8': '#8a55ff', '#d25a9c': '#4a1fc0', '#f7b3cf': '#ffd27a', '#c77a95': '#b9702a', '#a85f80': '#9a5a20', '#eeb0bd': '#e8a84a', // escenarios y nido
 }).flatMap(([n, l]) => l.split(' ').map(v => [v, n])));
 /* suelta de la memoria de vídeo lo que cuelgue de unas piezas guardadas */
-export const tira = (x, v = new Set()) => { if (!x || typeof x !== 'object' || v.has(x)) return; v.add(x); if (x.isObject3D) return x.traverse(o => { o.geometry?.dispose(); o.isInstancedMesh && o.dispose(); [].concat(o.material || []).forEach(m => m.dispose()); }); if (x.isBufferGeometry || x.isMaterial) return x.dispose(); if (x.o?.isObject3D) return tira(x.o, v); for (const y of x instanceof Map ? x.values() : Object.getPrototypeOf(x) === Object.prototype || Array.isArray(x) ? Object.values(x) : []) tira(y, v); };
+export const tira = (x, v = new Set()) => { if (!x || typeof x !== 'object' || v.has(x)) return; v.add(x); if (x.isObject3D) return x.traverse(o => { o.geometry?.dispose(); o.isInstancedMesh && o.dispose(); o.skeleton?.dispose(); [].concat(o.material || []).forEach(m => m.dispose()); }); if (x.isBufferGeometry || x.isMaterial) return x.dispose(); if (x.o?.isObject3D) return tira(x.o, v); for (const y of x instanceof Map ? x.values() : Object.getPrototypeOf(x) === Object.prototype || Array.isArray(x) ? Object.values(x) : []) tira(y, v); };
 export const esRosita = () => M.tema === 'rosita';
 export const tono = (c, gama) => esRosita() ? MANO[c] || '#' + rosea(C(c), reparto(gama || {})).getHexString() : c;
 
@@ -137,7 +137,7 @@ const ESPACIO = m => ({
     cielo: cose(m.ambiente.cielo, [['vec3(.98,.50,.90)', 'vec3(1.,.74,.80)'], ['vec3(.55,.24,.90)', 'vec3(.94,.44,.78)'], ['vec3(.22,.12,.62)', 'vec3(.44,.20,.66)'], ['vec3(.10,.55,.95)', 'vec3(1.,.55,.62)'], ['vec3(1.,.30,.80)', 'vec3(.62,.45,1.)'], ['vec3(.55,1.,1.)', 'vec3(1.,.82,.92)']]),
     polvo: { color: '#fff0f8', color2: '#ffb0dc', n: 60, tam: 1.9, cae: -.10, deriva: .15, fuerza: .95, solido: true, forma: 3 }, contraluz: [1, .7, .9] },
   tierra: { a: '#d9559f', b: '#ff9fd2', camino: '#aef2dc', borde: '#8a2f7a', arena: '#ffd6ec', agua: '#7d3f9e', hondo: '#52256f', espuma: '#ffb0dc', nube: '#ffc4e4' },
-  gama: { verde: 'menta', turquesa: 'menta', azul: 'cielo', violeta: 'lila' }, nombres: { resplandor: 'rosal' },
+  gama: { verde: 'menta', turquesa: 'menta', azul: 'cielo', violeta: 'lila' }, nombres: { resplandor: 'rosal' }, brillo: .3,
   suelo: (() => { const a = C('#a83c94'), b = C('#f09ad0'), r = C('#ffd0e8'); return (c, s, z) => { const k = suave(c.g, .03, .27); return c.lerpColors(a, b, k).lerp(r, .4 * suave(-z, 7, 14)); }; })(),
 });
 export const rosita = ([selva, playa, volcan, nieve, espacio]) => [viste(selva, 0, SELVA), viste(playa, 1, PLAYA), viste(volcan, 2, VOLCAN), viste(nieve, 3, NIEVE(nieve)), viste(espacio, 4, ESPACIO(espacio))];

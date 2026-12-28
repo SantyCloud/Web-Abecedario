@@ -78,6 +78,7 @@ function creaDino(par, M) {
     if (U) { const c = (T_ + 1) % cada, b = foto ? 0 : c < .17 ? s(c / .17 * Math.PI) : 0; U.uCierra.value = b; U.uMira.value.set(.06 + (foto ? 0 : .09 * s(T_ * .55)), -.03 + (foto ? 0 : .04 * s(T_ * .8 + 1))); }
   }, suelta() { ojos?.material.dispose(); esq.dispose(); } };
 }
+export const ensaya = M => { const id = globalThis.J.siguiente() || 'a'; return M.geos['dinos/' + id] && M.geos.abc ? [creaDino(id, M).o] : []; };
 export const dino = { capa: 'mundo', caja: [200, 200], ancla: [100, 188], unidad: 96, reserva: 1, clave: par => par, trae: par => Promise.all([dino.M.trae('dinos/' + par.split('|')[0]), dino.M.trae('abc')]), crea: creaDino };
 export const tipos = { dino };
 export const inicia = M => { dino.M = M; };

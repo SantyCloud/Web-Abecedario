@@ -1,7 +1,18 @@
 import * as T from 'three';
 /* Lee las esculturas de un .bin: posiciones de 16 bits, normales de 8, sombra propia, máscaras de color y huesos. */
 export async function carga(url) {
-  const r = await fetch(url); if (!r.ok) throw Error(url); return abre(await r.arrayBuffer());
+  const ya = globalThis.YA?.[url]; if (ya) delete globalThis.YA[url]; // index.html ya había pedido lo de la portada
+  try { return abre(await baja(url, ya)); } catch { await new Promise(ok => setTimeout(ok, 700)); if (document.hidden) await new Promise(ok => document.addEventListener('visibilitychange', ok, { once: true })); return abre(await baja(url)); } // un corte de red (o volver de otra aplicación) se arregla casi siempre pidiéndolo otra vez
+}
+/* Baja un archivo entero. Si pasan 15 segundos sin que llegue nada, se da por perdido: nadie se queda esperando para siempre. */
+function baja(url, ya) {
+  return new Promise((ok, no) => {
+    const corta = new AbortController(); let reloj; const vive = () => { clearTimeout(reloj); reloj = setTimeout(() => { no(Error('sin red: ' + url)); corta.abort(); }, 15000); }; vive();
+    (async () => {
+      const r = await ya || await fetch(url, { signal: corta.signal }); if (!r.ok) throw Error(url); if (!r.body?.getReader) return r.arrayBuffer();
+      const lee = r.body.getReader(), l = []; let n = 0; for (;;) { vive(); const { done, value } = await lee.read(); if (done) break; l.push(value); n += value.length; } const u = new Uint8Array(n); n = 0; for (const x of l) { u.set(x, n); n += x.length; } return u.buffer;
+    })().then(ok, no).finally(() => clearTimeout(reloj));
+  });
 }
 export function abre(ab) {
   const n = new DataView(ab).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(ab, 4, n))), B = 4 + n, geos = {};

@@ -1,7 +1,7 @@
 import { T, mergeGeometries, mergeVertices, RoundedBoxGeometry, TAU, C, mez, tinta } from '../piezas.js';
 import { plastico } from '../modelos.js';
 import { caramelo } from '../figuras/letras.js';
-import { esRosita, tono } from '../mundos/rosita.js';
+import { esRosita, tono, tira } from '../mundos/rosita.js';
 /* Comilón, puente y jefe. El juego (js/juegos.js) decide todo; aquí se le da cuerpo:
    - comilón: 'gloton' (dino con la boca de bisagra), 'plato' y 'cartel' (tablero con las dos letras en relieve)
    - puente: un cañón con río entre dos orillas y bloques de madera que caen en su hueco
@@ -9,7 +9,7 @@ import { esRosita, tono } from '../mundos/rosita.js';
 const V3 = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), azar = (a, b) => a + Math.random() * (b - a), sua = T.MathUtils.smoothstep, lim = T.MathUtils.clamp;
 const P = V3(), m4 = new T.Matrix4(), q4 = new T.Quaternion(), e3 = V3(), eu = new T.Euler(), col = new T.Color();
 const juguete = (color, o = {}) => plastico({ color, sombra: false, roughness: .38, brillo: .8, filo: '#ffffff', fuerza: .35, calor: .14, ...o });
-const unas = [], una = f => { let v; unas.push(() => { v = null; }); return (...a) => v ||= f(...a); }; // lo compartido se hace una sola vez
+const unas = [], una = f => { let v; unas.push(() => { tira(v); v = null; }); return (...a) => v ||= f(...a); }; // lo compartido se hace una sola vez
 /* ---------- geometría ---------- */
 const suaviza = g => { g.deleteAttribute('uv'); g.deleteAttribute('normal'); g = mergeVertices(g, 1e-3); g.computeVertexNormals(); return g; };
 const redondo = (w, h, r, F = T.Shape) => { const s = new F(), a = w / 2, b = h / 2; r = Math.min(r, a, b); s.moveTo(-a + r, -b); s.lineTo(a - r, -b); s.absarc(a - r, -b + r, r, -Math.PI / 2, 0); s.lineTo(a, b - r); s.absarc(a - r, b - r, r, 0, Math.PI / 2); s.lineTo(-a + r, b); s.absarc(-a + r, b - r, r, Math.PI / 2, Math.PI); s.lineTo(-a, -b + r); s.absarc(-a + r, -b + r, r, Math.PI, Math.PI * 1.5); return s; };
@@ -106,7 +106,7 @@ const puente = { sel: '.puente', crea(el, M) {
   let W = 0, k = 1, w = 1, rio = -5, alto = 12, ojo = 3, suelo = .6, mundo = null, cortado = null, abc = null, vivo = true, ultima = -1, golpe = -9, paso = 1, fx = 0, xi = 0, xd = 0;
   const suelta = () => { propias.splice(0).forEach(g => g.dispose()); }, mia = g => (propias.push(g), g);
   const malla = (g, m, en = G, som = true) => { const o = new T.Mesh(g, m); o.castShadow = som; o.receiveShadow = true; en.add(o); return o; };
-  M.E.add(G, cañon, polvo.o); M.trae('abc').then(g => { abc = g; if (vivo) letras(); });
+  M.E.add(G, cañon, polvo.o); M.trae('abc').then(g => { abc = g; if (vivo) letras(); }, () => {});
   for (const t of tablas) { const g = t.g = new T.Group(); g.visible = false; t.b = malla(Z.bloque, maderaMat(), g); G.add(g); t.h = malla(Z.hueco, Z.vacio, G, false); t.h.receiveShadow = false; }
   const luz = malla(Z.luz, Z.oro, G, false), cristal = malla(Z.vidrio, Z.cristal, luz, false); cristal.receiveShadow = false; const pisada = new T.Mesh(chispa(), sombraMat()); pisada.rotation.x = -Math.PI / 2; M.E.add(pisada);
   function letras() { for (const t of tablas) { const c = J.may(J.alfabeto[+t.el.dataset.i]), geo = abc['l_' + c]; if (!geo) continue; geo.boundingBox || geo.computeBoundingBox(); const b = geo.boundingBox, s = Math.min(.64 / (b.max.y - b.min.y), .66 / (b.max.x - b.min.x)), o = malla(geo, Z.letra, t.g); o.castShadow = false; o.scale.set(s, s, s * 1.15); o.position.set(-(b.max.x + b.min.x) / 2 * s, -(b.max.y + b.min.y) / 2 * s, .03); } }
@@ -118,7 +118,7 @@ const puente = { sel: '.puente', crea(el, M) {
   }
   function monta() {
     suelta(); for (const o of [...G.children]) if (o.userData.suyo) { G.remove(o); o.dispose?.(); } cañon.clear(); w = tablas[0].el.offsetWidth * k; rio = -lim(suelo * alto * .56, w * 1.7, 5.2);
-    const q = (esRosita() ? TIERRAS_ROSITA : TIERRAS)[M.nMundo ?? 0], n = tablas.length, U = rocaMat().userData.U, ru = rioMat().uniforms, mio = (g, m, som) => { const o = malla(mia(g), m, G, som); o.userData.suyo = true; return o; }; U.uA.value.set(q.roca[0]); U.uB.value.set(q.roca[1]); ru.uH.value.set(q.rio[0]); ru.uK.value.set(q.rio[1]); ru.uE.value.set(q.rio[2]);
+    const l = esRosita() ? TIERRAS_ROSITA : TIERRAS, q = l[M.nMundo] || l[0], n = tablas.length, U = rocaMat().userData.U, ru = rioMat().uniforms, mio = (g, m, som) => { const o = malla(mia(g), m, G, som); o.userData.suyo = true; return o; }; U.uA.value.set(q.roca[0]); U.uB.value.set(q.roca[1]); ru.uH.value.set(q.rio[0]); ru.uK.value.set(q.rio[1]); ru.uE.value.set(q.rio[2]);
     for (const t of tablas) { t.x = (t.el.offsetLeft + t.el.offsetWidth / 2) * k; t.g.scale.setScalar(w); t.h.scale.setScalar(w); t.h.position.set(t.x, -w / 2, -.02); t.giro = ((t.el.dataset.i * 37) % 7 - 3) * .006; }
     paso = n > 1 ? tablas[1].x - tablas[0].x : w; xi = tablas[0].x - paso / 2; xd = tablas[n - 1].x + paso / 2; const z0 = -CUBO * w - .08, tinte = (g, f = .5) => tinta(g, (p, nn) => mez(C(q.alfombra[1]), C(q.alfombra[0]), f + nn.y * .5 + p.y * .25));
     /* orillas: bloque de roca, tapa y glaseado colgando por delante y por el canto */
@@ -251,7 +251,7 @@ const jefe = { sel: '.jefe', crea(el, M) {
   M.E.add(G); M.cam.add(hud);
   const gotas = new Bolitas(64, juguete('#ffffff', { roughness: .18, brillo: 1, filo: '#b98cff', fuerza: .6 })), luces = new Bolitas(90, halos(), { sombra: false, geo: chispa() }); const estela = new Bolitas(70, velos(), { sombra: false, geo: chispa() }); G.add(gotas.o, estela.o, luces.o);
   const charco = new T.Mesh(mancha()[0], tintaMat()); charco.rotation.x = -Math.PI / 2; charco.receiveShadow = true; charco.visible = false; G.add(charco);
-  const com = new T.Group(), nucleo = new T.Mesh(new T.SphereGeometry(1, 32, 22), juguete('#ff6b4a', { roughness: .25, brillo: 1, fuerza: .7, calor: .3 })), halo = new T.Mesh(chispa(), halos().clone()), aro = new T.Mesh(new T.TorusGeometry(1, .06, 10, 60), new T.MeshBasicMaterial({ color: '#fff3c0', transparent: true, opacity: .9, blending: T.AdditiveBlending, depthWrite: false })), bl = caramelo('#ffffff'); let letra = null; com.visible = aro.visible = false; com.add(nucleo); G.add(com, halo, aro); halo.visible = false; nucleo.castShadow = true; M.trae('abc');
+  const com = new T.Group(), nucleo = new T.Mesh(new T.SphereGeometry(1, 32, 22), juguete('#ff6b4a', { roughness: .25, brillo: 1, fuerza: .7, calor: .3 })), halo = new T.Mesh(chispa(), halos().clone()), aro = new T.Mesh(new T.TorusGeometry(1, .06, 10, 60), new T.MeshBasicMaterial({ color: '#fff3c0', transparent: true, opacity: .9, blending: T.AdditiveBlending, depthWrite: false })), bl = caramelo('#ffffff'); let letra = null; com.visible = aro.visible = false; com.add(nucleo); G.add(com, halo, aro); halo.visible = false; nucleo.castShadow = true; M.trae('abc').catch(() => {});
   const splat = mancha().map((g, i) => { const m = new T.Mesh(g, tintaMat2()); m.visible = false; hud.add(m); return m; });
   let tiro = null, sac = -9, fallo = null, tf = -9, burb = 0, aroT = -9, cx = 0, cy = 0, van = 1;
   const enMundo = (px, py, z) => { const u = M.punto(px, py, M.d - z, P); return u; }, base = () => M.amb?.exposicion || 1;
@@ -267,7 +267,7 @@ const jefe = { sel: '.jefe', crea(el, M) {
       const r = malo.getBoundingClientRect(); enMundo(r.left + r.width / 2, r.bottom, 0); cx = P.x; const v = (parseFloat(vida.style.width) || (vida.style.width === '0%' ? 0 : 100)) / 100, rad = r.width * M.k * .5; van += (v - van) * Math.min(1, dt * 3); charco.visible = r.width > 0 && van > .04; charco.position.set(cx, .025, .05); charco.scale.set(rad * (.45 + .45 * van) * (1 + .03 * Math.sin(t * 2.1)), rad * .62 * (.45 + .45 * van) * (1 + .03 * Math.sin(t * 2.7)), .3);
       if ((burb -= dt) < 0 && charco.visible) { burb = azar(.16, .34); gotas.echa({ x: cx + azar(-.9, .9) * rad, y: .05, z: azar(-.5, .7), vy: azar(.7, 1.5), vx: azar(-.12, .12), r: azar(.045, .11), dura: azar(.8, 1.6), crece: .4, c: TINTA[Math.floor(azar(0, 5))] }); }
       /* la bola acertada sale convertida en cometa */
-      if (!tiro) for (const b of ops.querySelectorAll('.bola')) { const an = b.getAnimations().find(suelta); if (!an) continue; const c = b.style.getPropertyValue('--c').trim() || '#ff6b4a', g = M.geos.abc?.['l_' + b.getAttribute('aria-label')]; tiro = { b, an, c, r: b.offsetWidth / 2 * M.k, t: 0 }; b.classList.add('tiro'); nucleo.material.color.set(c); if (letra) com.remove(letra); letra = g && new T.Mesh(g, bl); if (letra) com.add(letra); halo.material.uniforms.uC.value.set(c).lerp(col.set('#ffe9a0'), .5); halo.material.uniforms.uF.value = .55; break; }
+      if (!tiro) for (const b of ops.querySelectorAll('.bola:not(.tiro)')) { const an = b.getAnimations().find(suelta); if (!an) continue; const c = b.style.getPropertyValue('--c').trim() || '#ff6b4a', g = M.geos.abc?.['l_' + b.getAttribute('aria-label')]; tiro = { b, an, c, r: b.offsetWidth / 2 * M.k, t: 0 }; b.classList.add('tiro'); nucleo.material.color.set(c); if (letra) com.remove(letra); letra = g && new T.Mesh(g, bl); if (letra) com.add(letra); halo.material.uniforms.uC.value.set(c).lerp(col.set('#ffe9a0'), .5); halo.material.uniforms.uF.value = .55; break; }
       if (tiro) {
         const { b, an } = tiro, p = an.effect?.getComputedTiming().progress ?? 1, [px, py] = b.isConnected ? J.centroDe(b) : [0, 0], fin = p >= 1 || !b.isConnected || b.style.visibility === 'hidden', z = .6 + 1.4 * Math.min(1, p * 1.3), u = enMundo(px, py, z), s = p < .4 ? 0 : (p - .4) / .6, x = P.x, y = P.y + Math.sin(s * Math.PI) * .55, e = tiro.r * u / M.k * (1 - .3 * Math.min(1, p * 1.6));
         com.visible = halo.visible = !fin; com.position.set(x, y, z); com.scale.setScalar(e); com.rotation.set(0, 0, -p * TAU * 1.5); if (letra) { letra.position.set(0, 0, .97); letra.scale.setScalar(1.0); } halo.position.set(x, y, z - .3); halo.scale.setScalar(e * (2.9 + .3 * Math.sin(t * 40)));

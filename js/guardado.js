@@ -9,7 +9,7 @@ globalThis.J = globalThis.J || {};
     tiene: { casco: ['clasico'], color: ['coral'], patines: ['amarillo'], estela: ['polvo'] },
     puesto: { casco: 'clasico', color: 'coral', patines: 'amarillo', estela: 'polvo', personaje: 'rapi' }, tema: 'aventura', eligio: false,
     pegatinas: {}, mundo: [], fondoMundo: 0, jefes: [], final: false, tiempo: {}, calentado: '',
-    sabeCorrer: false, vioTaller: false, debe: '', puente: 0,
+    sabeCorrer: false, vioTaller: false, vioSquishies: false, debe: '', puente: 0,
   });
   const mezcla = d => {
     const n = nuevo();
@@ -48,7 +48,7 @@ globalThis.J = globalThis.J || {};
     r.letras = { ...b.letras };
     for (const id in a.letras) { const x = a.letras[id], y = b.letras[id]; if (!y || x.paso > y.paso || (x.paso === y.paso && x.ok >= y.ok)) r.letras[id] = x; }
     r.jefes = [0, 1, 2, 3, 4].map(i => !!(a.jefes[i] || b.jefes[i]));
-    for (const k of ['final', 'conocido', 'sabeCorrer', 'vioTaller', 'eligio']) r[k] = a[k] || b[k];
+    for (const k of ['final', 'conocido', 'sabeCorrer', 'vioTaller', 'vioSquishies', 'eligio']) r[k] = a[k] || b[k];
     r.tiene = Object.fromEntries(Object.keys(a.tiene).map(k => [k, [...new Set([...a.tiene[k], ...(b.tiene[k] || [])])]]));
     r.pegatinas = max(a.pegatinas, b.pegatinas); r.tiempo = max(a.tiempo, b.tiempo);
     r.calentado = a.calentado > b.calentado ? a.calentado : b.calentado;

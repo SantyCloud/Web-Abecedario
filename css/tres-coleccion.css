@@ -3,7 +3,7 @@
 .squishy { display: block; width: 100%; height: 100%; overflow: visible; }
 .squishy.sil { position: relative; } .squishy.sil i { position: absolute; inset: 0; background: linear-gradient(#b7a2ea, #8468c9); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
 .squishy.sil b { position: absolute; inset: 0; display: grid; place-items: center; font: 400 calc(var(--foto, 84px) * .42)/1 var(--titulo); color: #fff; text-shadow: 0 2px 0 #4a2f8f8c; }
-.mimo { position: relative; display: block; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; } .mimo:active { cursor: grabbing; } .mimo > .squishy { transform-origin: 50% 91%; will-change: transform; }
+.mimo { position: relative; display: block; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; } .mimo:active { cursor: grabbing; } .mimo > .squishy { transform-origin: 50% 91%; will-change: transform; } .mimo > .manita { top: 64%; } /* en la panza, sin taparle los ojos */
 
 /* ---- pantalla ---- */
 .p-squishies { --m: #9a7bff; --a: #fbf6ff; --b: #dccfff; --tabla: #fffdf8; --tabla2: #c6b1f0; --canto1: #c8b2ff; --canto2: #ab90f5; background: radial-gradient(60% 34% at 50% 27%, #fff 0, #fff0 100%), linear-gradient(#a9dcff, #e3d2ff 45%, #ffd3e8); }
@@ -24,7 +24,7 @@
 .vitrina { position: relative; margin: 24px max(17px, var(--der)) calc(20px + var(--aba)) max(17px, var(--izq)); border-radius: 26px; background: linear-gradient(var(--a), var(--b)); box-shadow: 0 0 0 7px var(--m), 0 -2px 0 7px #ffffff8f, 0 -2px 0 7px var(--m), 0 7px 0 7px #2b154059, 0 7px 0 7px var(--m), 0 18px 26px 6px #2b154066; min-height: 0; }
 .vitrina h2 { position: absolute; z-index: 3; left: 50%; top: -27px; translate: -50% 0; display: flex; align-items: center; gap: .4em; white-space: nowrap; padding: .2em .7em .28em; border-radius: .6em; color: #fff; font-size: clamp(22px, calc(5.4 * var(--vmin)), 36px); text-shadow: 0 2px 0 #2b154059; background: linear-gradient(#ff9ac4, #ff5f9e 58%, #f2468a); box-shadow: inset 0 2px 0 #ffd3e6, inset 0 -3px 0 #d12f74, 0 0 0 3px #34175a, 0 6px 0 2px #34175a; }
 .vitrina h2 small { font: 700 .6em/1.2 var(--texto); padding: .1em .6em .14em; border-radius: 1em; background: #34175ab8; text-shadow: none; }
-.baldas { --foto: 84px; --fila: calc(var(--foto) + 54px); position: absolute; inset: 0; overflow: hidden auto; scrollbar-width: none; border-radius: inherit; display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); grid-auto-rows: var(--fila); align-content: start; padding: 20px 0 0; scroll-snap-type: y proximity; scroll-padding-top: 20px; -webkit-overflow-scrolling: touch;
+.baldas { --foto: 84px; --fila: calc(var(--foto) + 54px); position: absolute; inset: 0; overflow: hidden auto; scrollbar-width: none; border-radius: inherit; display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); grid-auto-rows: var(--fila); align-content: start; padding: 20px 0 0; scroll-snap-type: y proximity; scroll-padding-top: 6px; -webkit-overflow-scrolling: touch;
   box-shadow: inset 0 7px 9px -2px #2b154059, inset 0 0 0 2px #2b154014; }
 .baldas::-webkit-scrollbar { display: none; }
 /* la tabla se pinta en cada hueco, de lado a lado, para que siga a la fila al deslizar: tablero, canto de caramelo y puntilla de ondas */
@@ -67,9 +67,9 @@
   .mimos { grid-template: 1fr / 48% 1fr; padding-left: calc(var(--izq) - 10px); } .escaparate { --mimo: min(23.5vw, calc(56 * var(--vh)), 460px); --pie: max(calc(62px + var(--aba)), 17%); }
   .vitrina { margin: 26px calc(var(--der) + 9px) calc(20px + var(--aba)) 6px; }
 }
-@media (max-height: 500px) and (orientation: landscape) { .mimos { inset-block-start: calc(var(--barra) - 6px); } .baldas { --foto: 74px; } .vitrina { margin-top: 30px; margin-bottom: max(16px, var(--aba)); border-radius: 22px; } .vitrina h2 { top: -25px; } .menu .squishy { width: 34px; height: 34px; margin: -4px 0 -2px; } }
+@media (max-height: 500px) and (orientation: landscape) { .mimos { inset-block-start: calc(var(--barra) - 6px); } .baldas { --foto: 74px; } .vitrina { margin-top: 37px; margin-bottom: max(16px, var(--aba)); border-radius: 22px; } .vitrina h2 { top: -25px; } .menu .squishy { width: 34px; height: 34px; margin: -4px 0 -2px; } }
 @media (min-height: 501px) and (orientation: landscape) { .escaparate { --mimo: min(25.5vw, calc(50 * var(--vh)), 460px); --pie: 25%; } }
-@media (min-width: 700px) and (min-height: 600px) { .menu .squishy { width: 64px; height: 64px; } .baldas { --foto: 122px; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); padding-top: 34px; scroll-padding-top: 34px; } .vitrina { margin-top: 40px; border-radius: 34px; } .vitrina h2 { top: -36px; } .etiq { width: 44px; height: 33px; bottom: 6px; } .sq::before { background-size: 100% 12px, 100% 23px, calc(100% / 8) 10px, calc(100% / 8) 12px; } }
+@media (min-width: 700px) and (min-height: 600px) { .menu .squishy { width: 64px; height: 64px; } .baldas { --foto: 122px; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); padding-top: 34px; scroll-padding-top: 8px; } .vitrina { margin-top: 40px; border-radius: 34px; } .vitrina h2 { top: -36px; } .etiq { width: 44px; height: 33px; bottom: 6px; } .sq::before { background-size: 100% 12px, 100% 23px, calc(100% / 8) 10px, calc(100% / 8) 12px; } }
 @media (max-width: 380px) { .baldas { --foto: 77px; grid-template-columns: repeat(4, 1fr); } }
 .tres .etiq :is(.gl-l, .gl-b2) { stroke: none; }
 @media (prefers-reduced-motion: reduce) { .sq.sel > .squishy, .sq.oro .etiq::before, .sq.oro .etiq::after { animation: none; } }

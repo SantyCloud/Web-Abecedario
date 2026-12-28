@@ -176,6 +176,12 @@
  {
   "voz": "mx",
   "pack": "comun",
+  "id": "elige_quien",
+  "texto": "Toca uno para saludarlo."
+ },
+ {
+  "voz": "mx",
+  "pack": "comun",
   "id": "i_carrera2",
   "texto": "¡A correr! Toca arriba o abajo."
  },

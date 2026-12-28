@@ -45,9 +45,10 @@ export const titulo = { sel: '.p-titulo', crea(el, M) {
   }
   const toca = e => { const o = el.getBoundingClientRect(); quiere.set((e.clientX - o.left) / W * 2 - 1, 1 - (e.clientY - o.top) / H * 2, 0); const rp = caja(uno('.corre-t')); if (e.type === 'pointerdown' && Math.abs(e.clientX - o.left - rp.x) < rp.w * .5 && Math.abs(e.clientY - o.top - rp.y) < rp.h * .6 && M.t - salto > 1.1) { salto = M.t; J.fx.rizo(); J.chispas(e.clientX, e.clientY, { n: 26, vel: 460 }); } };
   el.addEventListener('pointerdown', toca); el.addEventListener('pointermove', toca); const bp = uno('.play'), baja = () => { pulsa = 1; }, sube = () => { pulsa = 0; }; bp.addEventListener('pointerdown', baja); addEventListener('pointerup', sube);
-  Promise.all([M.trae('letras'), traePuesto(J.E.puesto)]).then(() => { if (!vivo) return; m = piezas(M); m.yo.mira(J.E.puesto); m.mide = mide; m.E.pon(J.E.puesto.estela); M.E.add(m.pj); cam.add(m.hud); mide(); t0 = M.t; el.classList.remove('espera3d'); }, () => el.classList.remove('en3d', 'espera3d'));
+  /* si el rótulo no llega en un rato, la portada sale con el de papel y se puede jugar ya */
+  Promise.race([Promise.all([M.trae('letras'), traePuesto(J.E.puesto)]), new Promise((_, no) => setTimeout(no, 9000))]).then(() => { if (!vivo) return; m = piezas(M); m.yo.mira(J.E.puesto); m.mide = mide; m.E.pon(J.E.puesto.estela); M.E.add(m.pj); cam.add(m.hud); mide(); t0 = M.t; el.classList.remove('espera3d'); }, () => { el.classList.remove('en3d', 'espera3d'); guion.encuadre = guion.cuadro = undefined; M.ensucia(); /* sin cámara propia: el paisaje de frente y quien juega, como figura suelta */ });
   document.fonts?.ready.then(() => vivo && mide());
-  return { encuadre: { tipo: 'titulo', mesa: 4, sombra: 7, alto: 6, centro: [.4, .6, -.6], pon: mide }, salta() { salto = M.t; },
+  const guion = { encuadre: { tipo: 'titulo', mesa: 4, sombra: 7, alto: 6, centro: [.4, .6, -.6], pon: mide }, salta() { salto = M.t; },
     cuadro(dt, t) {
       if (!m || !W) return; const R = m.yo.mira(J.E.puesto); if (!R) return; X += dt * VEL; M.X = X; fase += dt * 4.6; const e = t - t0; mira.lerp(quiere, 1 - Math.exp(-dt * 6)); hund += (pulsa - hund) * Math.min(1, dt * 18);
       const s = (t - salto) / .85, en = s >= 0 && s < 1, h = en ? 4 * s * (1 - s) : 0; posa(R, 'correr', fase, t, dt, { x: mira.x * .8, y: -mira.y * .5, salto: h * .85, alza: h * .8, brio: .3 }); m.E.cuadro(dt, en ? null : Q.set(0, .16, -.34), { v: [0, 0, -VEL], e: .75 }); R.yo.rotation.y = en ? T.MathUtils.smootherstep(s, .05, .95) * Math.PI * 2 : 0; R.mira.value.set(-.10 + mira.x * .16 + .03 * Math.sin(t * .7), .02 + mira.y * .12); for (const w of R.ruedas) w.rotation.x += dt * VEL / .092;
@@ -57,4 +58,5 @@ export const titulo = { sel: '.p-titulo', crea(el, M) {
       const la = 1 + .035 * Math.sin(t * 4.2); aHud(m.boton, sitios.play.x, sitios.play.y); m.boton.scale.setScalar(Math.max(.001, m.boton.userData.e * la * rebote((e - .7) / .6))); m.boton.rotation.set(-.30, -.16 + mira.x * .12, 0); m.cap.position.z = .10 - hund * .16;
     },
     cierra() { vivo = false; removeEventListener('pointerup', sube); if (m) { M.E.remove(m.pj); cam.remove(m.hud); } } };
+  return guion;
 } };

@@ -174,10 +174,10 @@ J.audio = J.audio || {};
     const yo = turno;
     refs = refs.filter(Boolean);
     if (!ac) { await new Promise(r => setTimeout(r, 500)); return yo === turno; }
-    const listos = refs.map(r => clip(r).catch(() => null));
+    const listos = refs.map(r => clip(r).catch(() => null)), limite = new Promise(r => setTimeout(r, 8000)); // con mala red, el juego no se para a esperar la voz
     vDuck.gain.setTargetAtTime(0.3, ahora(), 0.05);
     for (const l of listos) {
-      const b = await l;
+      const b = await Promise.race([l, limite]);
       while (document.hidden) await new Promise(ok => document.addEventListener('visibilitychange', ok, { once: true })); // oculta, no habla
       if (yo !== turno) return false;
       if (!b) { await new Promise(r => setTimeout(r, 350)); continue; }

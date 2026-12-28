@@ -15,7 +15,7 @@ function malla(nu, nv, pp, nn, { color, celda, viento = NO }) {
 /* pos(u, v) → [x, y, z] con u, v de 0 a 1 */
 export function superficie({ nu, nv, pos, ...o }) {
   const pp = [], nn = [], V = (u, v) => new T.Vector3(...pos(u, v)), h = 2e-3, lim = x => Math.min(1, Math.max(0, x)), cruz = (u, v) => V(lim(u + h), v).sub(V(lim(u - h), v)).cross(V(u, lim(v + h)).sub(V(u, lim(v - h))));
-  for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) { const u = i / nu, v = j / nv; pp.push(V(u, v)); let n = cruz(u, v); if (n.length() < 2e-8) n = cruz(u, v < .5 ? v + .02 : v - .02); nn.push(n.normalize()); }
+  for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) { const u = i / nu, v = j / nv; pp.push(V(u, v)); let n = cruz(u, v); if (n.length() < 2e-8) n = cruz(u, v < .5 ? v + .02 : v - .02); if (n.length() < 2e-8) n = cruz(u < .5 ? u + .02 : u - .02, v); if (n.length() < 2e-8) n = cruz(u < .5 ? u + .02 : u - .02, v < .5 ? v + .02 : v - .02); /* una normal de largo 0 sale como un punto negro en el iPhone */ nn.push(n.normalize()); }
   return malla(nu, nv, pp, nn, o);
 }
 /* tubo a lo largo de unos puntos, con las dos puntas redondas. r: número o función de t (0..1); giro: vueltas de las franjas; tapa: anillos de cada punta, o [los del principio, los del final] (0 si esa punta queda metida en algo) */
