@@ -136,7 +136,7 @@ globalThis.J = globalThis.J || {};
 
   /* ============ Carrera: Rapi patina a toda velocidad y atrapa la letra correcta ============
      Tres alturas (pista y dos raíles). Cada acierto dispara una acrobacia. */
-  G.carrera = async (p, { id, meta = 7 }) => {
+  G.carrera = async (p, { id, meta = 4 }) => {
     const mundo = J.L[id].mundo, l = J.L[id];
     p.el.classList.add('carrera');
     p.el.innerHTML = `<div class="paisaje"></div><div class="railes"><i><b></b></i><i><b></b></i></div><div class="cosas"></div>
@@ -192,7 +192,7 @@ globalThis.J = globalThis.J || {};
 
     const acierto = o => {
       hechos++; racha++; marcas[hechos - 1].classList.add('si');
-      J.fx.bien(); J.chispas(X + S * 0.2, y - S * 0.5, { n: 26 }); J.vuelaRayitos([X + S * 0.2, y - S * 0.6], 3); J.anota(id, true);
+      J.fx.bien(); J.chispas(X + S * 0.2, y - S * 0.5, { n: 26 }); J.vuelaRayitos([X + S * 0.2, y - S * 0.6], 5); J.anota(id, true);
       ritmo = Math.min(1.25, ritmo + 0.04);
       if (hechos >= meta) { termina(); return; }
       const t = lista[(hechos - 1) % lista.length];
@@ -294,7 +294,7 @@ globalThis.J = globalThis.J || {};
   };
 
   /* ============ Globos: explotar todas las formas de la letra ============ */
-  G.globos = async (p, { id, meta = 8 }) => {
+  G.globos = async (p, { id, meta = 5 }) => {
     const mundo = J.L[id].mundo, tipo = ['globo', 'burbuja', 'globo', 'globo', 'planeta'][mundo];
     p.el.innerHTML = `<div class="cielo"></div><div class="marcador">${`<i>${J.glifo(J.may(id))}</i>`.repeat(meta)}</div>`;
     const cielo = p.el.querySelector('.cielo'), marcas = [...p.el.querySelectorAll('.marcador i')];
@@ -323,7 +323,7 @@ globalThis.J = globalThis.J || {};
     p.al(cielo, 'pointerdown', e => {
       const b = e.target.closest('.flota'), o = os.find(q => q.e === b); if (!o || hechos >= meta || pausa || b.classList.contains('palido')) return;
       if (o.id === id) {
-        o.fuera = true; J.fx.pop(); J.chispasEn(b, { n: 22, vel: 420 }); b.remove(); J.anota(id, true); marcas[hechos].classList.add('si'); hechos++; J.vuelaRayitos([e.clientX, e.clientY], 1); fallos = 0;
+        o.fuera = true; J.fx.pop(); J.chispasEn(b, { n: 22, vel: 420 }); b.remove(); J.anota(id, true); marcas[hechos].classList.add('si'); hechos++; J.vuelaRayitos([e.clientX, e.clientY], 2); fallos = 0;
         if (hechos >= meta) { parar(); os.forEach(q => { J.chispasEn(q.e, { n: 6 }); q.e.remove(); }); J.fx.fanfarria(); p.di(`${id}:suena`, J.bien()).then(listo); }
         else if (hechos % 2) J.di(`${id}:nombre`);
       } else {
@@ -354,7 +354,7 @@ globalThis.J = globalThis.J || {};
     const lista = [...new Set(a)].sort((x, y) => vistas.includes(y) - vistas.includes(x)).flatMap(x => J.baraja(J.L[x].palabras).filter(sirve).slice(0, 1));
     return lista.slice(0, Math.max(n, 5)).sort(() => Math.random() - 0.5).slice(0, n);
   };
-  G.comilon = async (p, { id, rondas = 4 }) => {
+  G.comilon = async (p, { id, rondas = 3 }) => {
     const l = J.L[id], usadas = [];
     p.el.innerHTML = `<div class="comilon"><div class="pide">${J.glifo(l.may, { linea: true })}${J.glifo(l.min, { linea: true })}</div><div class="platos"></div><div class="dino-g">${gloton(['#5cc94f', '#2fb8d6', '#ff8a3d', '#8f7bff', '#ff5fa2'][l.mundo])}</div></div>`;
     const platos = p.el.querySelector('.platos'), dino = p.el.querySelector('.dino-g');
@@ -472,7 +472,7 @@ globalThis.J = globalThis.J || {};
 
   /* ============ Armar palabras enteras con letras ya rescatadas ============ */
   J.armables = (con = J.conocidas()) => Object.keys(J.palabras).filter(w => { const t = J.palabras[w][0]; return t.length <= 5 && [...t].every(c => { const l = J.letras.find(x => x.min === c); return l && con.includes(l.id); }); });
-  G.arma = async (p, { id, rondas = 3 }) => {
+  G.arma = async (p, { id, rondas = 2 }) => {
     const con = [...new Set([...J.conocidas(), id])], todas = J.armables(con), mias = J.baraja(todas.filter(w => J.palabras[w][0].includes(J.min(id))));
     const ws = [...mias.slice(0, 2), ...J.baraja(todas.filter(w => !mias.slice(0, 2).includes(w)))].slice(0, rondas).sort((a, b) => J.palabras[a][0].length - J.palabras[b][0].length);
     if (!ws.length) return G.palabra(p, { id });
@@ -572,7 +572,7 @@ globalThis.J = globalThis.J || {};
   };
 
   /* ============ Calentamiento diario: repaso espaciado ============ */
-  G.calienta = async (p, { n = 6 } = {}) => {
+  G.calienta = async (p, { n = 4 } = {}) => {
     p.el.innerHTML = `<div class="calienta"><div class="motor"><i></i><div class="rapi-m">${J.heroe('correr')}</div></div><button class="pista-g"></button><div class="opciones"></div></div>`;
     const barra = p.el.querySelector('.motor i'), motor = p.el.querySelector('.motor'), globo = p.el.querySelector('.pista-g'), ops = p.el.querySelector('.opciones');
     const ids = J.repaso(n); while (ids.length < Math.min(n, 5)) ids.push(J.uno(J.conocidas()));
@@ -589,15 +589,14 @@ globalThis.J = globalThis.J || {};
 
   /* ============ Jefe: Borrón y su barriga llena de letras ============ */
   G.jefe = async (p, { n }) => {
-    const m = J.mundos[n], total = 8, vocales = n === 0;
+    const m = J.mundos[n], total = m.letras.length, vocales = n === 0; // cada letra del mundo, una vez
     p.el.innerHTML = `<div class="jefe"><div class="arena"><div class="rapi-j">${J.heroe('quieto')}</div><button class="pista-g"></button><div class="borron-j">${J.borron({ vida: 1, cara: 'burlon', disfraz: m.disfraz })}</div><div class="vida"><i></i></div></div><div class="opciones"></div><div class="mancha-p"></div></div>`;
     const q = s => p.el.querySelector(s), malo = q('.borron-j'), rapi = q('.rapi-j'), vida = q('.vida i'), ops = q('.opciones'), globo = q('.pista-g'), manchon = q('.mancha-p');
     const cara = (c, v) => { malo.innerHTML = J.borron({ vida: v, cara: c, disfraz: m.disfraz }); };
     J.preparaVoz('comun', ...m.letras);
     J.fx.risa(); await p.di(n % 2 ? 'comun:jefe_4' : 'comun:jefe_1');
     await p.di('comun:jefe');
-    const viejas = J.repaso(3, J.conocidas().filter(x => !m.letras.includes(x))), base = J.repaso(m.letras.length, m.letras);
-    const cola = [...base, ...viejas, ...J.baraja(m.letras)].slice(0, total);
+    const cola = [...new Set([...J.repaso(total, m.letras), ...J.baraja(m.letras)])].slice(0, total);
     for (const [i, id] of cola.entries()) {
       const tipo = i % 4 === 1 ? 'hermana' : i % 4 === 3 ? 'dibujo' : 'nombre';
       const v = 1 - i / total;
@@ -607,9 +606,9 @@ globalThis.J = globalThis.J || {};
       await boton.animate([{ transform: 'none' }, { transform: `translate(${xr - x0}px,${yr - y0}px) scale(.8) rotate(180deg)`, offset: 0.4 }, { transform: `translate(${x1 - x0}px,${y1 - y0}px) scale(.6) rotate(900deg)` }], { duration: 620, easing: 'ease-in', fill: 'forwards' }).finished.catch(() => {});
       boton.style.visibility = 'hidden';
       const v2 = 1 - (i + 1) / total; cara('golpe', v2); malo.firstElementChild.classList.add('borron-golpe'); J.fx.golpe();
-      J.chispas(x1, y1, { n: 34, vel: 560, forma: 'c', colores: ['#3a1a5e', '#6b2fa0', '#ff5fa2', '#ffd23f'] }); J.vuelaRayitos(malo, 3); vida.style.width = v2 * 100 + '%';
+      J.chispas(x1, y1, { n: 34, vel: 560, forma: 'c', colores: ['#3a1a5e', '#6b2fa0', '#ff5fa2', '#ffd23f'] }); J.vuelaRayitos(malo, 5); vida.style.width = v2 * 100 + '%';
       J.anima(p.el, 'sacude', 350);
-      const frase = i === 2 ? 'comun:jefe_2' : i === 4 ? 'comun:jefe_5' : i === 6 ? 'comun:jefe_3' : '';
+      const frase = i === 1 ? 'comun:jefe_2' : i === 3 ? 'comun:jefe_3' : '';
       await p.di(`${id}:nombre`, frase); rapi.innerHTML = J.heroe('quieto');
       if (i < total - 1) cara(v2 > 0.5 ? 'burlon' : 'triste', v2);
     }
