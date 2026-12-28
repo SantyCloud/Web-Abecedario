@@ -490,7 +490,7 @@ globalThis.J = globalThis.J || {};
     const poner = (dib, a) => !dib ? '' : gota ? `<g transform="translate(${a[2]} ${a[3]}) scale(${a[4]}) translate(${-a[0]} ${-a[1]})">${dib}</g>` : dib;
     const enCara = dib => gota ? `<g transform="translate(150 230) scale(.56) translate(-151 -128)">${dib}</g>` : dib;
     const brazos = (BRAZOS[cara] || BRAZOS.burlon)(brazo), golpe = cara !== 'golpe';
-    const letras = [['a', 92, 214, -14, 30], ['m', 128, 226, 8, 26], ['e', 166, 220, -8, 32], ['s', 204, 216, 16, 28], ['ñ', 226, 186, 12, 22], ['o', 64, 186, -10, 24], ['b', 150, 66, 10, 22], ['u', 246, 132, 18, 20]];
+    const letras = [['a', 92, 214, -14, 30], ['m', 128, 226, 8, 26], ['e', 166, 220, -8, 32], ['s', 204, 216, 16, 28], [J.idioma === 'en' ? 'n' : 'ñ', 226, 186, 12, 22], ['o', 64, 186, -10, 24], ['b', 150, 66, 10, 22], ['u', 246, 132, 18, 20]];
     const escala = gota ? 1 : .68 + .22 * vida;
     return pulir(`<svg class="borron" viewBox="0 0 300 300" aria-hidden="true" focusable="false">
       <g transform="translate(150 292) scale(${escala}) translate(-150 -290)"><g class="b-todo">
@@ -522,6 +522,7 @@ globalThis.J = globalThis.J || {};
     fuego: () => peque('<path fill="#ff5a2e" d="M20 2C22 9 33 14 33 25C33 33 27 38 20 38C13 38 7 33 7 25C7 19 10 16 12 12C14 14 15 16 15 18C19 14 21 8 20 2Z"/><path fill="#ff9d1f" d="M21 11C22 17 29 19 29 27C29 33 25 37 20 37C15 37 11 33 11 27C11 24 12 22 13.5 20C15 22 16 23 16.5 24C19.500 21 21.5 17 21 11Z"/><path fill="#ffe26b" d="M20 23C21 27 25 27 25 31.5C25 35 23 37 20 37C17 37 15 35 15 31.5C15 28 18.5 27 20 23Z"/>'),
   };
   J.estela = id => (ESTELAS[id] || ESTELAS.polvo)();
+  J.patin = tipo => pulir(`<svg viewBox="-27 -19 82 57" aria-hidden="true" focusable="false">${patin(tipo)}</svg>`); // uno suelto, para la pestaña del taller
 
   J.rayito = () => {
     const id = nuevoId(), f = 'M21 3.5C22.500 1.5 24.5 1 27 1L32 1C35 1 36.2 3.5 34.7 6L29.500 14.5L33 14.5C36.500 14.5 37.5 18 35.2 20.5L18.500 37.5C15.800 40 12.2 37.8 13.2 34.5L16 25L9 25C5.500 25 4 22 5.8 19.2Z';

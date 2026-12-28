@@ -88,8 +88,10 @@ const matOjo = U => { const m = new T.MeshPhysicalMaterial({ color: '#fff', roug
       .replace('#include <emissivemap_fragment>', 'float luz = max(disco(q - vec2(-.30, .34), .29), disco(q - vec2(.34, -.36), .13)) * fre; totalEmissiveRadiance += vec3(1.) * luz + iris * ir * (1. - disco(q, .56)) * .28; diffuseColor.rgb *= 1. - luz;'); }; return m; };
 /* cosas que comparten todos los Borrones: se hacen la primera vez, a ratos y nada más llegar la escultura */
 let A = null;
+/* en inglés no hay ñ: se quita la que lleva pegada en el costado derecho (las ocho letras tragadas son una sola malla) */
+const sinEñe = g => { const p = g.attributes.position; g.setIndex([...g.index.array].filter((_, i, l) => { const v = l[i - i % 3], y = p.getY(v); return !(p.getX(v) > .69 && y > .85 && y < 1.3); })); };
 const comun = porPartes(function* (M) {
-  while (!bocas.poco()) yield; const [uS0, uS1] = bocas.ya(), A = { G: M.geos.borron, uS0, uS1 };
+  while (!bocas.poco()) yield; const [uS0, uS1] = bocas.ya(), A = { G: M.geos.borron, uS0, uS1 }; if (globalThis.J.idioma === 'en') sinEñe(A.G.letras);
   A.rosa = plastico({ color: '#ff4fbc', roughness: .35, brillo: .8, sombra: false, filo: '#ffc4ec', fuerza: .5, calor: .25 }); A.blanco = plastico({ color: '#ffffff', roughness: .3, brillo: .8, sombra: false, fuerza: .1, calor: .15 }); A.lengua = plastico({ color: '#ff4f92', roughness: .4, sombra: false, fuerza: .2, calor: .35 }); yield;
   A.agua = plastico({ color: '#5fd4ff', roughness: .08, brillo: 1, sombra: false, filo: '#ffffff', fuerza: .9, calor: .35 });
   const bo = new T.SphereGeometry(1, 26, 18).scale(1.02, .92, .87), bp = bo.attributes.position; for (let i = 0; i < bp.count; i++) if (bp.getZ(i) < .22) bp.setZ(i, .22 + bp.getZ(i) * .04); bo.translate(0, 1.45, 0); A.fondo = tinta(bo, P => C('#47062f').lerp(C('#a5136a'), S(P.z - P.y * .35, -.35, .40))); A.matFondo = new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide }); yield;

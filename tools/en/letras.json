@@ -1,0 +1,2185 @@
+{
+ "_que_es": "Letras, palabras y confusiones de la versión en inglés de EE. UU. Los campos dibujo/codigo son los nombres de Fluent Emoji que piden tools/dibujos.mjs y tools/cosas3d.py. nuevo: el dibujo no está en el juego español (ya están todos hechos, en img/cosas y en tools/en/dibujos-en.json).",
+ "mundos": [
+  {
+   "id": "selva",
+   "nombre": "Wake-Up Jungle",
+   "letras": "m a s t p",
+   "cuantas": 5,
+   "jefe": true,
+   "disfraz": "hojas"
+  },
+  {
+   "id": "playa",
+   "nombre": "Bubble Beach",
+   "letras": "c i r d f",
+   "cuantas": 5,
+   "jefe": true,
+   "disfraz": "flotador"
+  },
+  {
+   "id": "volcan",
+   "nombre": "Candy Volcano",
+   "letras": "n o l g h",
+   "cuantas": 5,
+   "jefe": true,
+   "disfraz": "cocinero"
+  },
+  {
+   "id": "nieve",
+   "nombre": "Frosty Mountain",
+   "letras": "b e w k j",
+   "cuantas": 5,
+   "jefe": true,
+   "disfraz": "bufanda"
+  },
+  {
+   "id": "espacio",
+   "nombre": "Neon Moon",
+   "letras": "u x z y q v",
+   "cuantas": 6,
+   "jefe": true,
+   "disfraz": "astronauta"
+  }
+ ],
+ "orden": "m a s t p c i r d f n o l g h b e w k j u x z y q v",
+ "alfabeto": "a b c d e f g h i j k l m n o p q r s t u v w x y z",
+ "por_que_este_orden": [
+  "Mundo 1 (m a s t p): cuatro consonantes que ya sabe del español y suenan casi igual, más la primera vocal corta. Empieza con algo que le sale bien.",
+  "Una vocal corta por mundo: a, i, o, e, u. Para un oído español la a, la o y la u cortas suenan todas a «a», y la i y la e se cruzan (la E inglesa se llama «i»). Separadas por un mundo entero no se pisan.",
+  "Lo frecuente y fácil de alargar antes; quedan al final las menos usadas (j x z y q v). La u es la última vocal porque su sonido corto es el que menos se parece a nada del español.",
+  "Separadas a propósito: b/d (7 puestos), p/q (20), m/n (10), i/e (10), b/v (10), c/k (13), s/z (20), h/j (5), u/v (5), j/y (4).",
+  "La u va antes que la q porque «qu» siempre va junta. La v cierra el abecedario: así queda lejos de la b y de la u, y no toca a la z, cuyo nombre rima («vee», «zee»).",
+  "Se basa en las secuencias habituales de enseñanza sistemática (sonidos útiles y fáciles de alargar primero, parecidos lejos), adaptadas a un niño que viene del español. No copia ningún programa comercial."
+ ],
+ "separacion": {
+  "b/d": 7,
+  "p/q": 20,
+  "m/n": 10,
+  "i/e": 10,
+  "a/o": 10,
+  "a/e": 15,
+  "o/u": 9,
+  "b/v": 10,
+  "u/v": 5,
+  "v/w": 8,
+  "v/y": 2,
+  "j/y": 4,
+  "h/j": 5,
+  "g/j": 6,
+  "s/z": 20,
+  "c/k": 13,
+  "h/n": 4,
+  "n/u": 10,
+  "n/r": 3,
+  "i/l": 6,
+  "f/t": 6,
+  "v/z": 3
+ },
+ "puntos_flojos_del_orden": "v e y quedan a 2 puestos (se parecen en la forma) y v y z a 3 (riman). No compiten hasta que la letra está fuerte (tabla parecidas).",
+ "letras": [
+  {
+   "id": "m",
+   "may": "M",
+   "min": "m",
+   "orden": 1,
+   "mundo": "selva",
+   "nombre": "M",
+   "nombre_ipa": "ɛm",
+   "nombre_voz": "em",
+   "sonido_ipa": "m",
+   "sonido_voz": "mmm",
+   "sonido_tipo": "largo",
+   "consejo_voz": "Boca cerrada. Con tres emes basta: con más parece que piensa.",
+   "clave": "monkey",
+   "modo": "empieza",
+   "leer": false,
+   "palabras": [
+    {
+     "id": "monkey",
+     "texto": "monkey",
+     "dibujo": "monkey-face",
+     "nuevo": false,
+     "codigo": "1f435",
+     "tambien_dicen": "a"
+    },
+    {
+     "id": "moon",
+     "texto": "moon",
+     "dibujo": "crescent-moon",
+     "nuevo": false,
+     "codigo": "1f319",
+     "tambien_dicen": "n",
+     "nota": "También la dice como «luna»: buena para ella."
+    },
+    {
+     "id": "mouse",
+     "texto": "mouse",
+     "dibujo": "mouse-face",
+     "nuevo": false,
+     "codigo": "1f42d",
+     "tambien_dicen": "r"
+    },
+    {
+     "id": "milk",
+     "texto": "milk",
+     "dibujo": "glass-of-milk",
+     "nuevo": true,
+     "codigo": "1f95b",
+     "tambien_dicen": "g w c b",
+     "nota": "Cartón con manchas de vaca y un vaso: un niño puede decir «carton», «box» o «cow»."
+    }
+   ],
+   "para_un_hispanohablante": "Mismo sonido. Es la primera por eso."
+  },
+  {
+   "id": "a",
+   "may": "A",
+   "min": "a",
+   "orden": 2,
+   "mundo": "selva",
+   "nombre": "A",
+   "nombre_ipa": "eɪ",
+   "nombre_voz": "ay",
+   "sonido_ipa": "æ",
+   "sonido_voz": "aaa",
+   "sonido_tipo": "largo",
+   "consejo_voz": "a de «apple», boca abierta. NUNCA «ah» (ese es el sonido de la O corta en EE. UU.) ni «ei». No pedir «aaa» suelto: puede salir «triple A». Sacarlo recortando «apple» o «at».",
+   "clave": "apple",
+   "modo": "empieza",
+   "leer": false,
+   "palabras": [
+    {
+     "id": "apple",
+     "texto": "apple",
+     "dibujo": "red-apple",
+     "nuevo": false,
+     "codigo": "1f34e",
+     "tambien_dicen": "r"
+    },
+    {
+     "id": "alligator",
+     "texto": "alligator",
+     "dibujo": "crocodile",
+     "nuevo": true,
+     "codigo": "1f40a",
+     "tambien_dicen": "c",
+     "nota": "El dibujo es un cocodrilo; en los abecedarios de EE. UU. siempre es «alligator»."
+    },
+    {
+     "id": "astronaut",
+     "texto": "astronaut",
+     "dibujo": "astronaut",
+     "nuevo": true,
+     "codigo": "1f9d1-200d-1f680",
+     "tambien_dicen": "s",
+     "nota": "Casi igual que «astronauta»."
+    }
+   ],
+   "para_un_hispanohablante": "El nombre inglés («ei») le suena a su E. El sonido /æ/ no existe en español: lo oye como a o como e."
+  },
+  {
+   "id": "s",
+   "may": "S",
+   "min": "s",
+   "orden": 3,
+   "mundo": "selva",
+   "nombre": "S",
+   "nombre_ipa": "ɛs",
+   "nombre_voz": "ess",
+   "sonido_ipa": "s",
+   "sonido_voz": "sss",
+   "sonido_tipo": "largo",
+   "consejo_voz": "Solo aire.",
+   "clave": "sun",
+   "modo": "empieza",
+   "leer": false,
+   "palabras": [
+    {
+     "id": "sun",
+     "texto": "sun",
+     "dibujo": "sun",
+     "nuevo": false,
+     "codigo": "2600",
+     "tambien_dicen": ""
+    },
+    {
+     "id": "socks",
+     "texto": "socks",
+     "dibujo": "socks",
+     "nuevo": true,
+     "codigo": "1f9e6",
+     "tambien_dicen": "x",
+     "nota": "En plural porque el dibujo son dos. Acaba en el mismo sonido que «fox»: nunca de trampa para la X."
+    },
+    {
+     "id": "soap",
+     "texto": "soap",
+     "dibujo": "bar-of-soap",
+     "nuevo": true,
+     "codigo": null,
+     "tambien_dicen": "b",
+     "propio": true,
+     "nota": "El jabón español (soap) es un rombo rosa que en pequeño parece un caramelo: aquí, pastilla con espuma en su jabonera, dibujo propio."
+    },
+    {
+     "id": "seal",
+     "texto": "seal",
+     "dibujo": "seal",
+     "nuevo": false,
+     "codigo": "1f9ad",
+     "tambien_dicen": "",
+     "nota": "La última a propósito: empieza igual que el nombre de la C («see»)."
+    }
+   ],
+   "para_un_hispanohablante": "Mismo sonido. Antes de otra consonante añade una e («estar» por «star»): por eso ninguna palabra de la S empieza por dos consonantes."
+  },
+  {
+   "id": "t",
+   "may": "T",
+   "min": "t",
+   "orden": 4,
+   "mundo": "selva",
+   "nombre": "T",
+   "nombre_ipa": "tiː",
+   "nombre_voz": "tee",
+   "sonido_ipa": "t",
+   "sonido_voz": "t",
+   "sonido_tipo": "corto",
+   "consejo_voz": "Sin voz, seco: solo el golpe de aire. NUNCA «tuh» ni el nombre «tee». Si la voz no lo hace, recortarlo de «turtle».",
+   "clave": "turtle",
+   "modo": "empieza",
+   "leer": false,
+   "palabras": [
+    {
+     "id": "turtle",
+     "texto": "turtle",
+     "dibujo": "turtle",
+     "nuevo": false,
+     "codigo": "1f422",
+     "tambien_dicen": ""
+    },
+    {
+     "id": "tiger",
+     "texto": "tiger",
+     "dibujo": "tiger-face",
+     "nuevo": false,
+     "codigo": "1f42f",
+     "tambien_dicen": "c"
+    },
+    {
+     "id": "taco",
+     "texto": "taco",
+     "dibujo": "taco",
+     "nuevo": true,
+     "codigo": "1f32e",
+     "tambien_dicen": "",
+     "nota": "La conoce de casa y suena igual."
+    },
+    {
+     "id": "tooth",
+     "texto": "tooth",
+     "dibujo": "tooth",
+     "nuevo": false,
+     "codigo": "1f9b7",
+     "tambien_dicen": ""
+    }
+   ],
+   "para_un_hispanohablante": "Mismo sonido, con más aire."
+  },
+  {
+   "id": "p",
+   "may": "P",
+   "min": "p",
+   "orden": 5,
+   "mundo": "selva",
+   "nombre": "P",
+   "nombre_ipa": "piː",
+   "nombre_voz": "pee",
+   "sonido_ipa": "p",
+   "sonido_voz": "p",
+   "sonido_tipo": "corto",
+   "consejo_voz": "Sin voz: solo un soplo. NUNCA «puh» ni el nombre «pee». Si la voz no lo hace, recortarlo de «pig».",
+   "clave": "pig",
+   "modo": "empieza",
+   "leer": false,
+   "palabras": [
+    {
+     "id": "pig",
+     "texto": "pig",
+     "dibujo": "pig-face",
+     "nuevo": true,
+     "codigo": "1f437",
+     "tambien_dicen": "h"
+    },
+    {
+     "id": "pizza",
+     "texto": "pizza",
+     "dibujo": "pizza",
+     "nuevo": false,
+     "codigo": "1f355",
+     "tambien_dicen": ""
+    },
+    {
+     "id": "penguin",
+     "texto": "penguin",
+     "dibujo": "penguin",
+     "nuevo": false,
+     "codigo": "1f427",
+     "tambien_dicen": "b"
+    },
+    {
+     "id": "pineapple",
+     "texto": "pineapple",
+     "dibujo": "pineapple",
+     "nuevo": false,
+     "codigo": "1f34d",
+     "tambien_dicen": "",
+     "nota": "No es la clave: lleva «apple» dentro."
+    }
+   ],
+   "para_un_hispanohablante": "Mismo sonido, con más aire."
+  },
+  {
+   "id": "c",
+   "may": "C",
+   "min": "c",
+   "orden": 6,
+   "mundo": "playa",
+   "nombre": "C",
+   "nombre_ipa": "siː",
+   "nombre_voz": "see",
+   "sonido_ipa": "k",
+   "sonido_voz": "k",
+   "sonido_tipo": "corto",
+   "consejo_voz": "Solo la c dura, sin voz: un golpe de aire. NUNCA «kuh» ni el nombre «see». Si la voz no lo hace, recortarlo de «cat».",
+   "clave": "cat",
+   "modo": "empieza",
+   "leer": true,
+   "palabras": [
+    {
+     "id": "cat",
+     "texto": "cat",
+     "dibujo": "cat-face",
+     "nuevo": false,
+     "codigo": "1f431",
+     "tambien_dicen": "k"
+    },
+    {
+     "id": "cow",
+     "texto": "cow",
+     "dibujo": "cow-face",
+     "nuevo": false,
+     "codigo": "1f42e",
+     "tambien_dicen": ""
+    },
+    {
+     "id": "car",
+     "texto": "car",
+     "dibujo": "automobile",
+     "nuevo": true,
+     "codigo": "1f697",
+     "tambien_dicen": ""
+    },
+    {
+     "id": "carrot",
+     "texto": "carrot",
+     "dibujo": "carrot",
+     "nuevo": false,
+     "codigo": "1f955",
+     "tambien_dicen": ""
+    }
+   ],
+   "para_un_hispanohablante": "Igual que en «casa». Su nombre («si») suena como una S, y rima con el de la Z."
+  },
+  {
+   "id": "i",
+   "may": "I",
+   "min": "i",
+   "orden": 7,
+   "mundo": "playa",
+   "nombre": "I",
+   "nombre_ipa": "aɪ",
+   "nombre_voz": "eye",
+   "sonido_ipa": "ɪ",
+   "sonido_voz": "ih",
+   "sonido_tipo": "largo",
+   "consejo_voz": "Corta, entre la i y la e del español. NUNCA «ee».",
+   "clave": "igloo",
+   "modo": "empieza",
+   "leer": false,
+   "palabras": [
+    {
+     "id": "igloo",
+     "texto": "igloo",
+     "dibujo": "igloo",
+     "nuevo": true,
+     "codigo": null,
+     "propio": true,
+     "tambien_dicen": "h s e",
+     "nota": "No hay iglú en Fluent Emoji: dibujo propio (ver dibujos_nuevos.propio)."
+    },
+    {
+     "id": "insect",
+     "texto": "insect",
+     "dibujo": "beetle",
+     "nuevo": true,
+     "codigo": "1fab2",
+     "tambien_dicen": "b e",
+     "nota": "El dibujo es un escarabajo; un niño puede decir «bug»."
+    },
+    {
+     "id": "iguana",
+     "texto": "iguana",
+     "dibujo": "lizard",
+     "nuevo": true,
+     "codigo": "1f98e",
+     "tambien_dicen": "l g e d",
+     "nota": "Casi igual que en español; un niño puede decir «lizard», «dragon» o «dinosaur»."
+    }
+   ],
+   "para_un_hispanohablante": "El nombre inglés es «ai». El sonido /ɪ/ lo oye como su i larga o como e."
+  },
+  {
+   "id": "r",
+   "may": "R",
+   "min": "r",
+   "orden": 8,
+   "mundo": "playa",
+   "nombre": "R",
+   "nombre_ipa": "ɑr",
+   "nombre_voz": "are",
+   "sonido_ipa": "ɹ",
+   "sonido_voz": "rrrr",
+   "sonido_tipo": "largo",
+   "consejo_voz": "La r inglesa, como un gruñido suave, sin vibrar la lengua y pegada a «robot». NUNCA «er»: es el error que más se corrige en kinder.",
+   "clave": "robot",
+   "modo": "empieza",
+   "leer": false,
+   "palabras": [
+    {
+     "id": "robot",
+     "texto": "robot",
+     "dibujo": "robot",
+     "nuevo": false,
+     "codigo": "1f916",
+     "tambien_dicen": ""
+    },
+    {
+     "id": "rabbit",
+     "texto": "rabbit",
+     "dibujo": "rabbit-face",
+     "nuevo": false,
+     "codigo": "1f430",
+     "tambien_dicen": "b"
+    },
+    {
+     "id": "rocket",
+     "texto": "rocket",
+     "dibujo": "rocket",
+     "nuevo": false,
+     "codigo": "1f680",
+     "tambien_dicen": "s"
+    },
+    {
+     "id": "rainbow",
+     "texto": "rainbow",
+     "dibujo": "rainbow",
+     "nuevo": false,
+     "codigo": "1f308",
+     "tambien_dicen": ""
+    }
+   ],
+   "para_un_hispanohablante": "Ni la r de «pero» ni la de «perro»: la lengua no toca. No corregirle la pronunciación en el juego."
+  },
+  {
+   "id": "d",
+   "may": "D",
+   "min": "d",
+   "orden": 9,
+   "mundo": "playa",
+   "nombre": "D",
+   "nombre_ipa": "diː",
+   "nombre_voz": "dee",
+   "sonido_ipa": "d",
+   "sonido_voz": "duh",
+   "sonido_tipo": "corto",
+   "consejo_voz": "Seco. La «uh» de detrás es inevitable: que sea mínima.",
+   "clave": "dolphin",
+   "modo": "empieza",
+   "leer": false,
+   "palabras": [
+    {
+     "id": "dolphin",
+     "texto": "dolphin",
+     "dibujo": "dolphin",
+     "nuevo": false,
+     "codigo": "1f42c",
+     "tambien_dicen": "f w"
+    },
+    {
+     "id": "dog",
+     "texto": "dog",
+     "dibujo": "dog-face",
+     "nuevo": false,
+     "codigo": "1f436",
+     "tambien_dicen": "p"
+    },
+    {
+     "id": "duck",
+     "texto": "duck",
+     "dibujo": "duck",
+     "nuevo": false,
+     "codigo": "1f986",
+     "tambien_dicen": "b"
+    },
+    {
+     "id": "donut",
+     "texto": "donut",
+     "dibujo": "doughnut",
+     "nuevo": false,
+     "codigo": "1f369",
+     "tambien_dicen": "",
+     "nota": "Escrito «donut», la forma corta de EE. UU."
+    }
+   ],
+   "para_un_hispanohablante": "Mismo sonido; las confusiones son de forma (b/d)."
+  },
+  {
+   "id": "f",
+   "may": "F",
+   "min": "f",
+   "orden": 10,
+   "mundo": "playa",
+   "nombre": "F",
+   "nombre_ipa": "ɛf",
+   "nombre_voz": "eff",
+   "sonido_ipa": "f",
+   "sonido_voz": "fff",
+   "sonido_tipo": "largo",
+   "consejo_voz": "Solo aire. Si deletrea «eff, eff», sacarlo de «ffffish».",
+   "clave": "fish",
+   "modo": "empieza",
+   "leer": false,
+   "palabras": [
+    {
+     "id": "fish",
+     "texto": "fish",
+     "dibujo": "fish",
+     "nuevo": true,
+     "codigo": "1f41f",
+     "tambien_dicen": ""
+    },
+    {
+     "id": "fire",
+     "texto": "fire",
+     "dibujo": "fire",
+     "nuevo": false,
+     "codigo": "1f525",
+     "tambien_dicen": "h"
+    },
+    {
+     "id": "foot",
+     "texto": "foot",
+     "dibujo": "foot",
+     "nuevo": true,
+     "codigo": "1f9b6",
+     "tambien_dicen": "l t"
+    },
+    {
+     "id": "frog",
+     "texto": "frog",
+     "dibujo": "frog",
+     "nuevo": false,
+     "codigo": "1f438",
+     "tambien_dicen": "t",
+     "nota": "No es la clave: empieza por dos consonantes."
+    }
+   ],
+   "para_un_hispanohablante": "Mismo sonido: se la sabe."
+  },
+  {
+   "id": "n",
+   "may": "N",
+   "min": "n",
+   "orden": 11,
+   "mundo": "volcan",
+   "nombre": "N",
+   "nombre_ipa": "ɛn",
+   "nombre_voz": "en",
+   "sonido_ipa": "n",
+   "sonido_voz": "nnn",
+   "sonido_tipo": "largo",
+   "consejo_voz": "Si deletrea, sacarlo de «nnnnose».",
+   "clave": "nose",
+   "modo": "empieza",
+   "leer": false,
+   "palabras": [
+    {
+     "id": "nose",
+     "texto": "nose",
+     "dibujo": "nose",
+     "nuevo": false,
+     "codigo": "1f443",
+     "tambien_dicen": ""
+    },
+    {
+     "id": "nest",
+     "texto": "nest",
+     "dibujo": "nest-with-eggs",
+     "nuevo": false,
+     "codigo": "1faba",
+     "tambien_dicen": "e b"
+    },
+    {
+     "id": "nine",
+     "texto": "nine",
+     "dibujo": "keycap-9",
+     "nuevo": true,
+     "codigo": "0039-fe0f-20e3",
+     "tambien_dicen": "g q",
+     "nota": "El 9 se parece a g y q: nunca de trampa para ellas."
+    },
+    {
+     "id": "noodles",
+     "texto": "noodles",
+     "dibujo": "steaming-bowl",
+     "nuevo": true,
+     "codigo": "1f35c",
+     "tambien_dicen": "s r",
+     "nota": "Tazón con fideos y palillos. Un niño puede decir «soup» o «ramen»."
+    }
+   ],
+   "para_un_hispanohablante": "Mismo sonido. No hay Ñ en inglés."
+  },
+  {
+   "id": "o",
+   "may": "O",
+   "min": "o",
+   "orden": 12,
+   "mundo": "volcan",
+   "nombre": "O",
+   "nombre_ipa": "oʊ",
+   "nombre_voz": "oh",
+   "sonido_ipa": "ɑ",
+   "sonido_voz": "ah",
+   "sonido_tipo": "largo",
+   "consejo_voz": "O corta de EE. UU.: suena como la a del español. Aquí sí se escribe «ah». NUNCA «oh».",
+   "clave": "octopus",
+   "modo": "empieza",
+   "leer": false,
+   "palabras": [
+    {
+     "id": "octopus",
+     "texto": "octopus",
+     "dibujo": "octopus",
+     "nuevo": false,
+     "codigo": "1f419",
+     "tambien_dicen": "s"
+    },
+    {
+     "id": "otter",
+     "texto": "otter",
+     "dibujo": "otter",
+     "nuevo": true,
+     "codigo": "1f9a6",
+     "tambien_dicen": "b s"
+    },
+    {
+     "id": "olive",
+     "texto": "olive",
+     "dibujo": "olive",
+     "nuevo": true,
+     "codigo": "1fad2",
+     "tambien_dicen": "g"
+    }
+   ],
+   "para_un_hispanohablante": "La o corta de EE. UU. le suena a su A («jat» por «hot»)."
+  },
+  {
+   "id": "l",
+   "may": "L",
+   "min": "l",
+   "orden": 13,
+   "mundo": "volcan",
+   "nombre": "L",
+   "nombre_ipa": "ɛl",
+   "nombre_voz": "ell",
+   "sonido_ipa": "l",
+   "sonido_voz": "lll",
+   "sonido_tipo": "largo",
+   "consejo_voz": "Lengua arriba y alargada: «lllemon».",
+   "clave": "lemon",
+   "modo": "empieza",
+   "leer": false,
+   "palabras": [
+    {
+     "id": "lemon",
+     "texto": "lemon",
+     "dibujo": "lemon",
+     "nuevo": false,
+     "codigo": "1f34b",
+     "tambien_dicen": "y"
+    },
+    {
+     "id": "lion",
+     "texto": "lion",
+     "dibujo": "lion",
+     "nuevo": false,
+     "codigo": "1f981",
+     "tambien_dicen": ""
+    },
+    {
+     "id": "leaf",
+     "texto": "leaf",
+     "dibujo": "maple-leaf",
+     "nuevo": true,
+     "codigo": "1f341",
+     "tambien_dicen": "m r"
+    },
+    {
+     "id": "lollipop",
+     "texto": "lollipop",
+     "dibujo": "lollipop",
+     "nuevo": true,
+     "codigo": "1f36d",
+     "tambien_dicen": "c s"
+    }
+   ],
+   "para_un_hispanohablante": "Mismo sonido."
+  },
+  {
+   "id": "g",
+   "may": "G",
+   "min": "g",
+   "orden": 14,
+   "mundo": "volcan",
+   "nombre": "G",
+   "nombre_ipa": "dʒiː",
+   "nombre_voz": "jee",
+   "sonido_ipa": "ɡ",
+   "sonido_voz": "guh",
+   "sonido_tipo": "corto",
+   "consejo_voz": "Solo la g dura. La «uh» de detrás es inevitable: que sea mínima.",
+   "clave": "goat",
+   "modo": "empieza",
+   "leer": false,
+   "palabras": [
+    {
+     "id": "goat",
+     "texto": "goat",
+     "dibujo": "goat",
+     "nuevo": true,
+     "codigo": "1f410",
+     "tambien_dicen": "r s",
+     "nota": "La clave: una sola consonante y g dura."
+    },
+    {
+     "id": "guitar",
+     "texto": "guitar",
+     "dibujo": "guitar",
+     "nuevo": false,
+     "codigo": "1f3b8",
+     "tambien_dicen": ""
+    },
+    {
+     "id": "gorilla",
+     "texto": "gorilla",
+     "dibujo": "gorilla",
+     "nuevo": true,
+     "codigo": "1f98d",
+     "tambien_dicen": "m a"
+    },
+    {
+     "id": "ghost",
+     "texto": "ghost",
+     "dibujo": "ghost",
+     "nuevo": false,
+     "codigo": "1f47b",
+     "tambien_dicen": "b h",
+     "nota": "La gh suena como g dura. La última a propósito: lleva una h muda justo antes de enseñar que la H suena."
+    }
+   ],
+   "para_un_hispanohablante": "Mismo sonido que en «gato». El nombre («yi») choca con el de J («yei»)."
+  },
+  {
+   "id": "h",
+   "may": "H",
+   "min": "h",
+   "orden": 15,
+   "mundo": "volcan",
+   "nombre": "H",
+   "nombre_ipa": "eɪtʃ",
+   "nombre_voz": "aitch",
+   "sonido_ipa": "h",
+   "sonido_voz": "hhh",
+   "sonido_tipo": "largo",
+   "consejo_voz": "Un soplido de aliento, sin vocal. No escribir «huh»: suena a pregunta.",
+   "clave": "hat",
+   "modo": "empieza",
+   "leer": false,
+   "palabras": [
+    {
+     "id": "hat",
+     "texto": "hat",
+     "dibujo": "top-hat",
+     "nuevo": true,
+     "codigo": "1f3a9",
+     "tambien_dicen": "t m"
+    },
+    {
+     "id": "heart",
+     "texto": "heart",
+     "dibujo": "red-heart",
+     "nuevo": true,
+     "codigo": "2764",
+     "tambien_dicen": "l v"
+    },
+    {
+     "id": "house",
+     "texto": "house",
+     "dibujo": "house",
+     "nuevo": false,
+     "codigo": "1f3e0",
+     "tambien_dicen": ""
+    },
+    {
+     "id": "hand",
+     "texto": "hand",
+     "dibujo": "raised-hand",
+     "nuevo": false,
+     "codigo": "270b",
+     "tambien_dicen": "f s"
+    }
+   ],
+   "para_un_hispanohablante": "En español es muda y aquí suena; su sonido se parece al de la J española, así que escribirá «jat» por «hat»."
+  },
+  {
+   "id": "b",
+   "may": "B",
+   "min": "b",
+   "orden": 16,
+   "mundo": "nieve",
+   "nombre": "B",
+   "nombre_ipa": "biː",
+   "nombre_voz": "bee",
+   "sonido_ipa": "b",
+   "sonido_voz": "buh",
+   "sonido_tipo": "corto",
+   "consejo_voz": "Lo más seco posible. La «uh» de detrás es inevitable: que sea mínima.",
+   "clave": "bear",
+   "modo": "empieza",
+   "leer": false,
+   "palabras": [
+    {
+     "id": "bear",
+     "texto": "bear",
+     "dibujo": "bear",
+     "nuevo": false,
+     "codigo": "1f43b",
+     "tambien_dicen": ""
+    },
+    {
+     "id": "ball",
+     "texto": "ball",
+     "dibujo": "basketball",
+     "nuevo": false,
+     "codigo": "1f3c0",
+     "tambien_dicen": ""
+    },
+    {
+     "id": "banana",
+     "texto": "banana",
+     "dibujo": "banana",
+     "nuevo": true,
+     "codigo": "1f34c",
+     "tambien_dicen": ""
+    },
+    {
+     "id": "bus",
+     "texto": "bus",
+     "dibujo": "bus",
+     "nuevo": true,
+     "codigo": "1f68c",
+     "tambien_dicen": "s",
+     "nota": "Autobús escolar amarillo: «school bus»."
+    }
+   ],
+   "para_un_hispanohablante": "Mismo sonido. El problema es la V, que para él suena igual."
+  },
+  {
+   "id": "e",
+   "may": "E",
+   "min": "e",
+   "orden": 17,
+   "mundo": "nieve",
+   "nombre": "E",
+   "nombre_ipa": "iː",
+   "nombre_voz": "ee",
+   "sonido_ipa": "ɛ",
+   "sonido_voz": "eh",
+   "sonido_tipo": "largo",
+   "consejo_voz": "Corta y abierta. NUNCA «ey»: es el NOMBRE de la A, y muchas voces de EE. UU. leen así «eh». Sacarlo recortando «elephant» o «Ed», no «egg».",
+   "clave": "elephant",
+   "modo": "empieza",
+   "leer": false,
+   "palabras": [
+    {
+     "id": "elephant",
+     "texto": "elephant",
+     "dibujo": "elephant",
+     "nuevo": false,
+     "codigo": "1f418",
+     "tambien_dicen": ""
+    },
+    {
+     "id": "elf",
+     "texto": "elf",
+     "dibujo": "person-elf",
+     "nuevo": true,
+     "codigo": "1f9dd",
+     "tambien_dicen": "f p g b",
+     "nota": "Gorro en punta sobre el dibujo de Fluent. Un niño puede decir «fairy», «prince», «girl» o «boy»."
+    },
+    {
+     "id": "egg",
+     "texto": "egg",
+     "dibujo": "egg",
+     "nuevo": false,
+     "codigo": "1f95a",
+     "tambien_dicen": "a",
+     "nota": "La tercera a propósito: en parte del país suena «eyg». Comprobar de oído que la voz dice la e corta; nunca de trampa para la A."
+    }
+   ],
+   "para_un_hispanohablante": "El nombre inglés («i») es el de su I: la trampa más grande de todas. El sonido corto es casi su e."
+  },
+  {
+   "id": "w",
+   "may": "W",
+   "min": "w",
+   "orden": 18,
+   "mundo": "nieve",
+   "nombre": "W",
+   "nombre_ipa": "ˈdʌbəl.juː",
+   "nombre_voz": "double-you",
+   "sonido_ipa": "w",
+   "sonido_voz": "wuh",
+   "sonido_tipo": "corto",
+   "consejo_voz": "Labios redondos. La «uh» de detrás es inevitable: que sea mínima.",
+   "clave": "watermelon",
+   "modo": "empieza",
+   "leer": false,
+   "palabras": [
+    {
+     "id": "watermelon",
+     "texto": "watermelon",
+     "dibujo": "watermelon",
+     "nuevo": false,
+     "codigo": "1f349",
+     "tambien_dicen": ""
+    },
+    {
+     "id": "wolf",
+     "texto": "wolf",
+     "dibujo": "wolf",
+     "nuevo": true,
+     "codigo": "1f43a",
+     "tambien_dicen": "d f"
+    },
+    {
+     "id": "window",
+     "texto": "window",
+     "dibujo": "window",
+     "nuevo": true,
+     "codigo": "1fa9f",
+     "tambien_dicen": ""
+    },
+    {
+     "id": "worm",
+     "texto": "worm",
+     "dibujo": "worm",
+     "nuevo": true,
+     "codigo": "1fab1",
+     "tambien_dicen": "s"
+    }
+   ],
+   "para_un_hispanohablante": "La dirá «gu» («güindow»). En español casi no la ha visto. Su nombre empieza por d («double-you»)."
+  },
+  {
+   "id": "k",
+   "may": "K",
+   "min": "k",
+   "orden": 19,
+   "mundo": "nieve",
+   "nombre": "K",
+   "nombre_ipa": "keɪ",
+   "nombre_voz": "kay",
+   "sonido_ipa": "k",
+   "sonido_voz": "k",
+   "sonido_tipo": "corto",
+   "consejo_voz": "La misma toma que la C. NUNCA «kuh» ni el nombre «kay».",
+   "clave": "koala",
+   "modo": "empieza",
+   "leer": true,
+   "palabras": [
+    {
+     "id": "koala",
+     "texto": "koala",
+     "dibujo": "koala",
+     "nuevo": false,
+     "codigo": "1f428",
+     "tambien_dicen": "b"
+    },
+    {
+     "id": "kite",
+     "texto": "kite",
+     "dibujo": "kite",
+     "nuevo": false,
+     "codigo": "1fa81",
+     "tambien_dicen": ""
+    },
+    {
+     "id": "key",
+     "texto": "key",
+     "dibujo": "key",
+     "nuevo": true,
+     "codigo": "1f511",
+     "tambien_dicen": ""
+    },
+    {
+     "id": "kangaroo",
+     "texto": "kangaroo",
+     "dibujo": "kangaroo",
+     "nuevo": true,
+     "codigo": "1f998",
+     "tambien_dicen": ""
+    }
+   ],
+   "para_un_hispanohablante": "Igual que la C: por eso no compiten de oído."
+  },
+  {
+   "id": "j",
+   "may": "J",
+   "min": "j",
+   "orden": 20,
+   "mundo": "nieve",
+   "nombre": "J",
+   "nombre_ipa": "dʒeɪ",
+   "nombre_voz": "jay",
+   "sonido_ipa": "dʒ",
+   "sonido_voz": "juh",
+   "sonido_tipo": "corto",
+   "consejo_voz": "Con golpe, como «jeans». No «yuh». La «uh» de detrás es inevitable: que sea mínima.",
+   "clave": "jellyfish",
+   "modo": "empieza",
+   "leer": true,
+   "palabras": [
+    {
+     "id": "jellyfish",
+     "texto": "jellyfish",
+     "dibujo": "jellyfish",
+     "nuevo": true,
+     "codigo": "1fabc",
+     "tambien_dicen": "o s"
+    },
+    {
+     "id": "juice",
+     "texto": "juice",
+     "dibujo": "beverage-box",
+     "nuevo": true,
+     "codigo": "1f9c3",
+     "tambien_dicen": "a b"
+    },
+    {
+     "id": "jeans",
+     "texto": "jeans",
+     "dibujo": "jeans",
+     "nuevo": true,
+     "codigo": "1f456",
+     "tambien_dicen": "p"
+    },
+    {
+     "id": "jar",
+     "texto": "jar",
+     "dibujo": "jar",
+     "nuevo": true,
+     "codigo": "1fad9",
+     "tambien_dicen": "b"
+    }
+   ],
+   "para_un_hispanohablante": "No es la jota: suena parecido a la «ll/y» fuerte. La jota española es la H inglesa."
+  },
+  {
+   "id": "u",
+   "may": "U",
+   "min": "u",
+   "orden": 21,
+   "mundo": "espacio",
+   "nombre": "U",
+   "nombre_ipa": "juː",
+   "nombre_voz": "you",
+   "sonido_ipa": "ʌ",
+   "sonido_voz": "uh",
+   "sonido_tipo": "largo",
+   "consejo_voz": "Como la primera vocal de «umbrella». NUNCA «oo» ni «you».",
+   "clave": "umbrella",
+   "modo": "empieza",
+   "leer": false,
+   "palabras": [
+    {
+     "id": "umbrella",
+     "texto": "umbrella",
+     "dibujo": "umbrella",
+     "nuevo": true,
+     "codigo": "2602",
+     "tambien_dicen": "r"
+    },
+    {
+     "id": "up",
+     "texto": "up",
+     "dibujo": "up-arrow",
+     "nuevo": true,
+     "codigo": "2b06",
+     "tambien_dicen": "a"
+    },
+    {
+     "id": "underwear",
+     "texto": "underwear",
+     "dibujo": "briefs",
+     "nuevo": true,
+     "codigo": "1fa72",
+     "tambien_dicen": "b p",
+     "nota": "Da risa y todos la conocen. Si no gusta: «upside down» con la cara al revés (upside-down-face=1f643)."
+    }
+   ],
+   "para_un_hispanohablante": "El sonido corto /ʌ/ no existe en español: lo oye como a. El nombre es «iu»."
+  },
+  {
+   "id": "x",
+   "may": "X",
+   "min": "x",
+   "orden": 22,
+   "mundo": "espacio",
+   "nombre": "X",
+   "nombre_ipa": "ɛks",
+   "nombre_voz": "ex",
+   "sonido_ipa": "ks",
+   "sonido_voz": "ks",
+   "sonido_tipo": "corto",
+   "consejo_voz": "No se pide suelto: se oye al final de «fox… box… six». No escribir «foxxx»: la voz puede leer «XXX».",
+   "clave": "fox",
+   "modo": "tiene",
+   "leer": true,
+   "palabras": [
+    {
+     "id": "fox",
+     "texto": "fox",
+     "dibujo": "fox",
+     "nuevo": false,
+     "codigo": "1f98a",
+     "tambien_dicen": "d"
+    },
+    {
+     "id": "box",
+     "texto": "box",
+     "dibujo": "package",
+     "nuevo": false,
+     "codigo": "1f4e6",
+     "tambien_dicen": "p"
+    },
+    {
+     "id": "six",
+     "texto": "six",
+     "dibujo": "keycap-6",
+     "nuevo": true,
+     "codigo": "0036-fe0f-20e3",
+     "tambien_dicen": "n b",
+     "nota": "El 6 se parece a la b: nunca de trampa para ella."
+    },
+    {
+     "id": "t-rex",
+     "texto": "T-rex",
+     "dibujo": "t-rex",
+     "nuevo": false,
+     "codigo": "1f996",
+     "tambien_dicen": "d t",
+     "nota": "Acaba en x; en pantalla «T-rex»."
+    }
+   ],
+   "para_un_hispanohablante": "Al final de palabra tiende a decir solo s («fos»).",
+   "nota_modo": "«tiene» es lo que entiende el código (juegos.js, J.pregunta): así nunca pregunta «What letter does it start with?». Sus palabras acaban en x, y las frases dicen «ends with»."
+  },
+  {
+   "id": "z",
+   "may": "Z",
+   "min": "z",
+   "orden": 23,
+   "mundo": "espacio",
+   "nombre": "Z",
+   "nombre_ipa": "ziː",
+   "nombre_voz": "zee",
+   "sonido_ipa": "z",
+   "sonido_voz": "zzz",
+   "sonido_tipo": "largo",
+   "consejo_voz": "Que zumbe como una abeja; en EE. UU. es «zee», nunca «zed».",
+   "clave": "zebra",
+   "modo": "empieza",
+   "leer": true,
+   "palabras": [
+    {
+     "id": "zebra",
+     "texto": "zebra",
+     "dibujo": "zebra",
+     "nuevo": true,
+     "codigo": "1f993",
+     "tambien_dicen": "h c s",
+     "nota": "En español es «cebra», con c y sonido s: nunca de trampa para C ni S."
+    },
+    {
+     "id": "zero",
+     "texto": "zero",
+     "dibujo": "keycap-0",
+     "nuevo": true,
+     "codigo": "0030-fe0f-20e3",
+     "tambien_dicen": "n o c s",
+     "nota": "El 0 parece una O: nunca de trampa para ella. En español es «cero»: tampoco para C ni S."
+    },
+    {
+     "id": "zap",
+     "texto": "zap",
+     "dibujo": "high-voltage",
+     "nuevo": true,
+     "codigo": "26a1",
+     "tambien_dicen": "c l",
+     "nota": "Es también la moneda del juego en inglés («zaps»), con el mismo rayo. Un niño puede decir «lightning»: nunca de trampa para la L."
+    }
+   ],
+   "para_un_hispanohablante": "En español de América suena como la S; aquí zumba."
+  },
+  {
+   "id": "y",
+   "may": "Y",
+   "min": "y",
+   "orden": 24,
+   "mundo": "espacio",
+   "nombre": "Y",
+   "nombre_ipa": "waɪ",
+   "nombre_voz": "why",
+   "sonido_ipa": "j",
+   "sonido_voz": "yuh",
+   "sonido_tipo": "corto",
+   "consejo_voz": "Suave, sin golpe: que «yo-yo» no suene «jo-jo». La «uh» de detrás es inevitable: que sea mínima.",
+   "clave": "yo-yo",
+   "modo": "empieza",
+   "leer": true,
+   "palabras": [
+    {
+     "id": "yo-yo",
+     "texto": "yo-yo",
+     "dibujo": "yo-yo",
+     "nuevo": false,
+     "codigo": "1fa80",
+     "tambien_dicen": "t"
+    },
+    {
+     "id": "yarn",
+     "texto": "yarn",
+     "dibujo": "yarn",
+     "nuevo": true,
+     "codigo": "1f9f6",
+     "tambien_dicen": "b s"
+    },
+    {
+     "id": "yawn",
+     "texto": "yawn",
+     "dibujo": "yawning-face",
+     "nuevo": true,
+     "codigo": "1f971",
+     "tambien_dicen": "s t"
+    }
+   ],
+   "para_un_hispanohablante": "La mezcla con la J («jo-jo» por «yo-yo»). El nombre («uai») empieza como la W y le suena a I."
+  },
+  {
+   "id": "q",
+   "may": "Q",
+   "min": "q",
+   "orden": 25,
+   "mundo": "espacio",
+   "nombre": "Q",
+   "nombre_ipa": "kjuː",
+   "nombre_voz": "cue",
+   "sonido_ipa": "kw",
+   "sonido_voz": "kwuh",
+   "sonido_tipo": "corto",
+   "consejo_voz": "Siempre con la u: «kw». La «uh» de detrás es inevitable: que sea mínima.",
+   "clave": "queen",
+   "modo": "empieza",
+   "leer": true,
+   "palabras": [
+    {
+     "id": "queen",
+     "texto": "queen",
+     "dibujo": "princess",
+     "nuevo": true,
+     "codigo": "1f478",
+     "tambien_dicen": "p k"
+    },
+    {
+     "id": "question",
+     "texto": "question",
+     "dibujo": "red-question-mark",
+     "nuevo": true,
+     "codigo": "2753",
+     "tambien_dicen": "m"
+    },
+    {
+     "id": "quiet",
+     "texto": "quiet",
+     "dibujo": "shushing-face",
+     "nuevo": true,
+     "codigo": "1f92b",
+     "tambien_dicen": "s"
+    }
+   ],
+   "para_un_hispanohablante": "En español «qu» suena k; en inglés suena «ku»."
+  },
+  {
+   "id": "v",
+   "may": "V",
+   "min": "v",
+   "orden": 26,
+   "mundo": "espacio",
+   "nombre": "V",
+   "nombre_ipa": "viː",
+   "nombre_voz": "vee",
+   "sonido_ipa": "v",
+   "sonido_voz": "vvv",
+   "sonido_tipo": "largo",
+   "consejo_voz": "Con dientes y labio, que vibre. Comprobar que no suena a b.",
+   "clave": "volcano",
+   "modo": "empieza",
+   "leer": true,
+   "palabras": [
+    {
+     "id": "volcano",
+     "texto": "volcano",
+     "dibujo": "volcano",
+     "nuevo": false,
+     "codigo": "1f30b",
+     "tambien_dicen": "m l"
+    },
+    {
+     "id": "van",
+     "texto": "van",
+     "dibujo": "minibus",
+     "nuevo": true,
+     "codigo": "1f690",
+     "tambien_dicen": "b c"
+    },
+    {
+     "id": "violin",
+     "texto": "violin",
+     "dibujo": "violin",
+     "nuevo": false,
+     "codigo": "1f3bb",
+     "tambien_dicen": "g f"
+    },
+    {
+     "id": "vest",
+     "texto": "vest",
+     "dibujo": "safety-vest",
+     "nuevo": true,
+     "codigo": "1f9ba",
+     "tambien_dicen": "j"
+    }
+   ],
+   "para_un_hispanohablante": "En español suena como la B. En inglés son dos sonidos distintos: necesita tiempo y ver la boca."
+  }
+ ],
+ "armar": {
+  "_que_es": "Únicas palabras que valen para «armar palabras» (J.armar): vocal corta y ninguna letra muda ni doble. Se arma diciendo el NOMBRE de cada letra. La o de dog, log y frog no es «ah» en buena parte de EE. UU.: valen igual. nivel 1: tres letras; nivel 2: cuatro, con dos consonantes seguidas que se oyen. desde: puesto de la última letra que necesita. voz_nueva: no está en la lista de ninguna letra; hay que grabar p_<id> en ese pack (es el tercer dato de la palabra en J.palabras).",
+  "palabras": [
+   {
+    "nivel": 1,
+    "pack": "m",
+    "id": "map",
+    "texto": "map",
+    "dibujo": "world-map",
+    "nuevo": true,
+    "codigo": "1f5fa",
+    "voz_nueva": true,
+    "desde": 5,
+    "mundo": 1
+   },
+   {
+    "nivel": 1,
+    "pack": "c",
+    "id": "cap",
+    "texto": "cap",
+    "dibujo": "billed-cap",
+    "nuevo": true,
+    "codigo": "1f9e2",
+    "voz_nueva": true,
+    "desde": 6,
+    "mundo": 2
+   },
+   {
+    "nivel": 1,
+    "pack": "c",
+    "id": "cat",
+    "texto": "cat",
+    "dibujo": "cat-face",
+    "nuevo": false,
+    "codigo": "1f431",
+    "voz_nueva": false,
+    "desde": 6,
+    "mundo": 2
+   },
+   {
+    "nivel": 1,
+    "pack": "r",
+    "id": "rat",
+    "texto": "rat",
+    "dibujo": "rat",
+    "nuevo": true,
+    "codigo": "1f400",
+    "voz_nueva": true,
+    "desde": 8,
+    "mundo": 2
+   },
+   {
+    "nivel": 1,
+    "pack": "m",
+    "id": "mad",
+    "texto": "mad",
+    "dibujo": "angry-face",
+    "nuevo": true,
+    "codigo": "1f620",
+    "voz_nueva": true,
+    "desde": 9,
+    "mundo": 2
+   },
+   {
+    "nivel": 1,
+    "pack": "s",
+    "id": "sad",
+    "texto": "sad",
+    "dibujo": "crying-face",
+    "nuevo": true,
+    "codigo": "1f622",
+    "voz_nueva": true,
+    "desde": 9,
+    "mundo": 2
+   },
+   {
+    "nivel": 1,
+    "pack": "a",
+    "id": "ant",
+    "texto": "ant",
+    "dibujo": "ant",
+    "nuevo": false,
+    "codigo": "1f41c",
+    "voz_nueva": true,
+    "desde": 11,
+    "mundo": 3
+   },
+   {
+    "nivel": 1,
+    "pack": "c",
+    "id": "can",
+    "texto": "can",
+    "dibujo": "canned-food",
+    "nuevo": true,
+    "codigo": "1f96b",
+    "voz_nueva": true,
+    "desde": 11,
+    "mundo": 3
+   },
+   {
+    "nivel": 1,
+    "pack": "m",
+    "id": "man",
+    "texto": "man",
+    "dibujo": "man",
+    "nuevo": true,
+    "codigo": "1f468",
+    "voz_nueva": true,
+    "desde": 11,
+    "mundo": 3
+   },
+   {
+    "nivel": 1,
+    "pack": "p",
+    "id": "pin",
+    "texto": "pin",
+    "dibujo": "pushpin",
+    "nuevo": true,
+    "codigo": "1f4cc",
+    "voz_nueva": true,
+    "desde": 11,
+    "mundo": 3
+   },
+   {
+    "nivel": 1,
+    "pack": "p",
+    "id": "pot",
+    "texto": "pot",
+    "dibujo": "pot-of-food",
+    "nuevo": true,
+    "codigo": "1f372",
+    "voz_nueva": true,
+    "desde": 12,
+    "mundo": 3
+   },
+   {
+    "nivel": 1,
+    "pack": "d",
+    "id": "dog",
+    "texto": "dog",
+    "dibujo": "dog-face",
+    "nuevo": false,
+    "codigo": "1f436",
+    "voz_nueva": false,
+    "desde": 14,
+    "mundo": 3
+   },
+   {
+    "nivel": 1,
+    "pack": "l",
+    "id": "log",
+    "texto": "log",
+    "dibujo": "wood",
+    "nuevo": true,
+    "codigo": "1fab5",
+    "voz_nueva": true,
+    "desde": 14,
+    "mundo": 3
+   },
+   {
+    "nivel": 1,
+    "pack": "p",
+    "id": "pig",
+    "texto": "pig",
+    "dibujo": "pig-face",
+    "nuevo": true,
+    "codigo": "1f437",
+    "voz_nueva": false,
+    "desde": 14,
+    "mundo": 3
+   },
+   {
+    "nivel": 2,
+    "pack": "f",
+    "id": "flag",
+    "texto": "flag",
+    "dibujo": "triangular-flag",
+    "nuevo": true,
+    "codigo": "1f6a9",
+    "voz_nueva": true,
+    "desde": 14,
+    "mundo": 3
+   },
+   {
+    "nivel": 2,
+    "pack": "f",
+    "id": "frog",
+    "texto": "frog",
+    "dibujo": "frog",
+    "nuevo": false,
+    "codigo": "1f438",
+    "voz_nueva": false,
+    "desde": 14,
+    "mundo": 3
+   },
+   {
+    "nivel": 2,
+    "pack": "g",
+    "id": "gift",
+    "texto": "gift",
+    "dibujo": "wrapped-gift",
+    "nuevo": false,
+    "codigo": "1f381",
+    "voz_nueva": true,
+    "desde": 14,
+    "mundo": 3
+   },
+   {
+    "nivel": 1,
+    "pack": "h",
+    "id": "hat",
+    "texto": "hat",
+    "dibujo": "top-hat",
+    "nuevo": true,
+    "codigo": "1f3a9",
+    "voz_nueva": false,
+    "desde": 15,
+    "mundo": 3
+   },
+   {
+    "nivel": 1,
+    "pack": "h",
+    "id": "hot",
+    "texto": "hot",
+    "dibujo": "hot-face",
+    "nuevo": true,
+    "codigo": "1f975",
+    "voz_nueva": true,
+    "desde": 15,
+    "mundo": 3
+   },
+   {
+    "nivel": 2,
+    "pack": "h",
+    "id": "hand",
+    "texto": "hand",
+    "dibujo": "raised-hand",
+    "nuevo": false,
+    "codigo": "270b",
+    "voz_nueva": false,
+    "desde": 15,
+    "mundo": 3
+   },
+   {
+    "nivel": 1,
+    "pack": "b",
+    "id": "bat",
+    "texto": "bat",
+    "dibujo": "bat",
+    "nuevo": true,
+    "codigo": "1f987",
+    "voz_nueva": true,
+    "desde": 16,
+    "mundo": 4
+   },
+   {
+    "nivel": 2,
+    "pack": "c",
+    "id": "crab",
+    "texto": "crab",
+    "dibujo": "crab",
+    "nuevo": true,
+    "codigo": "1f980",
+    "voz_nueva": true,
+    "desde": 16,
+    "mundo": 4
+   },
+   {
+    "nivel": 1,
+    "pack": "b",
+    "id": "bed",
+    "texto": "bed",
+    "dibujo": "bed",
+    "nuevo": true,
+    "codigo": "1f6cf",
+    "voz_nueva": true,
+    "desde": 17,
+    "mundo": 4
+   },
+   {
+    "nivel": 1,
+    "pack": "h",
+    "id": "hen",
+    "texto": "hen",
+    "dibujo": "chicken",
+    "nuevo": true,
+    "codigo": "1f414",
+    "voz_nueva": true,
+    "desde": 17,
+    "mundo": 4
+   },
+   {
+    "nivel": 1,
+    "pack": "n",
+    "id": "net",
+    "texto": "net",
+    "dibujo": "goal-net",
+    "nuevo": true,
+    "codigo": "1f945",
+    "voz_nueva": true,
+    "desde": 17,
+    "mundo": 4
+   },
+   {
+    "nivel": 1,
+    "pack": "p",
+    "id": "pen",
+    "texto": "pen",
+    "dibujo": "pen",
+    "nuevo": true,
+    "codigo": "1f58a",
+    "voz_nueva": true,
+    "desde": 17,
+    "mundo": 4
+   },
+   {
+    "nivel": 1,
+    "pack": "t",
+    "id": "ten",
+    "texto": "ten",
+    "dibujo": "keycap-10",
+    "nuevo": true,
+    "codigo": "1f51f",
+    "voz_nueva": true,
+    "desde": 17,
+    "mundo": 4
+   },
+   {
+    "nivel": 2,
+    "pack": "n",
+    "id": "nest",
+    "texto": "nest",
+    "dibujo": "nest-with-eggs",
+    "nuevo": false,
+    "codigo": "1faba",
+    "voz_nueva": false,
+    "desde": 17,
+    "mundo": 4
+   },
+   {
+    "nivel": 2,
+    "pack": "t",
+    "id": "tent",
+    "texto": "tent",
+    "dibujo": "tent",
+    "nuevo": true,
+    "codigo": "26fa",
+    "voz_nueva": true,
+    "desde": 17,
+    "mundo": 4
+   },
+   {
+    "nivel": 1,
+    "pack": "w",
+    "id": "web",
+    "texto": "web",
+    "dibujo": "spider-web",
+    "nuevo": true,
+    "codigo": "1f578",
+    "voz_nueva": true,
+    "desde": 18,
+    "mundo": 4
+   },
+   {
+    "nivel": 1,
+    "pack": "k",
+    "id": "kid",
+    "texto": "kid",
+    "dibujo": "child",
+    "nuevo": true,
+    "codigo": "1f9d2",
+    "voz_nueva": true,
+    "desde": 19,
+    "mundo": 4
+   },
+   {
+    "nivel": 2,
+    "pack": "m",
+    "id": "milk",
+    "texto": "milk",
+    "dibujo": "glass-of-milk",
+    "nuevo": true,
+    "codigo": "1f95b",
+    "voz_nueva": false,
+    "desde": 19,
+    "mundo": 4
+   },
+   {
+    "nivel": 1,
+    "pack": "j",
+    "id": "jet",
+    "texto": "jet",
+    "dibujo": "airplane",
+    "nuevo": false,
+    "codigo": "2708",
+    "voz_nueva": true,
+    "desde": 20,
+    "mundo": 4
+   },
+   {
+    "nivel": 1,
+    "pack": "b",
+    "id": "bug",
+    "texto": "bug",
+    "dibujo": "lady-beetle",
+    "nuevo": true,
+    "codigo": "1f41e",
+    "voz_nueva": true,
+    "desde": 21,
+    "mundo": 5
+   },
+   {
+    "nivel": 1,
+    "pack": "b",
+    "id": "bus",
+    "texto": "bus",
+    "dibujo": "bus",
+    "nuevo": true,
+    "codigo": "1f68c",
+    "voz_nueva": false,
+    "desde": 21,
+    "mundo": 5
+   },
+   {
+    "nivel": 1,
+    "pack": "c",
+    "id": "cup",
+    "texto": "cup",
+    "dibujo": "cup-with-straw",
+    "nuevo": true,
+    "codigo": "1f964",
+    "voz_nueva": true,
+    "desde": 21,
+    "mundo": 5
+   },
+   {
+    "nivel": 1,
+    "pack": "h",
+    "id": "hug",
+    "texto": "hug",
+    "dibujo": "hugging-face",
+    "nuevo": true,
+    "codigo": "1f917",
+    "voz_nueva": true,
+    "desde": 21,
+    "mundo": 5
+   },
+   {
+    "nivel": 1,
+    "pack": "h",
+    "id": "hut",
+    "texto": "hut",
+    "dibujo": "hut",
+    "nuevo": true,
+    "codigo": "1f6d6",
+    "voz_nueva": true,
+    "desde": 21,
+    "mundo": 5
+   },
+   {
+    "nivel": 1,
+    "pack": "r",
+    "id": "run",
+    "texto": "run",
+    "dibujo": "person-running",
+    "nuevo": true,
+    "codigo": "1f3c3",
+    "voz_nueva": true,
+    "desde": 21,
+    "mundo": 5
+   },
+   {
+    "nivel": 1,
+    "pack": "s",
+    "id": "sun",
+    "texto": "sun",
+    "dibujo": "sun",
+    "nuevo": false,
+    "codigo": "2600",
+    "voz_nueva": false,
+    "desde": 21,
+    "mundo": 5
+   },
+   {
+    "nivel": 1,
+    "pack": "t",
+    "id": "tub",
+    "texto": "tub",
+    "dibujo": "bathtub",
+    "nuevo": true,
+    "codigo": "1f6c1",
+    "voz_nueva": true,
+    "desde": 21,
+    "mundo": 5
+   },
+   {
+    "nivel": 2,
+    "pack": "d",
+    "id": "drum",
+    "texto": "drum",
+    "dibujo": "drum",
+    "nuevo": false,
+    "codigo": "1f941",
+    "voz_nueva": true,
+    "desde": 21,
+    "mundo": 5
+   },
+   {
+    "nivel": 2,
+    "pack": "p",
+    "id": "plug",
+    "texto": "plug",
+    "dibujo": "electric-plug",
+    "nuevo": true,
+    "codigo": "1f50c",
+    "voz_nueva": true,
+    "desde": 21,
+    "mundo": 5
+   },
+   {
+    "nivel": 1,
+    "pack": "x",
+    "id": "box",
+    "texto": "box",
+    "dibujo": "package",
+    "nuevo": false,
+    "codigo": "1f4e6",
+    "voz_nueva": false,
+    "desde": 22,
+    "mundo": 5
+   },
+   {
+    "nivel": 1,
+    "pack": "x",
+    "id": "fox",
+    "texto": "fox",
+    "dibujo": "fox",
+    "nuevo": false,
+    "codigo": "1f98a",
+    "voz_nueva": false,
+    "desde": 22,
+    "mundo": 5
+   },
+   {
+    "nivel": 1,
+    "pack": "x",
+    "id": "six",
+    "texto": "six",
+    "dibujo": "keycap-6",
+    "nuevo": true,
+    "codigo": "0036-fe0f-20e3",
+    "voz_nueva": false,
+    "desde": 22,
+    "mundo": 5
+   },
+   {
+    "nivel": 1,
+    "pack": "z",
+    "id": "zap",
+    "texto": "zap",
+    "dibujo": "high-voltage",
+    "nuevo": true,
+    "codigo": "26a1",
+    "voz_nueva": false,
+    "desde": 23,
+    "mundo": 5
+   },
+   {
+    "nivel": 1,
+    "pack": "v",
+    "id": "van",
+    "texto": "van",
+    "dibujo": "minibus",
+    "nuevo": true,
+    "codigo": "1f690",
+    "voz_nueva": false,
+    "desde": 26,
+    "mundo": 5
+   },
+   {
+    "nivel": 2,
+    "pack": "v",
+    "id": "vest",
+    "texto": "vest",
+    "dibujo": "safety-vest",
+    "nuevo": true,
+    "codigo": "1f9ba",
+    "voz_nueva": false,
+    "desde": 26,
+    "mundo": 5
+   }
+  ],
+  "fuera_a_proposito": "car, jar, bear, goat, seal, leaf, foot, wolf, worm (vocal irregular); duck, sock, fish, ring (dos letras, un sonido); egg, bell (letra doble); up (dos letras). pan y red: se leen como palabras en español (y el dibujo de «pan» era un huevo frito). leg: en medio país suena «leyg». sled: el dibujo parece un banco. nut: el dibujo libre es un cacahuate y se dirá «peanut»."
+ },
+ "dibujos_nuevos": {
+  "cuantos": 78,
+  "_que_es": "76 salen de Fluent Emoji y 2 no están en él (igloo y bar-of-soap). De los 76, se rehicieron glass-of-milk, bus, lizard y olive, y se retocaron person-elf, princess y man: son los PROPIOS de tools/cosas3d.py.",
+  "para_cosas3d": "angry-face=1f620 astronaut=1f9d1-200d-1f680 automobile=1f697 banana=1f34c bat=1f987 bathtub=1f6c1 bed=1f6cf beetle=1fab2 beverage-box=1f9c3 billed-cap=1f9e2 briefs=1fa72 bus=1f68c canned-food=1f96b chicken=1f414 child=1f9d2 crab=1f980 crocodile=1f40a crying-face=1f622 cup-with-straw=1f964 electric-plug=1f50c fish=1f41f foot=1f9b6 glass-of-milk=1f95b goal-net=1f945 goat=1f410 gorilla=1f98d high-voltage=26a1 hot-face=1f975 hugging-face=1f917 hut=1f6d6 jar=1fad9 jeans=1f456 jellyfish=1fabc kangaroo=1f998 key=1f511 keycap-0=0030-fe0f-20e3 keycap-10=1f51f keycap-6=0036-fe0f-20e3 keycap-9=0039-fe0f-20e3 lady-beetle=1f41e lizard=1f98e lollipop=1f36d man=1f468 maple-leaf=1f341 minibus=1f690 olive=1fad2 otter=1f9a6 pen=1f58a person-elf=1f9dd person-running=1f3c3 pig-face=1f437 pot-of-food=1f372 princess=1f478 pushpin=1f4cc rat=1f400 red-heart=2764 red-question-mark=2753 safety-vest=1f9ba shushing-face=1f92b socks=1f9e6 spider-web=1f578 steaming-bowl=1f35c taco=1f32e tent=26fa top-hat=1f3a9 triangular-flag=1f6a9 umbrella=2602 up-arrow=2b06 window=1fa9f wolf=1f43a wood=1fab5 world-map=1f5fa worm=1fab1 yarn=1f9f6 yawning-face=1f971 zebra=1f993",
+  "propio": {
+   "igloo": {
+    "por_que": "Fluent Emoji no tiene iglú, y es la palabra más clara para la i corta.",
+    "plano_svg": "<g fill=\"none\"><path fill=\"#c4e4fb\" d=\"M2 24a14 14 0 0 1 28 0v2.500a1.500 1.500 0 0 1-1.500 1.500h-25A1.500 1.500 0 0 1 2 26.500z\"/><path fill=\"#e9f6ff\" d=\"M16 10a14 14 0 0 0-13.900 12.500C6 13.500 24 11 28 17A14 14 0 0 0 16 10\"/><path stroke=\"#8fc3ea\" stroke-width=\"1.100\" stroke-linecap=\"round\" d=\"M2.800 19.500h26.400M6.300 14h19.400M10.500 14v5.500M21.500 14v5.500M16 10.200V14M6 19.500V28M26 19.500V28\"/><path fill=\"#a9d3f3\" d=\"M8.500 28v-4a7.500 7.500 0 0 1 15 0v4z\"/><path fill=\"#e9f6ff\" d=\"M9.800 28v-4a6.200 6.200 0 0 1 12.400 0v4z\"/><path fill=\"#3f5f9c\" d=\"M12 28v-3.600a4 4 0 0 1 8 0V28z\"/></g>",
+    "en_3d": "img/cosas/igloo.webp: foto del squishy del iglú (squishies.json) sin cara, a 192 px."
+   },
+   "bar-of-soap": {
+    "por_que": "El de Fluent (soap) parece un caramelo en pequeño.",
+    "en_3d": "img/cosas/bar-of-soap.webp; el plano, en tools/en/dibujos-en.json."
+   }
+  }
+ },
+ "letras_parecidas": {
+  "_que_es": "por_la_vista, y por_el_oido (nombre o sonido parecido, también para un hispanohablante; incluye las que empiezan por el nombre de otra: «see», «why», «you», «double-you»). parecidas junta las dos: va tal cual en J.parecidas; esas letras no compiten hasta que la que se pregunta está fuerte.",
+  "por_la_vista": {
+   "a": "d e g o q",
+   "b": "d h p q",
+   "c": "e g o",
+   "d": "a b g p q",
+   "e": "a c o",
+   "f": "t",
+   "g": "a c d j q",
+   "h": "b n",
+   "i": "j l",
+   "j": "g i",
+   "k": "x",
+   "l": "i t",
+   "m": "n w",
+   "n": "h m r u z",
+   "o": "a c e q",
+   "p": "b d q r",
+   "q": "a b d g o p",
+   "r": "n p",
+   "s": "z",
+   "t": "f l",
+   "u": "n v",
+   "v": "u w y",
+   "w": "m v",
+   "x": "k y",
+   "y": "v x",
+   "z": "n s"
+  },
+  "por_el_oido": {
+   "a": "e o u",
+   "b": "d p v",
+   "c": "k q s z",
+   "d": "b t w",
+   "e": "a i",
+   "f": "s v",
+   "g": "j k",
+   "h": "j",
+   "i": "e y",
+   "j": "g h y",
+   "k": "c g q",
+   "l": "",
+   "m": "n",
+   "n": "m",
+   "o": "a u",
+   "p": "b t",
+   "q": "c k",
+   "r": "",
+   "s": "c f x z",
+   "t": "d p",
+   "u": "a o y",
+   "v": "b f w z",
+   "w": "d v y",
+   "x": "s",
+   "y": "i j u w",
+   "z": "c s v"
+  },
+  "parecidas": {
+   "a": "e o d g q u",
+   "b": "d p h q v",
+   "c": "e g k o q z s",
+   "d": "b a g p q t w",
+   "e": "a c i o",
+   "f": "s t v",
+   "g": "j a c d k q",
+   "h": "b j n",
+   "i": "e j l y",
+   "j": "g h i y",
+   "k": "c g q x",
+   "l": "i t",
+   "m": "n w",
+   "n": "m h r u z",
+   "o": "a c e q u",
+   "p": "b d q r t",
+   "q": "a b c d g k o p",
+   "r": "n p",
+   "s": "z f x c",
+   "t": "d f l p",
+   "u": "a n o v y",
+   "v": "w b f u y z",
+   "w": "v m y d",
+   "x": "k s y",
+   "y": "i j v x w u",
+   "z": "s c n v"
+  }
+ },
+ "suenan_igual": {
+  "grupos": [
+   "c k q",
+   "c s",
+   "s z",
+   "g j",
+   "w y",
+   "w d",
+   "u y",
+   "e i",
+   "b v",
+   "j y"
+  ],
+  "nota": "Va tal cual en J.igual; el código compara por parejas dentro de cada grupo. Nunca compiten cuando se pregunta por una palabra o un dibujo (comilón, letra que falta, jefe). c k q suenan igual. Las demás se excluyen porque la trampa empieza por el NOMBRE de la letra preguntada (C «see»: seal; G «jee»: jeans; Y «why»: window; W «double-you»: duck; U «you»: yo-yo) o porque un hispanohablante las oye iguales (s/z, b/v, e/i, j/y). Esas sí hay que aprenderlas, pero estos juegos solo marcan error, no enseñan la diferencia: se practican por el nombre y con palabra clave en carrera, globos, pop pop y squishies, que no miran esta lista, cuando la letra ya es fuerte (tabla parecidas)."
+ },
+ "nombres_que_riman": {
+  "grupos": [
+   "b c d e g p t v z",
+   "a j k",
+   "m n",
+   "f s x",
+   "i y",
+   "q u"
+  ],
+  "nota": "Sueltas, a la voz se le confunden b/d/p/t/v/z, m/n y f/s, y al niño A, E e I. Por eso las 26 letras llevan su palabra clave en atrapa, explota, toca y lanza («Tap the B! B is for bear!»; la X, «Tap the X, like in fox!»)."
+ },
+ "confusiones_de_un_hispanohablante": [
+  {
+   "letras": "e i",
+   "que": "La E se llama /iː/, como su I. Al oír «Tap the E» tocará la I. Es la confusión más frecuente.",
+   "en_el_juego": "Las dos llevan siempre su palabra clave. No compiten hasta que son fuertes, y nunca al preguntar por un dibujo (iguana e igloo empiezan, en español, por el nombre inglés de la E)."
+  },
+  {
+   "letras": "a e",
+   "que": "La A se llama «ei», que le suena a E.",
+   "en_el_juego": "Igual: palabra clave en las dos y no compiten hasta que son fuertes. «egg» nunca es trampa para la A."
+  },
+  {
+   "letras": "h j",
+   "que": "Su jota suena como la H inglesa, y su hache es muda.",
+   "en_el_juego": "Cinco puestos de distancia y la H explicada como un soplido."
+  },
+  {
+   "letras": "j y",
+   "que": "«yo-yo» le suena a «jo-jo»: en su español la y puede sonar casi como la J inglesa.",
+   "en_el_juego": "No compiten hasta que son fuertes, y nunca al preguntar por un dibujo."
+  },
+  {
+   "letras": "g j",
+   "que": "Los nombres «yi» y «yei» se cruzan, y la G de «giraffe» suena a J.",
+   "en_el_juego": "Ninguna palabra con g suave."
+  },
+  {
+   "letras": "b v",
+   "que": "En español suenan igual.",
+   "en_el_juego": "Diez puestos de distancia; las palabras de la V salen escritas (leer) y no compiten al preguntar por un dibujo."
+  },
+  {
+   "letras": "c s",
+   "que": "La C se llama «si»: suena a S.",
+   "en_el_juego": "«seal» nunca es trampa para la C, y la clave de la S es «sun»."
+  },
+  {
+   "letras": "w y",
+   "que": "La Y se llama «uai»: empieza como la W. Escribir Y por W es un error clásico de kinder, también en niños de EE. UU.",
+   "en_el_juego": "No compiten al preguntar por un dibujo."
+  },
+  {
+   "letras": "s z",
+   "que": "En español de América suenan igual, y «zebra» y «zero» son «cebra» y «cero».",
+   "en_el_juego": "z casi al final, con «zzz» de abeja. No compiten al preguntar por un dibujo."
+  },
+  {
+   "letras": "a o u",
+   "que": "Las tres vocales cortas /æ ɑ ʌ/ le suenan a «a».",
+   "en_el_juego": "Una por mundo."
+  },
+  {
+   "letras": "s + consonante",
+   "que": "Dirá «estar» por «star».",
+   "en_el_juego": "Ninguna palabra de la S empieza así."
+  },
+  {
+   "letras": "ñ ll rr",
+   "que": "No existen en inglés; el juego en inglés tiene 26 letras.",
+   "en_el_juego": "Ninguna pantalla debe enseñar la Ñ."
+  }
+ ]
+}

@@ -9,3 +9,10 @@
 .tres .pista-g[data-f3] .oye, .tres .pista-g[data-f3] .gl { visibility: hidden; }
 .tres .motor[data-f3] { background: none; border-color: transparent; box-shadow: none; } .tres .motor[data-f3] > i { visibility: hidden; } .tres .motor[data-f3] .rapi-m { bottom: calc(100% - 2px); } /* las ruedas, sobre el carril y no detrás */
 @media (max-height: 500px) and (orientation: landscape) { .tres .motor[data-f3] { margin-top: calc(20 * var(--vh)); } .tres .motor[data-f3] .rapi-m { bottom: calc(100% + 3px); } }
+/* armar palabras (también en dibujo): la primera lleva la letra en gris dentro de cada casilla, para copiarla; al colocarla se quita */
+.arma em { position: relative; } .arma em .gl { position: absolute; left: 0; top: -.135em; width: .85em; height: 1.048em; } .arma em .gl-t { stroke: var(--tinta); } .arma em :is(.gl-s, .gl-l, .gl-b2) { display: none; } .hueco.muestra .gl { opacity: .28; } /* en 3D, justo donde caerá la letra (mesa.js, «casilla») */
+.tres .arma .puesta .gl { visibility: hidden; }
+/* en dibujo, la letra puesta se queda en su casilla, ya verde y en el mismo sitio que la gris; y la bandeja baja lo que cuelgan la g, la p y la y */
+html:not(.tres) .arma em .gl { left: -6px; top: calc(-.082em - 6px); height: .95em; } html:not(.tres) .arma .puesta { width: .85em; height: .95em; border: 6px solid var(--bien2); border-radius: .16em; background: var(--bien); vertical-align: -.16em; line-height: .8; } html:not(.tres) .letrero { padding-bottom: .2em; }
+/* carrera en dibujo: lo atrapado se llena de verde, como en los demás juegos (color.css lo dejaba en blanco) */
+html:root:root:not(.tres) .carrera .marcador .si { background: var(--bien); box-shadow: inset 0 0 0 3px var(--bien2); }

@@ -1,9 +1,9 @@
 import { T } from '../piezas.js';
 import { plastico } from '../modelos.js';
-/* Los 27 dinos amigos. par = «id» o «id|sil» (sombra misteriosa con un «?»).
+/* Los 27 dinos amigos. par = «id» o «id|sil» (sombra misteriosa con un «?»). El id es siempre la letra; en inglés, J.fig dice qué escultura lleva.
    Cada uno se descarga solo cuando hace falta: 3d/dinos/<id>.bin, hecho con escultura/dinos/<id>.py. El archivo trae la malla con huesos
    y, en userData, los colores de cada trozo, las zonas, los ojos y el sitio de la letra. 1 unidad = 100 del dibujo; los pies en y = 0. */
-const V = (x, y, z) => new T.Vector3(x, y, z), col = new T.Color(), col2 = new T.Color();
+const V = (x, y, z) => new T.Vector3(x, y, z), col = new T.Color(), col2 = new T.Color(), archivo = id => 'dinos/' + (globalThis.J.fig?.(id) || id);
 
 /* ---------- lo que se prepara una vez por dino ---------- */
 /* color de cada trozo (con su degradado de arriba abajo) como color por vértice */
@@ -45,8 +45,8 @@ let signo; const geoSigno = () => signo ||= (() => { // el «?» de los que aún
 })();
 const hechos = new Map(), matLetra = new Map(); let matSil, matSigno, matPiso, geoPiso;
 function prepara(id, M) {
-  if (hechos.has(id)) return hechos.get(id); const G = M.geos['dinos/' + id], u = G.cuerpo.userData; pinta(G.cuerpo); if (G.brillo) pinta(G.brillo);
-  const cab = u.hu.find(h => h[0] === 'cabeza') || u.hu[1], l = u.letra, d = { G, u, cab, geoOjos: u.ojos.length ? geoOjos(u.ojos, V(...cab.slice(2))) : null, letra: l ? geoLetra(M.geos.abc, l) : null,
+  if (hechos.has(id)) return hechos.get(id); const G = M.geos[archivo(id)], u = G.cuerpo.userData; pinta(G.cuerpo); if (G.brillo) pinta(G.brillo);
+  const cab = u.hu.find(h => h[0] === 'cabeza') || u.hu[1], l = u.letra, d = { G, u, cab, geoOjos: u.ojos.length ? geoOjos(u.ojos, V(...cab.slice(2))) : null, letra: l ? geoLetra(M.geos.abc, { ...l, c: globalThis.J.L?.[id]?.may || l.c }) : null, // la letra de quien lo pide: el archivo trae la española
     piel: plastico({ color: '#fff', vertexColors: true, zonas: u.zon, roughness: .46, filo: u.filo, fuerza: .55, calor: .35, shadowSide: T.DoubleSide }), brillo: G.brillo && plastico({ color: '#fff', vertexColors: true, roughness: .25, brillo: 1, filo: '#fff6d8', fuerza: .5, calor: .35, shadowSide: T.DoubleSide }) };
   if (l && !matLetra.has(l.col)) matLetra.set(l.col, plastico({ color: l.col, roughness: .3, brillo: .9, sombra: false, filo: '#b9a4ff', fuerza: .35, calor: .1 })); hechos.set(id, d); return d;
 }
@@ -78,7 +78,7 @@ function creaDino(par, M) {
     if (U) { const c = (T_ + 1) % cada, b = foto ? 0 : c < .17 ? s(c / .17 * Math.PI) : 0; U.uCierra.value = b; U.uMira.value.set(.06 + (foto ? 0 : .09 * s(T_ * .55)), -.03 + (foto ? 0 : .04 * s(T_ * .8 + 1))); }
   }, suelta() { ojos?.material.dispose(); esq.dispose(); } };
 }
-export const ensaya = M => { const id = globalThis.J.siguiente() || 'a'; return M.geos['dinos/' + id] && M.geos.abc ? [creaDino(id, M).o] : []; };
-export const dino = { capa: 'mundo', caja: [200, 200], ancla: [100, 188], unidad: 96, reserva: 1, clave: par => par, trae: par => Promise.all([dino.M.trae('dinos/' + par.split('|')[0]), dino.M.trae('abc')]), crea: creaDino };
+export const ensaya = M => { const id = globalThis.J.siguiente() || 'a'; return M.geos[archivo(id)] && M.geos.abc ? [creaDino(id, M).o] : []; };
+export const dino = { capa: 'mundo', caja: [200, 200], ancla: [100, 188], unidad: 96, reserva: 1, clave: par => par, trae: par => Promise.all([dino.M.trae(archivo(par.split('|')[0])), dino.M.trae('abc')]), crea: creaDino };
 export const tipos = { dino };
 export const inicia = M => { dino.M = M; };

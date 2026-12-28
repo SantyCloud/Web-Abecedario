@@ -574,6 +574,7 @@ def lee_paquetes():
     """Lo que hay de verdad en audio/: {(voz, pack, id): bytes}."""
     todo = {}
     for f in sorted(AUDIO.glob('*/*.js')):
+        if f.stem in ('comun0', 'nombres'): continue  # trozos de los demás: tools/parte-voces.mjs
         m = re.search(r'J\.audio\["([^"]+)"\]=(\{.*\});', f.read_text(), re.S)
         if not m: raise SystemExit(f'{f} no tiene la forma esperada')
         voz, pack = m[1].split('/')

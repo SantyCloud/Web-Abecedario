@@ -10,52 +10,73 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Rapi">
+<script>
+/* Salida de emergencia del guardado sin internet (js/aparato.js, sw.js); si no está puesto, no hace nada. Al tercer arranque seguido que no llega a la portada (js/principal.js pone la cuenta
+   a cero), y solo si hay internet, se quita lo guardado y se abre desde la red. ?limpia hace lo mismo a mano. El progreso del niño no se toca. Solo JavaScript de antes. */
+(function (q, S, n) {
+  var limpia = /[?&]limpia\b/.test(q); try { S = window.caches && window.fetch && navigator.serviceWorker; } catch (e) {} /* dentro de un marco cerrado, preguntar da error */
+  if (!S || (!S.controller && !limpia)) return;
+  function cuenta() { try { return +localStorage.getItem('rapi-arranques') || 0; } catch (e) { return 0; } }
+  n = cuenta() + 1; try { localStorage.setItem('rapi-arranques', n); } catch (e) {} if (n < 3 && !limpia) return;
+  fetch('index.html?sinsw&' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+    if (t.indexOf('js/principal.js') < 0) return; /* sin internet, o la página de entrada de un wifi: lo guardado se queda */
+    setTimeout(function () {
+      if (!limpia && cuenta() < 3) return; /* ha llegado mientras tanto */
+      caches.keys().then(function (l) { return Promise.all(l.map(function (k) { return k.indexOf('rapi-') === 0 && caches.delete(k); })); })
+        .then(function () { return S.getRegistration(); }).then(function (r) { return r && r.unregister(); })
+        .then(function () { try { localStorage.removeItem('rapi-arranques'); if (limpia) history.replaceState(null, '', location.pathname + (q.replace(/([?&])limpia\b[^&]*&?/, '$1').replace(/[?&]$/, '')) + location.hash); } catch (e) {} location.reload(); });
+    }, limpia ? 0 : 5000);
+  }).catch(function () {});
+})(location.search);
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icono-180.png">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="fonts/lilita-one-latin-400-normal.woff2" crossorigin>
-<link rel="stylesheet" href="css/arte.css?v=5a22f3a3">
-<link rel="stylesheet" href="css/estilo.css?v=5a22f3a3">
-<link rel="stylesheet" href="css/tres.css?v=5a22f3a3">
-<link rel="stylesheet" href="css/tres-carrera.css?v=5a22f3a3">
-<link rel="stylesheet" href="css/tres-mapa.css?v=5a22f3a3">
-<link rel="stylesheet" href="css/tres-mesa.css?v=5a22f3a3">
-<link rel="stylesheet" href="css/tres-duelo.css?v=5a22f3a3">
-<link rel="stylesheet" href="css/tres-trazo.css?v=5a22f3a3">
-<link rel="stylesheet" href="css/tres-premios.css?v=5a22f3a3">
-<link rel="stylesheet" href="css/tres-papel.css?v=5a22f3a3">
-<link rel="stylesheet" href="css/tres-blandos.css?v=5a22f3a3">
-<link rel="stylesheet" href="css/tres-elige.css?v=5a22f3a3">
-<link rel="stylesheet" href="css/tres-coleccion.css?v=5a22f3a3">
-<link rel="stylesheet" href="css/tres-rosita.css?v=5a22f3a3">
-<link rel="stylesheet" href="css/color.css?v=5a22f3a3">
+<link rel="stylesheet" href="css/arte.css?v=8309e270">
+<link rel="stylesheet" href="css/estilo.css?v=8309e270">
+<link rel="stylesheet" href="css/tres.css?v=8309e270">
+<link rel="stylesheet" href="css/tres-carrera.css?v=8309e270">
+<link rel="stylesheet" href="css/tres-mapa.css?v=8309e270">
+<link rel="stylesheet" href="css/tres-mesa.css?v=8309e270">
+<link rel="stylesheet" href="css/tres-duelo.css?v=8309e270">
+<link rel="stylesheet" href="css/tres-trazo.css?v=8309e270">
+<link rel="stylesheet" href="css/tres-premios.css?v=8309e270">
+<link rel="stylesheet" href="css/tres-papel.css?v=8309e270">
+<link rel="stylesheet" href="css/tres-blandos.css?v=8309e270">
+<link rel="stylesheet" href="css/tres-elige.css?v=8309e270">
+<link rel="stylesheet" href="css/tres-coleccion.css?v=8309e270">
+<link rel="stylesheet" href="css/tres-rosita.css?v=8309e270">
+<link rel="stylesheet" href="css/color.css?v=8309e270">
 <script>
 /* A los navegadores viejos les falta algo de esto: se lo pone js/viejos.js, antes que nada. En los demás ni se descarga. (Aquí y al final, solo JavaScript
    de antes: cualquier navegador tiene que entenderlo, aunque sea para decir que no puede.) */
 (function (d, q, bien) {
-  addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT' && !/\/(3d\.js|audio\/)/.test(e.target.src)) window.FALTA = true; }, true); /* sin el 3D o sin una voz se puede jugar */
+  addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT' && !/\/(3d\.js|datos-en|audio\/)/.test(e.target.src)) window.FALTA = true; }, true); /* sin el 3D o sin una voz se puede jugar; sin el inglés, en español */
   try { d.createDocumentFragment().querySelector(':has(a)'); bien = [].at && ''.replaceAll && window.HTMLDialogElement && window.AudioContext && q('translate', '0') && q('aspect-ratio', '1') && q('inset', '0'); } catch (e) {}
-  if (!bien) d.write('<script src="js/viejos.js?v=5a22f3a3"><\/script>');
+  if (!bien) d.write('<script src="js/viejos.js?v=8309e270"><\/script>');
 })(document, function (p, v) { return CSS.supports(p, v); });
 </script>
 <script>
-/* Lo primero: quien juega y sus colores ya en la pantalla de carga, y pedir ahora lo que la portada en 3D necesita (el motor y las
+/* Lo primero: el idioma (como en js/idioma.js), quien juega y sus colores ya en la pantalla de carga, y pedir ahora lo que la portada en 3D necesita (el motor y las
    esculturas), a la vez que lo demás. modelos.js recoge esas descargas de YA; si alguna falla, la pide él. */
+globalThis.J = { hayIngles: false }; /* true: el selector «Español | English» de la portada, para todos. No hay que tocar nada más. */
 {
-  const lee = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, V = document.querySelector('link[href*="estilo.css"]').href.match(/\?v=\w+$|$/)[0], q = location.search;
-  let E = {}; try { E = JSON.parse(lee('rapi-letras-v1')) || {}; } catch {}
-  const amigo = (E.puesto?.personaje || 'rapi').replace(/\W/g, ''), raiz = document.documentElement; raiz.classList.toggle('rosita', E.tema === 'rosita');
+  const lee = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, V = document.querySelector('link[href*="estilo.css"]').href.match(/\?v=\w+$|$/)[0], q = location.search, en = (q.match(/[?&](?:idioma=)?(es|en)\b/) || [0, lee('rapi-idioma')])[1] === 'en' ? '-en' : '';
+  let E = {}; try { E = JSON.parse(en && lee('rapi-letras-v1-en') || lee('rapi-letras-v1')) || {}; } catch {}
+  const amigo = (E.puesto?.personaje || 'rapi').replace(/\W/g, ''), raiz = document.documentElement; if (en) raiz.lang = 'en'; if (J.hayIngles || en || /[?&](es|en|idioma)\b/.test(q)) raiz.classList.add('dos-idiomas'); raiz.classList.toggle('rosita', E.tema === 'rosita');
   const pide = (as, href) => document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as, href })), foto = new URL(`3d/fotos/heroe-${amigo}-correr.webp`, location.href).href;
   raiz.style.setProperty('--quien', `url(${foto})`); pide('image', foto);
   if (globalThis.WebGL2RenderingContext && !/[?&]2d\b/.test(q) && (/[?&]3d\b/.test(q) || !(g => g === 'dibujo' || g.startsWith('lento') && Date.now() - (+g.slice(6) || 0) < 6048e5)(lee('rapi-graficos')))) {
     pide('script', 'js/3d.js' + V); globalThis.YA = {};
-    for (const n of ['rapi', 'letras', ...(amigo === 'rapi' ? [] : ['heroe-' + amigo])]) { const u = `3d/${n}.bin${V}`; YA[u] = fetch(u, { priority: 'high' }).catch(() => null); }
+    for (const n of ['rapi', 'letras' + en, ...(amigo === 'rapi' ? [] : ['heroe-' + amigo])]) { const u = `3d/${n}.bin${V}`; YA[u] = fetch(u, { priority: 'high' }).catch(() => null); }
   }
 }
 </script>
 </head>
 <body>
 <main id="escena"><div class="cargando"><div class="logo"><h1><b>RAPI</b><span>y las letras perdidas</span></h1></div><p>Rapi se está poniendo los patines…</p></div></main>
+<script>if (document.documentElement.lang === 'en') { const c = document.querySelector('.cargando'); c.querySelector('span').textContent = 'and the Lost Letters'; c.querySelector('p').textContent = 'Rapi is putting on his skates…'; }</script>
 <header id="barra" hidden>
   <button id="b-casa" aria-label="Volver" hidden></button>
   <div id="centro"></div>
@@ -65,28 +86,34 @@
 </header>
 <canvas id="particulas" aria-hidden="true"></canvas>
 <dialog id="mayores"></dialog>
-<script src="js/datos.js?v=5a22f3a3"></script>
-<script src="js/dibujos.js?v=5a22f3a3"></script>
-<script src="js/trazos.js?v=5a22f3a3"></script>
-<script src="js/arte-rapi.js?v=5a22f3a3"></script>
-<script src="js/arte-dinos.js?v=5a22f3a3"></script>
-<script src="js/arte-mundos.js?v=5a22f3a3"></script>
-<script src="js/rosita.js?v=5a22f3a3"></script>
-<script src="js/guardado.js?v=5a22f3a3"></script>
-<script src="js/nube.js?v=5a22f3a3"></script>
-<script src="js/sonido.js?v=5a22f3a3"></script>
-<script src="js/nucleo.js?v=5a22f3a3"></script>
-<script src="js/moldes.js?v=5a22f3a3"></script>
-<script src="js/juegos.js?v=5a22f3a3"></script>
-<script src="js/pantallas.js?v=5a22f3a3"></script>
-<script src="js/arte3d.js?v=5a22f3a3"></script>
-<script src="js/principal.js?v=5a22f3a3"></script>
+<script src="js/datos.js?v=8309e270"></script>
+<script src="js/dibujos.js?v=8309e270"></script>
+<script src="js/idioma.js?v=8309e270"></script>
+<script src="js/trazos.js?v=8309e270"></script>
+<script src="js/arte-rapi.js?v=8309e270"></script>
+<script src="js/arte-dinos.js?v=8309e270"></script>
+<script src="js/arte-mundos.js?v=8309e270"></script>
+<script src="js/rosita.js?v=8309e270"></script>
+<script src="js/guardado.js?v=8309e270"></script>
+<script src="js/nube.js?v=8309e270"></script>
+<script src="js/sonido.js?v=8309e270"></script>
+<script src="js/nucleo.js?v=8309e270"></script>
+<script src="js/moldes.js?v=8309e270"></script>
+<script src="js/juegos.js?v=8309e270"></script>
+<script src="js/pantallas.js?v=8309e270"></script>
+<script src="js/aparato.js?v=8309e270"></script>
+<script src="js/arte3d.js?v=8309e270"></script>
+<script src="js/principal.js?v=8309e270"></script>
 <script>
-/* Si el juego no puede empezar (navegador muy antiguo, o sin internet), se dice, en vez de dejar la pantalla de carga para siempre. */
+/* Si el juego no puede empezar (navegador muy antiguo, o sin internet), se dice, en vez de dejar la pantalla de carga para siempre. El idioma se mira aquí otra vez,
+   con la misma regla: en un navegador muy antiguo no se ha ejecutado nada de lo de arriba. */
 (function (d) {
   function avisa(red) {
+    var q = /[?&](?:idioma=)?(es|en)\b/.exec(location.search), en; try { en = (q ? q[1] : localStorage.getItem('rapi-idioma')) === 'en'; } catch (e) { en = !!q && q[1] === 'en'; }
+    var t = en ? ['No internet connection', 'This browser is too old', 'The game didn’t finish loading. Check your Wi-Fi and try again.', 'To play, you’ll need to update it. On an iPad or iPhone, go to Settings, General, Software Update. On Android, update Chrome in the Play Store. If you can’t update, open the game on another phone, tablet or computer. It works the same way.', 'Try again']
+      : ['No hay conexión a internet', 'Este navegador es muy antiguo', 'El juego no ha terminado de llegar. Comprueba el wifi y prueba otra vez.', 'Para jugar hay que actualizarlo: en iPad y iPhone, en Ajustes, General, Actualización de software; en Android, actualizando Chrome en Play Store. Si no se puede, ábrelo en otro teléfono, tableta u ordenador: se juega igual.', 'Probar otra vez'];
     var c = d.createElement('div'); c.setAttribute('role', 'alert'); c.style.cssText = 'position:absolute;z-index:99;left:0;right:0;top:0;bottom:0;padding:14% 24px 24px;background:#2b1540;color:#fff;font-size:20px;line-height:1.45;text-align:center;overflow:auto';
-    c.innerHTML = '<p style="font-size:30px;line-height:1.15;color:#ffd23f;margin:0 0 16px">' + (red ? 'No hay conexión a internet' : 'Este navegador es muy antiguo') + '</p><p style="max-width:560px;margin:0 auto 24px">' + (red ? 'El juego no ha terminado de llegar. Comprueba el wifi y prueba otra vez.' : 'Para jugar hay que actualizarlo: en iPad y iPhone, en Ajustes, General, Actualización de software; en Android, actualizando Chrome en Play Store. Si no se puede, ábrelo en otro teléfono, tableta u ordenador: se juega igual.') + '</p><button style="font-size:22px;padding:14px 28px;border:0;border-radius:20px;background:#ffd23f;color:#2b1540">Probar otra vez</button>';
+    c.innerHTML = '<p style="font-size:30px;line-height:1.15;color:#ffd23f;margin:0 0 16px">' + t[red ? 0 : 1] + '</p><p style="max-width:560px;margin:0 auto 24px">' + t[red ? 2 : 3] + '</p><button style="font-size:22px;padding:14px 28px;border:0;border-radius:20px;background:#ffd23f;color:#2b1540">' + t[4] + '</button>';
     c.getElementsByTagName('button')[0].onclick = function () { location.reload(); }; d.getElementById('escena').appendChild(c);
   }
   if (window.FALTA || !window.J || !J.ir || !J.arranca3d || !J.pantallas || !J.pantallas.titulo) avisa(window.FALTA); else setTimeout(function () { if (!J.dondeEstoy) avisa(true); }, 60000);

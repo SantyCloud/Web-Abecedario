@@ -18,12 +18,13 @@ globalThis.J = globalThis.J || {};
   J.parPrenda = (tab, id) => { const p = J.E.puesto; return [tab, id, ...(tab === 'casco' ? [p.color, p.personaje] : tab === 'color' ? [p.casco, p.personaje] : [])].map(x => x || 'rapi').join('|'); };
   figura('prenda', 'prenda', (tab, id) => { const par = J.parPrenda(tab, id); return J.hueco('prenda', par, [240, 200], { clase: 'prenda prenda-' + tab, foto: J.tres.M.fotoYa('prenda', par) }); });
   figura('borron', 'borron', (o = {}) => { const v = Math.max(0, Math.min(1, o.vida ?? 1)); return J.hueco('borron', [o.cara || (v < .15 ? 'disculpa' : v < .7 ? 'preocupado' : 'burlon'), v.toFixed(2), o.disfraz || ''].join('|'), [300, 300], { clase: 'borron' }); });
-  figura('dino', 'dino', (id, { silueta = false, animado = false, clase = '' } = {}) => J.hueco('dino', id + (silueta ? '|sil' : ''), [200, 200], { clase: `dino${animado ? ' dino-vivo' : ''}${silueta ? ' dino-sil' : ''} ${clase}`, foto: `3d/fotos/dino-${id}${silueta ? '-sil' : ''}.webp`, nombre: silueta ? 'Dino misterioso' : J.L[id].dino }));
-  figura('squishy', 'squishy', (id, { silueta = false } = {}) => J.hueco('squishy', id + (silueta ? '|sil' : J.nivel(id) === 3 ? '|brilla' : ''), [200, 200], { clase: 'squishy', nombre: silueta ? 'Squishy misterioso' : J.palabras[J.squishies[id]][0], dentro: silueta ? ' ' : A.squishy(id).replace(/^<svg[^>]*>|<\/svg>$/g, '') }));
+  const fotoDino = (id, sil) => sil ? `3d/fotos/dino-${J.fig(id)}-sil.webp` : `3d/fotos/${J.fig(id) === id ? '' : 'en/'}dino-${id}.webp`; // la silueta no lleva letra; la foto, sí
+  figura('dino', 'dino', (id, { silueta = false, animado = false, clase = '' } = {}) => J.hueco('dino', id + (silueta ? '|sil' : ''), [200, 200], { clase: `dino${animado ? ' dino-vivo' : ''}${silueta ? ' dino-sil' : ''} ${clase}`, foto: fotoDino(id, silueta), nombre: silueta ? J.t('Dino misterioso') : J.L[id].dino }));
+  figura('squishy', 'squishy', (id, { silueta = false } = {}) => J.hueco('squishy', J.archivoSq(id) + (silueta ? '|sil' : J.nivel(id) === 3 ? '|brilla' : ''), [200, 200], { clase: 'squishy', nombre: silueta ? J.t('Squishy misterioso') : J.palabras[J.squishies[id]][0], dentro: silueta ? ' ' : A.squishy(id).replace(/^<svg[^>]*>|<\/svg>$/g, '') }));
   figura('mochi', 'squishy', (forma, color, letra) => J.hueco('squishy', `mochi${forma}|${color}|${letra}`, [200, 200], { clase: 'squishy', dentro: A.mochi(forma, color, letra).replace(/^<svg[^>]*>|<\/svg>$/g, '') }));
-  figura('huevo', 'huevo', (id, fase = 0) => J.hueco('huevo', id + '|' + fase, [160, 190], { clase: `huevo huevo-f${fase}`, nombre: 'Huevo' }));
-  figura('regalo', 'regalo', (fase = 0) => J.hueco('regalo', String(fase), [200, 200], { clase: 'regalo regalo-f' + fase, nombre: 'Regalo' }));
-  figura('trofeo', 'trofeo', (n = 0) => J.hueco('trofeo', String(n), [160, 160], { clase: 'trofeo trofeo-' + n, nombre: 'Trofeo' }));
+  figura('huevo', 'huevo', (id, fase = 0) => J.hueco('huevo', id + '|' + fase, [160, 190], { clase: `huevo huevo-f${fase}`, nombre: J.t('Huevo') }));
+  figura('regalo', 'regalo', (fase = 0) => J.hueco('regalo', String(fase), [200, 200], { clase: 'regalo regalo-f' + fase, nombre: J.t('Regalo') }));
+  figura('trofeo', 'trofeo', (n = 0) => J.hueco('trofeo', String(n), [160, 160], { clase: 'trofeo trofeo-' + n, nombre: J.t('Trofeo') }));
   figura('rayito', 'rayito', () => J.hueco('rayito', '', [40, 40], { clase: 'rayito', foto: J.tres.M.fotoRayito || '', dentro: J.tres.M.fotoRayito ? '' : A.rayito() })); // con foto propia: también vuela fuera de la escena
   /* letra sobre papel: caramelo dibujado; una letra con volumen se pide con data-f3 en su caja */
   nuevas.glifo = (c, o = {}) => A.glifo(c, o).replace(/<path class="gl-t" d="([^"]+)" stroke-width="([\d.]+)"\/>/, (p, d, g) => `<path class="gl-s" d="${d}" stroke-width="${g}"/>${p}<path class="gl-l" d="${d}" stroke-width="${g * .5}"/><path class="gl-b2" d="${d}" stroke-width="${g * .14}"/>`);
@@ -58,7 +59,7 @@ globalThis.J = globalThis.J || {};
   const CLAVE = 'rapi-graficos', lee = () => { try { return localStorage.getItem(CLAVE) || ''; } catch { return ''; } };
   /* si un día fue lento (teléfono caliente, sin batería), «lento» lleva la fecha y a la semana se vuelve a probar en 3D; igual en index.html */
   const dibujado = v => v === 'dibujo' || v.startsWith('lento') && Date.now() - (+v.slice(6) || 0) < 6048e5;
-  J.graficos = (v, recarga) => { if (v === undefined) return dibujado(lee()) ? 'dibujo' : '3d'; try { localStorage.setItem(CLAVE, v); } catch { /* sin memoria: vale para esta vez */ } if (recarga) location.replace(location.pathname); };
+  J.graficos = (v, recarga) => { if (v === undefined) return dibujado(lee()) ? 'dibujo' : '3d'; try { localStorage.setItem(CLAVE, v); } catch { /* sin memoria: vale para esta vez */ } if (recarga) location.replace(location.pathname + location.search.replace(/[?&][23]d\b/g, '').replace(/^&/, '?')); }; // sin ?2d ni ?3d, que mandarían sobre lo elegido
   const puede = () => { try { const c = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }); c?.getExtension('WEBGL_lose_context')?.loseContext(); return !!c; } catch { return false; } };
   J.quiere3d = () => /[?&]3d\b/.test(location.search) || (!/[?&]2d\b/.test(location.search) && J.graficos() === '3d' && puede());
   /* Carga el motor antes de la portada. Si algo falla o tarda demasiado, el juego sale dibujado. */

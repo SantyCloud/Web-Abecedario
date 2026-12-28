@@ -143,7 +143,7 @@ const huevo = {
     const [id, f] = par.split('|'), fase = Math.min(3, +f || 0), o = new T.Group(), yo = new T.Group(), e = listas.get(id); o.add(yo); e.usos++; let tapa, t0 = 0, ojs;
     const m = matHuevo(id, fase === 3 ? 0 : fase);
     if (fase < 3) yo.add(malla(GEO.entero(), m)); else { const b = new T.Group(); yo.add(b); b.add(malla(GEO.abajo(), m), malla(GEO.abajoD(), nacar()), malla(GEO.filo(), crema())); tapa = new T.Group(); const t = new T.Group(); t.position.y = -1.1; t.add(malla(GEO.arriba(), m), malla(GEO.arribaD(), nacar()), malla(GEO.filo(), crema())); tapa.add(t); yo.add(tapa); }
-    if (fase === 2) { const iris = irisDe(id); yo.add(sinHuella(malla(GEO.dentro(), hondo())), malla(GEO.borde(), crema())); ojs = new T.Group(); ojs.add(ojo(iris, .155, 1.0, .455, .125), ojo(iris, -.135, 1.0, .455, .135)); yo.add(ojs); }
+    if (fase === 2) { const iris = irisDe(globalThis.J.fig?.(id) || id); yo.add(sinHuella(malla(GEO.dentro(), hondo())), malla(GEO.borde(), crema())); ojs = new T.Group(); ojs.add(ojo(iris, .155, 1.0, .455, .125), ojo(iris, -.135, 1.0, .455, .135)); yo.add(ojs); }
     const desf = (id.charCodeAt(0) * 1.7) % TAU; suelto(o);
     return { o, cambia(_, alEmpezar) { if (alEmpezar) t0 = -1; }, cuadro(dt, t, info) {
       if (info.foto) { yo.rotation.y = -.12; if (tapa) pon(9); return; } const s = info.t || 0; if (t0 < 0) t0 = 0;
@@ -154,7 +154,7 @@ const huevo = {
   },
 };
 /* colores del ojo que asoma: un color vivo por huevo */
-const irisDe = id => ({ a: '#ffcb3a', e: '#ffd23f', i: '#2cc6ee', o: '#ff4f4f', u: '#ff8fcb', m: '#ff7a46', p: '#ff9b2e', s: '#3fbf55', l: '#8fa2ff', t: '#ff9426', d: '#3f9bff', n: '#ff9d3f', f: '#ff5fae', r: '#35c0ff', c: '#ffd23f', b: '#ff8a2e', g: '#3f9bff', h: '#b77cff', j: '#e8862a', nn: '#3fbf4a', v: '#ff8fb0', q: '#f0a01f', z: '#19c3b1', y: '#9a66ff', k: '#ff4f5f', x: '#5ff5e1', w: '#b4e030' })[id] || '#ffb52e';
+const irisDe = id => ({ a: '#ffcb3a', e: '#ffd23f', i: '#2cc6ee', o: '#ff4f4f', u: '#ff8fcb', m: '#ff7a46', p: '#ff9b2e', s: '#3fbf55', l: '#8fa2ff', t: '#ff9426', d: '#3f9bff', n: '#ff9d3f', f: '#ff5fae', r: '#35c0ff', c: '#ffd23f', b: '#ff8a2e', g: '#3f9bff', h: '#b77cff', j: '#e8862a', nn: '#3fbf4a', v: '#ff8fb0', q: '#f0a01f', z: '#19c3b1', y: '#9a66ff', k: '#ff4f5f', x: '#5ff5e1', w: '#b4e030', 'en-a': '#f0a01f', 'en-i': '#4fc93f', 'en-v': '#ffd23f' })[id] || '#ffb52e';
 
 /* ================= REGALO ================= */
 const abanico = una(() => new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, uniforms: { uT: { value: 0 } }, vertexShader: 'varying vec2 u; void main(){ u = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',

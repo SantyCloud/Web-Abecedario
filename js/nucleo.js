@@ -2,6 +2,7 @@
 globalThis.J = globalThis.J || {};
 {
   const $ = s => document.querySelector(s);
+  document.documentElement.lang = J.idioma; // index.html ya puso «en»: si el inglés no llegó, vuelve a «es»
   J.quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   J.esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   J.n = (html, padre) => { const t = document.createElement('template'); t.innerHTML = html.trim(); const e = t.content.firstElementChild; padre?.append(e); return e; };
@@ -67,19 +68,22 @@ globalThis.J = globalThis.J || {};
     const M = J.tres?.M; if (M && M.tema !== id) M.ponTema?.(id);
   };
   J.ponTema(J.E.tema);
-  let actual = null;
+  let actual = null, abierta = -1e3;
   J.pantallas = {};
   J.ir = (nombre, arg) => {
     J.calla(); actual?.cerrar(); J.barra({}); J.ponTema(J.E.tema); // el progreso puede haber llegado de otro aparato
-    J.dondeEstoy = nombre;
+    J.dondeEstoy = nombre; abierta = actual ? performance.now() : -1e3;
     document.body.dataset.pantalla = nombre;
     actual = contexto($('#escena'), 'pantalla p-' + nombre); { const c = $('.cargando'); if (!(J.tresd && J.tres.M.guardaCarga?.(c))) c?.remove(); } // en 3D la quita el motor, cuando la portada ya está pintada
+    /* Un dedo en la pantalla siempre recibe respuesta, también mientras la voz explica algo y no hay nada que pulsar: unas chispitas, sin sonido. (La carrera ya contesta a su manera.) */
+    actual.al(actual.el, 'pointerdown', e => { if (!e.target.closest('button, .carrera, .pega, .pegada')) J.chispas(e.clientX, e.clientY, { n: 4, vel: 130 }); });
     J.pantallas[nombre](actual, arg);
   };
 
-  /* El toque que cierra una pantalla («Seguir» responde al bajar el dedo) no pulsa, al levantarlo, lo que ha aparecido debajo en la siguiente. */
+  /* El toque que cierra una pantalla («Seguir» responde al bajar el dedo) no pulsa, al levantarlo, lo que ha aparecido debajo en la siguiente.
+     Ni el segundo toque de quien toca dos veces seguidas: con «¡Vamos!» se saltaba elegir personaje. */
   let bajo = null;
-  addEventListener('pointerdown', () => { bajo = actual; }, { capture: true });
+  addEventListener('pointerdown', () => { bajo = performance.now() - abierta < 500 ? {} : actual; }, { capture: true });
   addEventListener('click', e => { if (e.detail && bajo && bajo !== actual) { e.stopPropagation(); e.preventDefault(); } }, { capture: true });
 
   /* ---------- Barra superior ---------- */
@@ -97,7 +101,7 @@ globalThis.J = globalThis.J || {};
     const e = $('#rayitos'), b = e.querySelector('b');
     if (b.textContent !== String(J.E.rayitos)) { b.textContent = J.E.rayitos; e.classList.remove('late'); void e.offsetWidth; e.classList.add('late'); }
   };
-  const pintaMusica = () => { const b = $('#b-musica'); b.dataset.n = J.E.musica; b.setAttribute('aria-label', 'Música: ' + ['apagada', 'bajita', 'normal'][J.E.musica]); };
+  const pintaMusica = () => { const b = $('#b-musica'); b.dataset.n = J.E.musica; b.setAttribute('aria-label', J.t('Música: {0}', [J.t('apagada'), J.t('bajita'), J.t('normal')][J.E.musica])); };
   J.ponMusica = n => { J.E.musica = n; J.guarda(); J.nivelMusica(n); pintaMusica(); };
   J.iniciaBarra = () => {
     $('#b-casa').innerHTML = J.ic.casa; $('#b-voz').innerHTML = J.ic.voz; $('#b-musica').innerHTML = J.ic.musica;
@@ -162,8 +166,9 @@ globalThis.J = globalThis.J || {};
   /* Pantalla completa al tocar «jugar» (Android; en iPhone, «Añadir a pantalla de inicio»). En iPad no: Safari pone una X flotante arriba a la izquierda, donde está el botón de la casa. */
   J.inmersion = () => {
     try { if (!/Apple/.test(navigator.vendor) && matchMedia('(pointer: coarse)').matches && !document.fullscreenElement) document.documentElement.requestFullscreen?.({ navigationUI: 'hide' })?.catch(() => {}); } catch {}
-    /* El botón «atrás» del teléfono vuelve al mapa en vez de cerrar el juego. */
-    try { if (!J.conAtras) { J.conAtras = true; history.pushState({ rapi: 1 }, ''); } } catch {}
+    /* El botón «atrás» del teléfono vuelve al mapa en vez de cerrar el juego. En el icono de iPad y iPhone (standalone) no hay ese botón, y la entrada de más es lo que
+       deja que un dedo desde el borde lo saque de la carrera. */
+    try { if (!J.conAtras && navigator.standalone !== true) { J.conAtras = true; history.pushState({ rapi: 1 }, ''); } } catch {}
   };
   addEventListener('popstate', () => {
     if (!J.conAtras) return;
@@ -204,6 +209,6 @@ globalThis.J = globalThis.J || {};
     return i < 0 ? J.esc(t) : J.esc(t.slice(0, i)) + `<em>${J.esc(t[i])}</em>` + J.esc(t.slice(i + 1));
   };
   J.imagen = pal => J.dibujo(J.palabras[pal][1]);
-  J.packDe = pal => J.letras.find(l => l.palabras.includes(pal)).id;
+  J.packDe = pal => J.palabras[pal]?.[2] || J.letras.find(l => l.palabras.includes(pal)).id;
   J.vozPalabra = pal => `${J.packDe(pal)}:p_${pal}`;
 }

@@ -1,7 +1,9 @@
 import json,numpy as np,time,os,sys; from sdf import *; from fontTools.ttLib import TTFont; from PIL import Image,ImageDraw,ImageFont; from scipy.ndimage import distance_transform_edt as edt,map_coordinates,gaussian_filter
 AQUI=os.path.dirname(os.path.abspath(__file__)); SAL=sys.argv[1] if len(sys.argv)>1 else AQUI+'/../../../3d'; T0=time.time(); P=Paquete(); TR=json.load(open(AQUI+'/trazos.json')); PAL=None
+# IDIOMA=en python letras.py → 3d/letras-en.bin: el mismo rótulo con el lema inglés (igual que en J.textos) y sus letras que vuelan (J.vuelan)
+EN=os.environ.get('IDIOMA')=='en'; VUELAN,LEMA,ARCHIVO=('ABCDMZ','and the Lost Letters','letras-en') if EN else ('ABCÑMZ','y las letras perdidas','letras')
 # letras de caramelo: los mismos trazos con los que el niño aprende a escribir, hechos tubo gordo. Alto = 1
-for c in 'ABCÑMZ':
+for c in VUELAN:
     d=TR[c];
     cx=d['w']/2; pts=[(np.array(t)-V(cx,50))*V(1,-1)/100 for t in d['t']]; A=np.concatenate([t[:-1] for t in pts]); B=np.concatenate([t[1:] for t in pts]); r=.135
     def f(p):
@@ -27,9 +29,9 @@ D,w,h=texto('RAPI',420,.015); f=lambda p:relieve(D(p),p[:,2],.11,.05,.05); g=lam
 g2=lambda p:np.minimum(g(p),g(p+V(0,.055,0)))
 v,N,t=malla(f,(-w-.08,-h-.08,-.22),(w+.08,h+.08,.22),.018,9000); P.mete('rapi',v,N,t,sombra(lambda p:np.minimum(f(p),g2(p)),v,N,.45),an=round(w*2,3),al=round(h*2,3))
 v,N,t=malla(g2,(-w-.16,-h-.22,-.36),(w+.16,h+.16,.12),.024,5000); P.mete('rapi_f',v,N,t,sombra(g2,v,N,.4))
-D3,w3,h3=texto('y las letras perdidas',200,.012); f3=lambda p:relieve(D3(p),p[:,2],.05,.022)
+D3,w3,h3=texto(LEMA,200,.012); f3=lambda p:relieve(D3(p),p[:,2],.05,.022)
 v,N,t=malla(f3,(-w3-.06,-h3-.06,-.08),(w3+.06,h3+.06,.08),.022,13000); P.mete('lema',v,N,t,None,an=round(w3*2,3),al=round(h3*2,3))
 # botón de jugar
 tri=[(-.30,.42),(-.30,-.42),(.46,0)]; f4=lambda p:relieve(polig(p[:,0],p[:,1],tri)-.10,p[:,2],.10,.07,.04)
 v,N,t=malla(f4,(-.5,-.6,-.2),(.66,.6,.2),.03,1100); P.mete('tri',v,N,t)
-P.guarda(SAL+'/letras.bin'); print(round(time.time()-T0,1),'s')
+P.guarda(f'{SAL}/{ARCHIVO}.bin'); print(round(time.time()-T0,1),'s')

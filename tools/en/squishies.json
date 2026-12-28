@@ -1,0 +1,400 @@
+{
+ "_que_es": "El squishy de cada letra en inglés. palabra: id en letras.json, siempre de la lista de su letra; no tiene por qué ser la clave (S, P, R, F, N, G y H tienen otra). prioridad: por el orden en que se enseñan. El archivo es 3d/squishies/<escultura>.bin y su foto 3d/fotos/squishy-<escultura>.webp; los nuevos, en-<letra>.",
+ "resumen": {
+  "sirven": 15,
+  "nuevos": 11,
+  "nuevos_por_orden": [
+   "a apple",
+   "i igloo",
+   "n nest",
+   "l lemon",
+   "g ghost",
+   "h heart",
+   "j jellyfish",
+   "u umbrella",
+   "z zebra",
+   "q queen",
+   "v volcano"
+  ]
+ },
+ "mapa": {
+  "a": "en-a",
+  "b": "o",
+  "c": "g",
+  "d": "d",
+  "e": "e",
+  "f": "r",
+  "g": "en-g",
+  "h": "en-h",
+  "i": "en-i",
+  "j": "en-j",
+  "k": "k",
+  "l": "en-l",
+  "m": "m",
+  "n": "en-n",
+  "o": "p",
+  "p": "nn",
+  "q": "en-q",
+  "r": "c",
+  "s": "f",
+  "t": "t",
+  "u": "en-u",
+  "v": "en-v",
+  "w": "s",
+  "x": "z",
+  "y": "y",
+  "z": "en-z"
+ },
+ "figuraSq": {
+  "a": "en-a",
+  "b": "o",
+  "c": "g",
+  "f": "r",
+  "g": "en-g",
+  "h": "en-h",
+  "i": "en-i",
+  "j": "en-j",
+  "l": "en-l",
+  "n": "en-n",
+  "o": "p",
+  "p": "nn",
+  "q": "en-q",
+  "r": "c",
+  "s": "f",
+  "u": "en-u",
+  "v": "en-v",
+  "w": "s",
+  "x": "z",
+  "z": "en-z"
+ },
+ "squishies": [
+  {
+   "letra": "a",
+   "palabra": "apple",
+   "estado": "nuevo",
+   "escultura": "en-a",
+   "prioridad": 1,
+   "que": "Manzana roja y gorda con cara.",
+   "forma": "Bola achatada (E, unos 76×68) con un hoyito arriba (menos + una bola pequeña), palito café de tubo corto y una hoja inflada verde. Brillo suave en un lado.",
+   "colores": "#ff7d83 → #f2566a; hoja #8fdf7c; palito #8a5140",
+   "boca": "sonrisa",
+   "dificultad": "muy fácil"
+  },
+  {
+   "letra": "b",
+   "palabra": "bear",
+   "estado": "sirve",
+   "escultura": "o",
+   "era": "oso",
+   "foto": "3d/fotos/squishy-o.webp"
+  },
+  {
+   "letra": "c",
+   "palabra": "cat",
+   "estado": "sirve",
+   "escultura": "g",
+   "era": "gato",
+   "foto": "3d/fotos/squishy-g.webp"
+  },
+  {
+   "letra": "d",
+   "palabra": "dolphin",
+   "estado": "sirve",
+   "escultura": "d",
+   "era": "delfín",
+   "foto": "3d/fotos/squishy-d.webp"
+  },
+  {
+   "letra": "e",
+   "palabra": "elephant",
+   "estado": "sirve",
+   "escultura": "e",
+   "era": "elefante",
+   "foto": "3d/fotos/squishy-e.webp"
+  },
+  {
+   "letra": "f",
+   "palabra": "frog",
+   "estado": "sirve",
+   "escultura": "r",
+   "era": "rana",
+   "foto": "3d/fotos/squishy-r.webp"
+  },
+  {
+   "letra": "g",
+   "palabra": "ghost",
+   "estado": "nuevo",
+   "escultura": "en-g",
+   "prioridad": 5,
+   "que": "Fantasma simpático.",
+   "forma": "Campana: E 64×66 arriba + tubo ancho hasta abajo, borde con cuatro ondas (bolas fundidas) y dos bracitos levantados (par_ de E). Sin pies.",
+   "colores": "#fbf7ff → #d9ccff; mofletes rosas",
+   "boca": "o",
+   "dificultad": "muy fácil"
+  },
+  {
+   "letra": "h",
+   "palabra": "heart",
+   "estado": "nuevo",
+   "escultura": "en-h",
+   "prioridad": 6,
+   "que": "Corazón acolchado.",
+   "forma": "La forma plana de corazón (dos círculos y punta, como svg) con inflada, grosor 40. Un brillito claro en el lóbulo izquierdo. Si ya hay un corazón en moldes.js o en los patines, copiar su silueta.",
+   "colores": "#ff8fb0 → #ff5f8c",
+   "boca": "sonrisa",
+   "dificultad": "muy fácil"
+  },
+  {
+   "letra": "i",
+   "palabra": "igloo",
+   "estado": "nuevo",
+   "escultura": "en-i",
+   "prioridad": 2,
+   "que": "Iglú azul claro con cara sobre la puerta.",
+   "forma": "Media bola (E 78×70 cortada con corte por abajo, con el borde redondeado) y un túnel de entrada delante: tubo corto y ancho, con la boca pintada de azul oscuro (zona). Bloques con cinta: tres curvas a lo ancho y rayitas alternas a lo alto, sin pasar por la cara.",
+   "colores": "#f2fbff → #bfe0fb; juntas #a9d0f2; puerta #4f6fae",
+   "boca": "sonrisa; cara alta, entre el túnel y la cima",
+   "dificultad": "fácil"
+  },
+  {
+   "letra": "j",
+   "palabra": "jellyfish",
+   "estado": "nuevo",
+   "escultura": "en-j",
+   "prioridad": 7,
+   "que": "Medusa.",
+   "forma": "Reutilizar la cabeza del pulpo, más ancha y plana (E 74×52), con falda de ondas y cinco tentáculos gordos rectos (tubo, 11 de radio) de otro color. Para que no se confunda con el pulpo: morada y nacarada (brillo=.7), y tentáculos hacia abajo.",
+   "colores": "#d3b8ff → #a98bf5; tentáculos #8fe0ea",
+   "boca": "gato",
+   "dificultad": "fácil"
+  },
+  {
+   "letra": "k",
+   "palabra": "koala",
+   "estado": "sirve",
+   "escultura": "k",
+   "era": "koala",
+   "foto": "3d/fotos/squishy-k.webp"
+  },
+  {
+   "letra": "l",
+   "palabra": "lemon",
+   "estado": "nuevo",
+   "escultura": "en-l",
+   "prioridad": 4,
+   "que": "Limón con cara.",
+   "forma": "Elipsoide un poco tumbado (E 74×58) con dos puntitas romas fundidas en los extremos, hoja verde inflada junto a una de ellas y unos puntitos más claros.",
+   "colores": "#fff08a → #ffd84a; hoja #8fdf7c",
+   "boca": "abierta",
+   "dificultad": "muy fácil"
+  },
+  {
+   "letra": "m",
+   "palabra": "monkey",
+   "estado": "sirve",
+   "escultura": "m",
+   "era": "mono",
+   "foto": "3d/fotos/squishy-m.webp"
+  },
+  {
+   "letra": "n",
+   "palabra": "nest",
+   "estado": "nuevo",
+   "escultura": "en-n",
+   "prioridad": 3,
+   "que": "Nido con tres huevitos celestes y cara.",
+   "forma": "Cuenco gordo (E 78×52 cortada con corte por arriba, borde redondeado de 12 de grosor) con cinta en tres vueltas para la paja, y dentro tres huevos (E 20×25) que asoman la mitad, el del centro más alto. Cara en el frente del cuenco. Nada de ramitas sueltas: son finas.",
+   "colores": "#e2b673 → #c08a4c; paja #f3d79c; huevos #8fdcf0 → #63bfe0",
+   "boca": "sonrisa",
+   "dificultad": "fácil"
+  },
+  {
+   "letra": "o",
+   "palabra": "octopus",
+   "estado": "sirve",
+   "escultura": "p",
+   "era": "pulpo",
+   "foto": "3d/fotos/squishy-p.webp"
+  },
+  {
+   "letra": "p",
+   "palabra": "pineapple",
+   "estado": "sirve",
+   "escultura": "nn",
+   "era": "piña",
+   "foto": "3d/fotos/squishy-nn.webp"
+  },
+  {
+   "letra": "q",
+   "palabra": "queen",
+   "estado": "nuevo",
+   "escultura": "en-q",
+   "prioridad": 10,
+   "que": "Reina con corona.",
+   "forma": "Muñequita con el cuerpo del oso sin orejas: corona dorada de tres picos gordos (brillo=.8), moño de pelo a cada lado, collar de bolitas y capa morada por detrás. Que no se parezca a los cinco personajes.",
+   "colores": "piel #ffd9b8 → #ffc49a; pelo #c9703f; corona #ffd968; capa #a98bf5",
+   "boca": "sonrisa",
+   "dificultad": "medio"
+  },
+  {
+   "letra": "r",
+   "palabra": "rabbit",
+   "estado": "sirve",
+   "escultura": "c",
+   "era": "conejo",
+   "foto": "3d/fotos/squishy-c.webp"
+  },
+  {
+   "letra": "s",
+   "palabra": "seal",
+   "estado": "sirve",
+   "escultura": "f",
+   "era": "foca",
+   "foto": "3d/fotos/squishy-f.webp"
+  },
+  {
+   "letra": "t",
+   "palabra": "turtle",
+   "estado": "sirve",
+   "escultura": "t",
+   "era": "tortuga",
+   "foto": "3d/fotos/squishy-t.webp"
+  },
+  {
+   "letra": "u",
+   "palabra": "umbrella",
+   "estado": "nuevo",
+   "escultura": "en-u",
+   "prioridad": 8,
+   "que": "Paraguas abierto con cara.",
+   "forma": "Media bola achatada (E 82×58 cortada) con el borde de cinco ondas, gajos de dos tonos (zona) y bastón corto y gordo de tubo con gancho (8 de radio). El gancho hacia la derecha: hacia la izquierda parecería una J.",
+   "colores": "#a98bf5 y #ffc0da; bastón #c98a63",
+   "boca": "sonrisa, en la tela",
+   "dificultad": "fácil"
+  },
+  {
+   "letra": "v",
+   "palabra": "volcano",
+   "estado": "nuevo",
+   "escultura": "en-v",
+   "prioridad": 11,
+   "que": "Volcancito dormilón con lava.",
+   "forma": "Cono romo (tubo de 74 a 34 de radio, fundido con la base), cráter y lava rosa-naranja que chorrea por delante en tres lenguas (zona, como el helado) y una nubecita de humo encima (tres bolas).",
+   "colores": "#b58ad6 → #8a63b8; lava #ff9a5c → #ff5f7c; humo #fff7ff",
+   "boca": "abierta",
+   "dificultad": "fácil"
+  },
+  {
+   "letra": "w",
+   "palabra": "watermelon",
+   "estado": "sirve",
+   "escultura": "s",
+   "era": "sandía",
+   "foto": "3d/fotos/squishy-s.webp"
+  },
+  {
+   "letra": "x",
+   "palabra": "fox",
+   "estado": "sirve",
+   "escultura": "z",
+   "era": "zorro",
+   "foto": "3d/fotos/squishy-z.webp"
+  },
+  {
+   "letra": "y",
+   "palabra": "yo-yo",
+   "estado": "sirve",
+   "escultura": "y",
+   "era": "yoyó",
+   "foto": "3d/fotos/squishy-y.webp"
+  },
+  {
+   "letra": "z",
+   "palabra": "zebra",
+   "estado": "nuevo",
+   "escultura": "en-z",
+   "prioridad": 9,
+   "que": "Cebrita sentada.",
+   "forma": "Cuerpo y patas de la vaca (v) sin cuernos ni fresa; hocico gris claro, crin en cresta de cinco bolas oscuras de la frente a la nuca, orejas en punta y rayas gordas con zona a los lados de la cara y en la panza (cuatro por lado, puntas redondas).",
+   "colores": "#ffffff → #e6e2f5; rayas y crin #5a4b7c; hocico #cfc8e6",
+   "boca": "gato",
+   "dificultad": "medio"
+  }
+ ],
+ "sobran": [
+  {
+   "escultura": "a",
+   "era": "abeja",
+   "en_ingles": "bee",
+   "por_que_no": "suena igual que el nombre de la letra B: lía"
+  },
+  {
+   "escultura": "b",
+   "era": "ballena",
+   "en_ingles": "whale",
+   "por_que_no": "la W ya tiene sandía; «wh» es menos clara"
+  },
+  {
+   "escultura": "h",
+   "era": "helado",
+   "en_ingles": "ice cream",
+   "por_que_no": "I larga"
+  },
+  {
+   "escultura": "i",
+   "era": "imán",
+   "en_ingles": "magnet",
+   "por_que_no": "la M ya tiene mono"
+  },
+  {
+   "escultura": "j",
+   "era": "jirafa",
+   "en_ingles": "giraffe",
+   "por_que_no": "G con sonido de J: engaña"
+  },
+  {
+   "escultura": "l",
+   "era": "luna",
+   "en_ingles": "moon",
+   "por_que_no": "la M ya tiene mono"
+  },
+  {
+   "escultura": "n",
+   "era": "nube",
+   "en_ingles": "cloud",
+   "por_que_no": "la C ya tiene gato"
+  },
+  {
+   "escultura": "q",
+   "era": "queso",
+   "en_ingles": "cheese",
+   "por_que_no": "empieza por ch"
+  },
+  {
+   "escultura": "u",
+   "era": "unicornio",
+   "en_ingles": "unicorn",
+   "por_que_no": "U larga («iu»): el squishy dice su palabra («U is for…») y aquí se enseña la corta. En el dino sí vale, porque solo dice su nombre"
+  },
+  {
+   "escultura": "v",
+   "era": "vaca",
+   "en_ingles": "cow",
+   "por_que_no": "la C ya tiene gato"
+  },
+  {
+   "escultura": "w",
+   "era": "sándwich",
+   "en_ingles": "sandwich",
+   "por_que_no": "la S ya tiene foca (es el suplente si la foca no gusta)"
+  },
+  {
+   "escultura": "x",
+   "era": "taxi",
+   "en_ingles": "taxi",
+   "por_que_no": "empieza por T y lleva la x en medio"
+  }
+ ],
+ "mientras_no_esten": "Falta una foto = en las listas sale el dibujo de su palabra, y la silueta usa 3d/fotos/mochi1-rosa.webp (plan.md, 2.5); en 3D, una bolita con cara. Se puede publicar por partes, pero la a (2.ª letra) y la i (7.ª) conviene tenerlas desde el principio.",
+ "reglas_para_esculpir": "Las de tools/3d/LEEME.md, apartado Squishies: forma gorda, nada de menos de 8 de grueso, cara baja, 2 500-4 000 triángulos, menos de 60 KB, que no parezca una letra. Las formas de aquí son una propuesta: no se han probado."
+}

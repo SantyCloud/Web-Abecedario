@@ -3,6 +3,8 @@
 globalThis.J = globalThis.J || {};
 /* Sello de la versión publicada (?v=…, lo pone tools/sella.mjs en index.html): así el navegador nunca mezcla archivos viejos y nuevos. */
 J.V = (globalThis.document?.currentScript?.src?.match(/\?v=\w+$/) || [''])[0];
+/* js/idioma.js, que va detrás, pone lo suyo en su sitio. Esto es para quien aún tenga guardada la portada de antes, que no lo pide: arranca igual, en español. */
+Object.assign(J, { idioma: 'es', t: (s, ...v) => s.replace(/\{(\d)\}/g, (_, n) => v[n]), fig: id => id, archivoSq: id => id });
 {
   /* Cada palabra: id: [texto, dibujo de Fluent Emoji] */
   J.palabras = {
@@ -76,6 +78,8 @@ J.V = (globalThis.document?.currentScript?.src?.match(/\?v=\w+$/) || [''])[0];
     L('w', 'W', 'w', 'uve doble', 'Wili', 'wa, we, wi', 'wifi kiwi sandwich', { modo: 'tiene', leer: true }),
   ];
   J.L = Object.fromEntries(J.letras.map(l => [l.id, l]));
+  J.muda = 'h'; // no se oye: no se pregunta por su sonido
+  J.vuelan = 'ABCÑMZ'; // las que vuelan en la portada
   J.alfabeto = 'a b c d e f g h i j k l m n nn o p q r s t u v w x y z'.split(' ');
 
   /* Letras que se parecen (a la vista o al oído). Solo se usan juntas cuando

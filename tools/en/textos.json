@@ -1,0 +1,1581 @@
+{
+ "_que_es": "Todos los textos de la interfaz, una entrada por texto. es: la clave exacta que recibe J.t, con huecos {0}, {1}…; huecos: lo que va en cada uno, en orden. Los que llevan «via» no pasan por J.t en el código: ahí dice por dónde van. clase: visible (se lee), etiqueta (lector de pantalla), dato (nombres de js/datos.js). Si dos entradas tienen el mismo es, tienen el mismo en. Los nombres de los personajes no cambian: Rapi, Lulú, Capi, Mimi, Draki, Borrón.",
+ "tono": "Inglés de EE. UU., frases cortas, títulos con mayúscula en cada palabra. «rayitos» = «zaps»; «rescatar» = «save»; «tocar» = «tap»; «mayores» = «grown-ups»; «recreo» = «recess»; «pegatinas» = «stickers»; «regalo» = «gift» (nunca «present»: luego se escribe «gift»); «taller» = «Dress-Up».",
+ "textos": [
+  {
+   "archivo": "index.html",
+   "donde": "<html lang>",
+   "clase": "etiqueta",
+   "es": "es",
+   "en": "en",
+   "nota": "Cambiarla con el idioma: afecta a guiones, lector de pantalla y traductor automático del navegador.",
+   "via": "datos-en.js cambia el HTML"
+  },
+  {
+   "archivo": "index.html",
+   "donde": "<title>",
+   "clase": "visible",
+   "es": "Rapi y las letras perdidas",
+   "en": "Rapi and the Lost Letters",
+   "via": "datos-en.js cambia el HTML"
+  },
+  {
+   "archivo": "index.html",
+   "donde": "meta claude:search",
+   "clase": "etiqueta",
+   "es": "Juego en español para aprender el abecedario, para niños de 5 a 6 años. Rapi, un raptor en patines, rescata las 27 letras con carreras, trazado, globos, parejas y palabras, y gana premios tras cada prueba. Todo se dice en voz alta. Colorido, con mundos ilustrados, dinosaurios para coleccionar y un panel para adultos con el progreso.",
+   "en": "A game for learning the alphabet in English or Spanish, for kids ages 5 to 6. Rapi, a raptor on skates, saves the lost letters with races, tracing, balloons, matching and words, and wins a prize after every challenge. Everything is spoken out loud. Colorful, with illustrated worlds, dinosaurs to collect and a grown-ups page that shows progress.",
+   "nota": "Hay una sola página: conviene una descripción que nombre los dos idiomas.",
+   "via": "datos-en.js cambia el HTML"
+  },
+  {
+   "archivo": "index.html",
+   "donde": "meta apple-mobile-web-app-title · manifest short_name",
+   "clase": "visible",
+   "es": "Rapi",
+   "en": "Rapi",
+   "nota": "Igual.",
+   "via": "datos-en.js cambia el HTML"
+  },
+  {
+   "archivo": "manifest.webmanifest",
+   "donde": "name",
+   "clase": "visible",
+   "es": "Rapi y las letras perdidas",
+   "en": "Rapi and the Lost Letters",
+   "nota": "El manifiesto es uno: dejar el español, o solo «Rapi».",
+   "via": "datos-en.js cambia el HTML"
+  },
+  {
+   "archivo": "index.html",
+   "donde": ".cargando",
+   "clase": "visible",
+   "es": "Rapi se está poniendo los patines…",
+   "en": "Rapi is putting on his skates…",
+   "nota": "Sale antes de leer el progreso: decidir el idioma guardado aquí mismo.",
+   "via": "datos-en.js cambia el HTML"
+  },
+  {
+   "archivo": "index.html",
+   "donde": "#b-casa",
+   "clase": "etiqueta",
+   "es": "Volver",
+   "en": "Back",
+   "via": "datos-en.js cambia el HTML"
+  },
+  {
+   "archivo": "index.html",
+   "donde": "#rayitos",
+   "clase": "etiqueta",
+   "es": "Rayitos",
+   "en": "Zaps",
+   "via": "datos-en.js cambia el HTML"
+  },
+  {
+   "archivo": "index.html",
+   "donde": "#b-voz",
+   "clase": "etiqueta",
+   "es": "Repetir la instrucción",
+   "en": "Hear it again",
+   "via": "datos-en.js cambia el HTML"
+  },
+  {
+   "archivo": "index.html",
+   "donde": "#b-musica",
+   "clase": "etiqueta",
+   "es": "Música",
+   "en": "Music",
+   "via": "datos-en.js cambia el HTML"
+  },
+  {
+   "archivo": "index.html",
+   "donde": "aviso si el juego no puede empezar",
+   "clase": "visible",
+   "es": "No hay conexión a internet",
+   "en": "No internet connection",
+   "via": "index.html, en el propio aviso: sale sin que haya cargado nada (ni J.t)"
+  },
+  {
+   "archivo": "index.html",
+   "donde": "aviso si el juego no puede empezar",
+   "clase": "visible",
+   "es": "Este navegador es muy antiguo",
+   "en": "This browser is too old",
+   "via": "index.html, en el propio aviso: sale sin que haya cargado nada (ni J.t)"
+  },
+  {
+   "archivo": "index.html",
+   "donde": "aviso si el juego no puede empezar",
+   "clase": "visible",
+   "es": "El juego no ha terminado de llegar. Comprueba el wifi y prueba otra vez.",
+   "en": "The game didn’t finish loading. Check your Wi-Fi and try again.",
+   "via": "index.html, en el propio aviso: sale sin que haya cargado nada (ni J.t)"
+  },
+  {
+   "archivo": "index.html",
+   "donde": "aviso si el juego no puede empezar",
+   "clase": "visible",
+   "es": "Para jugar hay que actualizarlo: en iPad y iPhone, en Ajustes, General, Actualización de software; en Android, actualizando Chrome en Play Store. Si no se puede, ábrelo en otro teléfono, tableta u ordenador: se juega igual.",
+   "en": "To play, you’ll need to update it. On an iPad or iPhone, go to Settings, General, Software Update. On Android, update Chrome in the Play Store. If you can’t update, open the game on another phone, tablet or computer. It works the same way.",
+   "via": "index.html, en el propio aviso: sale sin que haya cargado nada (ni J.t)"
+  },
+  {
+   "archivo": "index.html",
+   "donde": "aviso si el juego no puede empezar",
+   "clase": "visible",
+   "es": "Probar otra vez",
+   "en": "Try again",
+   "via": "index.html, en el propio aviso: sale sin que haya cargado nada (ni J.t)"
+  },
+  {
+   "archivo": "js/nucleo.js",
+   "donde": "pintaMusica",
+   "clase": "etiqueta",
+   "es": "Música: {0}",
+   "en": "Music: {0}",
+   "huecos": [
+    "J.t(['apagada', 'bajita', 'normal'][J.E.musica])"
+   ]
+  },
+  {
+   "archivo": "js/nucleo.js",
+   "donde": "pintaMusica",
+   "clase": "etiqueta",
+   "es": "apagada",
+   "en": "off"
+  },
+  {
+   "archivo": "js/nucleo.js",
+   "donde": "pintaMusica",
+   "clase": "etiqueta",
+   "es": "bajita",
+   "en": "low"
+  },
+  {
+   "archivo": "js/nucleo.js",
+   "donde": "pintaMusica",
+   "clase": "etiqueta",
+   "es": "normal",
+   "en": "normal"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.titulo · h1",
+   "clase": "visible",
+   "es": "RAPI",
+   "en": "RAPI",
+   "via": "igual en los dos: no se envuelve"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.titulo · h1 span",
+   "clase": "visible",
+   "es": "y las letras perdidas",
+   "en": "and the Lost Letters",
+   "nota": "Una letra menos que en español: cabe igual."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.titulo · .quien",
+   "clase": "visible",
+   "es": "El juego de {0}",
+   "en": "{0}’s Game",
+   "huecos": [
+    "J.esc(J.E.nombre)"
+   ]
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.titulo · .vuelan",
+   "clase": "visible",
+   "es": "ABCÑMZ",
+   "en": "ABCDMZ",
+   "nota": "Letras que vuelan: sin Ñ. Las mismas en 3d/letras-en.bin.",
+   "via": "J.vuelan"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.titulo · .play",
+   "clase": "etiqueta",
+   "es": "Jugar",
+   "en": "Play"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.titulo y P.mapa · .mayores-b",
+   "clase": "etiqueta",
+   "es": "Zona de mayores",
+   "en": "For Grown-Ups"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.titulo · .mayores-b span",
+   "clase": "visible",
+   "es": "Mayores",
+   "en": "Grown-ups"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "botonPersonajes",
+   "clase": "visible",
+   "es": "Personajes",
+   "en": "Characters",
+   "nota": "10 letras, igual que en español."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "botonPersonajes",
+   "clase": "etiqueta",
+   "es": "Personajes: {0}",
+   "en": "Characters: {0}",
+   "huecos": [
+    "quien().nombre"
+   ]
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.titulo · .codigo-b",
+   "clase": "visible",
+   "es": "Ya tengo código",
+   "en": "I have a code"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.titulo · selector de idioma",
+   "clase": "visible",
+   "es": "Español",
+   "en": "Español",
+   "nota": "Cada idioma escrito en su propio idioma, sin banderas: el español no es de un solo país ni el inglés tampoco.",
+   "via": "tal cual en los dos idiomas: no se envuelve"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.titulo · selector de idioma",
+   "clase": "visible",
+   "es": "English",
+   "en": "English",
+   "via": "tal cual en los dos idiomas: no se envuelve"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": ".idiomas aria-label",
+   "clase": "etiqueta",
+   "es": "Idioma del juego",
+   "en": "Game language"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": ".idiomas .manten: aviso al tocar el otro idioma sin mantener el dedo",
+   "clase": "visible",
+   "es": "Mantén pulsado",
+   "en": "Press and hold",
+   "nota": "Cada botón avisa en su lengua: quien toca «English» lee «Press and hold».",
+   "via": "tal cual en los dos idiomas: no se envuelve"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.historia · botón",
+   "clase": "visible",
+   "es": "¡Vamos!",
+   "en": "Let’s go!"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.historia y P.mapa · J.diNombre",
+   "clase": "visible",
+   "es": "¡Hola, {0}!",
+   "en": "Hi, {0}!",
+   "huecos": [
+    "J.E.nombre"
+   ],
+   "nota": "Lo dice la voz del aparato: en inglés buscar voces /^en/ y preferir en-US (js/sonido.js, J.diNombre)."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.elige · flechas",
+   "clase": "etiqueta",
+   "es": "Anterior",
+   "en": "Previous"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.elige · flechas",
+   "clase": "etiqueta",
+   "es": "Siguiente",
+   "en": "Next"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.elige · botón desde el taller",
+   "clase": "visible",
+   "es": "¡Listo!",
+   "en": "Done!"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.elige · botón",
+   "clase": "visible",
+   "es": "¡A jugar!",
+   "en": "Let’s play!"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.mapa · .nodo",
+   "clase": "etiqueta",
+   "es": "Letra {0}",
+   "en": "Letter {0}",
+   "huecos": [
+    "J.may(id)"
+   ],
+   "nota": "Detrás se pega uno de los dos siguientes, o nada."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.mapa · .nodo",
+   "clase": "etiqueta",
+   "es": ", rescatada",
+   "en": ", saved"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.mapa · .nodo",
+   "clase": "etiqueta",
+   "es": ", cerrada",
+   "en": ", locked"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.mapa y P.niveles · jefe",
+   "clase": "etiqueta",
+   "es": "Jefe Borrón",
+   "en": "Boss Borrón"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.mapa · .niveles-b",
+   "clase": "etiqueta",
+   "es": "Niveles",
+   "en": "Levels"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.mapa · menú",
+   "clase": "visible",
+   "es": "Mis dinos",
+   "en": "My Dinos"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.mapa · menú y P.recreo",
+   "clase": "visible",
+   "es": "Squishies",
+   "en": "Squishies",
+   "nota": "Igual."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.mapa · menú",
+   "clase": "visible",
+   "es": "Mi mundo",
+   "en": "My World"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.mapa · menú",
+   "clase": "visible",
+   "es": "Taller",
+   "en": "Dress-Up",
+   "nota": "Aquí «workshop» sería de herramientas o de Santa. 8 letras: cabe, pero que no parta por el guion (white-space: nowrap)."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.mapa · menú y título de P.recreo",
+   "clase": "visible",
+   "es": "Recreo",
+   "en": "Recess",
+   "nota": "Palabra de escuela de EE. UU."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.mapa · menú",
+   "clase": "visible",
+   "es": "ABC",
+   "en": "ABC",
+   "nota": "Igual."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.niveles · h2",
+   "clase": "visible",
+   "es": "Niveles <small>{0} de {1}</small>",
+   "en": "Levels <small>{0} of {1}</small>",
+   "huecos": [
+    "J.conocidas().length",
+    "J.alfabeto.length"
+   ]
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.niveles · .nivel",
+   "clase": "etiqueta",
+   "es": "Nivel {0}, letra {1}",
+   "en": "Level {0}, letter {1}",
+   "huecos": [
+    "k",
+    "J.may(id)"
+   ],
+   "nota": "Detrás se pega uno de los dos siguientes, o nada."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.niveles · .nivel",
+   "clase": "etiqueta",
+   "es": ", ganado",
+   "en": ", won"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.niveles · .nivel",
+   "clase": "etiqueta",
+   "es": ", cerrado",
+   "en": ", locked"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.codigo · h2",
+   "clase": "visible",
+   "es": "Tu código secreto",
+   "en": "Your secret code"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.codigo · .otro",
+   "clase": "visible",
+   "es": "Quiero otro",
+   "en": "Pick another"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.codigo · botón",
+   "clase": "visible",
+   "es": "¡Listo!",
+   "en": "Done!"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.entrar · .aviso",
+   "clase": "visible",
+   "es": "Toca los dos dibujos de tu código.",
+   "en": "Tap the two pictures in your code."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.entrar · .aviso",
+   "clase": "visible",
+   "es": "Buscando…",
+   "en": "Looking…"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.entrar · .aviso",
+   "clase": "visible",
+   "es": "No encuentro ese código. Prueba otra vez.",
+   "en": "I can’t find that code. Try again."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.entrar · .aviso",
+   "clase": "visible",
+   "es": "Hace falta internet para buscar el código.",
+   "en": "You need internet to look for the code."
+  },
+  {
+   "archivo": "js/pantallas.js · js/arte-dinos.js · js/arte3d.js",
+   "donde": "J.premio · regalo",
+   "clase": "etiqueta",
+   "es": "Regalo",
+   "en": "Gift",
+   "nota": "Igual que lo dice la voz y que la palabra de armar («gift»)."
+  },
+  {
+   "archivo": "js/pantallas.js · js/arte3d.js",
+   "donde": "J.nacimiento · huevo",
+   "clase": "etiqueta",
+   "es": "Huevo",
+   "en": "Egg"
+  },
+  {
+   "archivo": "js/arte-dinos.js",
+   "donde": "J.huevo",
+   "clase": "etiqueta",
+   "es": "Huevo de dino",
+   "en": "Dino egg"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "J.premio",
+   "clase": "etiqueta",
+   "es": "Squishy: {0}",
+   "en": "Squishy: {0}",
+   "huecos": [
+    "J.palabras[J.squishies[sq]][0]"
+   ],
+   "nota": "Igual."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "siguiente · botón",
+   "clase": "visible",
+   "es": "Seguir",
+   "en": "Next",
+   "nota": "«Continue» es más largo."
+  },
+  {
+   "archivo": "js/arte-dinos.js · js/arte3d.js",
+   "donde": "J.trofeo",
+   "clase": "etiqueta",
+   "es": "Trofeo",
+   "en": "Trophy"
+  },
+  {
+   "archivo": "js/arte-dinos.js · js/arte3d.js",
+   "donde": "J.dino silueta",
+   "clase": "etiqueta",
+   "es": "Dino misterioso",
+   "en": "Mystery dino"
+  },
+  {
+   "archivo": "js/arte3d.js",
+   "donde": "J.squishy silueta",
+   "clase": "etiqueta",
+   "es": "Squishy misterioso",
+   "en": "Mystery squishy"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.squishies · h2",
+   "clase": "visible",
+   "es": "Mis squishies <small>{0} de {1}</small>",
+   "en": "My Squishies <small>{0} of {1}</small>",
+   "huecos": [
+    "mios.length",
+    "J.alfabeto.length"
+   ]
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.squishies · .sq",
+   "clase": "etiqueta",
+   "es": "squishy por descubrir",
+   "en": "Squishy not found yet"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.squishies · .mimo",
+   "clase": "etiqueta",
+   "es": "Apachurrar: {0}",
+   "en": "Squish: {0}",
+   "huecos": [
+    "J.palabras[w][0]"
+   ],
+   "nota": "Hoy el código suma dos trozos: pasar a un hueco."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.album · h2",
+   "clase": "visible",
+   "es": "Mis dinos <small>{0} de {1}</small>",
+   "en": "My Dinos <small>{0} of {1}</small>",
+   "huecos": [
+    "c.length",
+    "J.alfabeto.length"
+   ]
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.album",
+   "clase": "etiqueta",
+   "es": "Dino por descubrir",
+   "en": "Dino not found yet"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.mundo · cajón vacío",
+   "clase": "visible",
+   "es": "Gana pegatinas jugando y pégalas aquí.",
+   "en": "Play to win stickers, then put them here."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.taller · pestañas",
+   "clase": "visible",
+   "es": "Cascos",
+   "en": "Helmets"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.taller · pestañas",
+   "clase": "visible",
+   "es": "Colores",
+   "en": "Colors"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.taller · pestañas",
+   "clase": "visible",
+   "es": "Patines",
+   "en": "Skates"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.taller · pestañas",
+   "clase": "visible",
+   "es": "Estelas",
+   "en": "Trails"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.taller · .precio",
+   "clase": "visible",
+   "es": "Ponérmelo",
+   "en": "Use it",
+   "nota": "Vale también para colores y estelas; «Wear it» no."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "Taller, colores: el primero, cuando no se juega con Rapi",
+   "clase": "visible",
+   "es": "Su color",
+   "en": "Original",
+   "nota": "El color con el que nace cada personaje: con Rapi se llama Coral."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.recreo",
+   "clase": "visible",
+   "es": "Pop pop",
+   "en": "Pop-Pop",
+   "nota": "Suena bien en inglés; «Pop It» es marca registrada, no usarla."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.recreo",
+   "clase": "visible",
+   "es": "Carrera",
+   "en": "Race"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.recreo",
+   "clase": "visible",
+   "es": "Globos",
+   "en": "Balloons"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.recreo",
+   "clase": "visible",
+   "es": "Escribir",
+   "en": "Tracing"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.recreo",
+   "clase": "visible",
+   "es": "Dino comilón",
+   "en": "Hungry Dino"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.recreo",
+   "clase": "visible",
+   "es": "Parejas",
+   "en": "Matching"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.recreo",
+   "clase": "visible",
+   "es": "Letra perdida",
+   "en": "Missing Letter"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.recreo",
+   "clase": "visible",
+   "es": "Armar palabras",
+   "en": "Word Builder"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.recreo",
+   "clase": "visible",
+   "es": "Puente ABC",
+   "en": "ABC Bridge"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.recreo · .falta",
+   "clase": "visible",
+   "es": "letra",
+   "en": "letter",
+   "nota": "Va detrás del número: `${min} ${J.t(min === 1 ? 'letra' : 'letras')}`."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.recreo · .falta",
+   "clase": "visible",
+   "es": "letras",
+   "en": "letters"
+  },
+  {
+   "archivo": "js/juegos.js",
+   "donde": "G.conoce · .carta",
+   "clase": "etiqueta",
+   "es": "Sorpresa",
+   "en": "Surprise"
+  },
+  {
+   "archivo": "js/juegos.js",
+   "donde": "G.parejas · .carta-m",
+   "clase": "etiqueta",
+   "es": "Carta",
+   "en": "Card"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.descanso",
+   "clase": "visible",
+   "es": "Descansar",
+   "en": "Take a break"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.descanso",
+   "clase": "visible",
+   "es": "Una más",
+   "en": "One more"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "J.mayores y panel · h2",
+   "clase": "visible",
+   "es": "Zona de mayores",
+   "en": "For Grown-Ups"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "J.mayores",
+   "clase": "visible",
+   "es": "¿Cuánto es {0} × {1}?",
+   "en": "What is {0} × {1}?",
+   "huecos": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "J.mayores y panel · .cierra",
+   "clase": "visible",
+   "es": "Volver al juego",
+   "en": "Back to the game"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel · NIV",
+   "clase": "visible",
+   "es": "Sin empezar",
+   "en": "Not started"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel · NIV",
+   "clase": "visible",
+   "es": "Empezando",
+   "en": "Starting"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel · NIV",
+   "clase": "visible",
+   "es": "La reconoce",
+   "en": "Recognizes it"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel · NIV",
+   "clase": "visible",
+   "es": "La domina",
+   "en": "Knows it well"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel · h3",
+   "clase": "visible",
+   "es": "Cómo va",
+   "en": "Progress"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel",
+   "clase": "visible",
+   "es": "Ha rescatado <b>{0} de {1}</b> letras y domina <b>{2}</b>. Hoy ha jugado <b>{3} min</b>.",
+   "en": "Letters saved: <b>{0} of {1}</b>. Knows <b>{2}</b> really well. Played <b>{3} min</b> today.",
+   "huecos": [
+    "c.length",
+    "J.alfabeto.length",
+    "J.letras.filter(l => J.nivel(l.id) === 3).length",
+    "min(hoy)"
+   ],
+   "nota": "Sin he/she."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel · dudas",
+   "clase": "visible",
+   "es": "Letras que confunde: {0}. Búsquenlas juntos en un cuento o en un cartel.",
+   "en": "Letters that get mixed up: {0}. Look for them together in a storybook or on a sign.",
+   "huecos": [
+    "dudas.map(([, x, o]) => J.t('<b>{0}</b> con <b>{1}</b>', J.may(x), J.may(o))).join(', ')"
+   ],
+   "nota": "Hoy el código suma trozos: pasar a un hueco."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel · dudas",
+   "clase": "visible",
+   "es": "<b>{0}</b> con <b>{1}</b>",
+   "en": "<b>{0}</b> with <b>{1}</b>",
+   "huecos": [
+    "J.may(x)",
+    "J.may(o)"
+   ]
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel · dudas",
+   "clase": "visible",
+   "es": "Todavía no hay letras que confunda a menudo.",
+   "en": "No letters get mixed up often yet."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel · días",
+   "clase": "código",
+   "es": "x.toLocaleDateString('es', { weekday: 'short' })",
+   "en": "x.toLocaleDateString('en-US', { weekday: 'short' })",
+   "nota": "No es un texto: J.idioma === 'en' ? 'en-US' : 'es'. lun → Mon.",
+   "via": "código"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel · nota",
+   "clase": "visible",
+   "es": "Minutos de juego en los últimos siete días.",
+   "en": "Minutes played in the last seven days."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel · h3",
+   "clase": "visible",
+   "es": "Ajustes",
+   "en": "Settings"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel",
+   "clase": "visible",
+   "es": "Nombre del niño",
+   "en": "Child’s name"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel · placeholder",
+   "clase": "visible",
+   "es": "Aparece en la portada",
+   "en": "Shows on the title screen"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel",
+   "clase": "visible",
+   "es": "Música",
+   "en": "Music"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel",
+   "clase": "visible",
+   "es": "Normal",
+   "en": "Normal"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel",
+   "clase": "visible",
+   "es": "Bajita",
+   "en": "Low"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel",
+   "clase": "visible",
+   "es": "Apagada",
+   "en": "Off"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel",
+   "clase": "visible",
+   "es": "Proponer un descanso",
+   "en": "Suggest a break"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel",
+   "clase": "visible",
+   "es": "A los 10 minutos",
+   "en": "After 10 minutes"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel",
+   "clase": "visible",
+   "es": "A los 15 minutos",
+   "en": "After 15 minutes"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel",
+   "clase": "visible",
+   "es": "A los 20 minutos",
+   "en": "After 20 minutes"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel",
+   "clase": "visible",
+   "es": "A los 30 minutos",
+   "en": "After 30 minutes"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel",
+   "clase": "visible",
+   "es": "Nunca",
+   "en": "Never"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel",
+   "clase": "visible",
+   "es": "Gráficos",
+   "en": "Graphics"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel",
+   "clase": "visible",
+   "es": "En 3D",
+   "en": "3D"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel",
+   "clase": "visible",
+   "es": "Dibujados (si va lento)",
+   "en": "2D (if it runs slowly)"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel",
+   "clase": "visible",
+   "es": "Abrir todas las letras y mundos",
+   "en": "Unlock all letters and worlds"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel · h3",
+   "clase": "visible",
+   "es": "Cómo enseña",
+   "en": "How it teaches"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel",
+   "clase": "visible",
+   "es": "Cada letra tiene cuatro pruebas cortas: conocerla y escribirla, atraparla en la carrera y dos juegos de buscarla, de parejas o de palabras. Empieza por las vocales, sigue con las consonantes más frecuentes y no junta letras parecidas hasta que las domina. Cada día, antes de seguir, repasa las que más le cuestan.",
+   "en": "Each letter has four short challenges: meet it and trace it, catch it in the race, then play two games of finding, matching or words. It starts with letters that sound almost the same in Spanish and English, adds one short vowel in each world, and keeps look-alike letters apart until your child knows them well. Every day starts with a quick review of the trickiest ones.",
+   "nota": "Cambia el contenido: el orden en inglés es otro."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel",
+   "clase": "visible",
+   "es": "Diez o quince minutos al día enseñan más que una hora seguida. Si juegan juntos, pídele que busque en casa cosas que empiecen con la letra del día.",
+   "en": "Ten to fifteen minutes a day works better than one long hour. If you play together, go on a hunt at home for things that start with the letter of the day. Listen for the first sound: “chair” and “shoe” don’t count for C and S."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel · Cómo enseña",
+   "clase": "visible",
+   "es": "En inglés cada letra tiene un nombre y un sonido, y no se parecen: la E se llama «i», pero en «elephant» suena «e». Si mezcla la A, la E y la I de los dos idiomas, es normal: se le pasa solo.",
+   "en": "In English, a letter’s name and its sound are different: E is called “ee,” but in “elephant” it says “eh.” If your child mixes up A, E and I between Spanish and English, that’s normal and it passes.",
+   "nota": "Párrafo nuevo, para la familia bilingüe. Solo sale en inglés. No poner «egg» de ejemplo: en medio país suena «eyg».",
+   "solo_en": true
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel",
+   "clase": "visible",
+   "es": "Para dominar una letra tiene que acertarla de memoria en tres días distintos.",
+   "en": "A letter counts as “Knows it well” once your child gets it right from memory on three different days."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel",
+   "clase": "visible",
+   "es": "En la tableta y el celular",
+   "en": "On your tablet or phone"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel",
+   "clase": "visible",
+   "es": "Para jugar a pantalla completa, como una aplicación: en iPad o iPhone abre el juego en Safari y toca Compartir y «Añadir a pantalla de inicio»; en Android, el menú de Chrome y «Añadir a pantalla de inicio».",
+   "en": "To play full screen, like an app: on iPad or iPhone, open the game in Safari, tap Share and then “Add to Home Screen.” On Android, open the Chrome menu and tap “Add to Home screen.”"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel",
+   "clase": "visible",
+   "es": "En iPad y iPhone, el icono guarda su propio progreso: ponlo antes de que empiece a jugar o tráele una copia.",
+   "en": "On iPad and iPhone, the Home Screen icon keeps its own progress. Add it before your child starts playing, or bring a copy over to it."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel",
+   "clase": "visible",
+   "es": "Para que no se salga sin querer: «Acceso guiado» en iPad y iPhone (Ajustes, Accesibilidad) o «Fijar pantalla» en Android.",
+   "en": "To keep your child from leaving the game by accident, turn on Guided Access on iPad and iPhone (Settings, Accessibility) or app pinning on Android."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "abc",
+   "clase": "visible",
+   "es": "Todo seguido",
+   "en": "Play all"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "abc",
+   "clase": "etiqueta",
+   "es": "Oír todo el abecedario",
+   "en": "Hear the whole alphabet"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "abc",
+   "clase": "visible",
+   "es": "Parar",
+   "en": "Stop"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel · h3",
+   "clase": "visible",
+   "es": "Su código secreto",
+   "en": "The secret code"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel",
+   "clase": "visible",
+   "es": "Para seguir en otro celular o tableta: abre allí el juego, toca «Ya tengo código» en la portada y elige estos dos dibujos. El nombre del niño no se envía. Quien sepa el código puede ver y cambiar su progreso.",
+   "en": "To keep playing on another phone or tablet: open the game there, tap “I have a code” on the title screen and pick these two pictures. Your child’s name is never sent. Anyone who knows the code can see and change the progress."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel",
+   "clase": "visible",
+   "es": "Todavía no tiene código. Se le da al tocar Jugar, con internet.",
+   "en": "No code yet. You get one when you tap Play while online."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel · .otro-codigo",
+   "clase": "visible",
+   "es": "Entrar con otro código",
+   "en": "Use a different code"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel · h3",
+   "clase": "visible",
+   "es": "Empezar de cero",
+   "en": "Start over"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel",
+   "clase": "visible",
+   "es": "Borra letras, dinos, squishies, pegatinas, ropa y rayitos de este juego.",
+   "en": "Erases the letters, dinos, squishies, stickers, outfits and zaps in the English game. The Spanish game stays as it is.",
+   "nota": "Cada idioma tiene su progreso: se borra solo el del inglés."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel · .borra",
+   "clase": "visible",
+   "es": "Borrar el progreso",
+   "en": "Erase progress"
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "panel · .borra",
+   "clase": "visible",
+   "es": "Toca otra vez para borrarlo todo",
+   "en": "Tap again to erase everything"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.mundos selva",
+   "clase": "dato",
+   "es": "Selva Despierta",
+   "en": "Wake-Up Jungle",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.mundos playa",
+   "clase": "dato",
+   "es": "Playa Burbuja",
+   "en": "Bubble Beach",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.mundos volcan",
+   "clase": "dato",
+   "es": "Volcán Caramelo",
+   "en": "Candy Volcano",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.mundos nieve",
+   "clase": "dato",
+   "es": "Montaña Helada",
+   "en": "Frosty Mountain",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.mundos espacio",
+   "clase": "dato",
+   "es": "Luna Neón",
+   "en": "Neon Moon",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.personajes rapi.que",
+   "clase": "dato",
+   "es": "raptor",
+   "en": "raptor",
+   "nota": "El nombre no cambia: Rapi.",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.personajes lulu.que",
+   "clase": "dato",
+   "es": "ajolote",
+   "en": "axolotl",
+   "nota": "Lulú, con tilde.",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.personajes capi.que",
+   "clase": "dato",
+   "es": "capibara",
+   "en": "capybara",
+   "nota": "Capi.",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.personajes mimi.que",
+   "clase": "dato",
+   "es": "gatita unicornio",
+   "en": "unicorn kitty",
+   "nota": "Mimi.",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.personajes draki.que",
+   "clase": "dato",
+   "es": "dragoncito",
+   "en": "little dragon",
+   "nota": "Draki.",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.temas aventura",
+   "clase": "dato",
+   "es": "Aventura",
+   "en": "Adventure",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.temas rosita",
+   "clase": "dato",
+   "es": "Rosita",
+   "en": "Pink",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.tienda.casco clasico",
+   "clase": "dato",
+   "es": "Clásico",
+   "en": "Classic",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.tienda.casco aviador",
+   "clase": "dato",
+   "es": "Aviador",
+   "en": "Pilot",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.tienda.casco lazo",
+   "clase": "dato",
+   "es": "Lazo",
+   "en": "Bow",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.tienda.casco flores",
+   "clase": "dato",
+   "es": "Flores",
+   "en": "Flowers",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.tienda.casco unicornio",
+   "clase": "dato",
+   "es": "Unicornio",
+   "en": "Unicorn",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.tienda.casco pirata",
+   "clase": "dato",
+   "es": "Pirata",
+   "en": "Pirate",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.tienda.casco vikingo",
+   "clase": "dato",
+   "es": "Vikingo",
+   "en": "Viking",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.tienda.casco mago",
+   "clase": "dato",
+   "es": "Mago",
+   "en": "Wizard",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.tienda.casco rey",
+   "clase": "dato",
+   "es": "Corona",
+   "en": "Crown",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.tienda.casco astronauta",
+   "clase": "dato",
+   "es": "Astronauta",
+   "en": "Astronaut",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.tienda.color coral",
+   "clase": "dato",
+   "es": "Coral",
+   "en": "Coral",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.tienda.color lima",
+   "clase": "dato",
+   "es": "Lima",
+   "en": "Lime",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.tienda.color rosa",
+   "clase": "dato",
+   "es": "Rosa",
+   "en": "Pink",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.tienda.color violeta",
+   "clase": "dato",
+   "es": "Violeta",
+   "en": "Purple",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.tienda.color turquesa",
+   "clase": "dato",
+   "es": "Turquesa",
+   "en": "Teal",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.tienda.color dorado",
+   "clase": "dato",
+   "es": "Dorado",
+   "en": "Gold",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.tienda.patines amarillo",
+   "clase": "dato",
+   "es": "Rápidos",
+   "en": "Speedy",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.tienda.patines fuego",
+   "clase": "dato",
+   "es": "De fuego",
+   "en": "Fire",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.tienda.patines corazones",
+   "clase": "dato",
+   "es": "Corazones",
+   "en": "Hearts",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.tienda.patines hielo",
+   "clase": "dato",
+   "es": "De hielo",
+   "en": "Ice",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.tienda.patines neon",
+   "clase": "dato",
+   "es": "De neón",
+   "en": "Neon",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.tienda.patines cohete",
+   "clase": "dato",
+   "es": "Cohete",
+   "en": "Rocket",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.tienda.estela polvo",
+   "clase": "dato",
+   "es": "Polvo",
+   "en": "Dust",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.tienda.estela estrellas",
+   "clase": "dato",
+   "es": "Estrellas",
+   "en": "Stars",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.tienda.estela corazones",
+   "clase": "dato",
+   "es": "Corazones",
+   "en": "Hearts",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.tienda.estela burbujas",
+   "clase": "dato",
+   "es": "Burbujas",
+   "en": "Bubbles",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.tienda.estela arcoiris",
+   "clase": "dato",
+   "es": "Arcoíris",
+   "en": "Rainbow",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  },
+  {
+   "archivo": "js/datos.js",
+   "donde": "J.tienda.estela fuego",
+   "clase": "dato",
+   "es": "Fuego",
+   "en": "Fire",
+   "via": "J.t desde datos-en.js, sobre los nombres de J.tienda, J.temas, J.mundos y J.personajes"
+  }
+ ],
+ "palabras_de_las_tarjetas": "Salen de letras.json (campo texto).",
+ "nombres_de_los_dinos": "Salen de dinos.json.",
+ "dibujos_del_codigo_secreto": [
+  "sun",
+  "moon",
+  "frog",
+  "fish",
+  "fire",
+  "house",
+  "robot",
+  "rocket",
+  "rainbow",
+  "car",
+  "bus",
+  "kite",
+  "key",
+  "hat",
+  "heart",
+  "guitar",
+  "umbrella",
+  "window",
+  "cat",
+  "dog",
+  "cow",
+  "pig",
+  "duck",
+  "bear",
+  "lion",
+  "tiger",
+  "rabbit",
+  "koala",
+  "turtle",
+  "penguin",
+  "dolphin",
+  "elephant",
+  "monkey",
+  "octopus",
+  "zebra",
+  "wolf",
+  "ghost",
+  "apple",
+  "pizza",
+  "lemon",
+  "banana",
+  "carrot",
+  "watermelon",
+  "pineapple",
+  "egg",
+  "taco",
+  "lollipop",
+  "donut"
+ ],
+ "espanol_metido_en_la_logica": [
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "«27» escrito a mano",
+   "que": "En P.niveles, P.squishies (también el 27 % n de rellena), P.album, el panel, P.final (hasta: 27, Math.min(25, puente)) y P.suelto ([0,9],[9,18],[18,27] → [0,9],[9,18],[18,26]). En js/juegos.js, G.puente (hasta = 27). Mejor J.alfabeto.length."
+  },
+  {
+   "archivo": "js/juegos.js",
+   "donde": "G.traza",
+   "que": "id === «nn»: no aplica."
+  },
+  {
+   "archivo": "js/juegos.js",
+   "donde": "malasPalabras",
+   "que": "La excepción de vocal con h muda ('aeiou'.includes(id) && t[0] === 'h') es del español: en inglés sobra (J.muda = ''). La tabla OTRO sale de «tambien_dicen» en letras.json (J.otro). nor() debe pasar a minúsculas, o T-rex no cuenta como palabra con t."
+  },
+  {
+   "archivo": "js/juegos.js",
+   "donde": "G.palabra y J.pregunta",
+   "que": "Las excepciones de id === «h» (muda) no valen en inglés: la h suena y sí puede preguntarse con dibujo."
+  },
+  {
+   "archivo": "js/juegos.js",
+   "donde": "J.pregunta · modo",
+   "que": "Solo conoce modo === 'tiene'. Con otro valor, la X enseñaría un zorro y preguntaría «What letter does it start with?»: en letras.json lleva «tiene»."
+  },
+  {
+   "archivo": "js/juegos.js",
+   "donde": "J.armables",
+   "que": "En español vale cualquier palabra de 5 letras o menos. En inglés no (car, bear, goat no se leen letra a letra): J.armar, la lista «armar» de letras.json."
+  },
+  {
+   "archivo": "js/nucleo.js",
+   "donde": "J.packDe",
+   "que": "Busca la palabra entre las de cada letra y revienta con las que son solo para armar. Esas llevan su pack como tercer dato en J.palabras: J.palabras[p]?.[2] || …"
+  },
+  {
+   "archivo": "js/guardado.js",
+   "donde": "CLAVE, voz, IGUAL",
+   "que": "Clave propia, rapi-letras-v1-en (J.clave), voz en, y J.igual con los grupos de letras.json. J.une y J.borraTodo ya tocan solo el idioma activo."
+  },
+  {
+   "archivo": "js/nube.js",
+   "donde": "PALABRAS y hazCodigo",
+   "que": "Lista propia (abajo) y ruta con «en» pegado delante y sin guion (enpizza-robot): «pizza» y «robot» existen en los dos idiomas y chocarían, y en-pizza-robot no pasa la regla de la base."
+  },
+  {
+   "archivo": "js/pantallas.js",
+   "donde": "P.abc y P.squishies",
+   "que": "Usan la «a» como letra de muestra: vale también en inglés, aunque la primera que se enseña es la m."
+  },
+  {
+   "archivo": "js/arte3d.js",
+   "donde": "J.dino, J.huevo y J.squishy",
+   "que": "Toman la escultura del id de la letra. En inglés hacen falta los mapas figuraDino y huevoDino (dinos.json) y figuraSq (squishies.json); la letra de la barriga se cambia en prepara()/geoLetra de dinos.js (l.c) y en las fotos. En plano sale sola de J.L[id].may."
+  },
+  {
+   "archivo": "js/sonido.js",
+   "donde": "clip",
+   "que": "Si falta una voz prueba con «mx»: en inglés no debe hacerlo (diría el nombre en español)."
+  }
+ ]
+}

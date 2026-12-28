@@ -572,12 +572,47 @@ globalThis.J = globalThis.J || {};
         cab: [124, 98, 0.94, 0, forma(CAB.suave, c, { g: '#a9e028', claro: [[MORRO.suave, '#f6ffd0']], dentro: motas([[-30, -20, 4], [-18, -32, 3]], '#86bd16') }) + ojos({ x: -8, y: -4, r: 16, x2: 29, iris: '#ff4f9a' }) + boca(4, 18, 48, 15, 14, { hoyuelo: '#5a8a12' }) + nariz(53, 2, '#8abf1c', 2.3, 7) + colorete(-18, 21) +
           det(linea('M-38 0C-46 -38 -22 -52 4 -52C26 -52 40 -42 44 -24', '#ff5fae', 8) + linea('M-37 -18C-32 -40 -14 -50 2 -51', '#ffa9d2', 3)) + (sil ? linea('M-38 0C-46 -38 -22 -52 4 -52C26 -52 40 -42 44 -24', '#fff', 8) : '') + forma(el(-37, 2, 13, 17, 8), '#ff5fae', { g: '#e83a92', sx: 4, sy: 5 }) + forma(el(-40, 2, 6.5, 10, 8), '#ffd23f', { sx: 2, sy: 3 })] };
     } },
+
+    /* ---- Los tres retocados del inglés (J.figuraDino): la letra la pone quien los pide. ---- */
+    /* Abby: el q con una cresta de escamas verdes en vez de la vela de queso (alligator, no cheese). */
+    'en-a': { h: ['plumas', '#a6ec62', '#5fcb45', '#1fb27c'], i: [94, 76], pinta(id) {
+      const c = '#1fb27c';
+      return { cola: G('d-vela', forma('M84 46C85 24 75 9 61 11C48 13 42 24 45 36C25 33 13 50 24 69C6 72 3 93 16 106C2 115 4 137 20 142C13 156 21 167 35 167H84Z', '#8fdf57', { g: '#4fbf43', sx: 6, sy: 6, l: 0.8, dentro: linea('M74 38Q65 31 57 25M66 62Q50 55 36 47M60 92Q40 90 18 86M58 120Q38 122 18 124M62 144Q46 150 32 156', '#3f9f3a', 5) })) +
+          forma(tubo([[6, 170, 3], [22, 176, 9], [50, 168, 17], [84, 158, 24]]), c, { g: '#159a69' }) + pie(78, c) + pie(122, c),
+        cuerpo: forma(torso(100, 38), c, { g: '#159a69', claro: [[el(106, 152, 27, 30), '#fff3b8']] }) + letra(id, 106, 152, 39) + brazo([[76, 126, 8.5], [62, 140, 7], [68, 154, 6.5]], c) + brazo([[128, 126, 8], [146, 134, 7], [156, 126, 6.5]], c, { clase: 'd-brazo d-brazo-d' }),
+        cab: [92, 78, 1.02, 0, forma(CAB.espino, c, { g: '#1ba873', claro: [[MORRO.espino, '#fff3b8']], dentro: motas([[-28, -14, 4], [-22, -26, 3], [-32, 0, 3]], '#4fe0a6') }) +
+          ojos({ x: -8, y: -4, r: 16, x2: 24, y2: -6, iris: '#ff8a1f' }) + boca(6, 18, 78, 9, 13, { dientes: [0.16, 0.36, 0.62, 0.82], comba: 0.24, hoyuelo: hondo(c) }) + nariz(76, -4, c, 2.2, 8) + colorete(-23, 15)] };
+    } },
+    /* Indy: el m con un bichito en la mano en vez de la manzana (insect, no apple). */
+    'en-i': { h: ['lunares', '#b5643a', '#ffdba8', '#4fc93f'], i: [94, 74], pinta(id) {
+      const c = '#a95b32', cr = '#ff9838', ne = '#35427a', pata2 = s => [[-8, -3], [0, 0], [6, 3]].map(([y, a]) => `M${s * 13} ${y}L${s * 19} ${y + a - 2}L${s * 22} ${y + a + 2}`).join('');
+      return { cola: forma(tubo([[12, 134, 4], [24, 152, 10], [50, 164, 18], [80, 158, 24]]), c, { dentro: linea('M18 128L10 150M34 138L24 166M54 142L42 180', cr, 7) }) + pie(76, c) + pie(118, c),
+        cuerpo: forma(torso(98), c, { g: '#96492a', claro: [[el(104, 152, 27, 30), '#ffe2b3']] }) + letra(id, 104, 152, 38) + brazo([[74, 126, 8.5], [58, 138, 7], [60, 152, 6.5]], c),
+        cab: [92, 72, 1, 0, forma(tubo([[14, -30, 17], [-14, -44, 16], [-42, -56, 12], [-70, -54, 8]]), c, { dentro: linea('M-24 -74L-16 -26M-42 -78L-36 -36M-60 -74L-56 -38', cr, 8) }) +
+          forma(CAB.pico, c, { claro: [[MORRO.pico, '#ffe2b3']] }) + ojos({ x: -8, y: -6, r: 16, x2: 25, iris: '#3fae4a', mx: 0.2, my: 0.14 }) +
+          boca(6, 18, 58, 12, 12, { hoyuelo: hondo(c) }) + nariz(62, -4, c, 2.4, 9) + colorete(-24, 14, 7, '#ff6a5a')],
+        sobre: brazo([[122, 128, 8], [145, 145, 7], [163, 147, 6.5]], c) + pon(174, 128, 1, 0, linea(pata2(-1) + pata2(1) + 'M-5 -22Q-6 -28 -12 -27M5 -22Q6 -28 12 -27', ne, 3.4) + forma(el(-13, -27, 3), ORO, { s: 0, l: 0 }) + forma(el(13, -27, 3), ORO, { s: 0, l: 0 }) +
+          forma(el(0, 0, 16.5, 15.5), '#5fdc42', { g: '#27b04c', sx: 4, sy: 4, dentro: linea('M0 -14V16', '#17803c', 2.2) + motas([[-8, -4, 3.1], [8, -4, 3.1], [-8, 6, 2.6], [8, 6, 2.6]], '#d9ff8f') }) +
+          forma(el(0, -15.5, 12.5, 9.5), ne, { sx: 2, sy: 3 }) + det([-1, 1].map(s => P(el(s * 5.4, -16.5, 5, 5.8), '#fff') + P(el(s * 4.8, -16, 2.8, 3.5), TINTA) + P(el(s * 4.8 - 1, -17.6, 1.1), '#fff')).join(''))) };
+    } },
+
+    /* Victor: el c sin corona (con ella dirían «king») y con los cuernos más cortos. */
+    'en-v': { h: ['zigzag', '#3a5be0', '#ffd23f', '#e23552'], i: [98, 78], pinta(id) {
+      const c = '#e0334f', k = '#3a56de';
+      return { cola: forma(tubo([[186, 146, 3], [178, 160, 8], [156, 168, 14], [128, 164, 20]]), c, { g: '#c4234a' }) +
+          G('d-capa', forma('M74 106C52 124 30 150 16 182C28 188 38 180 46 186C56 190 62 182 72 186C84 190 100 186 108 176L124 112Z', k, { g: '#2b3fb8', sx: 5, sy: 6 })) + pie(82, c) + pie(122, c),
+        cuerpo: forma(torso(101, 37), c, { g: '#c4234a', claro: [[el(104, 152, 26, 29), '#ffe0c9']] }) + letra(id, 104, 153, 38) +
+          forma('M66 112C72 100 130 100 138 112C140 122 130 126 124 122C118 130 108 130 103 124C97 131 86 130 82 123C74 127 64 122 66 112Z', '#fff', { sx: 3, sy: 5, s: 0.26 }) +
+          brazo([[74, 130, 7.5], [62, 142, 6.5], [68, 154, 6]], c) + brazo([[132, 130, 7], [146, 138, 6.5], [150, 126, 6]], c, { clase: 'd-brazo d-brazo-d' }),
+        cab: [94, 74, 1, 0, forma(tubo([[-30, -24, 9], [-43, -34, 7], [-47, -46, 3.4]]), '#ffe9c2', { sx: 3 }) + forma(tubo([[34, -28, 8], [43, -36, 6], [45, -45, 3.2]]), '#ffe9c2', { sx: 3 }) +
+          forma(CAB.rex, c, { g: '#d42a4d', claro: [[MORRO.rex, '#ffe0c9']], dentro: motas([[-36, -10, 3.6], [-30, -22, 2.8], [-40, 4, 2.6], [-9, -36, 5.4, 3.8], [6, -40, 4, 2.8], [19, -35, 3.2, 2.4]], '#ff7d86') }) + ojos({ x: -8, y: -4, r: 15.5, x2: 31, y2: -6, iris: '#ffb01f' }) + sonrisa(8, 19, 62, 13, 7, hondo(c), 0.26) + nariz(57, 1, c, 2.6, 8) + colorete(-27, 16, 7, '#ff9aa0', 0.75)] };
+    } },
   };
 
   /* ---------- Montaje ---------- */
   const SIGNO = 'M-11 -13C-11 -25 12 -26 12 -12C12 -2 0 -2 0 10M0 24h.01';
   J.dino = (id, { silueta = false, animado = false, clase = '' } = {}) => {
-    const D = DINOS[id] || DINOS.a;
+    const D = DINOS[J.fig(id)] || DINOS.a;
     sil = silueta;
     const p = D.pinta(id), [cx, cy, ck, cr, cara] = p.cab;
     let todo = G('d-cola', p.cola || '') + G('d-cuerpo', p.cuerpo) + pon(cx, cy, ck, cr, G('d-cab', cara, [-4, 32])) + G('d-sobre', p.sobre || '');
@@ -592,7 +627,7 @@ globalThis.J = globalThis.J || {};
         `<g class="d-todo"><rect x="-20" y="-20" width="240" height="240" mask="url(#${k})" style="fill:var(--sil,#0002)"/>` +
         `<path d="${SIGNO}" transform="translate(${D.i[0]} ${D.i[1]}) scale(1.25)" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--sil-signo,#fff)"/></g>`;
     } else dentro = piso + G('d-todo', todo);
-    return `<svg class="${cl}" viewBox="0 0 200 200" ${animado ? `style="--d:-${(cuenta * 0.37 % 4).toFixed(2)}s" ` : ''}role="img" aria-label="${silueta ? 'Dino misterioso' : J.L[id].dino}" overflow="visible">${dentro}</svg>`;
+    return `<svg class="${cl}" viewBox="0 0 200 200" ${animado ? `style="--d:-${(cuenta * 0.37 % 4).toFixed(2)}s" ` : ''}role="img" aria-label="${silueta ? J.t('Dino misterioso') : J.L[id].dino}" overflow="visible">${dentro}</svg>`;
   };
 
   /* ---------- Huevos ---------- */
@@ -634,7 +669,7 @@ globalThis.J = globalThis.J || {};
   };
   const DIENTES = [[0, 104], [18, 94], [34, 112], [50, 96], [66, 114], [82, 98], [98, 114], [114, 97], [130, 112], [146, 95], [160, 104]];
   J.huevo = (id, fase = 0) => {
-    const D = DINOS[id] || DINOS.a, [pat, a, b, c] = D.h, k = nuevoId();
+    const D = DINOS[J.fig(id)] || DINOS.a, [pat, a, b, c] = J.huevoDino?.[id] || D.h, k = nuevoId();
     const cascara = forma(HUEVO, a, { sx: 11, sy: 10, lx: 4, ly: 4, s: 0.34, l: 0.5, dentro: PINTAS[pat](b, c) }) + P(el(55, 48, 8, 15, 28), '#fff', 'opacity=".55"');
     const osc = aLch(a)[1] < 0.03 ? TINTA : hondo(a), borde = DIENTES.map(q => q.join(' ')).join('L');
     const raya = (d, w = 4) => linea(d, '#fff', w + 2.4, 'opacity=".75" transform="translate(1.6 1.8)"') + linea(d, osc, w);
@@ -654,7 +689,7 @@ globalThis.J = globalThis.J || {};
         (fase === 2 ? enHuevo(raya('M74 66L66 44L78 32L72 4') + raya('M108 62L122 50L118 38') + raya('M48 106L34 118L40 134L12 146') + raya('M94 102L104 122L92 138L104 156L98 190') + raya('M112 88L130 96L150 88')) +
           linea(g2, '#fff', 7) + P(g2, '#38194f') + ojo(96, 82, 11.5, { iris: b, mx: 0.05 }) + ojo(67, 82, 12.5, { iris: b, mx: 0.05 }) : '');
     }
-    return `<svg class="huevo huevo-f${fase}" viewBox="0 0 160 190" role="img" aria-label="Huevo de dino" overflow="visible">${G('h-todo', dentro)}</svg>`;
+    return `<svg class="huevo huevo-f${fase}" viewBox="0 0 160 190" role="img" aria-label="${J.t('Huevo de dino')}" overflow="visible">${G('h-todo', dentro)}</svg>`;
   };
 
   /* ---------- Rayos, estrellas y confeti ---------- */
@@ -682,7 +717,7 @@ globalThis.J = globalThis.J || {};
     else if (fase === 1) s = suelta + luzCaja + G('r-rayos', rayos(100, 96, 98, 9, `url(#${k})`, 190, 172)) + caja + boquete + `<g transform="translate(0 -20) rotate(-9 100 80)">${G('r-tapa', tapa)}</g>`;
     else s = suelta + luzCaja + G('r-rayos', rayos(100, 96, 112, 11, `url(#${k})`, 200, 170)) + `<g transform="translate(-32 2) rotate(-50 60 80) scale(.8)">${G('r-tapa', tapa)}</g>` + caja + boquete +
       G('r-fiesta', P(estrella(128, 44, 15, -80), ORO) + P(estrella(98, 66, 9, -100), '#fff3b0') + P(estrella(164, 70, 10, -70), '#ff8fc6') + papelitos([[110, 22, 20, '#19c3b1'], [146, 26, -30, r], [180, 44, 40, v], [82, 40, 70, r], [150, 58, 10, '#19c3b1'], [186, 82, -20, ORO], [116, 74, 50, v], [94, 12, 10, ORO]]));
-    return `<svg class="regalo regalo-f${fase}" viewBox="0 0 200 200" role="img" aria-label="Regalo" overflow="visible">${G('r-todo', s)}</svg>`;
+    return `<svg class="regalo regalo-f${fase}" viewBox="0 0 200 200" role="img" aria-label="${J.t('Regalo')}" overflow="visible">${G('r-todo', s)}</svg>`;
   };
 
   /* ---------- Trofeos: uno por mundo ---------- */
@@ -726,7 +761,7 @@ globalThis.J = globalThis.J || {};
       linea('M26 84A62 17 -22 0 1 141 38', '#1a9fd0', 7) + forma('M92 14C58 10 34 34 38 66C42 96 72 112 100 102C113 97 121 88 124 78C104 86 82 76 78 56C75 40 81 24 92 14Z', '#ffe45c', { g: '#ff9f4a', sx: 7, sy: 7, lx: 4, ly: 4, dentro: motas([[54, 48, 6], [62, 78, 8, 7], [92, 94, 5, 4], [50, 66, 3.4]], '#f2a93a') }) +
       linea('M26 84A62 17 -22 0 0 141 38', '#4ff0ff', 7) + linea('M34 88A62 17 -22 0 0 138 47', '#d6fcff', 2.4) + forma(estrella(104, 46, 15, -70), '#ff5fd2', { g: '#c93df0', sx: 3, sy: 3 }) + P(estrella(122, 20, 8, -90), '#4ff0ff') + P(estrella(26, 30, 7, -90), '#ff8fe0') + motas([[136, 66, 3], [22, 58, 2.6], [104, 26, 2.6]], '#8a5cff'),
   ];
-  J.trofeo = (n = 0) => `<svg class="trofeo trofeo-${n}" viewBox="0 0 160 160" role="img" aria-label="Trofeo" overflow="visible">${G('t-todo', (TROFEOS[n] || TROFEOS[0])())}</svg>`;
+  J.trofeo = (n = 0) => `<svg class="trofeo trofeo-${n}" viewBox="0 0 160 160" role="img" aria-label="${J.t('Trofeo')}" overflow="visible">${G('t-todo', (TROFEOS[n] || TROFEOS[0])())}</svg>`;
 
   /* ---------- Movimiento (solo transformaciones) ---------- */
   J.cssDinos = `

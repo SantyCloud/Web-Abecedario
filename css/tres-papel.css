@@ -16,7 +16,7 @@
 :where(.tres) .btn.si { background: radial-gradient(90% 60% at 50% 0, #fff3b0 0, #fff3b000 100%), linear-gradient(#ffde4f, #ffcb1f 60%, #ffbe0a); box-shadow: inset 0 2px 0 #fff8cf, inset 0 -4px 0 #eea000, 0 7px 0 #c97a00, 0 15px 18px -3px #2b154066; text-shadow: 0 1px 0 #fff3b0; }
 :where(.tres) .btn:active { transform: translateY(6px); box-shadow: var(--relieve), 0 1px 0 #a08bc9; }
 :where(.tres) .btn.si:active { transform: translateY(6px); box-shadow: inset 0 2px 0 #fff8cf, inset 0 -4px 0 #eea000, 0 1px 0 #c97a00; }
-.tres .codigo .otro, .tres .panel .otro-codigo, .tres .cierra, .tres .codigo-b, .tres .mayores-b, .tres .quien { background: var(--pieza); color: var(--tinta); box-shadow: var(--relieve), 0 4px 0 #a08bc9, 0 9px 12px -2px #2b154059; }
+.tres .codigo .otro, .tres .panel .otro-codigo, .tres .cierra, .tres .codigo-b, .tres .mayores-b, .tres .idiomas, .tres .quien { background: var(--pieza); color: var(--tinta); box-shadow: var(--relieve), 0 4px 0 #a08bc9, 0 9px 12px -2px #2b154059; }
 .tres .codigo .otro, .tres .cierra, .tres .codigo-b, .tres .mayores-b, .tres .panel .otro-codigo { transition: transform .08s; } .tres .codigo .otro:active, .tres .cierra:active, .tres .codigo-b:active, .tres .mayores-b:active, .tres .panel .otro-codigo:active { transform: translateY(3px); box-shadow: var(--relieve), 0 1px 0 #a08bc9; }
 
 /* ---- barra de arriba ---- */

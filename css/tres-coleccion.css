@@ -73,3 +73,13 @@
 @media (max-width: 380px) { .baldas { --foto: min(77px, 25vw - 10px); grid-template-columns: repeat(4, 1fr); } }
 .tres .etiq :is(.gl-l, .gl-b2) { stroke: none; }
 @media (prefers-reduced-motion: reduce) { .sq.sel > .squishy, .sq.oro .etiq::before, .sq.oro .etiq::after { animation: none; } }
+
+/* ABC: el botón de oírlo todo seguido, junto a la letra grande, para que las demás no bajen. La caja de la letra no cambia de ancho y el botón no se mueve; mientras suena, sin fotos */
+.p-abc .grande-l { justify-content: center; aspect-ratio: 1.26; padding-inline: 8px; } .visor.va .fotos { visibility: hidden; } .letras button { scroll-margin: 18px 0 24px; }
+.corrido { flex-direction: column; gap: 5px; width: clamp(92px, 25vw, calc(136 * var(--g))); min-height: 0; padding: 12px 6px 13px; font-size: clamp(17px, 4.5vw, calc(23 * var(--g))); } .corrido svg { width: 42%; height: auto; aspect-ratio: 1; } .corrido span { display: grid; place-items: center; min-height: 2em; }
+/* Que quepa el abecedario entero: en tableta de pie, siete por fila (cuatro filas); tumbado, letra, botón y fotos en una sola fila (encogen las fotos) y, si es estrecho, nueve letras por fila */
+@media (orientation: portrait) and (min-width: 500px) { .p-abc .letras { grid-template-columns: repeat(7, 1fr); } }
+@media (orientation: landscape) { .p-abc .visor { flex-wrap: nowrap; gap: clamp(9px, 1.6vw, 34px); } .p-abc .grande-l { flex: none; } .p-abc .fotos { min-width: 0; } .p-abc .fotos button { flex: 0 1 auto; min-width: 0; } .corrido { flex: none; width: clamp(84px, 13vw, calc(136 * var(--g))); } }
+@media (orientation: landscape) and (max-width: 1100px) { .p-abc .letras { grid-template-columns: repeat(9, 1fr); } }
+@media (orientation: landscape) and (min-height: 1101px) { .p-abc .grande-l { height: calc(21 * var(--vh)); } }
+@media (orientation: landscape) and (max-width: 660px) { .corrido { font-size: 15px; } .p-abc .fotos button:nth-child(3) { display: none; } }

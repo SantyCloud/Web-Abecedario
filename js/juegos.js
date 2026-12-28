@@ -5,6 +5,15 @@ globalThis.J = globalThis.J || {};
 {
   const G = J.juegos = {};
   const az = (a, b) => a + Math.random() * (b - a);
+  /* En los cuatro juegos de buscar, el marcador enseña la letra. A ciegas (repaso de una letra que ya es fuerte) lleva los círculos vacíos: la oye y tiene que acordarse,
+     y por eso ese acierto sí cuenta como saberla. data-id: para las pruebas. */
+  const aCiegas = (id, repaso) => !!repaso && J.ficha(id).fuerza >= 60;
+  /* Una explicación no hace esperar a quien ya se la sabe: con un toque en cualquier sitio (que contesta con chispas) se la salta. */
+  const oToque = (p, ...r) => new Promise(ok => {
+    const ab = new AbortController(), fin = () => { ab.abort(); ok(); }; p.alCerrar(() => ab.abort()); p.di(...r).then(fin);
+    p.despues(600, () => { if (!ab.signal.aborted) p.el.addEventListener('pointerdown', e => { J.fx.toque(); J.chispas(e.clientX, e.clientY, { n: 10 }); fin(); }, { signal: ab.signal }); });
+  });
+  const marcador = (id, meta, ciego) => `<div class="marcador" data-id="${id}" ${J.f3('marcador', ciego ? '' : J.may(id))}>${`<i>${ciego ? '' : J.glifo(J.may(id))}</i>`.repeat(meta)}</div>`;
 
   /* ============ Conocer la letra: rescatarla de la tinta y descubrir sus palabras ============ */
   G.conoce = async (p, { id }) => {
@@ -35,23 +44,25 @@ globalThis.J = globalThis.J || {};
     p.el.querySelector('.rapi-lado').innerHTML = J.heroe('fiesta');
     await p.di(`${id}:esta`);
     J.anima(duo, 'late', 700);
-    await p.di(`${id}:suena`);
-    /* 2. Tres cartas sorpresa con palabras. */
+    /* 2. Tres cartas sorpresa con palabras. Las sílabas suenan mientras, sin hacer esperar: si toca una carta, se callan. */
+    J.di(`${id}:suena`);
     const cartas = p.el.querySelector('.cartas');
-    cartas.innerHTML = l.palabras.slice(0, 3).map(w => `<button class="carta" data-w="${w}" aria-label="Sorpresa"><span class="atras">${J.rayito()}</span><span class="cara">${J.imagen(w)}<b>${J.palabraHTML(w, id)}</b></span></button>`).join('');
+    cartas.innerHTML = l.palabras.slice(0, 3).map(w => `<button class="carta" data-w="${w}" aria-label="${J.t('Sorpresa')}"><span class="atras">${J.rayito()}</span><span class="cara">${J.imagen(w)}<b>${J.palabraHTML(w, id)}</b></span></button>`).join('');
     cartas.classList.add('entra'); J.fx.regalo();
-    let faltan = 3, turno = 0;
+    let faltan = 3, turno = 0, habla = null;
     p.ayuda(() => J.señala(cartas.querySelector('.carta:not(.vista)')), 4500);
     await new Promise(ok => J.toque(cartas, async e => {
       const c = e.target.closest('.carta'); if (!c) return;
-      const yo = ++turno;
-      const nueva = !c.classList.contains('vista');
+      const nueva = !c.classList.contains('vista'), ultima = nueva && faltan === 1;
       if (nueva) { c.classList.add('vista'); J.fx.voltea(); faltan--; J.vuelaRayitos(c, 1); }
       J.anima(c, 'late', 600);
-      await p.di(`${id}:de_${c.dataset.w}`);
-      if (!faltan && yo === turno) ok();
+      if (c === habla) { J.chispasEn(c, { n: 9 }); J.fx.toque(); return; } // aún lo está diciendo: que acabe
+      const yo = ++turno; habla = c;
+      if (ultima) { p.ayuda(null); p.despues(2600, () => { if (yo === turno && J.hablando()) p.despues(1500, ok); else ok(); }); } // la última carta cierra el juego: con su voz entera o, si la corta tocando otra, a los 2,6 s (la palabra más larga dura 2,5; si aún la está diciendo, que acabe)
+      const entera = await p.di(`${id}:de_${c.dataset.w}`);
+      if (yo === turno) habla = null;
+      if (ultima && entera) p.despues(250, ok);
     }, { signal: p.senal }));
-    p.ayuda(null);
   };
 
   /* ============ Trazar: la letra es una pista y Rapi la recorre bajo el dedo ============ */
@@ -128,44 +139,52 @@ globalThis.J = globalThis.J || {};
       gemas.innerHTML = ''; salida.style.display = flecha.style.display = 'none';
       corredor.innerHTML = J.heroe('fiesta');
       svg.classList.add('lista'); J.fx.bien(); J.chispasEn(svg, { n: 40, vel: 560 }); J.vuelaRayitos(svg, 3);
-      J.anota(id, true);
-      await (k || soloUna ? p.di(J.bien(), `${id}:suena`) : p.di(`${id}:may`));
+      J.anota(id, true, '', true);
+      /* las sílabas, enteras y una sola vez: al acabar de escribirla el primer día. Mientras suenan (hasta 6 s), la letra va soltando chispas */
+      let suena = true; const brilla = () => { if (!suena) return; const h = J.uno(hechos), q = h.getPointAtLength(Math.random() * h.getTotalLength()), M = svg.getScreenCTM(); J.chispas(M.a * q.x + M.e, M.d * q.y + M.f, { n: 5, vel: 150, colores: ['#ffd23f', '#fff', '#ff9ecb'] }); p.despues(330, brilla); }; p.despues(500, brilla);
+      await p.di(!k && !soloUna ? `${id}:may` : J.ficha(id).paso < 1 ? `${id}:suena` : J.bien()); suena = false;
       await p.espera(350);
     }
   };
 
   /* ============ Carrera: Rapi patina a toda velocidad y atrapa la letra correcta ============
-     Tres alturas (pista y dos raíles). Cada acierto dispara una acrobacia. */
-  G.carrera = async (p, { id, meta = 4 }) => {
-    const mundo = J.L[id].mundo, l = J.L[id];
+     Tres alturas (pista y dos raíles). Cada acierto dispara una acrobacia.
+     letras: carrera larga, con una letra distinta en cada puerta. Si es floja, el marcador la enseña; si es fuerte, sale al atraparla. */
+  G.carrera = async (p, { id, meta = 4, letras: larga, repaso }) => {
+    if (larga?.length) { meta = larga.length; id = larga[0]; } else larga = null;
+    const mundo = J.L[id].mundo, ciegas = Array.from({ length: meta }, (_, i) => aCiegas(larga ? larga[i] : id, larga || repaso)), avisa = larga || ciegas[0]; // avisa: hay que oír la letra en cada puerta
     p.el.classList.add('carrera');
     p.el.innerHTML = `<div class="paisaje"></div><div class="railes"><i><b></b></i><i><b></b></i></div><div class="cosas"></div>
       <div class="velocidad"></div><div class="corre"><div class="giro">
       <div data-pose="correr">${J.heroe('correr')}</div><div data-pose="salto">${J.heroe('salto')}</div><div data-pose="uy">${J.heroe('uy')}</div><div data-pose="fiesta">${J.heroe('fiesta')}</div><div data-pose="bola">${J.rapiBola()}</div></div></div>
-      <div class="marcador">${`<i>${J.glifo(l.may)}</i>`.repeat(meta)}</div>`;
+      <div class="marcador${larga ? ' larga' : ''}" data-id="${id}">${ciegas.map((c, i) => `<i>${c ? '' : J.glifo(J.may(larga ? larga[i] : id))}</i>`).join('')}</div>`;
     const el = p.el, esc = J.pintarEscena(el.querySelector('.paisaje'), mundo, { suelo: true, mueve: true });
     const cosas = el.querySelector('.cosas'), corre = el.querySelector('.corre'), giro = el.querySelector('.giro'), railes = [...el.querySelectorAll('.railes i')], marcas = [...el.querySelectorAll('.marcador i')];
-    let W, H, X, S, pisos, tam;
+    let W, H, X, S, pisos, tam, lento, marcha, tope;
     const mide = () => {
       const r = el.getBoundingClientRect(); W = r.width; H = r.height;
       const suelo = H * (1 - J.pista);
       S = Math.min(H * 0.27, W * 0.34, 230); X = Math.max(S * 0.62, W * 0.2);
-      const sep = Math.min(H * 0.235, 210); pisos = [suelo, suelo - sep, suelo - 2 * sep]; tam = Math.min(sep * 0.68, W * 0.2, 128);
+      const m = el.querySelector('.marcador'), techo = m.offsetTop < H / 2 ? m.offsetTop + m.offsetHeight : 0, cabe = suelo - techo - 13, gorda = Math.min(W * 0.2, 128); // la letra del carril de arriba pasa por debajo del marcador, sin taparse
+      const sep = Math.min(H * 0.235, 210, Math.max(cabe / 2.68, (cabe - gorda) / 2)); pisos = [suelo, suelo - sep, suelo - 2 * sep]; tam = Math.min(sep * 0.68, gorda);
       railes.forEach((e, i) => { e.style.top = pisos[i + 1] + 'px'; });
       el.style.setProperty('--bola', tam + 'px'); corre.style.width = S + 'px';
+      /* lento: en pantallas estrechas, más tiempo para elegir. tope: el ritmo que deja 2,2 s desde que sale la puerta hasta que llega a Rapi (0,14 de más: aún trae carrerilla de la acrobacia) */
+      lento = Math.max(0.72, Math.min(1, W / 1500)); marcha = Math.min(W * 0.34, 430); tope = (W + tam - X - S * 0.18) / (marcha * lento * 2.34);
     };
     mide(); p.al(window, 'resize', () => gira());
 
-    let piso = 0, y = pisos[0], vy = 0, x = X, ang = 0, vel = 1, ritmo = 1, truco = null, px = 0, poseFija = 0, racha = 0, hechos = 0, espera = 0.6, puerta = null, fin = false, tEst = 0;
+    let piso = 0, y = pisos[0], vy = 0, x = X, ang = 0, vel = 1, ritmo = 1 + 0.08 * J.E.soltura, truco = null, px = 0, poseFija = 0, racha = 0, hechos = 0, espera = 0.6, puerta = null, fin = false, tEst = 0, errores = 0, dicha = false, movio = false, quietas = 0; // movio: ha tocado algo desde la puerta anterior; si no hay nadie jugando, lo que atrape Rapi solo ni suma ni resta
+    const ritmoMax = ritmo + 0.25; // empieza según cómo le fue en las últimas carreras (soltura, de 0 a 6) y dentro de esta aún puede correr algo más
     let objs = [];
-    const gira = () => { mide(); objs.forEach(o => { if (o.tipo === 'letra') o.y = pisos[o.piso] - 6; coloca(o); }); }; // al girar el teléfono, cada letra a su raíl
+    const gira = () => { if (!el.clientWidth) return; const X0 = X, W0 = W; mide(); objs.forEach(o => { if (o.tipo === 'letra') o.y = pisos[o.piso] - 6; o.x = X + (o.x - X0) * W / W0; coloca(o); }); }; // al girar el teléfono, cada letra a su raíl y al mismo tiempo de Rapi
     const pose = n => { if (giro.dataset.pose !== n) giro.dataset.pose = n; };
     const fija = (n, s) => { pose(n); poseFija = s; };
     const ve = n => { n = Math.max(0, Math.min(2, n)); if (n === piso || truco || fin) return; piso = n; J.fx.salto(); };
     const pon = (html, x0, y0, tipo, extra = {}) => { const e = J.n(html, cosas); const o = { e, x: x0, y: y0, tipo, ...extra }; objs.push(o); coloca(o); return o; };
     const coloca = o => { o.e.style.transform = `translate(${o.x}px,${o.y}px) translate(-50%,-100%)`; };
     const rayos = (x0, piso0, n, arco = 0) => { for (let i = 0; i < n; i++) pon(`<i class="ray">${J.rayito()}</i>`, x0 + i * 46, pisos[piso0] - 14 - Math.sin(i / (n - 1 || 1) * Math.PI) * arco, 'ray', { n: i }); };
-    const orden = () => J.di(`${id}:atrapa`); let novato = !J.E.sabeCorrer; let velP = '';
+    const orden = () => J.di(quietas % 3 === 2 ? 'comun:i_carrera2' : '', `${id}:atrapa`); let novato = !J.E.sabeCorrer; let velP = '';
 
     const nuevaPuerta = facil => {
       const nT = hechos < 1 || facil ? 1 : 2, malas = J.trampas(id, nT, { evita: puerta?.malas || [] });
@@ -174,9 +193,11 @@ globalThis.J = globalThis.J || {};
       /* la correcta no debe caer siempre donde ya está Rapi */
       if (sitios[letras.findIndex(a => a[0] === id)] === piso && Math.random() < 0.7) sitios.reverse();
       const x0 = W + tam, cols = J.baraja(J.COLOR);
-      puerta = { malas, x: x0, os: letras.map(([b, f], i) => pon(`<div class="ficha ${facil && b === id ? 'brilla' : ''}" ${J.f3('ficha', f === 'M' ? J.may(b) : J.min(b))} style="--c:${cols[i]}">${J.glifo(f === 'M' ? J.may(b) : J.min(b), { grosor: 18 })}</div>`, x0, pisos[sitios[i]] - 6, 'letra', { id: b, piso: sitios[i] })) };
+      puerta = { malas, x: x0, ayudada: facil, os: letras.map(([b, f], i) => pon(`<div class="ficha ${facil && b === id ? 'brilla' : ''}" ${J.f3('ficha', f === 'M' ? J.may(b) : J.min(b))} style="--c:${cols[i]}">${J.glifo(f === 'M' ? J.may(b) : J.min(b), { grosor: 18 })}</div>`, x0, pisos[sitios[i]] - 6, 'letra', { id: b, piso: sitios[i] })) };
       rayos(x0 + tam * 1.5, J.uno([0, 1, 2]), 4);
-      if (!J.hablando() && !novato && (hechos % 2 === 0 || facil)) orden(); novato = false;
+      if (larga) J.preparaVoz(...malas);
+      if (quietas % 3 === 2) { const b = puerta.os.find(o => o.id === id); p.despues(700, () => { if (!b.visto) J.señala(b.e); }); } // dos puertas sin tocar nada: se le vuelve a decir cómo se juega, y la mano señala la buena
+      if (!novato && !avisa && !J.hablando() && (hechos % 2 === 0 || facil)) orden(); novato = false;
     };
 
     /* ---- Acrobacias: cada una dura un par de segundos y suma rayitos ---- */
@@ -191,36 +212,38 @@ globalThis.J = globalThis.J || {};
     const lista = J.baraja(['bola', 'trampolin', 'rampa', 'acelera']); lista.splice(1, 0, 'rizo'); lista.push('rizo', 'bola');
 
     const acierto = o => {
-      hechos++; racha++; marcas[hechos - 1].classList.add('si');
-      J.fx.bien(); J.chispas(X + S * 0.2, y - S * 0.5, { n: 26 }); J.vuelaRayitos([X + S * 0.2, y - S * 0.6], 5); J.anota(id, true);
-      ritmo = Math.min(1.25, ritmo + 0.04);
+      const m = marcas[hechos]; if (larga && ciegas[hechos]) m.innerHTML = J.glifo(J.may(id)); m.classList.add('si');
+      J.fx.bien(); J.chispas(X + S * 0.2, y - S * 0.5, { n: 26 }); J.vuelaRayitos([X + S * 0.2, y - S * 0.6], 5); if (movio) J.anota(id, true, '', !ciegas[hechos] || puerta.ayudada);
+      hechos++; racha++; ritmo = Math.min(ritmoMax, ritmo + 0.04);
       if (hechos >= meta) { termina(); return; }
       const t = lista[(hechos - 1) % lista.length];
-      J.di(`${id}:nombre`, t === 'rizo' ? 'comun:loop' : racha === 3 ? 'comun:racha3' : racha === 5 ? 'comun:racha5' : '');
+      J.di(`${id}:nombre`, racha === 5 ? 'comun:racha5' : t === 'rizo' ? 'comun:loop' : racha === 3 ? 'comun:racha3' : '');
+      if (larga) { id = larga[hechos]; el.querySelector('.marcador').dataset.id = id; }
       p.despues(500, () => { if (!fin) trucos[t](); });
       espera = 0.5; truco = { n: 'previo', t: 0, dur: 0.6 };
     };
     const error = o => {
-      racha = 0; ritmo = Math.max(0.75, ritmo - 0.12); J.fx.mal(); fija('uy', 1); J.anota(id, false, o.id);
+      racha = 0; errores++; ritmo = Math.max(0.75, Math.min(ritmo, tope) - 0.12); J.fx.mal(); fija('uy', 1); if (movio) J.anota(id, false, o.id);
       J.chispas(X + S * 0.2, y - S * 0.5, { n: 12, colores: ['#9a8fb0', '#cfc6df'], forma: 'c', vel: 200 });
       J.preparaVoz(o.id);
-      J.di(`${o.id}:esa`, `${id}:atrapa`);
+      J.di(`${o.id}:esa`, avisa ? '' : `${id}:atrapa`);
       espera = 1.6; puerta.facil = true;
     };
     let resolver;
     const termina = () => {
       fin = true; J.fx.fanfarria(); pose('fiesta'); poseFija = 99; J.confeti(110);
       objs.forEach(o => o.tipo === 'letra' && (o.fuera = true));
-      p.di(`${id}:suena`, 'comun:meta').then(() => p.espera(300)).then(resolver);
+      J.E.soltura = Math.max(0, Math.min(6, J.E.soltura + (errores ? errores > 1 ? -1 : 0 : 1))); J.guarda();
+      p.di('comun:meta').then(() => p.espera(300)).then(resolver);
     };
 
     const quita = o => { o.fuera = true; o.e.remove(); };
     p.cuadro(dt => {
       tEst += dt;
-      const deseada = fin ? 0.35 : truco?.n === 'bola' || truco?.n === 'acelera' ? 2.3 : truco ? 1.5 : puerta && !puerta.hecha ? Math.max(0.72, Math.min(1, W / 1500)) : 1; // en pantallas estrechas, más tiempo para elegir
+      const deseada = fin ? 0.35 : truco?.n === 'bola' || truco?.n === 'acelera' ? 2.3 : truco ? 1.5 : puerta && !puerta.hecha ? lento : 1;
       const enRizo = truco?.n === 'rizo' && truco.fase === 1;
       vel += ((enRizo ? 0 : deseada) - vel) * Math.min(1, dt * (enRizo ? 14 : 5));
-      const paso = dt * vel * ritmo * Math.min(W * 0.34, 430);
+      const paso = dt * vel * Math.min(ritmo, tope) * marcha;
       px += paso; esc.mover(px); const v2 = (0.42 / Math.max(0.6, vel)).toFixed(1) + 's'; if (v2 !== velP) { velP = v2; corre.style.setProperty('--vel', v2); }
       railes.forEach(e => { e.firstChild.style.transform = `translateX(${-px % 104}px)`; });
       el.classList.toggle('rapido', vel > 1.8);
@@ -259,7 +282,8 @@ globalThis.J = globalThis.J || {};
           puerta.os.forEach(q => { q.visto = true; });
           const cogida = puerta.os.find(q => q.piso === piso);
           if (cogida) { cogida.id === id ? acierto(cogida) : error(cogida); quita(cogida); }
-          else { puerta.facil = true; espera = 0.8; orden(); }
+          else { puerta.facil = true; espera = 0.8; if (!avisa) orden(); }
+          quietas = movio ? 0 : quietas + 1; movio = false;
           puerta.os.forEach(q => q !== cogida && q.e.classList.add('adios'));
           puerta.hecha = true;
         }
@@ -272,21 +296,23 @@ globalThis.J = globalThis.J || {};
       objs = objs.filter(o => !o.fuera || (o.fuera && o.e.isConnected && o.tipo === 'letra' && (o.e.remove(), false)));
 
       if (!truco && !fin) {
-        if (puerta?.hecha || !puerta) { espera -= dt; if (espera <= 0) nuevaPuerta(puerta?.facil); }
+        if (puerta?.hecha || !puerta) { espera -= dt;
+          if (espera <= 0 && avisa && puerta && !dicha) { if (!J.hablando() || espera < -2.5) { dicha = true; espera = 0.7; orden(); } } // primero se oye cuál toca (cuando acabe lo que esté diciendo) y enseguida sale la puerta: así le queda tiempo para elegir
+          else if (espera <= 0) { dicha = false; nuevaPuerta(puerta?.facil); } }
       }
     });
 
     const alTocar = e => {
-      if (e.target.closest('button')) return;
-      if (truco && truco.n !== 'previo') { if ((truco.toques = (truco.toques || 0) + 1) <= 5) { J.gana(1); J.fx.rayito(truco.toques); J.chispas(e.clientX, e.clientY, { n: 6, vel: 180 }); } return; }
+      if (e.target.closest('button')) return; movio = true;
+      if (truco && truco.n !== 'previo') { if ((truco.toques = (truco.toques || 0) + 1) <= 5) J.gana(1); J.fx.rayito(truco.toques); J.chispas(e.clientX, e.clientY, { n: 6, vel: 180 }); return; } // siempre contesta; rayitos, los cinco primeros
       const yy = e.clientY - el.getBoundingClientRect().top + tam * 0.3;
       ve(pisos.reduce((m, q, i) => (Math.abs(q - yy) < Math.abs(pisos[m] - yy) ? i : m), 0));
     };
     p.al(el, 'pointerdown', alTocar);
     p.al(el, 'pointermove', e => { if (e.buttons && !truco) alTocar(e); });
-    p.al(document, 'keydown', e => { if (e.key === 'ArrowUp' || e.key === ' ') { e.preventDefault(); ve(piso + 1); } if (e.key === 'ArrowDown') { e.preventDefault(); ve(piso - 1); } });
+    p.al(document, 'keydown', e => { if (e.key === 'ArrowUp' || e.key === ' ') { e.preventDefault(); movio = true; ve(piso + 1); } if (e.key === 'ArrowDown') { e.preventDefault(); movio = true; ve(piso - 1); } });
     J.repite(orden);
-    J.preparaVoz(id, 'comun', ...J.mundos[mundo].letras);
+    J.preparaVoz(id, 'comun', ...(larga || J.mundos[mundo].letras));
     /* La primera vez no sale ninguna letra hasta que Rapi termina de explicarlo. */
     if (novato) espera = 1e9;
     p.di(novato ? 'comun:i_carrera' + (J.E.puesto.personaje === 'rapi' ? '' : '2') : '', `${id}:atrapa`).then(() => { if (novato) { espera = 0; J.E.sabeCorrer = true; J.guarda(); p.despues(700, () => { const b = puerta?.os.find(o => o.id === id); if (b && !b.visto) J.señala(b.e); }); } });
@@ -294,47 +320,63 @@ globalThis.J = globalThis.J || {};
   };
 
   /* ============ Globos: explotar todas las formas de la letra ============ */
-  G.globos = async (p, { id, meta = 5 }) => {
-    const mundo = J.L[id].mundo, tipo = ['globo', 'burbuja', 'globo', 'globo', 'planeta'][mundo];
-    p.el.innerHTML = `<div class="cielo"></div><div class="marcador" ${J.f3('marcador', J.may(id))}>${`<i>${J.glifo(J.may(id))}</i>`.repeat(meta)}</div>`;
+  G.globos = async (p, { id, meta = 5, repaso }) => {
+    const ciego = aCiegas(id, repaso), mundo = J.L[id].mundo, tipo = ['globo', 'burbuja', 'globo', 'globo', 'planeta'][mundo];
+    p.el.innerHTML = `<div class="cielo"></div>${marcador(id, meta, ciego)}`;
     const cielo = p.el.querySelector('.cielo'), marcas = [...p.el.querySelectorAll('.marcador i')];
     const orden = () => J.di(`${id}:explota`);
     J.repite(orden); J.preparaVoz(id, 'comun', ...J.mundos[mundo].letras);
     J.di(tipo === 'globo' ? 'comun:i_globos' : '', `${id}:explota`);
-    let hechos = 0, fallos = 0, t = 0, os = [], sinBuena = 0, pausa = false;
-    const lado = () => Math.max(84, Math.min(innerWidth * 0.23, innerHeight * 0.2, 150));
-    const crea = (alto) => {
-      const buenas = os.filter(o => o.id === id).length, buena = buenas < 1 || (buenas < 3 && Math.random() < 0.42);
-      const b = buena ? id : J.uno(J.trampas(id, 4)), T = lado(), W = cielo.clientWidth, H = cielo.clientHeight;
-      const cols = Math.max(3, Math.floor(W / (T * 1.25))), libres = Array.from({ length: cols }, (_, i) => i).filter(c => !os.some(o => o.c === c && o.y > H - T * 1.2));
-      if (!libres.length) return;
-      const c = J.uno(libres), f = Math.random() < 0.5 ? 'M' : 'm', color = J.uno(J.COLOR);
-      const e = J.n(`<button class="flota ${tipo}" ${J.f3('globo', [f === 'M' ? J.may(b) : J.min(b), color, tipo].join('|'))} style="--c:${color};width:${T}px" aria-label="${f === 'M' ? J.may(b) : J.min(b)}">${J.glifo(f === 'M' ? J.may(b) : J.min(b), { grosor: 18 })}</button>`, cielo);
-      os.push({ e, id: b, c, x: (c + 0.5) * W / cols + az(-0.1, 0.1) * T, y: alto ?? H + T * 0.8, v: H * az(0.085, 0.12), f: az(0, 6), T });
+    let hechos = 0, fallos = 0, pista = false, t = 0, os = [], sinBuena = 0, pausa = false, T = 0, W = 0, H = 0, cols = 3, borde = 0;
+    /* Suben por columnas anchas y cada columna va siempre a la misma velocidad: ningún globo alcanza a otro ni le tapa la letra. */
+    const VEL = Array.from({ length: 40 }, () => az(0.085, 0.12)), contador = p.el.querySelector('.marcador');
+    const mide = () => {
+      if (!cielo.clientWidth || !cielo.clientHeight) return false;
+      W = cielo.clientWidth; H = cielo.clientHeight; T = Math.min(W / 3.9, Math.max(84, Math.min(innerWidth * 0.23, innerHeight * 0.2, 150))); cols = Math.max(3, Math.floor(W / (T * 1.3)));
+      borde = Math.max(0, contador.getBoundingClientRect().bottom - cielo.getBoundingClientRect().top); return true;
     };
-    const H0 = cielo.clientHeight; [0.75, 0.55, 0.9].forEach(q => crea(H0 * q));
-    let W0 = cielo.clientWidth, A0 = H0; p.al(window, 'resize', () => { const W = cielo.clientWidth, H = cielo.clientHeight; if (!W || !H) return; const k = Math.max(1, H / A0); for (const o of os) { o.x = Math.min(W - o.T * 0.62, Math.max(o.T * 0.62, o.x * W / W0)); o.y *= k; o.v *= k; } W0 = W; A0 = H; }); // al girar el teléfono, ninguno se queda fuera de la pantalla
+    const columnas = () => Array.from({ length: cols }, (_, i) => i);
+    const crea = (alto = H + T * 0.8, c = J.uno(columnas().filter(i => !os.some(o => o.c === i && o.y > H - T * 1.2)))) => {
+      if (c === undefined) return; // no hay sitio: más tarde
+      const buenas = os.filter(o => o.id === id && !o.va).length, buena = buenas < 1 || (buenas < 3 && Math.random() < 0.42), b = buena ? id : J.uno(J.trampas(id, 4));
+      const f = Math.random() < 0.5 ? 'M' : 'm', color = J.uno(J.COLOR);
+      const e = J.n(`<button class="flota ${tipo}" ${J.f3('globo', [f === 'M' ? J.may(b) : J.min(b), color, tipo].join('|'))} style="--c:${color};width:${T}px" aria-label="${f === 'M' ? J.may(b) : J.min(b)}">${J.glifo(f === 'M' ? J.may(b) : J.min(b), { grosor: 18 })}</button>`, cielo);
+      os.push({ e, id: b, c, y: alto, dx: az(-0.04, 0.04), f: az(0, 6), T, va: 0 });
+    };
+    mide(); { const cs = J.baraja(columnas()); [0.75, 0.55, 0.9].forEach((q, i) => crea(H * q, cs[i])); }
+    p.al(window, 'resize', () => { /* al girar el teléfono cambian las columnas: cada globo va a la más cercana donde quepa (primero los buenos) y el que no cabe se quita */
+      const H0 = H, antes = cols; if (!mide()) return; const k = H / H0, puestos = [];
+      for (const o of os.sort((a, b) => (b.id === id) - (a.id === id))) {
+        o.y *= k; o.T = T; const x = (o.c + 0.5) / antes, c = columnas().sort((a, b) => Math.abs((a + 0.5) / cols - x) - Math.abs((b + 0.5) / cols - x)).find(c => !puestos.some(q => q.c === c && Math.abs(q.y - o.y) < T * 1.9));
+        if (c === undefined || o.va) o.va = Math.max(o.va, 0.25); else { o.c = c; puestos.push(o); }
+      }
+    });
     let listo; const fin = new Promise(ok => { listo = ok; });
     const parar = p.cuadro(dt => {
       t += dt; sinBuena -= dt;
       if (sinBuena <= 0 && os.length < Math.min(9, 3 + innerWidth / 130)) { crea(); sinBuena = az(0.45, 0.9); }
-      for (const o of os) { o.y -= o.v * dt * (1 + hechos * 0.05); o.e.style.transform = `translate(${o.x + Math.sin(t * 1.3 + o.f) * o.T * 0.12 - o.T / 2}px,${o.y - o.T / 2}px)`; if (o.y < -o.T) { o.e.remove(); o.fuera = true; } }
+      for (const o of os) {
+        o.y -= H * VEL[o.c] * dt * (1 + hechos * 0.05); if (!o.va && o.y - o.T * 0.56 <= borde) o.va = 0.001; // llega al contador: se encoge y se va, sin pasarle por delante
+        let w = o.T; if (o.va) { o.va += dt; w = o.T * Math.max(0, 1 - o.va / 0.25); if (o.va > 0.4) { o.e.remove(); o.fuera = true; continue; } } // un momento a cero antes de quitarlo: así en 3D no revienta
+        if (w !== o.w) o.e.style.width = (o.w = w) + 'px';
+        o.e.style.transform = `translate(${(o.c + 0.5) * W / cols + (o.dx + Math.sin(t * 1.3 + o.f) * 0.08) * o.T - w / 2}px,${o.y - w / 2}px)`;
+      }
       os = os.filter(o => !o.fuera);
     });
     p.al(cielo, 'pointerdown', e => {
-      const b = e.target.closest('.flota'), o = os.find(q => q.e === b); if (!o || hechos >= meta || (pausa && o.id !== id) || b.classList.contains('palido')) return; // la buena vale siempre, aunque acabe de fallar
+      const b = e.target.closest('.flota'), o = os.find(q => q.e === b); if (!o || hechos >= meta || ((pausa || o.va) && o.id !== id) || b.classList.contains('palido')) return; // la buena vale siempre, aunque acabe de fallar o ya se esté yendo
       if (o.id === id) {
-        o.fuera = true; J.fx.pop(); J.chispasEn(b, { n: 22, vel: 420 }); b.remove(); J.anota(id, true); marcas[hechos].classList.add('si'); hechos++; J.vuelaRayitos([e.clientX, e.clientY], 2); fallos = 0;
-        if (hechos >= meta) { parar(); os.forEach(q => { J.chispasEn(q.e, { n: 6 }); q.e.remove(); }); J.fx.fanfarria(); p.di(`${id}:suena`, J.bien()).then(listo); }
-        else if (hechos % 2) J.di(`${id}:nombre`);
+        o.fuera = true; J.fx.pop(); J.chispasEn(b, { n: 22, vel: 420 }); b.remove(); J.anota(id, true, '', !ciego || fallos > 1 || pista); marcas[hechos].classList.add('si'); hechos++; J.vuelaRayitos([e.clientX, e.clientY], 2); fallos = 0; pista = false;
+        if (hechos >= meta) { parar(); os.forEach(q => { J.chispasEn(q.e, { n: 6 }); q.e.remove(); }); J.fx.fanfarria(); p.di(J.bien()).then(listo); }
+        else if (hechos % 2) J.di(`${id}:nombre`); else if (ciego) orden();
       } else {
         pausa = true; p.despues(700, () => { pausa = false; }); // da tiempo a oír qué letra era
         fallos++; J.fx.mal(); J.anima(b, 'no', 500); b.classList.add('palido'); J.anota(id, false, o.id);
         J.di(`${o.id}:esa`, `${id}:explota`);
-        if (fallos >= 2) os.filter(q => q.id === id).forEach(q => J.señala(q.e));
+        if (fallos >= 2) os.filter(q => q.id === id && !q.va).forEach(q => J.señala(q.e));
       }
     });
-    p.ayuda(() => { orden(); J.señala(os.find(o => o.id === id && o.y > 80)?.e); }, 6500);
+    p.ayuda(() => { orden(); pista = true; J.señala(os.find(o => o.id === id && !o.va && o.y > borde + T)?.e); }, 6500);
     await fin;
   };
 
@@ -347,14 +389,14 @@ globalThis.J = globalThis.J || {};
   };
   const ROSAS = ['#ff5fa2', '#ff8fc4', '#ffc2dd', '#ff6b7f', '#fff'];
   const barajaLetras = (id, malas, buenas, n) => J.baraja([...Array(buenas).fill(id), ...Array.from({ length: n - buenas }, (_, i) => malas[i % malas.length])]);
-  G.squishy = async (p, { id, meta = 5 }) => {
-    const N = 6, mundo = J.L[id].mundo, malas = J.trampas(id, 4), verbo = J.uno(['toca', 'atrapa']);
-    p.el.innerHTML = `<div class="marcador" ${J.f3('marcador', J.may(id))}>${`<i>${J.glifo(J.may(id))}</i>`.repeat(meta)}</div>
+  G.squishy = async (p, { id, meta = 5, repaso }) => {
+    const ciego = aCiegas(id, repaso), N = 6, mundo = J.L[id].mundo, malas = J.trampas(id, 4), verbo = J.uno(['toca', 'atrapa']);
+    p.el.innerHTML = `${marcador(id, meta, ciego)}
       <div class="repisas" ${J.f3('repisas', mundo)} data-n="${mundo}">${'<div class="celda"><button class="blando"></button></div>'.repeat(N)}</div>`;
     const mueble = p.el.querySelector('.repisas'), marcas = [...p.el.querySelectorAll('.marcador i')];
     const orden = () => J.di(`${id}:${verbo}`); J.repite(orden); J.preparaVoz(id, 'comun', ...malas); orden();
     const FORMAS = [1, 2, 3, 4, 5], TINTAS = Object.keys(J.mochis); if (J.tresd) FORMAS.forEach(x => J.tres.M.tipos.squishy?.trae?.('mochi' + x));
-    let hechos = 0, fallos = 0, pausa = false, fin = false, mimado = false, resolver;
+    let hechos = 0, fallos = 0, pista = false, pausa = false, fin = false, mimado = false, resolver;
     const os = [...mueble.querySelectorAll('.blando')].map((e, i) => ({ e, i, t: 0, k: 0 }));
     const buenos = () => os.filter(o => o.id === id && !o.hecho && !o.sale);
     /* el mueble asoma por los lados y, al estar más cerca, se ve algo mayor: por eso se deja aire */
@@ -379,10 +421,10 @@ globalThis.J = globalThis.J || {};
       if (o.sale || !o.id) return; // o aún no ha caído en su sitio
       if (o.hecho || fin) { o.t = 0; corazones(o, 5); J.fx.rayito(o.k++); return; }
       if (o.id === id) {
-        o.hecho = true; o.mimo = !mimado; mimado = true; o.t = 0; hechos++; fallos = 0; marcas[hechos - 1].classList.add('si'); J.anota(id, true); os.forEach(q => { if (q !== o && q.mimo) q.mimo = false; });
+        const ayudado = fallos > 1 || pista; pista = false; o.hecho = true; o.mimo = !mimado; mimado = true; o.t = 0; hechos++; fallos = 0; marcas[hechos - 1].classList.add('si'); J.anota(id, true, '', !ciego || ayudado); os.forEach(q => { if (q !== o && q.mimo) q.mimo = false; });
         o.e.classList.add('contento'); o.e.querySelector('.manita')?.remove(); J.fx.bien(); corazones(o, 14); J.vuelaRayitos(o.e, 2);
         if (hechos >= meta) { acaba(); return; }
-        J.di(`${id}:nombre`);
+        J.di(`${id}:${ciego && hechos % 2 === 0 ? verbo : 'nombre'}`);
       } else if (!pausa && !o.e.classList.contains('palido')) {
         pausa = true; p.despues(700, () => { pausa = false; }); // da tiempo a oír qué letra era
         fallos++; J.fx.mal(); J.anota(id, false, o.id); J.anima(o.e, 'niega', 620); o.e.classList.add('palido'); const m = o.m; p.despues(2000, () => { if (o.m === m) o.e.classList.remove('palido'); });
@@ -392,7 +434,7 @@ globalThis.J = globalThis.J || {};
     const acaba = async () => {
       fin = true; p.ayuda(null); await p.di(`${id}:nombre`); J.fx.fanfarria(); J.confeti(60);
       os.forEach((o, i) => { o.e.classList.remove('palido'); p.despues(i * 90, () => { o.e.classList.add('baila'); corazones(o, 5); }); });
-      await p.di(`${id}:suena`, J.bien()); await p.espera(300); resolver();
+      await p.di(J.bien()); await p.espera(900); resolver(); // un momento más para apretarlos todos
     };
     os.forEach(o => J.apachurra(p, o.e, { alApretar: () => aprieta(o) }));
     barajaLetras(id, malas, 2, N).forEach((x, i) => p.despues(i * 90, () => { pon(os[i], x); if (i > 2) J.fx.squish(0.3); }));
@@ -400,16 +442,16 @@ globalThis.J = globalThis.J || {};
       if (o.e.dataset.dedo) { o.t = 0; if ((o.r = (o.r || 0) + dt) > 0.3) { o.r = 0; corazones(o, 2); J.fx.rayito(o.k++); } } // mientras lo aprieta, siguen saliendo
       else if ((o.t += dt) > (o.mimo ? 2.4 : 0.5)) relevo(o);
     } });
-    p.ayuda(() => { orden(); J.señala(J.uno(buenos())?.e); }, 6500);
+    p.ayuda(() => { orden(); pista = true; J.señala(J.uno(buenos())?.e); }, 6500);
     await new Promise(ok => { resolver = ok; });
   };
 
   /* ============ Pop pop: hundir las burbujas que llevan la letra, y luego todas por gusto ============ */
-  G.popit = async (p, { id, meta = 5 }) => {
-    const mundo = J.L[id].mundo, malas = J.trampas(id, 4), suelto = J.dondeEstoy === 'suelto', suya = J.moldes[mundo];
+  G.popit = async (p, { id, meta = 5, repaso }) => {
+    const ciego = aCiegas(id, repaso), mundo = J.L[id].mundo, malas = J.trampas(id, 4), suelto = J.dondeEstoy === 'suelto', suya = J.moldes[mundo];
     const forma = J.uno(suelto ? J.moldes.filter(x => x !== G.popit.ultima) : J.E.tema === 'rosita' ? [suya, 'corazon', 'nube'] : [suya]); G.popit.ultima = forma; // en el recreo, cada vez una figura
     const letras = barajaLetras(id, malas, meta, 12).map(x => [x, Math.random() < 0.5 ? J.may(x) : J.min(x)]);
-    p.el.innerHTML = `<div class="marcador" ${J.f3('marcador', J.may(id))}>${`<i>${J.glifo(J.may(id))}</i>`.repeat(meta)}</div>
+    p.el.innerHTML = `${marcador(id, meta, ciego)}
       <div class="popit" ${J.f3('popit')}>${letras.map(([x, c]) => `<button class="burb" data-id="${x}" data-l="${c}" aria-label="${c}">${J.glifo(c, { grosor: 18 })}</button>`).join('')}</div><div class="reloj" hidden><i></i></div>`;
     const caja = p.el.querySelector('.popit'), bs = [...caja.children], marcas = [...p.el.querySelectorAll('.marcador i')], reloj = p.el.querySelector('.reloj');
     const mide = () => {
@@ -420,24 +462,28 @@ globalThis.J = globalThis.J || {};
     };
     mide(); p.al(window, 'resize', mide);
     const orden = () => J.di(`${id}:explota`); J.repite(orden); J.preparaVoz(id, 'comun', ...malas); orden();
-    let hechos = 0, fallos = 0, pausa = false, fase = 'busca', hundidas = 0, listo; const fin = new Promise(ok => { listo = ok; });
+    let hechos = 0, fallos = 0, pista = false, pausa = false, fase = 'busca', hundidas = 0, listo; const fin = new Promise(ok => { listo = ok; });
     const buenas = () => bs.filter(b => b.dataset.id === id && !b.classList.contains('hundida'));
     const hunde = (b, n) => { b.classList.add('hundida'); J.fx.popit(n); J.chispasEn(b, { n: 9, forma: 'c', colores: ['#fff', '#ffe27a', b.style.getPropertyValue('--c')], vel: 300 }); };
-    const gusto = async () => { /* todas vuelven a salir y durante cuatro segundos se explotan todas, también pasando el dedo */
+    const gusto = async () => { /* todas vuelven a salir y durante cuatro segundos (doce en el recreo) se explotan todas, también pasando el dedo */
       fase = 'espera'; p.ayuda(null); J.repite(null); await p.di(`${id}:nombre`);
       caja.classList.add('gusto'); bs.forEach((b, i) => p.despues(i * 55, () => { b.classList.remove('hundida', 'palida'); J.fx.infla(i); })); J.di(J.bien()); await p.espera(780);
-      fase = 'gusto'; marcas[0].parentElement.classList.add('se-va'); reloj.hidden = false; const i = reloj.firstElementChild; let t = 4, antes = 1.6; J.señala(bs[5]);
-      await new Promise(ok => p.cuadro(dt => { if (!hundidas && antes > 0) antes -= dt; else t -= dt; i.style.width = Math.max(0, t / 4) * 100 + '%'; if (t > 0 && hundidas < bs.length) return; ok(); return false; })); // el tiempo corre desde la primera
-      fase = 'fin'; if (hundidas === bs.length) { J.chispasEn(caja, { n: 40, vel: 620 }); J.vuelaRayitos(caja, 5); await p.espera(250); }
-      reloj.hidden = true; caja.classList.add('fiesta'); bs.forEach((b, k) => p.despues(k * 40, () => b.classList.remove('hundida'))); J.fx.fanfarria(); J.confeti(80); await p.di(`${id}:suena`); await p.espera(250); listo();
+      fase = 'gusto'; marcas[0].parentElement.classList.add('se-va'); reloj.hidden = false; const i = reloj.firstElementChild, dura = suelto ? 12 : 4; let t = dura, antes = 1.6, vueltas = 0; J.señala(bs[5]);
+      await new Promise(ok => p.cuadro(dt => { /* el tiempo corre desde la primera */
+        if (!hundidas && !vueltas && antes > 0) antes -= dt; else t -= dt; i.style.width = Math.max(0, t / dura) * 100 + '%'; if (t > 0 && hundidas < bs.length) return;
+        if (suelto && t > 1.5) { vueltas++; hundidas = 0; J.chispasEn(caja, { n: 24, vel: 520 }); bs.forEach((b, k) => p.despues(120 + k * 25, () => { b.classList.remove('hundida'); if (k % 2) J.fx.infla(k); })); return; } // queda tiempo: otra vez todas fuera
+        ok(); return false;
+      }));
+      fase = 'fin'; if (vueltas || hundidas === bs.length) { J.chispasEn(caja, { n: 40, vel: 620 }); J.vuelaRayitos(caja, 5); await p.espera(250); }
+      reloj.hidden = true; caja.classList.add('fiesta'); bs.forEach((b, k) => p.despues(k * 40, () => b.classList.remove('hundida'))); J.fx.fanfarria(); J.confeti(80); await p.di(`${id}:nombre`); await p.espera(250); listo();
     };
     const toca = (b, desliza) => {
       if (!b || b.classList.contains('hundida')) return;
       if (fase === 'gusto') { hunde(b, hundidas++); return; }
       if (fase !== 'busca' || desliza || b.classList.contains('palida')) return;
       if (b.dataset.id === id) {
-        hunde(b, hechos); J.fx.bien(); marcas[hechos].classList.add('si'); hechos++; fallos = 0; J.anota(id, true); J.vuelaRayitos(b, 2); b.querySelector('.manita')?.remove();
-        if (hechos >= meta) gusto(); else if (hechos % 2) J.di(`${id}:nombre`);
+        hunde(b, hechos); J.fx.bien(); marcas[hechos].classList.add('si'); hechos++; J.anota(id, true, '', !ciego || fallos > 1 || pista); fallos = 0; pista = false; J.vuelaRayitos(b, 2); b.querySelector('.manita')?.remove();
+        if (hechos >= meta) gusto(); else if (hechos % 2) J.di(`${id}:nombre`); else if (ciego) orden();
       } else if (!pausa) { // la buena cuenta siempre, aunque acabe de fallar
         pausa = true; p.despues(700, () => { pausa = false; });
         fallos++; J.fx.mal(); J.anota(id, false, b.dataset.id); J.anima(b, 'rebota', 620); b.classList.add('palida'); p.despues(2000, () => b.classList.remove('palida'));
@@ -452,7 +498,7 @@ globalThis.J = globalThis.J || {};
     };
     J.toque(caja, e => { try { e.target.releasePointerCapture?.(e.pointerId); } catch {} toca(cerca(e)); }, { signal: p.senal });
     p.al(caja, 'pointermove', e => { if (fase === 'gusto' && e.buttons) toca(cerca(e), true); });
-    p.ayuda(() => { orden(); J.señala(J.uno(buenas())); }, 6500);
+    p.ayuda(() => { orden(); pista = true; J.señala(J.uno(buenas())); }, 6500);
     await fin;
   };
   /* El pop pop dibujado, para jugar sin 3D y para la lista del recreo. */
@@ -476,10 +522,10 @@ globalThis.J = globalThis.J || {};
     caja.innerHTML = ops.map((w, i) => `<button class="plato" ${J.f3('plato', i)} data-w="${w}" aria-label="${J.palabras[w][0]}">${J.imagen(w)}<b class="${leer ? '' : 'oculta'}">${J.esc(J.palabras[w][0])}</b></button>`).join('');
   };
   /* Dibujos que también se llaman de otra forma, o que suenan a otra letra: no valen de trampa para ella. */
-  const OTRO = { yate: 'bl', taxi: 'c', boxeo: 'g', flor: 'g', diente: 'm', naranja: 'm', huevo: 'w', fuego: 'w', serpiente: 'vc', bota: 'z', jarron: 'fv', oveja: 'b', mono: 'c', tomate: 'j', cohete: 'n', helado: 'n' }; // borrego, chango, jitomate, nave, nieve
+  const OTRO = J.otro || { yate: 'bl', taxi: 'c', boxeo: 'g', flor: 'g', diente: 'm', naranja: 'm', huevo: 'w', fuego: 'w', serpiente: 'vc', bota: 'z', jarron: 'fv', oveja: 'b', mono: 'c', tomate: 'j', cohete: 'n', helado: 'n' }; // borrego, chango, jitomate, nave, nieve
   const malasPalabras = (id, n, usadas = []) => {
-    const l = J.L[id], nor = w => J.palabras[w][0].normalize('NFD').replace(/[\u0300-\u0302\u0304-\u036f]/g, '').normalize('NFC');
-    const sirve = w => { const t = nor(w); return !OTRO[w]?.includes(id) && !t.includes(l.min) && !J.suenaIgual(id, t[0]) && !('aeiou'.includes(id) && t[0] === 'h') && !usadas.includes(w); };
+    const l = J.L[id], nor = w => J.palabras[w][0].normalize('NFD').replace(/[\u0300-\u0302\u0304-\u036f]/g, '').normalize('NFC').toLowerCase();
+    const sirve = w => { const t = nor(w); return !OTRO[w]?.includes(id) && !t.includes(l.min) && !J.suenaIgual(id, t[0]) && !('aeiou'.includes(id) && J.muda && t[0] === J.muda) && !usadas.includes(w); };
     const vistas = J.conocidas(), a = [...J.trampas(id, 10, { sonido: true }), ...J.letras.slice(0, 15).map(x => x.id)];
     const lista = [...new Set(a)].sort((x, y) => vistas.includes(y) - vistas.includes(x)).flatMap(x => J.baraja(J.L[x].palabras).filter(sirve).slice(0, 1));
     return lista.slice(0, Math.max(n, 5)).sort(() => Math.random() - 0.5).slice(0, n);
@@ -495,20 +541,21 @@ globalThis.J = globalThis.J || {};
       pintaMenu(platos, id, ops, l.leer); J.fx.voltea();
       J.preparaVoz(id, ...ops.map(J.packDe));
       const bs = [...platos.children];
-      let respondio = false, fallos = 0, dicha = r > 0, pausa = false;
+      let respondio = false, fallos = 0, dicha = r > 0, pausa = false, veces = 0;
       const presenta = async () => {
         const antes = dicha ? '' : 'comun:i_comilon'; dicha = true;
         if (!await p.di(antes, `${id}:cual`)) return;
         for (const b of bs) { if (respondio) return; J.anima(b, 'habla', 900); if (!await p.di(J.vozPalabra(b.dataset.w))) return; await p.espera(120); }
       };
       J.repite(presenta); presenta();
-      p.ayuda(() => { presenta(); }, 8000);
+      const señala = () => { const x = bs.find(q => q.dataset.w === buena); J.señala(x); x.classList.add('brilla'); };
+      p.ayuda(() => { presenta(); if (++veces > 1) señala(); }, 8000); // a la segunda vez, además, la mano
       await new Promise(ok => {
         const ab = new AbortController(); p.alCerrar(() => ab.abort());
         J.toque(platos, async e => {
           const b = e.target.closest('.plato'); if (!b || respondio || pausa || b.classList.contains('gastado')) return;
           if (b.dataset.w === buena) {
-            respondio = true; ab.abort(); p.ayuda(null); J.anota(id, true);
+            respondio = true; ab.abort(); p.ayuda(null); J.anota(id, true, '', fallos > 1 || veces > 1);
             const pie = b.querySelector('b'); pie.innerHTML = J.palabraHTML(buena, id); pie.classList.remove('oculta'); J.fx.bien(); J.chispasEn(b, { n: 18 });
             const voz = p.di(`${id}:de_${buena}`); await p.espera(750);
             const [x0, y0] = J.centroDe(b), [x1, y1] = J.centroDe(dino);
@@ -520,7 +567,7 @@ globalThis.J = globalThis.J || {};
             pausa = true; p.despues(700, () => { pausa = false; });
             fallos++; J.fx.mal(); J.anota(id, false, J.packDe(b.dataset.w)); J.anima(b, 'no', 500); J.anima(dino, 'puaj', 700); b.classList.add('gastado');
             await p.di(J.vozPalabra(b.dataset.w), J.casi(), `${id}:cual`);
-            if (fallos >= 2 && !respondio) { const x = bs.find(q => q.dataset.w === buena); J.señala(x); x.classList.add('brilla'); }
+            if (fallos >= 2 && !respondio) señala();
           }
         }, { signal: ab.signal });
       });
@@ -534,7 +581,7 @@ globalThis.J = globalThis.J || {};
     let otras = J.repaso(8, con).filter(x => !J.parecidas[id].includes(x)).slice(0, n - 1);
     if (otras.length < n - 1) otras = J.trampas(id, n - 1);
     const ids = [id, ...otras], cartas = J.baraja(ids.flatMap(x => [[x, 'M'], [x, 'm']]));
-    p.el.innerHTML = `<div class="parejas" data-n="${cartas.length}">${cartas.map(([x, f]) => `<button class="carta-m" ${J.f3('naipe', (f === 'M' ? J.may(x) : J.min(x)) + '|' + f)} data-id="${x}" data-f="${f}" aria-label="Carta"><span class="atras">${J.rayito()}</span><span class="cara">${J.glifo(f === 'M' ? J.may(x) : J.min(x), { linea: true })}</span></button>`).join('')}</div>`;
+    p.el.innerHTML = `<div class="parejas" data-n="${cartas.length}">${cartas.map(([x, f]) => `<button class="carta-m" ${J.f3('naipe', (f === 'M' ? J.may(x) : J.min(x)) + '|' + f)} data-id="${x}" data-f="${f}" aria-label="${J.t('Carta')}"><span class="atras">${J.rayito()}</span><span class="cara">${J.glifo(f === 'M' ? J.may(x) : J.min(x), { linea: true })}</span></button>`).join('')}</div>`;
     const caja = p.el.firstElementChild, cs = [...caja.children];
     J.preparaVoz('comun', ...ids); J.repite(() => J.di('comun:i_parejas'));
     /* al principio se ven un momento: es un juego de letras, no un examen de memoria */
@@ -543,7 +590,7 @@ globalThis.J = globalThis.J || {};
     cs.forEach((c, i) => p.despues(i * 70, () => c.classList.remove('vista'))); J.fx.voltea();
     await p.espera(500);
     let una = null, bloqueo = false, hechas = 0, errores = 0;
-    p.ayuda(() => { const a = una || cs.find(c => !c.classList.contains('hecha')); J.señala(una ? cs.find(c => c !== a && c.dataset.id === a.dataset.id) : a); }, 7000);
+    p.ayuda(() => { const a = una || cs.find(c => !c.classList.contains('hecha')); J.di(una ? `${una.dataset.id}:nombre` : 'comun:i_parejas'); J.señala(una ? cs.find(c => c !== a && c.dataset.id === a.dataset.id) : a); }, 7000);
     await new Promise(ok => J.toque(caja, async e => {
       const c = e.target.closest('.carta-m'); if (!c || bloqueo || c === una || c.classList.contains('hecha')) return;
       c.classList.add('vista'); J.fx.voltea();
@@ -573,26 +620,25 @@ globalThis.J = globalThis.J || {};
       foto.innerHTML = J.imagen(w); J.anima(foto, 'late', 600);
       letrero.style.setProperty('--n', J.palabras[w][0].length);
       letrero.innerHTML = html.replace(/<em>.*<\/em>/, `<em class="hueco" ${J.f3('casilla')}></em>`);
-      const letras = J.baraja([id, ...J.trampas(id, 2, { sonido: true, evita: id === 'h' ? ['a', 'e', 'i', 'o', 'u'] : [] })]);
+      const letras = J.baraja([id, ...J.trampas(id, 2, { sonido: true, evita: id === J.muda ? ['a', 'e', 'i', 'o', 'u'] : [] })]);
       ops.innerHTML = letras.map((x, i) => J.bola(x, 'm', '', J.COLOR[(i + r * 2) % 6])).join('');
       J.preparaVoz(id, ...letras);
       const pide = () => p.di(J.vozPalabra(w), r ? '' : 'comun:i_palabra', r ? '' : J.vozPalabra(w));
-      J.repite(pide); pide(); p.ayuda(pide, 8000);
-      let fallos = 0;
+      J.repite(pide); pide(); let fallos = 0, veces = 0; const señala = () => J.señala(ops.querySelector(`[data-id="${id}"]`)); p.ayuda(() => { pide(); if (++veces > 1) señala(); }, 8000);
       await new Promise(ok => {
         const ab = new AbortController(); p.alCerrar(() => ab.abort());
         J.toque(ops, async e => {
           const b = e.target.closest('.bola'); if (!b) return;
           if (b.dataset.id === id) {
-            ab.abort(); p.ayuda(null); J.anota(id, true); b.classList.add('acierta');
+            ab.abort(); p.ayuda(null); J.anota(id, true, '', fallos > 1 || veces > 1); b.classList.add('acierta');
             const h = letrero.querySelector('.hueco'), [x0, y0] = J.centroDe(b), [x1, y1] = J.centroDe(h);
             await b.animate([{ transform: 'none' }, { transform: `translate(${x1 - x0}px,${y1 - y0}px) scale(.5)` }], { duration: 380, easing: 'ease-in', fill: 'forwards' }).finished.catch(() => {});
             b.style.visibility = 'hidden'; letrero.innerHTML = html; J.fx.encaja(); J.fx.bien(); J.chispasEn(letrero, { n: 24 }); J.vuelaRayitos(letrero, 3); J.anima(letrero, 'late', 700);
-            await p.di(`${id}:de_${w}`, r === ws.length - 1 ? '' : J.bien()); await p.espera(250); ok();
+            await p.di(`${id}:de_${w}`); await p.espera(300); ok();
           } else {
             fallos++; J.fx.mal(); J.anima(b, 'no', 500); b.classList.add('gastado'); J.anota(id, false, b.dataset.id);
             J.di(`${b.dataset.id}:esa`, J.vozPalabra(w));
-            if (fallos >= 2) J.señala(ops.querySelector(`[data-id="${id}"]`));
+            if (fallos >= 2) señala();
           }
         }, { signal: ab.signal });
       });
@@ -601,18 +647,23 @@ globalThis.J = globalThis.J || {};
   };
 
   /* ============ Armar palabras enteras con letras ya rescatadas ============ */
-  J.armables = (con = J.conocidas()) => Object.keys(J.palabras).filter(w => { const t = J.palabras[w][0]; return t.length <= 5 && [...t].every(c => { const l = J.letras.find(x => x.min === c); return l && con.includes(l.id); }); });
+  J.armables = (con = J.conocidas()) => (J.armar || Object.keys(J.palabras)).filter(w => { const t = J.palabras[w][0]; return t.length <= 5 && [...t].every(c => { const l = J.letras.find(x => x.min === c); return l && con.includes(l.id); }); });
   G.arma = async (p, { id, rondas = 2 }) => {
     const con = [...new Set([...J.conocidas(), id])], todas = J.armables(con), mias = J.baraja(todas.filter(w => J.palabras[w][0].includes(J.min(id))));
-    const ws = [...mias.slice(0, 2), ...J.baraja(todas.filter(w => !mias.slice(0, 2).includes(w)))].slice(0, rondas).sort((a, b) => J.palabras[a][0].length - J.palabras[b][0].length);
-    if (!ws.length) return G.palabra(p, { id });
+    /* se empieza por una palabra de 3 o 4 letras, si la hay; mejor, con la letra de hoy */
+    const largo = w => J.palabras[w][0].length, otras = J.baraja(todas.filter(w => !mias.includes(w))), una = mias.find(w => largo(w) < 5) || otras.find(w => largo(w) < 5) || mias[0] || otras[0];
+    if (!una) return G.palabra(p, { id });
+    const ws = [una, ...[...mias, ...otras].filter(w => w !== una)].slice(0, rondas).sort((a, b) => largo(a) - largo(b));
+    if (ws.length < rondas) ws.push(una); // con la ese solo sabe armar «oso»: la segunda vez, sin copiarla
     p.el.innerHTML = `<div class="palabra"><div class="foto" ${J.f3('tablero')}></div><div class="letrero arma" ${J.f3('tablero', '#2fb8f0')}></div><div class="opciones"></div></div>`;
     const foto = p.el.querySelector('.foto'), letrero = p.el.querySelector('.letrero'), ops = p.el.querySelector('.opciones');
+    let fallosAntes = 9; // la primera palabra lleva las letras en gris, para copiarlas; la siguiente, solo si le ha costado
     for (const [r, w] of ws.entries()) {
+      const modelo = fallosAntes > 1; fallosAntes = 0;
       const t = [...J.palabras[w][0]], idDe = c => J.letras.find(l => l.min === c).id;
       foto.innerHTML = J.imagen(w); J.anima(foto, 'late', 600);
       letrero.style.setProperty('--n', t.length);
-      letrero.innerHTML = t.map(c => `<em class="hueco" ${J.f3('casilla', c)}>${J.esc(c)}</em>`).join('');
+      letrero.innerHTML = t.map(c => `<em class="hueco${modelo ? ' muestra' : ''}" ${J.f3('casilla', c)}>${modelo ? J.glifo(c, { linea: true }) : J.esc(c)}</em>`).join('');
       let mezcla; do mezcla = J.baraja(t.map((c, i) => i)); while (t.length > 1 && mezcla.every((x, i) => t[x] === t[i]) && new Set(t).size > 1);
       ops.innerHTML = mezcla.map((x, i) => J.bola(idDe(t[x]), 'm', '', J.COLOR[(i + r) % 6])).join('');
       J.preparaVoz(...t.map(idDe), J.packDe(w));
@@ -627,12 +678,12 @@ globalThis.J = globalThis.J || {};
           const b = e.target.closest('.bola'); if (!b || b.classList.contains('usada')) return;
           const x = b.dataset.id;
           if (x === idDe(t[i])) {
-            const h = letrero.children[i++]; h.classList.remove('hueco'); h.classList.add('puesta'); b.classList.add('usada'); fallos = 0;
-            J.fx.encaja(); J.fx.sube(i * 3); J.chispasEn(h, { n: 8 }); J.anota(x, true);
+            const h = letrero.children[i]; h.innerHTML = J.glifo(t[i++], { linea: true }); h.classList.remove('hueco', 'muestra'); h.classList.add('puesta'); b.classList.add('usada'); fallos = 0;
+            J.fx.encaja(); J.fx.sube(i * 3); J.chispasEn(h, { n: 8 }); J.anota(x, true, '', true);
             if (i < t.length) { J.di(`${x}:nombre`); return; }
             ab.abort(); p.ayuda(null); await p.di(`${x}:nombre`); J.fx.bien(); J.anima(letrero, 'late', 700); J.chispasEn(letrero, { n: 30 }); J.vuelaRayitos(letrero, 4);
-            await p.di(J.vozPalabra(w), J.bien()); await p.espera(300); ok();
-          } else { fallos++; J.fx.mal(); J.anima(b, 'no', 500); if (fallos === 1) J.anota(idDe(t[i]), false, x); J.di(`${x}:esa`, J.vozPalabra(w)); if (fallos >= 2) J.señala(siguiente()); }
+            await p.di(J.vozPalabra(w), r === ws.length - 1 ? J.bien() : ''); await p.espera(300); ok();
+          } else { fallos++; fallosAntes++; J.fx.mal(); J.anima(b, 'no', 500); /* se ha saltado el orden: no es que no conozca la letra */ J.di(`${x}:esa`, J.vozPalabra(w)); if (fallos >= 2) J.señala(siguiente()); }
         }, { signal: ab.signal });
       });
     }
@@ -640,7 +691,7 @@ globalThis.J = globalThis.J || {};
   };
 
   /* ============ Puente del abecedario: ¿qué letra sigue? ============ */
-  G.puente = async (p, { desde = 0, hasta = 27, llega = 2, alPasar }) => {
+  G.puente = async (p, { desde = 0, hasta = J.alfabeto.length, llega = 2, alPasar }) => {
     const A = J.alfabeto;
     p.el.innerHTML = `<div class="puente"><div class="tablas"><div class="fila"></div></div><div class="opciones"></div></div>`;
     const fila = p.el.querySelector('.fila'), ops = p.el.querySelector('.opciones'), ini = Math.max(0, desde);
@@ -651,7 +702,7 @@ globalThis.J = globalThis.J || {};
     ponte(pistas - 1); p.al(window, 'resize', () => ponte(va)); // al girar el teléfono, el hueco sigue a la vista
     J.preparaVoz('comun', ...A.slice(ini, ini + 6));
     const recuerda = i => [Math.max(ini, i - 2), i - 1].filter((v, j, a) => a.indexOf(v) === j).map(j => `${A[j]}:nombre`);
-    await p.di('comun:i_puente', ...recuerda(ini + pistas));
+    await oToque(p, 'comun:i_puente', ...recuerda(ini + pistas));
     for (let i = ini + pistas; i < hasta; i++) {
       const id = A[i]; J.preparaVoz(...A.slice(i, i + 4));
       if (!J.E.todo && !J.rescatada(id)) { /* aún no la conoce: se pone sola y dice su nombre */
@@ -661,14 +712,13 @@ globalThis.J = globalThis.J || {};
       const malas = J.baraja(A.filter((x, j) => x !== id && Math.abs(j - i) <= 5 && j !== i - 1)).slice(0, 2);
       ops.innerHTML = J.baraja([id, ...malas]).map((x, k) => J.bola(x, 'M', '', J.COLOR[(k + i) % 6])).join('');
       tablas[i - ini].classList.add('espera');
-      J.repite(() => J.di(...recuerda(i))); p.ayuda(() => { J.di(...recuerda(i)); J.señala(ops.querySelector(`[data-id="${id}"]`)); }, 7000);
-      let fallos = 0;
+      let fallos = 0, pista = false; J.repite(() => J.di(...recuerda(i))); p.ayuda(() => { pista = true; J.di(...recuerda(i)); J.señala(ops.querySelector(`[data-id="${id}"]`)); }, 7000);
       await new Promise(ok => {
         const ab = new AbortController(); p.alCerrar(() => ab.abort());
         J.toque(ops, async e => {
           const b = e.target.closest('.bola'); if (!b) return;
           if (b.dataset.id === id) {
-            ab.abort(); b.classList.add('acierta'); const t = tablas[i - ini]; t.classList.remove('espera'); t.classList.add('puesta'); J.fx.encaja(); J.fx.sube(i - ini); J.chispasEn(t, { n: 12 }); J.anota(id, true); J.gana(1); ponte(i - ini); alPasar?.(i + 1);
+            ab.abort(); b.classList.add('acierta'); const t = tablas[i - ini]; t.classList.remove('espera'); t.classList.add('puesta'); J.fx.encaja(); J.fx.sube(i - ini); J.chispasEn(t, { n: 12 }); J.anota(id, true, '', fallos > 1 || pista); J.gana(1); ponte(i - ini); alPasar?.(i + 1);
             await p.di(`${id}:nombre`); ok();
           } else { fallos++; J.fx.mal(); J.anima(b, 'no', 500); J.di(`${b.dataset.id}:esa`, ...recuerda(i)); if (fallos >= 2) J.señala(ops.querySelector(`[data-id="${id}"]`)); }
         }, { signal: ab.signal });
@@ -680,8 +730,8 @@ globalThis.J = globalThis.J || {};
   /* ============ Preguntas sueltas: las usan el calentamiento y los jefes ============
      tipo: 'nombre' (oír y tocar) · 'dibujo' (¿con qué letra empieza?) · 'hermana' (mayúscula → minúscula) */
   J.pregunta = async (p, { id, tipo, globo, ops, orden, alFallar, n = 4 }) => {
-    const l = J.L[id]; if (tipo === 'dibujo' && (l.modo === 'tiene' || id === 'h')) tipo = 'nombre'; // la hache no se oye
-    const malas = J.trampas(id, n - 1, { sonido: tipo !== 'hermana' }), forma = tipo === 'hermana' || (tipo === 'nombre' && Math.random() < 0.5) ? 'm' : 'M';
+    const l = J.L[id]; if (tipo === 'dibujo' && (l.modo === 'tiene' || id === J.muda)) tipo = 'nombre'; // la hache no se oye
+    const malas = J.trampas(id, n - 1, { sonido: tipo !== 'hermana' }), forma = tipo === 'hermana' || malas.some(x => J.gemelas(id).includes(x)) || (tipo === 'nombre' && Math.random() < 0.5) ? 'm' : 'M'; // b y d se confunden en minúscula
     const w = J.uno(l.palabras);
     globo.className = 'pista-g ' + tipo; if (globo.dataset.f3) globo.dataset.par = tipo === 'nombre' ? 'voz' : tipo === 'hermana' ? l.may : '';
     globo.innerHTML = tipo === 'dibujo' ? J.imagen(w) : tipo === 'hermana' ? J.glifo(l.may, { grosor: 18 }) : `<span class="oye">${J.ic.voz}</span>`;
@@ -689,24 +739,23 @@ globalThis.J = globalThis.J || {};
     J.preparaVoz('comun', id, J.packDe(w), ...malas);
     const di = () => p.di(...(tipo === 'dibujo' ? [J.vozPalabra(w), 'comun:empieza'] : tipo === 'hermana' ? ['comun:hermana'] : [`${id}:${orden}`]));
     J.repite(di); di(); p.al(globo, 'click', di);
-    p.ayuda(() => { di(); J.señala(ops.querySelector(`[data-id="${id}"]`)); }, 8500);
-    let fallos = 0, pausa = false;
+    let fallos = 0, pausa = false, pista = false; p.ayuda(() => { di(); pista = true; J.señala(ops.querySelector(`[data-id="${id}"]`)); }, 8500);
     return new Promise(ok => {
       const ab = new AbortController(); p.alCerrar(() => ab.abort());
       J.toque(ops, e => {
         const b = e.target.closest('.bola'); if (!b || pausa || b.classList.contains('gastado')) return;
-        if (b.dataset.id === id) { ab.abort(); p.ayuda(null); b.classList.add('acierta'); if (!fallos) J.anota(id, true); ok({ boton: b, fallos }); }
+        if (b.dataset.id === id) { ab.abort(); p.ayuda(null); b.classList.add('acierta'); if (!fallos) J.anota(id, true, '', pista); /* si se la ha dicho la mano, no es de memoria */ ok({ boton: b, fallos }); }
         else { pausa = true; p.despues(700, () => { pausa = false; }); fallos++; J.fx.mal(); J.anima(b, 'no', 500); b.classList.add('gastado'); J.anota(id, false, b.dataset.id); alFallar?.(); J.di(`${b.dataset.id}:esa`, tipo === 'nombre' ? `${id}:${orden}` : tipo === 'hermana' ? 'comun:hermana' : J.vozPalabra(w)); if (fallos >= 2) J.señala(ops.querySelector(`[data-id="${id}"]`)); }
       }, { signal: ab.signal });
     });
   };
 
   /* ============ Calentamiento diario: repaso espaciado ============ */
-  G.calienta = async (p, { n = 4 } = {}) => {
+  G.calienta = async (p, { n = 4, ids, saluda } = {}) => { // ids: justo esas letras, en ese orden
     p.el.innerHTML = `<div class="calienta"><div class="motor" ${J.f3('carril')}><i></i><div class="rapi-m">${J.heroe('correr')}</div></div><button class="pista-g" ${J.f3('pregunta')}></button><div class="opciones"></div></div>`;
     const barra = p.el.querySelector('.motor i'), motor = p.el.querySelector('.motor'), globo = p.el.querySelector('.pista-g'), ops = p.el.querySelector('.opciones');
-    const ids = J.repaso(n); while (ids.length < Math.min(n, 5)) ids.push(J.uno(J.conocidas()));
-    J.preparaVoz('comun', ...ids); await p.di('comun:i_calienta');
+    if (!ids?.length) { ids = J.repaso(n); while (ids.length < Math.min(n, 5)) ids.push(J.uno(J.conocidas().filter(x => x !== ids.at(-1)))); }
+    J.preparaVoz('comun', ...ids); await oToque(p, saluda ? 'comun:hola2' : '', 'comun:i_calienta');
     for (const [i, id] of ids.entries()) {
       const tipo = i % 3 === 2 ? 'dibujo' : i % 3 === 1 && J.conocidas().length > 3 ? 'hermana' : 'nombre';
       const { boton } = await J.pregunta(p, { id, tipo, globo, ops, orden: 'toca', n: 3 });
@@ -724,8 +773,8 @@ globalThis.J = globalThis.J || {};
     const q = s => p.el.querySelector(s), malo = q('.borron-j'), rapi = q('.rapi-j'), vida = q('.vida i'), ops = q('.opciones'), globo = q('.pista-g'), manchon = q('.mancha-p');
     const cara = (c, v) => { malo.innerHTML = J.borron({ vida: v, cara: c, disfraz: m.disfraz }); };
     J.preparaVoz('comun', ...m.letras);
-    J.fx.risa(); await p.di(n % 2 ? 'comun:jefe_4' : 'comun:jefe_1');
-    await p.di('comun:jefe');
+    J.fx.risa(); await oToque(p, n % 2 ? 'comun:jefe_4' : 'comun:jefe_1');
+    await oToque(p, 'comun:jefe');
     const cola = [...new Set([...J.repaso(total, m.letras), ...J.baraja(m.letras)])].slice(0, total);
     for (const [i, id] of cola.entries()) {
       const tipo = i % 4 === 1 ? 'hermana' : i % 4 === 3 ? 'dibujo' : 'nombre';
@@ -739,11 +788,11 @@ globalThis.J = globalThis.J || {};
       J.chispas(x1, y1, { n: 34, vel: 560, forma: 'c', colores: ['#3a1a5e', '#6b2fa0', '#ff5fa2', '#ffd23f'] }); J.vuelaRayitos(malo, 5); vida.style.width = v2 * 100 + '%';
       J.anima(p.el, 'sacude', 350);
       const frase = i === 1 ? 'comun:jefe_2' : i === 3 ? 'comun:jefe_3' : '';
-      await p.di(`${id}:nombre`, frase); rapi.innerHTML = J.heroe('quieto');
+      await (frase ? oToque(p, `${id}:nombre`, frase) : p.di(`${id}:nombre`)); rapi.innerHTML = J.heroe('quieto');
       if (i < total - 1) cara(v2 > 0.5 ? 'burlon' : 'triste', v2);
     }
     ops.innerHTML = ''; globo.style.visibility = 'hidden'; rapi.innerHTML = J.heroe('fiesta'); cara('triste', 0); J.fx.fanfarria(); J.confeti(160);
-    await p.di('comun:jefe_fin'); await p.espera(300);
+    await oToque(p, 'comun:jefe_fin'); await p.espera(300);
   };
 
   /* Rapi hecho bola, para giros y rizos. */

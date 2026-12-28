@@ -9,16 +9,17 @@ globalThis.J = globalThis.J || {};
   J.hayNube = () => !!J.NUBE;
 
   /* Dibujos fáciles de nombrar y muy distintos entre sí. El orden de los dos da igual. */
-  const PALABRAS = ('sol luna nube flor fuego estrella avion tren moto taxi cohete globo robot corona dado libro guitarra casa zapato bota regalo vela silla ' +
+  const PALABRAS = (J.palabrasCodigo || 'sol luna nube flor fuego estrella avion tren moto taxi cohete globo robot corona dado libro guitarra casa zapato bota regalo vela silla ' +
     'oso gato perro pato rana foca vaca tigre zorro conejo koala jirafa tortuga pulpo gallo oveja mono leon delfin ballena buho raton abeja elefante unicornio ' +
     'pizza tomate limon sandia manzana pina uvas queso helado huevo naranja zanahoria').split(' ');
-  J.dibujosCodigo = () => PALABRAS.filter(w => J.palabras[w]).sort((a, b) => J.palabras[a][0].localeCompare(J.palabras[b][0], 'es'));
+  J.dibujosCodigo = () => PALABRAS.filter(w => J.palabras[w]).sort((a, b) => J.palabras[a][0].localeCompare(J.palabras[b][0], J.idioma));
   J.hazCodigo = (a, b) => [a, b].sort().join('-');
 
   /* n cuenta los guardados: la base solo acepta uno mayor que el que ya tiene, así dos
      aparatos a la vez no se pisan; el que llega tarde lee, junta los dos progresos y repite. */
   let n = null, pendiente = false, ocupado = false, reloj = 0, pausa = 6000, alCambiar;
-  const pide = (codigo, op = {}) => fetch(`${J.NUBE}/rapi/${codigo}.json`, { cache: 'no-store', signal: op.keepalive ? undefined : AbortSignal.timeout?.(9000), ...op });
+  const LENGUA = J.idioma === 'en' ? 'en' : ''; // «pizza» y «robot» están en los dos idiomas: en inglés el código se guarda con «en» pegado delante (enpizza-robot) y no se cruzan
+  const pide = (codigo, op = {}) => fetch(`${J.NUBE}/rapi/${LENGUA}${codigo}.json`, { cache: 'no-store', signal: op.keepalive ? undefined : AbortSignal.timeout?.(9000), ...op });
   const lee = async codigo => {
     const r = await pide(codigo); if (!r.ok) throw new Error('nube ' + r.status);
     const v = await r.json(); return v && { n: v.n, e: J.mezcla(JSON.parse(v.d)) };

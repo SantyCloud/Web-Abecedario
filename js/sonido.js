@@ -146,13 +146,17 @@ J.audio = J.audio || {};
     document.head.append(s);
   }));
   J.preparaVoz = (...ps) => Promise.all(ps.map(p => bajaPack(J.E.voz, p)));
+  /* Las frases con las que empieza cada visita, la primera y las demás, están también en comun0.js, mucho más pequeño que comun.js (los dos los escribe tools/parte-voces.mjs):
+     si comun aún no ha llegado, suenan desde ahí. Si no está o falla, como siempre. */
+  const PRIMERAS = 'hola historia elige_quien elige estreno regalo mundo0 i_traza hola2 i_calienta'.split(' '); let hay0 = true;
   const clip = async ref => {
     const [pack, id] = ref.split(':'), clave = J.E.voz + '/' + pack;
     const k = clave + ':' + id;
     if (bufs.has(k)) return bufs.get(k);
-    await bajaPack(J.E.voz, pack);
-    let b64 = J.audio[clave]?.[id];
-    if (!b64 && J.E.voz !== 'mx') { await bajaPack('mx', pack); b64 = J.audio['mx/' + pack]?.[id]; } // si falta en un acento, en el otro
+    if (hay0 && pack === 'comun' && !J.audio[clave] && PRIMERAS.includes(id)) hay0 = await bajaPack(J.E.voz, 'comun0');
+    let b64 = pack === 'comun' && !J.audio[clave] && J.audio[J.E.voz + '/comun0']?.[id];
+    if (!b64) { await bajaPack(J.E.voz, pack); b64 = J.audio[clave]?.[id]; }
+    if (!b64 && J.idioma === 'es' && J.E.voz !== 'mx') { await bajaPack('mx', pack); b64 = J.audio['mx/' + pack]?.[id]; } // si falta en un acento, en el otro; en inglés, en silencio: nunca habla en español
     if (!b64) return null;
     const bin = atob(b64), u = new Uint8Array(bin.length);
     for (let i = 0; i < u.length; i++) u[i] = bin.charCodeAt(i);
@@ -196,12 +200,12 @@ J.audio = J.audio || {};
     vDuck.gain.setTargetAtTime(1, ahora(), 0.25);
     return true;
   };
-  /* El nombre del niño no está grabado: lo dice la voz del aparato, si tiene una en español. */
+  /* El nombre del niño no está grabado: lo dice la voz del aparato, si tiene una en el idioma del juego. */
   J.diNombre = texto => new Promise(ok => {
     try {
-      const v = speechSynthesis.getVoices().filter(x => /^es/i.test(x.lang));
+      const v = speechSynthesis.getVoices().filter(x => (J.idioma === 'en' ? /^en/i : /^es/i).test(x.lang));
       if (!v.length || !J.E.nombre) return ok(false);
-      const pref = J.E.voz === 'es' ? /es[-_]ES/i : /es[-_](MX|US|419)/i;
+      const pref = J.idioma === 'en' ? /en[-_]US/i : J.E.voz === 'es' ? /es[-_]ES/i : /es[-_](MX|US|419)/i;
       const u = new SpeechSynthesisUtterance(texto);
       u.voice = v.find(x => pref.test(x.lang)) || v[0]; u.lang = u.voice.lang; u.pitch = 1.15;
       const fin = () => ok(true); u.onend = fin; u.onerror = fin; setTimeout(fin, 3500);

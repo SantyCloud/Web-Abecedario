@@ -31,6 +31,9 @@ html:root:root .pasos i { background: var(--espera); box-shadow: none; } html:ro
 html:root:root .carrera .marcador { background: #fff; border: 0; box-shadow: 0 5px 0 var(--t-filo), var(--suave); }
 html:root:root .carrera .marcador i, html:root:root .carrera .marcador .si { background: #fff; box-shadow: inset 0 0 0 3px var(--espera2); } html:root:root .carrera .marcador i:not(.si) .gl-t, html:root:root .carrera .marcador .si .gl-t, html:not(.tres) .marcador .si .gl-t { stroke: var(--tinta); }
 html:not(.tres) .marcador i { box-shadow: inset 0 0 0 3px var(--espera2); } html:not(.tres) .marcador .si { background: var(--bien); box-shadow: inset 0 0 0 3px var(--bien2); }
+/* carrera larga: ocho letras distintas. La que toca ahora, más grande y con aro amarillo */
+html:root:root .marcador.larga i { --pad: 17%; transition: scale .25s; } @media (max-width: 699px), (max-height: 699px) { html:root:root .marcador.larga i { width: min(36px, calc((100vw - 104px) / 8)); } }
+html:root:root .marcador.larga i:first-child:not(.si), html:root:root .marcador.larga .si + i:not(.si) { z-index: 1; margin-inline: 4px; scale: 1.2; box-shadow: inset 0 0 0 3px var(--premio2), 0 0 0 3px var(--premio); }
 html:root:root .carrera .marcador .si::before { background: radial-gradient(circle at 36% 26%, #d9ffe8 0 9%, #6ff0a8 36%, var(--bien) 70%); box-shadow: 0 3px 0 var(--bien2), inset 0 0 0 2.5px #c9ffdf; }
 html:root:root :is(.motor, .vida):not([data-f3]) { background: var(--tinta); border-color: #fff; box-shadow: 0 4px 0 var(--t-filo), var(--suave); }
 html:root:root .vida i { background: linear-gradient(#ffffff8c 0 22%, #fff0 0), repeating-linear-gradient(90deg, #0000 0 calc(12.5% - 2px), #1d114547 calc(12.5% - 2px) 12.5%), #a855ff; box-shadow: none; }
@@ -42,7 +45,7 @@ html:root:root :is(.hoja > h2, .codigo h2, .puerta h2, .panel header h2, .p-nive
 html:root:root .juegos button:not(.no), html:root:root .carta-c:not(.vacia) { box-shadow: var(--relieve), 0 var(--grueso) 0 var(--t-tocar), var(--suave); }
 html:root:root :is(.dinos button:not(.ya), .juegos .no, .nivel.no) { color: var(--espera-t); background: var(--espera); box-shadow: 0 var(--grueso) 0 var(--espera2); } html:root:root .juegos .no :is(b, span, small) { opacity: 1; }
 html:root:root .nivel .letra-n .gl-t { stroke: var(--tinta); } html:root:root .nivel.no .letra-n .gl-t { stroke: var(--espera-t); }
-html:root:root .nivel.es { box-shadow: var(--relieve), 0 0 0 4px var(--premio), 0 6px 0 4px var(--premio2), var(--suave); }
+html:root:root .nivel.es { outline-color: var(--premio); box-shadow: var(--relieve), 0 0 0 4px var(--premio), 0 6px 0 4px var(--premio2), var(--suave); }
 html:root:root .tabs .sel, html:root:root .cuentas button { color: #fff; text-shadow: none; background: var(--t-tocar); box-shadow: 0 4px 0 var(--t-borde), var(--suave); }
 
 /* las dos letras juntas, las dos en tinta */

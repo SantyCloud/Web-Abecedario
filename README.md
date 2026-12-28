@@ -30,7 +30,7 @@ En el celular se puede añadir a la pantalla de inicio para jugar a pantalla com
 
 La **zona de mayores** (engranaje, con una multiplicación de por medio) muestra qué letras domina, cuáles confunde y cuánto juega. Ahí se ponen su nombre, el descanso, la música y los gráficos (3D o dibujos, por si el aparato va justo).
 
-El progreso se guarda en el navegador de cada aparato; no se envía a ningún sitio.
+El progreso se guarda en el navegador de cada aparato; no se envía a ningún sitio. En la zona de mayores, «Guardar una copia» da un enlace con todo el progreso (sin el nombre) para mandárselo por mensaje: se abre, o se pega, en otro aparato y se junta con lo que haya allí, sin borrar nada. Ahí mismo se deshace un borrado.
 
 ## Archivos
 
@@ -42,28 +42,56 @@ El progreso se guarda en el navegador de cada aparato; no se envía a ningún si
 | `js/pantallas.js` | Mapa, lecciones, premios, colecciones y zona de mayores |
 | `js/guardado.js` | Progreso y repaso |
 | `js/arte3d.js`, `js/3d.js`, `3d/` | El 3D: qué figura va en cada sitio, el programa ya montado y las esculturas |
+| `js/aparato.js` | Copia del progreso y jugar sin internet |
 | `js/sonido.js` | Música y efectos (sintetizados) y voz |
 | `js/arte-*.js`, `css/arte.css` | Personajes, dinos y mundos dibujados, para los aparatos sin 3D |
 | `js/dibujos.js` | Dibujos de las palabras |
+| `js/idioma.js`, `js/datos-en.js` | Elección de idioma y todo lo que cambia en inglés |
 | `js/viejos.js` | Lo que les falta a los navegadores viejos (desde Safari 13.4, Chrome 80 y Firefox 74); los demás ni lo descargan. Sin escribir `??=` ni `\|\|=` en `js/`, el resto lo arregla él |
 | `img/cosas/` | Los mismos dibujos en 3D (se generan con `tools/cosas3d.py`) |
-| `audio/` | Locuciones, un archivo por letra |
+| `audio/` | Locuciones, un archivo por letra. `comun0.js` (las frases con las que empieza cada visita) y `nombres.js` (el nombre de cada letra) son trozos de los demás: los escribe `tools/parte-voces.mjs` |
 | `tools/` | Lo que genera los dibujos y las voces |
 
 Para cambiar una palabra: edita `js/datos.js`, ejecuta `node tools/dibujos.mjs <icons.json>` y `node tools/frases.mjs`, y vuelve a grabar con `tools/once.py` (necesita una cuenta de ElevenLabs; solo pide las frases que falten).
 
-Antes de publicar un cambio: `node tools/sella.mjs`. Pone en `index.html` el sello de la versión, para que nadie se quede con archivos viejos.
+Antes de publicar un cambio, en este orden:
+
+1. `node tools/parte-voces.mjs`, si se han grabado voces.
+2. `node tools/sella.mjs`. Pone en `index.html` el sello de la versión, para que nadie se quede con archivos viejos.
+3. `node tools/sella.mjs --mira`. Falla si algo ha cambiado después de sellar.
+
+## Jugar sin internet
+
+Está hecho y probado, pero **apagado**: con `SIN_RED = false`, en `js/aparato.js`, no se registra nada y se publica como siempre.
+
+- **Encenderlo:** `SIN_RED = true`, sellar y publicar. `tools/sella.mjs` escribe `sw.js` (a partir de `tools/sw-molde.js`) con la huella de cada archivo, y hay que publicarlo con lo demás. Desde entonces, sin sellar nadie recibe los cambios.
+- **Cómo va:** al abrir el juego se guarda lo necesario para la portada y el mapa; el resto llega poco a poco mientras se mira la portada o el mapa, o de una vez con «Guardar todo para el viaje», en la zona de mayores. De cada versión nueva solo baja lo que cambió. Entra en la portada, antes de tocar nada, nunca en mitad de un juego.
+- **Apagarlo cuando ya se ha publicado:** `SIN_RED = false`, sellar y publicar. `sw.js` pasa a ser `tools/sw-apaga.js`, que borra lo guardado en cada aparato y se quita. No basta con borrar `sw.js`: quien lo tuviera se quedaría con la versión vieja.
+- **Si algo va mal en un aparato:** al tercer arranque seguido que no llega a la portada, y con internet, se quita solo. A mano, abriendo la dirección con `?limpia` al final. El progreso del niño no se toca.
+- **Para probar:** `?sinsw` no lo usa; `?consw` lo usa también sin https.
 
 ## Créditos
 
 - Personajes, mundos, música y efectos: originales de este proyecto.
-- Dibujos de las palabras: Fluent Emoji, © Microsoft, licencia MIT.
+- Dibujos de las palabras: Fluent Emoji, © Microsoft, licencia MIT. En la versión en inglés son propios los de iglú, vaso de leche, autobús, lagarto, aceituna y pastilla de jabón; los de elfo, princesa y hombre son los de Fluent, retocados.
 - Tipografías: Andika (SIL) y Lilita One, licencia OFL.
 - Voces: ver `audio/CREDITOS.md`.
 
+## La versión en inglés
+
+El mismo juego, para aprender el abecedario en inglés de Estados Unidos: 26 letras, otras palabras, otro orden, otros nombres de dinos y otros squishies. Tiene su propio progreso: cambiar de idioma no borra ni mezcla nada.
+
+- **Verla:** añade `?en` a la dirección. Con `?idioma` sale en la portada el selector «Español | English»; para pasar al otro idioma hay que mantener el dedo en su botón, y así un niño no lo cambia sin querer.
+- **Enseñar el selector a todos:** en `index.html`, al principio del primer guion, cambia `hayIngles: false` por `hayIngles: true`, y ejecuta `node tools/sella.mjs`.
+- **Cambiar algo:** edita los archivos de `tools/en/` (`letras`, `dinos`, `squishies`, `textos` y `dibujos-en`) y ejecuta `node tools/datos-en.mjs`, que escribe `js/datos-en.js`. No lo escribe si falta una traducción, un dibujo o una escultura. `js/datos-en.js` no se edita a mano.
+- **Textos nuevos:** en el código se escriben `J.t('texto en español')`, y su traducción, en `tools/en/textos.json`.
+- **Voces:** `tools/frases-en.json` y `tools/voces-en.py` escriben `audio/en/`. Si falta una voz, el juego sigue sin ella.
+
+Si `js/datos-en.js` no llega o está roto, el juego se abre en español.
+
 ## Seguir en otro aparato
 
-El progreso se guarda siempre en el aparato. Para llevarlo a otro, el juego puede dar un código de dos dibujos (por ejemplo, zorro + naranja). Está apagado hasta que haya una base de datos:
+El progreso se guarda siempre en el aparato. Para llevarlo a otro basta con la copia de la zona de mayores. Además, para que dos aparatos vayan a la par, el juego puede dar un código de dos dibujos (por ejemplo, zorro + naranja). Está apagado hasta que haya una base de datos:
 
 1. Crear un proyecto en Firebase y, dentro, una Realtime Database en modo bloqueado.
 2. Pegar `tools/firebase-reglas.json` en la pestaña Reglas y publicarlas.

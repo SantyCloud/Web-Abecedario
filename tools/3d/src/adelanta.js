@@ -1,6 +1,6 @@
 import { M } from './motor.js';
 import { porPartes } from './piezas.js';
-import * as mapa from './guiones/mapa.js'; import * as premios from './guiones/premios.js'; import * as carrera from './guiones/carrera.js'; import * as trazo from './guiones/trazo.js'; import * as duelo from './guiones/duelo.js'; import * as elige from './guiones/elige.js';
+import * as mapa from './guiones/mapa.js'; import * as premios from './guiones/premios.js'; import * as carrera from './guiones/carrera.js'; import * as trazo from './guiones/trazo.js'; import * as duelo from './guiones/duelo.js'; import * as elige from './guiones/elige.js'; import { rotulo } from './guiones/titulo.js';
 /* Trae y prepara por adelantado, de uno en uno y sin estorbar, lo que el niño va a ver enseguida: así ninguna pantalla se para al abrirse.
    Si algo falla no pasa nada: se pedirá cuando haga falta. */
 const rica = globalThis.requestIdleCallback; // Safari no la tiene: allí, justo después de pintar cada cuadro
@@ -24,7 +24,7 @@ async function estrena(s) { const tope = performance.now() + 9000; while (s.size
 /* ---------- archivos ---------- */
 let hechas = new Set(), va = false;
 const lista = () => {
-  const J = globalThis.J, sig = J.siguiente?.() || 'a', p = J.E?.puesto || {}, q = ['abc', 'dinos/' + sig, 'squishies/' + sig, 'cosas', 'ropa'];
+  const J = globalThis.J, sig = J.siguiente?.() || 'a', p = J.E?.puesto || {}, q = ['abc', 'dinos/' + (J.fig?.(sig) || sig), 'squishies/' + (J.archivoSq?.(sig) || sig), 'cosas', 'ropa'];
   if (p.personaje && p.personaje !== 'rapi') q.unshift('heroe-' + p.personaje);
   if (J.E?.conocido) q.push('borron'); else q.unshift('borron'); // la primera vez, el cuento sale nada más tocar «jugar»
   q.push(...[1, 2, 3, 4, 5].map(n => 'squishies/mochi' + n), 'ropa2', 'trofeos'); return q;
@@ -52,4 +52,4 @@ export async function adelanta() {
   const ahorra = navigator.connection?.saveData, c = [M.tema, !!M.sencilla, globalThis.J?.siguiente?.() || 'a', ahorra].join(); if (va || c === ultima) return; va = true;
   try { const l = lista(); if (!ahorra) await trae(l.slice(0, 4)); const p = prepara(); if (!ahorra) await trae(l); await p; ultima = M.adelantado = c; } catch (e) { console.warn('Sin adelantar', e); } finally { va = false; }
 }
-export const vigila = () => { M.alTema.push(() => dados.clear()); M.trae('letras').catch(() => {}).then(() => setTimeout(adelanta, 800)); setInterval(() => { if (!parado()) adelanta(); }, 5000); };
+export const vigila = () => { M.alTema.push(() => dados.clear()); M.trae(rotulo()).catch(() => {}).then(() => setTimeout(adelanta, 800)); setInterval(() => { if (!parado()) adelanta(); }, 5000); };
