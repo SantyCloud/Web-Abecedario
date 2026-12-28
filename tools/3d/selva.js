@@ -49,7 +49,7 @@ class Siembra {
     const q = new T.Quaternion(), e = new T.Euler(), p = new T.Vector3(), s = new T.Vector3(); this.l.forEach(d => { d.m = new T.Matrix4().compose(p.set(0, d.y ?? alto(d.s, d.c) + (d.dy || 0), d.c), q.setFromEuler(e.set(d.rx || 0, d.ry ?? az(TAU), d.rz || 0)), s.setScalar(d.e || 1)); }); if (sitios.some(d => d.col)) this.o.instanceColor = new T.InstancedBufferAttribute(new Float32Array(sitios.length * 3).fill(1), 3); }
   mueve(X, V) { const a = this.o.instanceMatrix.array, co = this.o.instanceColor; let n = 0, k = 0; for (const d of this.l) { if (Siembra.ligera && this.menuda && k++ % 2) continue; const c0 = .83 * d.c - (d.c > -3 ? 7 : 3); let s = d.s - X; s = ((s - c0 + LARGO / 2) % LARGO + LARGO) % LARGO + c0 - LARGO / 2; if (!V(s, d.m.elements[13], d.c, this.r * (d.e || 1))) continue; a.set(d.m.elements, n * 16); a[n * 16 + 12] = s; if (co) d.col ? co.array.set([d.col.r, d.col.g, d.col.b], n * 3) : co.array.set([1, 1, 1], n * 3); n++; } this.o.count = n; this.o.instanceMatrix.needsUpdate = true; if (co) co.needsUpdate = true; }
 }
-export function creaSelva({ solVista, letras, caramelo, detalle = 1 }) {
+export function creaSelva({ solVista, detalle = 1 }) {
   const g = new T.Group(), T0 = { value: 0 }, sv = { value: solVista };
   const viento = (m, luz) => { m.onBeforeCompile = s => { s.uniforms.uT = T0; s.uniforms.uSV = sv; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float viento; uniform float uT;').replace('#include <begin_vertex>', `#include <begin_vertex>
       #ifdef USE_INSTANCING
@@ -78,8 +78,6 @@ export function creaSelva({ solVista, letras, caramelo, detalle = 1 }) {
   pon(arbol(4.4, .42, C('#0b5f43'), C('#93db55')), verde, fila(5, -9.5, -6.6, () => ({ e: az(.9, 1.1) }))); pon(arbol(5, .5, C('#0b6152'), C('#62cc8a')), verde, fila(6, -15, -11, () => ({ e: az(.85, 1.15) })), { sombra: false });
   pon(bosque(C('#167a5c'), C('#7fd58a')), verde, fila(15, -19, -11, () => ({ e: az(.75, 1.25), dy: -.3 })), { sombra: false }); pon(bosque(C('#3a9c86'), C('#9fe0b4')), verde, fila(13, -27, -20, () => ({ e: az(1.3, 2) })), { sombra: false });
   pon(costillas(), duro, [{ s: 9, c: -6.4, e: 1.25, ry: .25 }, { s: 33, c: -7, e: 1.45, ry: -.2 }]);
-  // letras perdidas entre las plantas
-  const col = ['#ff6b4a', '#19c3b1', '#7a4dff', '#ff5fa2', '#ff9f1c', '#2f9bff'], L = 'EMOSAILRP'.split('').map((k, i) => { const m = new T.Mesh(letras['l_' + k], caramelo(col[i % 6])); m.castShadow = m.receiveShadow = true; const d = { m, s: i * LARGO / 9 + 2.5, c: -3 - (i % 3) * .7, e: 1.25 + (i % 2) * .35 }; m.scale.setScalar(d.e); m.rotation.set(-.12, .72 + az(-.35, .35), az(-.28, .28)); g.add(m); return d; });
   const nu = new T.InstancedMesh(nube(), new T.MeshStandardMaterial({ vertexColors: true, roughness: 1, fog: false, emissive: '#bfe6e0', emissiveIntensity: .35 }), 5); nu.frustumCulled = false; nu.count = 0;
-  return { nubes: nu, g, T0, mueve(X, V) { S.forEach(s => s.mueve(X, V)); g.userData.suelo.position.x = -(X % 24) ; for (const d of L) { const c0 = .83 * d.c - 7; let s = d.s - X; s = ((s - c0 + LARGO / 2) % LARGO + LARGO) % LARGO + c0 - LARGO / 2; d.m.position.set(s, alto(d.s, d.c) + d.e * .52, d.c); d.m.visible = V(s, .5, d.c, 1); } }, ligera(si) { Siembra.ligera = si; for (const s of S) s.o.castShadow = s.som && !(si && s.o.material === verde); }, info: () => S.map(s => s.o.count) };
+  return { nubes: nu, g, T0, mueve(X, V) { S.forEach(s => s.mueve(X, V)); g.userData.suelo.position.x = -(X % 24) ; }, ligera(si) { Siembra.ligera = si; for (const s of S) s.o.castShadow = s.som && !(si && s.o.material === verde); }, info: () => S.map(s => s.o.count) };
 }
