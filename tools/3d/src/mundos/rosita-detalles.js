@@ -1,6 +1,6 @@
-import { T, TAU, suave, az, C, mez, Pieza, tinta, hoja, mat4, aparte } from '../piezas.js';
+import { T, TAU, suave, az, C, mez, Pieza, tinta, hoja, mat4 } from '../piezas.js';
 import { superficie, tubo, bola, une, mueve, nubeQuieta } from './superficies.js';
-import { enterrada, basta, deFrente, sinDentro } from './aligera.js';
+import { basta, deFrente, sinDentro } from './aligera.js';
 /* Lo que solo hay en «Rosita», mundo por mundo. Cada uno recibe el K de su mundo (aquí K.pon respeta los colores y K.X dice cuánto ha avanzado
    el camino) y devuelve, si algo se mueve, f(t, dt). */
 const { sin, cos, PI, abs, max, min } = Math, O = new T.Object3D(), M4 = new T.Matrix4(), lapso = (x, l) => ((x % l) + l) % l;

@@ -3,7 +3,7 @@ import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { plastico } from '../modelos.js';
 import { creaEstela, posa, CENTRO } from '../figuras/rapi.js';
 import { traePuesto, protagonista } from '../figuras/heroes.js';
-import { esRosita, tono, tira } from '../mundos/rosita.js';
+import { esRosita, tira } from '../mundos/rosita.js';
 /* La carrera. Las reglas (posiciones, choques, puntos) siguen en js/juegos.js: aquí se lee cada cuadro dónde está cada objeto
    (su transform en píxeles) y se dibuja con volumen en el mismo sitio: pasarelas, fichas, rayos, rampa, rizo, trampolín, tinta
    y turbo. Rapi es uno solo y sigue a .corre y .giro. Lo repetido va en mallas instanciadas. */

@@ -1,4 +1,4 @@
-import { T, C, mez, suave, TAU } from '../piezas.js';
+import { T, C, suave, TAU } from '../piezas.js';
 import { M } from '../motor.js';
 import { gl } from './superficies.js';
 import { detalles, enMapa } from './rosita-detalles.js';
