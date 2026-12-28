@@ -10,6 +10,6 @@ canvas.tresd { position: absolute; inset: 0; width: 100%; height: 100%; z-index:
 .tres .gl-s { stroke: #2b154059; transform: translate(0, 4px); } .tres .gl-l { stroke: #ffffff38; transform: translate(-1px, -2.4px); } .tres .gl-b2 { stroke: #ffffffc4; transform: translate(-2.2px, -4.6px); }
 /* portada */
 .en3d .logo h1, .en3d .vuelan, .en3d .corre-t { visibility: hidden; } .en3d .play { opacity: 0; animation: none; } .en3d .vuelan i { animation: none; }
-.espera3d > * { visibility: hidden; } .espera3d { background: linear-gradient(#2f9aa6, #bfe6a6); } .espera3d::after, .cargando3d::after { content: 'Rapi se está poniendo los patines…'; position: absolute; inset: 0; display: grid; place-content: center; padding: 20px; text-align: center; color: #fff; font: 26px var(--titulo); }
+.espera3d > * { visibility: hidden; } .espera3d { background: linear-gradient(#2f9aa6, #bfe6a6); } .espera3d::after { content: 'Rapi se está poniendo los patines…'; position: absolute; inset: 0; display: grid; place-content: center; padding: 20px; text-align: center; color: #fff; font: 26px var(--titulo); }
 .cargando3d { background: linear-gradient(#2f9aa6, #bfe6a6); }
 .en3d .quien { position: relative; box-shadow: 0 4px 0 #2b154030; } .en3d .mayores-b { box-shadow: 0 4px 0 #2b154030; }

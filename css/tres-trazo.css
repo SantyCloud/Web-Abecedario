@@ -1,1 +1,7 @@
-/* 3D · trazo (todo dentro de .tres) */
+/* 3D · conocer y trazar la letra (todo dentro de .tres). El guion pone «en3d» cuando su tablero ya está listo. */
+.tres .conoce.en3d .duo { background: none; border-color: transparent; } .tres .conoce.en3d .duo > .gl, .tres .conoce.en3d .gota { visibility: hidden; }
+.tres .conoce.en3d .carta { perspective: 1300px; } .tres .conoce.en3d .carta span { background: none; border-color: transparent; box-shadow: none; transition: transform .35s cubic-bezier(.37, 0, .63, 1); } .tres .conoce.en3d .atras > * { visibility: hidden; }
+.tres .traza.en3d > svg { inset: 12px 5% auto; width: 90%; height: calc(98% - 6px - 19 * var(--vh) - var(--aba)); } .tres .traza.en3d > svg > * { visibility: hidden; } .tres .traza.en3d > svg.lista { animation: none; }
+.tres .traza.en3d .corredor { width: var(--rw) !important; transform: translate(var(--rx), var(--ry)) !important; z-index: 1; }
+.tres .mano-g { position: absolute; left: 0; top: 0; width: clamp(44px, calc(13 * var(--vmin)), 84px); aspect-ratio: 1; margin: -2px 0 0 calc(clamp(44px, calc(13 * var(--vmin)), 84px) * -.4); pointer-events: none; z-index: 4; opacity: 0; transition: opacity .25s; } .tres .mano-g[data-v="1"] { opacity: 1; } .tres .mano-g svg { width: 100%; height: 100%; filter: drop-shadow(0 4px 3px #2b154066); }
+@media (orientation: landscape) { .tres .traza.en3d > svg { inset: 2% 4% auto; height: calc(89% - var(--aba)); } }

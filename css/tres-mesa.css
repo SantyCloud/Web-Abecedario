@@ -1,1 +1,11 @@
-/* 3D · mesa (todo dentro de .tres) */
+/* 3D · juegos de letras (todo dentro de .tres). Lo que dibuja el motor aquí queda transparente. */
+.tres .bola[data-f3] { background: none; border-color: transparent; box-shadow: none; } .tres .bola[data-f3] > .gl { visibility: hidden; } .tres .bola[data-f3]:active { transform: none; } .tres .bola.gastado { opacity: 1; }
+.tres .flota[data-f3]::before, .tres .flota[data-f3]::after { content: none; } .tres .flota[data-f3] > .gl { visibility: hidden; }
+.tres .marcador[data-f3] { background: none; border-color: transparent; box-shadow: none; } .tres .marcador[data-f3] i { background: none; animation: none; } .tres .marcador[data-f3] .gl { visibility: hidden; }
+.tres .carta-m[data-f3] > span { visibility: hidden; }
+.tres .foto[data-f3], .tres .letrero[data-f3], .tres .pista-g[data-f3] { background: none; box-shadow: none; } .tres .foto[data-f3] { padding: 22px; }
+.tres .letrero[data-f3] { padding: .06em .5em; color: var(--tinta); } .tres .letrero em:not(.hueco) { color: #f0431f; }
+.tres .hueco[data-f3], .tres .arma .puesta[data-f3] { width: .85em; height: .95em; margin: 0 .05em; border: 0; border-radius: 0; line-height: .8; vertical-align: -.16em; color: transparent !important; overflow: hidden; }
+.tres .pista-g[data-f3] .oye, .tres .pista-g[data-f3] .gl { visibility: hidden; }
+.tres .motor[data-f3] { background: none; border-color: transparent; box-shadow: none; } .tres .motor[data-f3] > i { visibility: hidden; }
+@media (max-height: 500px) and (orientation: landscape) { .tres .motor[data-f3] { margin-top: calc(20 * var(--vh)); } }

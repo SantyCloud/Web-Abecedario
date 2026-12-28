@@ -1,1 +1,102 @@
-/* 3D · papel (todo dentro de .tres) */
+/* 3D · papel: la interfaz de juguete (todo dentro de .tres). Bisel claro arriba, grosor abajo, sombra suave y brillo.
+   Lo común va con :where(.tres), que no suma peso: así cada pantalla puede cambiarlo con un simple «.tres .cosa».
+   Truco del grosor: «0 5px 0 #2b154045, 0 5px 0 color» = el mismo color, oscurecido. */
+.tres { --luz: inset 0 2px 0 #fff; --canto: #b5a0dc; --grueso: 5px; --suave: 0 11px 15px -3px #2b15404d;
+  --pieza: linear-gradient(#fff 0 42%, #f1eafd 100%); --relieve: var(--luz), inset 0 -3px 0 #d9ccf2; }
+.tres .dib, .tres .menu svg { overflow: visible; filter: drop-shadow(0 3px 2px #2b154038); }
+
+/* ---- letreros ---- */
+.tres .hoja > h2, .tres .codigo h2, .tres .puerta h2, .tres .panel header h2 { width: fit-content; margin: 2px auto 16px; padding: .2em .75em .3em; border-radius: .55em; color: #fff; text-shadow: 0 2px 0 #a62a1299; background: linear-gradient(#ff8a68, #ff5b3a 58%, #f24a2a); box-shadow: inset 0 2px 0 #ffc4b0, inset 0 -3px 0 #d23d1e, 0 0 0 3px #34175a, 0 7px 0 2px #34175a, 0 14px 14px #2b154040; }
+.tres .hoja > h2 { font-size: clamp(27px, calc(6.4 * var(--vmin)), 42px); }
+.tres .hoja > h2 small { display: inline-block; margin-left: .35em; padding: .12em .6em .16em; border-radius: 1em; font: 700 .58em/1.2 var(--texto); vertical-align: .16em; color: #fff; text-shadow: none; background: #34175ab8; box-shadow: inset 0 2px 0 #1a0930; }
+:where(.tres) .p-niveles h3, :where(.tres) .zona h2 { text-shadow: 0 2px 0 #14062380; background: linear-gradient(#5a3289, #34175a 60%, #2b1540); box-shadow: inset 0 2px 0 #a67be0, inset 0 -3px 0 #1c0b30, 0 4px 0 #170826, 0 9px 10px #2b154040; }
+
+/* ---- botones ---- */
+:where(.tres) .btn { background: var(--pieza); box-shadow: var(--relieve), 0 7px 0 #a08bc9, 0 15px 18px -3px #2b154059; text-shadow: 0 1px 0 #fff; transition: transform .08s, box-shadow .08s; }
+:where(.tres) .btn.si { background: radial-gradient(90% 60% at 50% 0, #fff3b0 0, #fff3b000 100%), linear-gradient(#ffde4f, #ffcb1f 60%, #ffbe0a); box-shadow: inset 0 2px 0 #fff8cf, inset 0 -4px 0 #eea000, 0 7px 0 #c97a00, 0 15px 18px -3px #2b154066; text-shadow: 0 1px 0 #fff3b0; }
+:where(.tres) .btn:active { transform: translateY(6px); box-shadow: var(--relieve), 0 1px 0 #a08bc9; }
+:where(.tres) .btn.si:active { transform: translateY(6px); box-shadow: inset 0 2px 0 #fff8cf, inset 0 -4px 0 #eea000, 0 1px 0 #c97a00; }
+.tres .codigo .otro, .tres .panel .otro-codigo, .tres .cierra, .tres .codigo-b, .tres .mayores-b, .tres .quien { background: var(--pieza); color: var(--tinta); box-shadow: var(--relieve), 0 4px 0 #a08bc9, 0 9px 12px -2px #2b154059; }
+.tres .codigo .otro, .tres .cierra, .tres .codigo-b, .tres .mayores-b, .tres .panel .otro-codigo { transition: transform .08s; } .tres .codigo .otro:active, .tres .cierra:active, .tres .codigo-b:active, .tres .mayores-b:active, .tres .panel .otro-codigo:active { transform: translateY(3px); box-shadow: var(--relieve), 0 1px 0 #a08bc9; }
+
+/* ---- barra de arriba ---- */
+.tres #barra button, .tres .p-mapa .mayores-b, .tres .p-mapa .niveles-b { background: var(--pieza); box-shadow: var(--relieve), 0 5px 0 #a08bc9, 0 10px 12px -2px #2b154059; }
+.tres #barra #b-voz { background: linear-gradient(#ffe36b, #ffcb1f 60%, #ffbe0a); box-shadow: inset 0 2px 0 #fff8cf, inset 0 -3px 0 #eea000, 0 5px 0 #c97a00, 0 10px 12px -2px #2b154059; }
+.tres #barra button:active, .tres .p-mapa .niveles-b:active, .tres .p-mapa .mayores-b:active { transform: translateY(4px); box-shadow: var(--relieve), 0 1px 0 #a08bc9; } .tres #barra #b-voz:active { box-shadow: inset 0 2px 0 #fff8cf, inset 0 -3px 0 #eea000, 0 1px 0 #c97a00; }
+.tres #rayitos { background: linear-gradient(#5a3289, #3a1c62 55%, #2b1540); box-shadow: inset 0 2px 0 #a67be0, inset 0 -3px 0 #1c0b30, 0 5px 0 #170826, 0 10px 12px -2px #2b154059; text-shadow: 0 2px 0 #14062399; }
+.tres #rayitos svg { overflow: visible; filter: drop-shadow(0 2px 1px #0006); }
+.tres .pasos { background: linear-gradient(#e9dffa, #fff); box-shadow: inset 0 3px 3px #2b15402e, 0 0 0 3px #fff, 0 5px 0 3px #a08bc9, 0 11px 12px #2b154040; margin-inline: 3px; height: 44px; }
+.tres .pasos i { background: #2b154024; box-shadow: inset 0 2px 2px #2b154033; } .tres .pasos .va { background: linear-gradient(#ffe36b, #ffbe0a); box-shadow: inset 0 2px 0 #fff8cf, 0 2px 0 #c97a00; } .tres .pasos .si { background: linear-gradient(#c6f8d8, #7fdfa6); box-shadow: inset 0 2px 0 #effff5, 0 2px 0 #3da56c; } .tres .pasos i:last-child { background: none; box-shadow: none; }
+
+/* ---- medidores ---- */
+:where(.tres) .motor, :where(.tres) .vida { background: linear-gradient(#1f0d33, #4a2b70); border-color: #fff; box-shadow: inset 0 4px 5px #0008, 0 5px 0 #a08bc9, 0 11px 13px #2b154045; }
+:where(.tres) .motor i, :where(.tres) .vida i { box-shadow: inset 0 5px 0 #ffffff73, inset 0 -4px 0 #2b154033; border-radius: 12px; }
+:where(.tres) .marcador { background: linear-gradient(#e9dffa, #fff); box-shadow: inset 0 3px 3px #2b15402e, 0 4px 0 #a08bc9, 0 10px 12px #2b154040; }
+
+/* ---- fichas y tarjetas ---- */
+:where(.tres) .rejilla button, :where(.tres) .fotos button, :where(.tres) .carta-c, :where(.tres) .grande-l, :where(.tres) .plato, :where(.tres) .foto, :where(.tres) .letrero, :where(.tres) .pista-g, :where(.tres) .cara { background: var(--pieza); box-shadow: var(--relieve), 0 var(--grueso) 0 var(--canto), var(--suave); }
+:where(.tres) .bola { box-shadow: inset 0 -5px 0 #2b15401f, 0 6px 0 #2b154047, 0 6px 0 var(--c, var(--coral)), 0 13px 14px -2px #2b154059; }
+.tres .rejilla button, .tres .fotos button, .tres .carta-c { transition: transform .08s; } .tres .rejilla button:active, .tres .fotos button:active, .tres .carta-c:active { transform: translateY(4px); }
+/* lo que falta es un hueco vacío en la bandeja */
+.tres .dinos button:not(.ya), .tres .juegos .no, .tres .nivel.no { background: #2b15401a; box-shadow: inset 0 4px 5px #2b15403d, inset 0 -2px 0 #ffffff8c; }
+.tres .dinos button:not(.ya) b { opacity: .62; } .tres .juegos .no .dib { opacity: .55; filter: grayscale(.5); }
+.tres .carta-c.vacia { background: #2b15401f; box-shadow: inset 0 5px 6px #2b154047, inset 0 -2px 0 #ffffff80; border-color: #ffffffb3; }
+
+/* ---- bandejas: la hoja de las listas, el estante del taller y el cajón de pegatinas ---- */
+.tres .hoja, .tres .estante { --m: #ff9a3d; --a: #fff1cf; --b: #ffdc92; background: linear-gradient(var(--a), var(--b)); scrollbar-width: none;
+  box-shadow: inset 0 5px 7px #2b154038, inset 0 0 0 2px #2b154014, 0 0 0 7px var(--m), 0 -2px 0 7px #ffffff8f, 0 -2px 0 7px var(--m), 0 7px 0 7px #2b154059, 0 7px 0 7px var(--m), 0 18px 26px 6px #2b154066; }
+.tres .hoja::-webkit-scrollbar, .tres .estante::-webkit-scrollbar, .tres .cajon::-webkit-scrollbar { display: none; }
+.tres .hoja { --lado: max(15px, var(--izq), var(--der), calc(50vw - 540px)); inset: calc(var(--barra) + 12px) var(--lado) calc(20px + var(--aba)); border-radius: 30px; padding: 14px 11px 22px; }
+.tres .p-abc .hoja { --m: #17b5a4; --a: #e3fff7; --b: #a9ecdf; --canto: #5dbcae; } .tres .p-recreo .hoja { --m: #ff6d4d; --a: #ffeadf; --b: #ffc3ae; --canto: #dd8a72; } .tres .p-album .hoja { --canto: #dba451; }
+.tres .p-entrar .hoja { --m: #7a4dff; --a: #eee6ff; --b: #cdbcff; --canto: #9c86dd; } .tres .p-niveles .hoja { --m: #ffc21c; --a: #8d63ff; --b: #6a3bf0; padding: 14px 11px 8px; color: var(--tinta); }
+.tres .p-niveles section { padding: 12px 10px 16px; box-shadow: inset 0 4px 5px #ffffff80, inset 0 -5px 0 #2b154026, 0 5px 0 #2b154066, 0 11px 12px #2b154040; } .tres .p-niveles .rejilla { --canto: #2b154059; }
+.tres .nivel.es { outline: 0; box-shadow: var(--relieve), 0 0 0 5px var(--sol), 0 5px 0 5px #c97a00, var(--suave); } .tres .estrellas i { overflow: visible; } .tres .puntos i { box-shadow: inset 0 2px 2px #2b15404d; } .tres .puntos .si { box-shadow: inset 0 2px 0 #a7f3e8; }
+/* ABC: cubos de letras */
+.tres .grande-l { border: 7px solid var(--sol); box-shadow: var(--relieve), 0 6px 0 #2b154047, 0 6px 0 var(--sol2), var(--suave); }
+.tres .letras button { box-shadow: inset 0 -3px 0 #e6dcf7, 0 5px 0 #2b154052, 0 5px 0 var(--c), 0 9px 9px -2px #2b154040; }
+.tres .letras .sel { background: linear-gradient(#ffe978, #ffc61a); box-shadow: inset 0 2px 0 #fff8cf, inset 0 -3px 0 #eea000, 0 5px 0 #2b154052, 0 5px 0 var(--c), 0 9px 9px -2px #2b154040; }
+.tres .letras .ya::after { background: radial-gradient(circle at 35% 28%, #c9fff7 0 14%, var(--turq) 40%, #0e9a8b); box-shadow: 0 2px 2px #2b154059; }
+
+/* letras pequeñas: solo relieve, sin brillos dentro, para que se lean de un vistazo */
+.tres :is(.letras, .letra-n) :is(.gl-l, .gl-b2) { stroke: none; }
+
+/* ---- taller: el estante es un cajón de juguete (el probador, en tres-premios.css) ---- */
+.tres .estante { --m: #7a4dff; --a: #fffaf0; --b: #f3e6ff; --canto: #b3a0da; margin: 14px max(17px, var(--der)) calc(22px + var(--aba)) 8px; border-radius: 28px; padding: 13px 11px 24px; }
+.tres .tabs button { background: var(--pieza); box-shadow: var(--relieve), 0 4px 0 var(--canto), 0 8px 8px -2px #2b154033; } .tres .tabs .sel { color: #fff; text-shadow: 0 2px 0 #3a14a866; background: linear-gradient(#a283ff, #7a4dff 60%, #6a3bf0); box-shadow: inset 0 2px 0 #d9ccff, inset 0 -3px 0 #5427cf, 0 4px 0 #3f1aa8, 0 8px 8px -2px #2b154040; }
+.tres .cosas-t button.sel { background: linear-gradient(#fff 0 42%, #d6fff5); box-shadow: var(--luz), 0 0 0 5px var(--turq), 0 6px 0 5px #2b154047, 0 6px 0 5px var(--turq), var(--suave); } .tres .cosas-t .caro { opacity: 1; background: linear-gradient(#efe8f9, #ddd1ee); } .tres .cosas-t .caro > svg { opacity: .55; }
+
+/* ---- mi mundo ---- */
+.tres .cajon { left: max(12px, var(--izq)); right: max(12px, var(--der)); bottom: calc(15px + var(--aba)); height: 104px; padding: 12px 14px; border-radius: 26px; scrollbar-width: none; background: linear-gradient(#fff1cf, #ffdc92); box-shadow: inset 0 5px 7px #2b154038, 0 0 0 6px #ff9a3d, 0 -2px 0 6px #ffffff8f, 0 -2px 0 6px #ff9a3d, 0 6px 0 6px #2b154059, 0 6px 0 6px #ff9a3d, 0 16px 22px 4px #2b154066; }
+.tres .cajon b { box-shadow: 0 2px 0 #170826; } .tres .pegada svg, .tres .arrastra svg { filter: drop-shadow(0 5px 3px #2b15404d); }
+.tres .fondos button { box-shadow: inset 0 4px 4px #ffffff99, inset 0 -5px 5px #2b154033, 0 4px 0 #a08bc9, 0 9px 10px #2b154059; }
+
+/* ---- menú del mapa ---- */
+.tres .menu button { --t: #dff7d6; --canto: #79b765; background: linear-gradient(#fff, var(--t)); box-shadow: var(--luz), inset 0 -3px 0 #2b154014, 0 6px 0 var(--canto), 0 13px 14px -2px #2b154066; text-shadow: 0 1px 0 #fff; }
+.tres .menu button:nth-child(2) { --t: #ffd9e6; --canto: #d97a9f; } .tres .menu button:nth-child(3) { --t: #ffeeb0; --canto: #d79f24; } .tres .menu button:nth-child(4) { --t: #d5ebff; --canto: #6ea4da; } .tres .menu button:nth-child(5) { --t: #e5dbff; --canto: #9079d8; }
+.tres .menu button:active { transform: translateY(5px); box-shadow: var(--luz), inset 0 -3px 0 #2b154014, 0 1px 0 var(--canto); } .tres .menu .nuevo { box-shadow: var(--luz), 0 0 0 4px var(--sol), 0 6px 0 4px #c97a00, 0 13px 14px #2b154066; }
+
+/* ---- código ---- */
+.tres .p-codigo { background: none; } .tres .p-codigo .rayos { opacity: .8; } .tres .dos > i { color: #fff; -webkit-text-stroke: 7px #34175a; paint-order: stroke fill; } .tres .codigo .carta-c { border: 6px solid var(--sol); --canto: var(--sol2); }
+
+/* ---- zona de mayores: el mismo juguete, más sobrio ---- */
+.tres #mayores { background: linear-gradient(#fffaf0, #f6ecff); width: min(706px, calc(100vw - 38px)); max-height: calc(100dvh - 46px); overflow: hidden auto; scrollbar-width: none; box-shadow: inset 0 3px 0 #fff, 0 0 0 7px #7a4dff, 0 -2px 0 7px #cdb8ff, 0 7px 0 7px #4a22c4, 0 20px 40px 6px #14062399; }
+.tres #mayores::backdrop { background: #2b154099; } .tres .panel header h2 { margin: 0; font-size: 27px; } .tres .panel h3 { color: #5a2fe0; }
+.tres .cuentas button { background: linear-gradient(#a283ff, #7a4dff 60%, #6a3bf0); box-shadow: inset 0 2px 0 #d9ccff, inset 0 -3px 0 #5427cf, 0 5px 0 #3f1aa8, 0 10px 11px -2px #2b154059; text-shadow: 0 2px 0 #3a14a866; } .tres .cuentas button:active { transform: translateY(4px); }
+.tres .panel section { margin-top: 18px; padding: 2px 14px 14px; border-radius: 22px; background: #fff; box-shadow: inset 0 -3px 0 #e6dcf7, 0 3px 0 #cbbbe8, 0 8px 12px #2b15401f; } .tres .panel section h3 { margin-top: 12px; }
+.tres .panel input:not([type=checkbox]), .tres .panel select { border: 2px solid #cbbbe8; background: #faf7ff; box-shadow: inset 0 3px 3px #2b154021; } .tres .niveles span { box-shadow: inset 0 -2px 0 #2b154024; } .tres .dias i { background: linear-gradient(90deg, #a283ff, #6a3bf0); }
+.tres .borra { background: linear-gradient(#ff9a7d, #ff6b4a); box-shadow: inset 0 2px 0 #ffd0c2, 0 4px 0 #b93b20, 0 8px 10px #2b154033; }
+
+/* ---- tamaños ---- */
+@media (max-width: 699px) { .tres .p-niveles .rejilla { grid-template-columns: repeat(auto-fill, minmax(87px, 1fr)); gap: 11px 9px; } .tres .dinos { gap: 12px 9px; } }
+@media (orientation: portrait) {
+  .tres .taller { background: linear-gradient(#0000 42%, #7c4df0 52%, #5a2fe0); } /* bajo el estante sigue el suelo del probador */
+  .tres .estante { margin: 8px 15px calc(21px + var(--aba)); } .tres .letras { gap: 9px 7px; }
+  .tres .p-abc .hoja { padding: 12px 11px 14px; } .tres .visor { gap: 10px; margin-bottom: 12px; } .tres .grande-l { height: min(30vw, calc(17.5 * var(--vh))); }
+}
+@media (min-width: 700px) and (min-height: 600px) { .tres .hoja { --lado: max(40px, var(--izq), var(--der), calc(50vw - 540px)); inset-block: calc(var(--barra) + 18px) calc(34px + var(--aba)); border-radius: 38px; padding: 20px 22px 30px; } .tres .rejilla { --grueso: 7px; } }
+@media (max-width: 420px), (max-height: 500px) and (orientation: landscape) { .tres .pasos { height: 40px; } }
+@media (max-height: 500px) and (orientation: landscape) {
+  .tres .hoja { inset: calc(var(--barra) + 9px) max(15px, var(--izq), var(--der)) max(15px, var(--aba)); border-radius: 24px; padding-top: 10px; }
+  .tres .estante { margin: 9px max(15px, var(--der)) max(15px, var(--aba)) 8px; border-radius: 24px; } .tres .cajon { height: 78px; padding: 6px 12px; }
+  .tres .codigo { padding: 10px 16px calc(82px + var(--aba)); gap: 12px; } .tres .codigo h2 { margin-bottom: 2px; } .tres .codigo .carta-c { width: calc(38 * var(--vh)); aspect-ratio: 1; }
+}

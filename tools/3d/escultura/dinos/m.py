@@ -1,0 +1,17 @@
+# Memo: parasaurio color chocolate, siempre con su manzana
+D=Dino('m','#b5623a',v='#ffe2b3',g='#9a4a2a',acento='#ff9838',iris='#3fae4a',mejilla='#ff6a5a')
+D.cola([[12,134,4],[24,152,10],[50,164,18],[80,158,24]],-14)
+D.torso(98)
+for x in(76,120): D.pie(x,14,1.02)
+D.tinta(trazo('M18 128L10 150M34 138L24 166M53 142L42 180',7.5))
+D.claro(el(104,152,27,30),0).letra(104,152,38)
+D.brazo([[74,126,8.5,-6],[58,138,7,0],[60,152,6.5,8]],'I').brazo([[122,128,8,-6],[144,140,7.5,4],[160,137,7,10]],'D')
+D.cabeza('pico',92,72,1,0,z=12,ojos=dict(x=-8,y=-6,r=16,x2=25),boca=(6,18,58,12,12),nariz=(62,-4,2.4,9),colorete=(-24,14))
+D.mas(D._local(tubo([[14,-26,17,-4],[-14,-43,16,-6],[-42,-56,12,-9],[-70,-54,8,-10]])),'cabeza',8)
+D.tinta(D._plano(quita(trazo('M-24 -76L-15 -24M-43 -80L-35 -34M-61 -76L-56 -36',8.5),el(0,-3,43,42))))
+# la manzana, en la mano
+z=38; man=menos(junta(E(165,119,z,14.5,18,17),E(180,119,z,14.5,18,17),k=9),E(172.5,99,z,9,7,9),4)
+D.pieza('#ff3b3f',man,'brazoD',g='#d81f3a',brillo=True,tri=420).pieza('#7c4a24',tubo([[172,108,1.9,z],[173,99,1.9,z],[177,92,2.4,z]]),'brazoD')
+D.pieza('#5fd64a',inflada(svg('M175 99C179 89 190 88 195 91C191 100 182 103 175 99Z'),lambda x,y:z+2+.25*(x-175),2.4,4),'brazoD',g='#3db535')
+D.bola('#ffb3ae',161,112,z+14.6,2.9,4.6,1.4,'brazoD',mira=(-.45,-.3,1),fino=2)
+D.guarda()

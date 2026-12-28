@@ -1,1 +1,5 @@
-/* 3D · mapa (todo dentro de .tres) */
+/* 3D · mapa (todo dentro de .tres): el lienzo pinta tierra, pedestales, letras y carteles; aquí quedan los botones, transparentes */
+.en3dm .zona { content-visibility: visible; overflow: visible; } .en3dm .camino, .en3dm .adorno, .en3dm .cerrada::after, .en3dm .nodo.es::before, .en3dm .nodo .aqui, .en3dm .nodo .placa { display: none; }
+.en3dm .nodo .fig { visibility: hidden; animation: none; } .en3dm .nodo.pinta .fig { visibility: visible; inset: 4% 14% 34%; }
+.en3dm .zona h2 { opacity: 0; pointer-events: none; } /* el nombre va pintado en el cartel 3D */
+.en3dm .nodo .manita { left: 58%; top: 16%; }

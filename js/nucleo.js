@@ -100,7 +100,8 @@ globalThis.J = globalThis.J || {};
     for (const q of ps) {
       q.vy += q.g * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.a += q.w * dt; q.vx *= 1 - q.r * dt;
       g.save(); g.translate(q.x, q.y); g.rotate(q.a); g.globalAlpha = Math.min(1, q.v * 2.5); g.fillStyle = q.c;
-      if (q.f === 'e') { g.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? q.s * 0.45 : q.s, k = i * Math.PI / 5; g.lineTo(Math.sin(k) * r, -Math.cos(k) * r); } g.fill(); }
+      if (J.tresd && J.chispa3d) J.chispa3d(g, q);
+      else if (q.f === 'e') { g.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? q.s * 0.45 : q.s, k = i * Math.PI / 5; g.lineTo(Math.sin(k) * r, -Math.cos(k) * r); } g.fill(); }
       else if (q.f === 'c') { g.beginPath(); g.arc(0, 0, q.s, 0, 7); g.fill(); }
       else g.fillRect(-q.s / 2, -q.s / 3, q.s * Math.abs(Math.cos(q.a * 2)) + 1, q.s * 0.66);
       g.restore();

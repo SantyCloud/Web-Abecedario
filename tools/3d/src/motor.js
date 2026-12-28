@@ -15,9 +15,9 @@ const PAPEL = '.hoja, .estante, .cajon, .tablero, .arrastra, #barra, dialog, .me
 
 export const M = { tipos: {}, guiones: [], mundos: [], listo: false, activa: false, t: 0, dt: 0, W: 0, H: 0, k: 1, d: 10, enc: { ...ENCUADRE }, mundo: null, velo: 0, X: 0, geos: {}, azar: Math.random };
 
-/* ---------- carga de esculturas (una vez cada archivo) ---------- */
+/* ---------- carga de esculturas (una vez cada archivo) ---------- la promesa lleva .hecho cuando ya está, para no esperar un cuadro */
 const traidos = new Map();
-M.trae = nombre => { if (!traidos.has(nombre)) traidos.set(nombre, carga(M.base + '3d/' + nombre + '.bin').then(g => (M.geos[nombre] = g), e => { traidos.delete(nombre); throw e; })); return traidos.get(nombre); };
+M.trae = nombre => { if (!traidos.has(nombre)) traidos.set(nombre, carga(M.base + '3d/' + nombre + '.bin').then(g => { traidos.get(nombre).hecho = true; return M.geos[nombre] = g; }, e => { traidos.delete(nombre); throw e; })); return traidos.get(nombre); };
 
 /* ---------- cielo, luces y entorno ---------- */
 const CIELO = q => new T.ShaderMaterial({ depthWrite: false, depthTest: false, uniforms: { uT: { value: 0 }, uA: { value: 1 }, uS: { value: new T.Vector2(...(q.posSol || [.8, .75])) }, uV: { value: 0 } }, vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 1., 1.); }',
@@ -85,7 +85,7 @@ class Espejo {
   constructor(el, tipo, par) { Object.assign(this, { el, tipo, par, def: M.tipos[tipo], vivo: true, info: { op: 1, w: 1, h: 1, izq: false, px: 0, py: 0, esc: 1 } }); this.pide(); }
   async pide() {
     const { def, el } = this; let par = this.par;
-    try { await def.trae?.(par); } catch (e) { console.warn('Sin figura', this.tipo, e); return; }
+    try { const q = def.trae?.(par); if (q && !q.hecho) await q; } catch (e) { console.warn('Sin figura', this.tipo, e); return; }
     if (!this.vivo) return; par = this.par; const k = claveDe(this.tipo, par), l = libres.get(k); this.k = k;
     this.fig = l?.length ? l.pop() : def.crea(par, M); this.fig.cambia?.(par, true); if (!this.g) { this.g = new T.Group(); this.g.matrixAutoUpdate = false; } this.g.add(this.fig.o); this.g.visible = false; M.E.add(this.g); this.t0 = M.t; this.mesa = (def.capa || 'mundo') === 'mesa' || el.dataset.capa === 'mesa'; if (this.mesa) this.fig.o.traverse(q => { if (q.isMesh) { q.castShadow = q.receiveShadow = false; for (const m of [].concat(q.material)) if (m.fog) { m.fog = false; m.needsUpdate = true; } } });
     if (el.ownerSVGElement === null && el.tagName.toLowerCase() === 'svg') { const [ax, ay] = def.ancla || [def.caja[0] / 2, def.caja[1] / 2], u = def.unidad; this.sondas = [[ax, ay], [ax + u, ay], [ax, ay - u]].map(([x, y]) => { const q = document.createElementNS(NS, 'rect'); q.setAttribute('x', x - .005); q.setAttribute('y', y - .005); q.setAttribute('width', .01); q.setAttribute('height', .01); q.setAttribute('fill', 'none'); q.setAttribute('class', 'sonda'); el.append(q); return q; }); }
@@ -118,7 +118,7 @@ function sincroniza() {
   for (const [el, e] of [...espejos]) if (!hay.has(el) || el.dataset.f3 !== e.tipo || el.closest('[data-suyo]')) { e.cierra(); espejos.delete(el); }
   for (const el of hay) {
     if (el.closest('[data-suyo]')) continue; // un guion lo lleva por su cuenta
-    if (el.closest(PAPEL)) { retrata(el); continue; }
+    if (el.closest(PAPEL) && !el.closest('[data-vivo]')) { retrata(el); continue; }
     const par = el.dataset.par || '', e = espejos.get(el); if (e) e.cambia(par); else espejos.set(el, new Espejo(el, el.dataset.f3, par));
   }
   const g = [...vivos.values()].filter(x => x.encuadre).at(-1), quiere = g ? (typeof g.encuadre === 'function' ? g.encuadre(M) : g.encuadre) : {}, j = JSON.stringify(quiere) + (quiere.pon ? quiere.pon.nombre || vivos.size : '');
@@ -141,7 +141,7 @@ async function revela() {
     const fig = def.crea(par, M); fig.cambia?.(par, true); const g = new T.Group(); g.add(fig.o); g.position.set((ax - w / 2) / def.unidad, (h / 2 - ay) / def.unidad, 0); F.E.add(g); for (let i = 0; i < 6; i++) fig.cuadro?.(.05, 1.2, { op: 1, w: 1, h: 1, esc: 1, foto: true, t: 9 }, null);
     const hu = h / def.unidad; F.cam.aspect = w / h; F.cam.position.set(0, 0, hu / 2 / Math.tan(8 * RAD)); F.cam.updateProjectionMatrix();
     const v = new T.Vector4(), pr = r.getPixelRatio(), ex = r.toneMappingExposure; r.getViewport(v); r.toneMappingExposure = 1; r.setViewport(0, 0, n / pr, al / pr); r.setScissor(0, 0, n / pr, al / pr); r.setScissorTest(true); r.setClearColor(0, 0); r.clear(); const sh = r.shadowMap.autoUpdate; r.shadowMap.autoUpdate = false; r.render(F.E, F.cam); r.shadowMap.autoUpdate = sh;
-    const c = document.createElement('canvas'); c.width = n; c.height = al; c.getContext('2d').drawImage(M.lienzo, 0, M.lienzo.height - al, n, al, 0, 0, n, al); r.setScissorTest(false); r.setViewport(v); r.toneMappingExposure = ex; F.E.remove(g); fig.suelta?.(); ok(c.toDataURL('image/png'));
+    const c = document.createElement('canvas'); c.width = n; c.height = al; c.getContext('2d').drawImage(M.lienzo, 0, M.lienzo.height - al, n, al, 0, 0, n, al); r.setScissorTest(false); r.setViewport(v); r.toneMappingExposure = ex; if (M.lienzo.style.visibility !== 'hidden' && !M.sinPintar && M.W) r.render(M.E, M.cam); /* la foto se hizo sobre este mismo lienzo: se vuelve a pintar la escena para que no se vea un instante en la esquina */ F.E.remove(g); fig.suelta?.(); ok(c.toDataURL('image/png'));
   } catch (e) { console.warn('Sin foto', tipo, par, e); ok(''); } finally { revela.va = false; }
 }
 
@@ -167,7 +167,9 @@ export async function arranca({ base = '', caja, detalle = 1 }) {
   await M.trae('rapi'); M.listo = true; M.activa = true; requestAnimationFrame(bucle); return M;
 }
 let ant = 0, suma = 0, cuenta = 0, lento = 0;
-function bucle(ahora) { requestAnimationFrame(bucle); const real = (ahora - ant) / 1000; ant = ahora; if (!M.activa || M.perdido || globalThis.J?.enPausa?.()) return; try { M.cuadro(Math.min(.05, real), real); } catch (e) { if (!bucle.dicho) { bucle.dicho = true; console.error(e); } } }
+/* El siguiente cuadro se pide justo después de este, para ir detrás del juego: primero mueve él las cosas y luego se pintan. */
+const canal = new MessageChannel(); canal.port1.onmessage = () => requestAnimationFrame(bucle);
+function bucle(ahora) { canal.port2.postMessage(0); const real = (ahora - ant) / 1000; ant = ahora; if (!M.activa || M.perdido || globalThis.J?.enPausa?.()) return; try { M.cuadro(Math.min(.05, real), real); } catch (e) { if (!bucle.dicho) { bucle.dicho = true; console.error(e); } } }
 M.cuadro = (dt, real = dt) => {
   M.t += dt; M.dt = dt; const t = M.t; if (sucio) sincroniza(); if (!M.W) return;
   const plano = M.enc.tipo === 'plano'; if (plano) M.lente(M.enc.quieta ? 0 : Math.sin(t * .35) * .18, M.enc.quieta ? 0 : Math.sin(t * .27) * .06);

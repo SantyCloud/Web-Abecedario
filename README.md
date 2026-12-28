@@ -41,6 +41,7 @@ El progreso se guarda en el navegador de cada aparato; no se envía a ningún si
 | `js/sonido.js` | Música y efectos (sintetizados) y voz |
 | `js/arte-*.js`, `css/arte.css` | Personajes, dinos y mundos |
 | `js/dibujos.js` | Dibujos de las palabras |
+| `img/cosas/` | Los mismos dibujos en 3D (se generan con `tools/cosas3d.py`) |
 | `audio/` | Locuciones, un archivo por letra |
 | `tools/` | Lo que genera los dibujos y las voces |
 

@@ -32,7 +32,7 @@ globalThis.J = globalThis.J || {};
   P.historia = async p => {
     J.barra({ rayitos: false });
     p.el.innerHTML = `<div class="paisaje"></div><div class="vineta"><div class="v-rapi">${J.heroe('quieto')}</div><div class="v-borron">${J.borron({ vida: 1, cara: 'burlon' })}</div>
-      <div class="v-letras">${J.baraja(J.alfabeto).slice(0, 12).map((x, i) => `<i style="--i:${i};--c:${J.COLOR[i % 6]}">${J.glifo(J.may(x), { grosor: 18 })}</i>`).join('')}</div></div>
+      <div class="v-letras">${J.baraja(J.alfabeto).slice(0, 12).map((x, i) => `<i data-l="${J.may(x)}" style="--i:${i};--c:${J.COLOR[i % 6]}">${J.glifo(J.may(x), { grosor: 18 })}</i>`).join('')}</div></div>
       <button class="btn grande si" hidden>${J.ic.seguir}<span>¡Vamos!</span></button>`;
     J.pintarEscena(p.el.querySelector('.paisaje'), 0, { suelo: true });
     const b = p.el.querySelector('.btn'), v = p.el.querySelector('.vineta');
@@ -207,7 +207,7 @@ globalThis.J = globalThis.J || {};
     }));
     J.E.debe = ''; p.ayuda(null); caja.innerHTML = J.regalo(2); caja.classList.add('abierta'); J.fx.fanfarria(); J.confeti(110);
     if (tipo === 'pegatina') {
-      const x = J.nuevaPegatina(); dentro.innerHTML = `<div class="pega sale">${J.dibujo(x)}</div>`;
+      const x = J.nuevaPegatina(); dentro.innerHTML = `<div class="pega sale" ${J.f3('pega', x)}>${J.dibujo(x)}</div>`;
       J.vuelaRayitos(caja, 3); await p.di('comun:pegatina');
     } else {
       const c = tipo === 'enorme' ? 40 : 15; dentro.innerHTML = `<div class="monton sale">${J.rayito()}<b>+${c}</b></div>`;
@@ -256,7 +256,7 @@ globalThis.J = globalThis.J || {};
     q = p.hijo('etapa premio trofeo'); /* trofeo y una pieza nueva para Rapi */
     let regalo = null, pegas = [];
     if (primera) { const libres = Object.entries(J.tienda).flatMap(([t, a]) => a.filter(x => !J.E.tiene[t].includes(x.id)).map(x => [t, x])).sort((a, b) => b[1].precio - a[1].precio); if (libres[0]) { regalo = libres[0]; J.E.tiene[regalo[0]].push(regalo[1].id); J.E.puesto[regalo[0]] = regalo[1].id; J.gana(40); } else { J.gana(40); pegas = [0, 1, 2].map(() => J.nuevaPegatina()); } }
-    q.el.innerHTML = `<div class="rayos"></div><div class="podio"><div class="copa sale">${J.trofeo(n)}</div><div class="rapi-p">${J.heroe('fiesta')}</div></div>${pegas.length ? `<div class="trio">${pegas.map(x => `<div class="pega">${J.dibujo(x)}</div>`).join('')}</div>` : ''}${regalo ? `<h2 class="nombre-d">${J.esc(regalo[1].nombre)}</h2>` : ''}`;
+    q.el.innerHTML = `<div class="rayos"></div><div class="podio"><div class="copa sale">${J.trofeo(n)}</div><div class="rapi-p">${J.heroe('fiesta')}</div></div>${pegas.length ? `<div class="trio">${pegas.map(x => `<div class="pega" ${J.f3('pega', x)}>${J.dibujo(x)}</div>`).join('')}</div>` : ''}${regalo ? `<h2 class="nombre-d">${J.esc(regalo[1].nombre)}</h2>` : ''}`;
     J.fx.fanfarria(); J.confeti(200); await q.di(J.bien(), regalo ? 'comun:estreno' : pegas.length ? 'comun:pegatina' : 'comun:bien7'); await siguiente(q); q.cerrar();
     if (n === 4 && !J.E.final) J.ir('final'); else J.descansa(() => J.ir('mapa', { recien: 'mundo' }));
   };
@@ -268,7 +268,7 @@ globalThis.J = globalThis.J || {};
     let q = p.hijo(); await J.juegos.puente(q, { desde: 0, hasta: 27, llega: Math.min(25, J.E.puente), alPasar: i => { J.E.puente = i; J.guarda(); } }); q.cerrar();
     J.E.final = true; J.E.puente = 0; J.guarda();
     q = p.hijo('etapa premio fin');
-    q.el.innerHTML = `<div class="rayos"></div><div class="coro">${J.alfabeto.map((x, i) => `<i style="--i:${i}">${J.dino(x)}</i>`).join('')}</div><div class="podio"><div class="rapi-p">${J.heroe('fiesta')}</div><div class="v-borron">${J.borron({ vida: 0, cara: 'feliz' })}</div></div>`;
+    q.el.innerHTML = `<div class="rayos"></div><div class="coro" data-suyo>${J.alfabeto.map((x, i) => `<i style="--i:${i}">${J.dino(x)}</i>`).join('')}</div><div class="podio"><div class="rapi-p">${J.heroe('fiesta')}</div><div class="v-borron">${J.borron({ vida: 0, cara: 'feliz' })}</div></div>`;
     J.confeti(260); J.fx.fanfarria(); await q.di('comun:final'); await q.di('comun:final_borron'); J.confeti(200); await siguiente(q); J.ir('mapa', { recien: true });
   };
 
@@ -301,7 +301,7 @@ globalThis.J = globalThis.J || {};
   P.taller = p => {
     J.barra({ salir: () => J.ir('mapa', { recien: true }), repite: () => J.di('comun:taller') });
     const TABS = [['casco', 'Cascos'], ['color', 'Colores'], ['patines', 'Patines'], ['estela', 'Estelas']]; let tab = 'casco';
-    p.el.innerHTML = `<div class="taller"><div class="modelo"><div class="rapi-t"></div><div class="estela-t"></div></div><div class="estante"><div class="tabs">${TABS.map(([k, t]) => `<button data-t="${k}">${t}</button>`).join('')}</div><div class="rejilla cosas-t"></div></div></div>`;
+    p.el.innerHTML = `<div class="taller"><div class="modelo"><div class="rapi-t" data-suyo></div><div class="estela-t"></div></div><div class="estante"><div class="tabs">${TABS.map(([k, t]) => `<button data-t="${k}">${t}</button>`).join('')}</div><div class="rejilla cosas-t"></div></div></div>`;
     const modelo = p.el.querySelector('.rapi-t'), est = p.el.querySelector('.cosas-t');
     const pinta = pose => {
       modelo.innerHTML = J.heroe(pose || 'quieto'); p.el.querySelector('.estela-t').innerHTML = J.estela(J.E.puesto.estela).repeat(3);
@@ -322,7 +322,7 @@ globalThis.J = globalThis.J || {};
   /* ============ Mi mundo: escena libre con pegatinas ============ */
   P.mundo = p => {
     J.barra({ salir: () => J.ir('mapa', { recien: true }), repite: () => J.di('comun:mimundo') });
-    p.el.innerHTML = `<div class="paisaje"></div><div class="tablero"></div><div class="fondos">${J.mundos.map((m, n) => J.E.todo || !n || J.E.jefes[n - 1] ? `<button data-n="${n}" style="background:${J.escena[n].cielo}" aria-label="${m.nombre}"></button>` : '').join('')}</div><div class="cajon"></div>`;
+    p.el.innerHTML = `<div class="paisaje"></div><div class="tablero" data-vivo></div><div class="fondos">${J.mundos.map((m, n) => J.E.todo || !n || J.E.jefes[n - 1] ? `<button data-n="${n}" style="background:${J.escena[n].cielo}" aria-label="${m.nombre}"></button>` : '').join('')}</div><div class="cajon"></div>`;
     const tab = p.el.querySelector('.tablero'), cajon = p.el.querySelector('.cajon'), paisaje = p.el.querySelector('.paisaje');
     const fondo = () => { paisaje.innerHTML = ''; J.pintarEscena(paisaje, J.E.fondoMundo, { suelo: true }); }; fondo();
     const figura = k => k.startsWith('dino:') ? J.dino(k.slice(5)) : J.dibujo(k);
@@ -331,7 +331,7 @@ globalThis.J = globalThis.J || {};
       const todo = [...Object.entries(J.E.pegatinas), ...J.conocidas().map(id => ['dino:' + id, 1])].filter(([k, c]) => c > (usadas[k] || 0));
       cajon.innerHTML = todo.map(([k, c]) => `<div class="pega" data-k="${k}">${figura(k)}${c - (usadas[k] || 0) > 1 ? `<b>${c - (usadas[k] || 0)}</b>` : ''}</div>`).join('') || (J.E.mundo.length ? '' : '<p>Gana pegatinas jugando y pégalas aquí.</p>');
     };
-    const pintaTab = () => { tab.innerHTML = J.E.mundo.map((o, i) => `<div class="pegada" data-i="${i}" style="left:${o.x * 100}%;top:${o.y * 100}%">${figura(o.k)}</div>`).join(''); };
+    const pintaTab = () => { tab.innerHTML = J.E.mundo.map((o, i) => `<div class="pegada" ${o.k.startsWith('dino:') ? '' : J.f3('pega', o.k)} data-i="${i}" style="left:${o.x * 100}%;top:${o.y * 100}%">${figura(o.k)}</div>`).join(''); };
     pintaCajon(); pintaTab(); J.di('comun:mimundo');
     p.al('.fondos', 'click', e => { const b = e.target.closest('button'); if (b) { J.E.fondoMundo = +b.dataset.n; J.guarda(); J.fx.toque(); fondo(); } });
     let a = null; /* arrastre en curso */
@@ -430,6 +430,7 @@ globalThis.J = globalThis.J || {};
         
         <label>Música <select id="aj-musica"><option value="2">Normal</option><option value="1">Bajita</option><option value="0">Apagada</option></select></label>
         <label>Proponer un descanso <select id="aj-descanso"><option value="10">A los 10 minutos</option><option value="15">A los 15 minutos</option><option value="20">A los 20 minutos</option><option value="30">A los 30 minutos</option><option value="0">Nunca</option></select></label>
+        <label>Gráficos <select id="aj-graficos"><option value="3d">En 3D</option><option value="dibujo">Dibujados (si va lento)</option></select></label>
         <label class="fila-c"><input type="checkbox" id="aj-todo"> Abrir todas las letras y mundos</label></section>
       <section><h3>Cómo enseña</h3><p>Cada letra tiene cuatro pruebas de uno o dos minutos: conocerla y escribirla, atraparla en la carrera y dos juegos de sonido, parejas o palabras. Empieza por las vocales, sigue con las consonantes más frecuentes y no junta letras parecidas hasta que las domina. Cada día, antes de seguir, repasa las que más le cuestan.</p>
         <p>Diez o quince minutos al día enseñan más que una hora seguida. Si juegan juntos, pídele que busque en casa cosas que empiecen con la letra del día.</p></section>
@@ -438,10 +439,11 @@ globalThis.J = globalThis.J || {};
       ${J.hayNube() ? `<section><h3>Su código secreto</h3>${J.E.codigo ? `<div class="dos">${J.E.codigo.split('-').map(cartaCodigo).join('<i>+</i>')}</div><p>Para seguir en otro celular o tableta: abre allí el juego, toca «Ya tengo código» en la portada y elige estos dos dibujos. El nombre del niño no se envía. Quien sepa el código puede ver y cambiar su progreso.</p>` : '<p>Todavía no tiene código. Se le da al tocar Jugar, con internet.</p>'}<button class="otro-codigo">Entrar con otro código</button></section>` : ''}
       <section><h3>Empezar de cero</h3><p>Borra letras, dinos, pegatinas y rayitos de este juego.</p><button class="borra">Borrar el progreso</button></section></div>`;
     const $ = s => d.querySelector(s);
-    $('#aj-musica').value = J.E.musica; $('#aj-descanso').value = J.E.descanso; $('#aj-todo').checked = J.E.todo;
+    $('#aj-musica').value = J.E.musica; $('#aj-descanso').value = J.E.descanso; $('#aj-todo').checked = J.E.todo; $('#aj-graficos').value = J.graficos();
     $('#aj-nombre').oninput = e => { J.E.nombre = e.target.value.trim(); J.guarda(); };
     $('#aj-musica').onchange = e => J.ponMusica(+e.target.value);
     $('#aj-descanso').onchange = e => { J.E.descanso = +e.target.value; J.guarda(); };
+    $('#aj-graficos').onchange = e => J.graficos(e.target.value, true);
     $('#aj-todo').onchange = e => { J.E.todo = e.target.checked; J.guarda(); };
     const oc = $('.otro-codigo'); if (oc) oc.onclick = () => { destino = 'entrar'; d.close(); };
     let seguro = false; $('.borra').onclick = e => { if (!seguro) { seguro = true; e.target.textContent = 'Toca otra vez para borrarlo todo'; return; } J.borraTodo(); d.close(); };

@@ -28,7 +28,20 @@ function piedra() { let g = new T.IcosahedronGeometry(.5, 5); g.deleteAttribute(
 function costillas() { const g = [], b = (p, n) => mez(C('#d8b98c'), C('#fff4dc'), .6 + n.y * .4); for (let i = 0; i < 6; i++) for (const d of [-1, 1]) { const e = 1 - Math.abs(i - 2.2) * .12, cv = new T.CatmullRomCurve3([[0, 2.1 * e, 0], [d * .75 * e, 1.95 * e, 0], [d * 1.12 * e, 1.1 * e, .1], [d * .85 * e, .1, .25]].map(q => new T.Vector3(q[2] + i * .72 - 1.8, q[1], q[0]))); const t = new T.TubeGeometry(cv, 18, .11 * e, 9), p = t.attributes.position; g.push(tinta(t, b)); const f = new T.SphereGeometry(.12 * e, 9, 7); const q = cv.getPoint(1); f.translate(q.x, q.y, q.z); g.push(tinta(f, b)); } for (let i = 0; i < 8; i++) { const v = new T.SphereGeometry(.27, 14, 10); v.scale(1.25, .82, 1); v.translate(i * .5 - 1.8, 2.10 - Math.pow(i - 3.2, 2) * .022, 0); g.push(tinta(v, b)); } return mergeGeometries(g); }
 function flecha() { const s = new T.Shape([[-.34, .92], [.02, .92], [.40, 0], [.02, -.92], [-.34, -.92], [.04, 0]].map(q => new T.Vector2(...q))), g = new T.ExtrudeGeometry(s, { depth: .03, bevelSize: .035, bevelThickness: .03, bevelSegments: 3 }); g.rotateX(-Math.PI / 2); return tinta(g, () => C('#ff5b3d')); }
 
-
+/* para el mapa de aventura: colores del terreno y piezas más ligeras */
+export const tierra = { a: '#2f9a45', b: '#8fd24c', camino: '#ffe6ad', borde: '#a9683a' };
+export function adornosMapa(K) {
+  const ligero = (h, r, osc, cla, n) => { const P = new Pieza(); for (const [x, y, z, e] of [[0, h + .45, 0, 1.12], [.85, h, .25, .82], [-.85, h - .05, .15, .86], [.1, h - .1, -.75, .8]].slice(0, n)) copa(P, x, y, z, e, Math.round(46 * e), osc, cla); return mergeGeometries([tronco(h + .2, r, .15), P.geo()]); };
+  return [
+    { geo: ligero(1.7, .24, C('#0b5f43'), C('#93db55'), 4), mat: K.verde, e: [.72, 1], n: 13 },
+    { geo: ligero(1.3, .2, C('#0b6152'), C('#5fd08c'), 3), mat: K.verde, e: [.7, 1.05], n: 9 },
+    { geo: arbusto(C('#0a5a3f'), C('#7fd050')), mat: K.verde, e: [.5, .95], n: 14 },
+    { geo: helecho({ frondas: 6, l: .9 }), mat: K.verde, e: [.7, 1.1], sombra: false, n: 12 },
+    { geo: seta('#ff5a7d'), mat: K.duro, e: [.8, 1.6], n: 7 }, { geo: seta(), mat: K.duro, e: [.8, 1.5], n: 6 },
+    { geo: flor('#ff77b8'), mat: K.verde, e: [.8, 1.25], sombra: false, n: 16 }, { geo: flor('#ffffff', '#ffb52e'), mat: K.verde, e: [.8, 1.2], sombra: false, n: 14 },
+    { geo: piedra(), mat: K.duro, e: [.4, 1.1], n: 9 }, { geo: costillas(), mat: K.duro, e: [.5, .62], n: 1.2 },
+  ];
+}
 export function crea(K) {
   const a = C('#2f8f3c'), b = C('#84c944'), t = C('#7a4a2c');
   K.suelo({ alto, color: (s, c) => mez(a, b, .5 + .3 * Math.sin(s * TAU / 24 * 3 + c * 1.3) + .25 * Math.sin(c * 2.1 + s * TAU / 24 * 5)).lerp(t, .8 * (1 - suave(Math.abs(c), .95, 1.55))) });
