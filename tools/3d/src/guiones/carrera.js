@@ -1,4 +1,4 @@
-import { T, mergeGeometries, RoundedBoxGeometry, TAU, C } from '../piezas.js';
+import { T, mergeGeometries, RoundedBoxGeometry, TAU, C, porPartes, sube } from '../piezas.js';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { plastico } from '../modelos.js';
 import { creaEstela, posa, CENTRO } from '../figuras/rapi.js';
@@ -78,24 +78,24 @@ const placa = () => mergeGeometries([en(caja(1.95, .09, 1.02, .04, R('#3a1a8c'),
 
 /* ---------- piezas: se hacen una vez ---------- */
 const inst = (g, m, n, { som = true, rec = false, col = false } = {}) => { const o = new T.InstancedMesh(g, m, n); o.count = 0; o.frustumCulled = false; o.castShadow = som; o.receiveShadow = rec; if (col) o.instanceColor = new T.InstancedBufferAttribute(new Float32Array(n * 3).fill(1), 3); return o; };
-let P = null; const COL = new T.Color();
-function piezas(M) {
-  if (P) return P; const VC = plastico({ color: '#ffffff', vertexColors: true, sombra: false, roughness: .55, filo: '#fff1d0', fuerza: .35 }), VB = plastico({ color: '#ffffff', vertexColors: true, sombra: false, roughness: .3, brillo: .9, filo: '#ffffff', fuerza: .5, calor: .10 });
-  const oro = plastico({ color: '#ffe03a', sombra: false, roughness: .25, brillo: 1, filo: '#fff6c0', fuerza: 1, calor: .5, emissive: '#8f6200' }), goma = plastico({ color: '#ffffff', sombra: false, roughness: .4, filo: '#ffffff', fuerza: .5, calor: .12 }), tinta = plastico({ color: '#5b22b4', sombra: false, roughness: .12, brillo: 1, filo: '#d49bff', fuerza: 1.5, calor: .5 }), letra = plastico({ color: '#31125e', roughness: .3, brillo: 1, filo: '#a27bff', fuerza: .5 });
-  const luz = new T.MeshBasicMaterial({ color: '#ffffff' }), raya = new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .5, depthWrite: false, fog: false }), g = new T.Group(), suelto = (geo, m, som = true) => { const o = new T.Mesh(geo, m); o.visible = false; o.castShadow = som; o.receiveShadow = false; g.add(o); return o; };
-  const I = { via: inst(new T.BufferGeometry(), VC, 64, { rec: true, col: true }), poste: inst(new T.BufferGeometry(), VC, 10, { rec: true }), remate: inst(new T.BufferGeometry(), VC, 20, { rec: true }), ray: inst(extr(silueta(RAYO, .05), .2, .055, '#fff'), oro, 40), gota: inst(new T.IcosahedronGeometry(1, 2), goma, 72, { som: false, col: true }), estrella: inst(extr(silueta(ESTRELLA, .06), .2, .06, '#fff', 2, 2), goma, 64, { som: false, col: true }), mancha: inst(mancha(), tinta, 8), ojos: inst(ojos(), VB, 8, { som: false }), flecha: inst(flecha(), luz, 3, { som: false, col: true }), raya: inst(new T.SphereGeometry(1, 6, 5), raya, 26, { som: false }) };
+const COL = new T.Color();
+const obra = porPartes(function* (M) { // una vez, y a ratos
+  const VC = plastico({ color: '#ffffff', vertexColors: true, sombra: false, roughness: .55, filo: '#fff1d0', fuerza: .35 }), VB = plastico({ color: '#ffffff', vertexColors: true, sombra: false, roughness: .3, brillo: .9, filo: '#ffffff', fuerza: .5, calor: .10 }); yield;
+  const oro = plastico({ color: '#ffe03a', sombra: false, roughness: .25, brillo: 1, filo: '#fff6c0', fuerza: 1, calor: .5, emissive: '#8f6200' }), goma = plastico({ color: '#ffffff', sombra: false, roughness: .4, filo: '#ffffff', fuerza: .5, calor: .12 }), tinta = plastico({ color: '#5b22b4', sombra: false, roughness: .12, brillo: 1, filo: '#d49bff', fuerza: 1.5, calor: .5 }), letra = plastico({ color: '#31125e', roughness: .3, brillo: 1, filo: '#a27bff', fuerza: .5 }); yield;
+  const luz = new T.MeshBasicMaterial({ color: '#ffffff' }), raya = new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .5, depthWrite: false, fog: false }), g = new T.Group(), suelto = (geo, m, som = true) => { const o = new T.Mesh(geo, m); o.visible = false; o.castShadow = som; o.receiveShadow = false; g.add(o); return o; }; yield;
+  const I = { via: inst(new T.BufferGeometry(), VC, 64, { rec: true, col: true }), poste: inst(new T.BufferGeometry(), VC, 10, { rec: true }), remate: inst(new T.BufferGeometry(), VC, 20, { rec: true }), ray: inst(extr(silueta(RAYO, .05), .2, .055, '#fff'), oro, 40), gota: inst(new T.IcosahedronGeometry(1, 2), goma, 72, { som: false, col: true }), estrella: inst(extr(silueta(ESTRELLA, .06), .2, .06, '#fff', 2, 2), goma, 64, { som: false, col: true }), mancha: inst(mancha(), tinta, 8), ojos: inst(ojos(), VB, 8, { som: false }), flecha: inst(flecha(), luz, 3, { som: false, col: true }), raya: inst(new T.SphereGeometry(1, 6, 5), raya, 26, { som: false }) }; yield;
   for (const o of Object.values(I)) g.add(o); I.raya.renderOrder = 5;
-  const mon = moneda(), fichas = Array.from({ length: 6 }, () => { const o = new T.Group(), d = new T.Mesh(mon, canto('#ff6b4a')), le = new T.Mesh(new T.BufferGeometry(), letra); d.castShadow = true; o.add(d, le); o.visible = false; g.add(o); return { o, d, le, el: null }; });
+  const mon = moneda(), fichas = Array.from({ length: 6 }, () => { const o = new T.Group(), d = new T.Mesh(mon, canto('#ff6b4a')), le = new T.Mesh(new T.BufferGeometry(), letra); d.castShadow = true; o.add(d, le); o.visible = false; g.add(o); return { o, d, le, el: null }; }); yield;
   // halo de la ficha que se ayuda a encontrar
-  const sol = []; for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; sol.push(en(extr(silueta([[-.13, 0], [.13, 0], [.03, .34], [-.03, .34]], .03), .08, .025, i % 2 ? '#ffd21e' : '#fff3b0', 2, 1), Math.cos(a) * 1.06, Math.sin(a) * 1.06, 0, 0, 0, a - Math.PI / 2)); }
+  const sol = []; for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; sol.push(en(extr(silueta([[-.13, 0], [.13, 0], [.03, .34], [-.03, .34]], .03), .08, .025, i % 2 ? '#ffd21e' : '#fff3b0', 2, 1), Math.cos(a) * 1.06, Math.sin(a) * 1.06, 0, 0, 0, a - Math.PI / 2)); } yield;
   // estela: una cinta de seis colores que recuerda por dónde ha pasado Rapi
-  const NC = 30, cg = new T.BufferGeometry(), ix = []; for (let c = 0; c < 6; c++) for (let i = 0; i < NC - 1; i++) { const o = c * NC * 2 + i * 2; ix.push(o, o + 1, o + 2, o + 2, o + 1, o + 3); } cg.setAttribute('position', new T.BufferAttribute(new Float32Array(NC * 36), 3)); cg.setAttribute('color', new T.BufferAttribute(new Float32Array(NC * 48), 4)); cg.setIndex(ix); const cinta = new T.Mesh(cg, new T.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: T.DoubleSide, fog: false })); cinta.frustumCulled = false; g.add(cinta);
+  const NC = 30, cg = new T.BufferGeometry(), ix = []; for (let c = 0; c < 6; c++) for (let i = 0; i < NC - 1; i++) { const o = c * NC * 2 + i * 2; ix.push(o, o + 1, o + 2, o + 2, o + 1, o + 3); } cg.setAttribute('position', new T.BufferAttribute(new Float32Array(NC * 36), 3)); cg.setAttribute('color', new T.BufferAttribute(new Float32Array(NC * 48), 4)); cg.setIndex(ix); const cinta = new T.Mesh(cg, new T.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, forceSinglePass: true, side: T.DoubleSide, fog: false })); cinta.frustumCulled = false; g.add(cinta); yield;
   const estela = creaEstela(M), eje = new T.Group(), cen = new T.Group(), yaw = new T.Group(); cen.add(yaw); eje.add(cen); g.add(eje, estela.o);
   // el personaje elegido; su sombra la echan unas bolas sencillas colgadas de los huesos: ahorra muchos triángulos
-  const yo = protagonista(yaw, R => { if (!R.bolas) { R.bolas = true; sombra(R); } R.yo.traverse(o => { if (o.isMesh) o.castShadow = !!o.userData.sombra; }); });
-  const nada = new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false }), bs = new T.SphereGeometry(1, 12, 8), sombra = R => { for (const [h, x, y, z, a, b, c] of [['cabeza', 0, 1.78, -.02, .36, .36, .36], ['cabeza', 0, 1.52, .42, .2, .15, .24], ['cadera', 0, 1.02, -.02, .22, .34, .24], ['cola1', 0, .76, -.52, .12, .12, .3], ['cola3', 0, 1.05, -1.1, .13, .3, .16], ['piernaD', .2, .26, .05, .11, .27, .24], ['piernaI', -.2, .26, .05, .11, .27, .24]]) { const o = new T.Mesh(bs, nada); o.position.set(x, y, z).sub(R.pos[h]); o.scale.set(a, b, c); o.castShadow = o.userData.sombra = true; R.H[h].add(o); } };
-  return P = { g, I, fichas, yo, estela, eje, cen, yaw, cinta, NC, halo: suelto(mergeGeometries(sol), VB, false), rampa: suelto(rampa(), VB), muelle: suelto(muelle(), VB), cojin: suelto(cojin(), VB), placa: suelto(placa(), VB), aro: suelto(aro(), VB), rizo: suelto(new T.BufferGeometry(), VB), vias: new Map() };
-}
+  const yo = protagonista(yaw, R => { if (!R.bolas) { R.bolas = true; sombra(R); } R.yo.traverse(o => { if (o.isMesh) o.castShadow = !!o.userData.sombra; }); }); yield;
+  const nada = new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false }), bs = new T.SphereGeometry(1, 12, 8), sombra = R => { for (const [h, x, y, z, a, b, c] of [['cabeza', 0, 1.78, -.02, .36, .36, .36], ['cabeza', 0, 1.52, .42, .2, .15, .24], ['cadera', 0, 1.02, -.02, .22, .34, .24], ['cola1', 0, .76, -.52, .12, .12, .3], ['cola3', 0, 1.05, -1.1, .13, .3, .16], ['piernaD', .2, .26, .05, .11, .27, .24], ['piernaI', -.2, .26, .05, .11, .27, .24]]) { const o = new T.Mesh(bs, nada); o.position.set(x, y, z).sub(R.pos[h]); o.scale.set(a, b, c); o.castShadow = o.userData.sombra = true; R.H[h].add(o); } }; yield;
+  return { g, I, fichas, yo, estela, eje, cen, yaw, cinta, NC, halo: suelto(mergeGeometries(sol), VB, false), rampa: suelto(rampa(), VB), muelle: suelto(muelle(), VB), cojin: suelto(cojin(), VB), placa: suelto(placa(), VB), aro: suelto(aro(), VB), rizo: suelto(new T.BufferGeometry(), VB), vias: new Map() };
+});
 const lee = e => { const s = e.style.transform, i = s.indexOf('('), j = s.indexOf(',', i); return [parseFloat(s.slice(i + 1)) || 0, parseFloat(s.slice(j + 1)) || 0]; };
 const ESTELAS = { polvo: ['#ffd75a', '#ffe98a', '#fff7d0', '#ffffff', '#fff7d0', '#ffe98a'], estrellas: ['#ffe45c', '#ffd21e', '#ff8fd0', '#ffe45c', '#ffb21e', '#ff8fd0'], burbujas: ['#d8f6ff', '#9fe6ff', '#6fd0ff', '#b8f0ff', '#8fdcff', '#d8f6ff'], arcoiris: ['#ff4b5c', '#ff9a2e', '#ffe03d', '#4fdc6b', '#38b6ff', '#a05cff'], fuego: ['#ffe45c', '#ffb21e', '#ff8a1f', '#ff6a1a', '#ff4a26', '#ffd21e'], corazones: ['#ffd3e8', '#ff9ccb', '#ff5aa6', '#ff8cc3', '#c79bff', '#ffc4e2'] };
 
@@ -115,7 +115,7 @@ const carrera = { sel: '.pantalla.carrera, .etapa.carrera', crea(el, M) {
   const viste = n => { if (n === n0 || !m) return; n0 = n; const l = esRosita() ? PISTAS_ROSITA : PISTAS, q = l[n] || l[0]; if (!m.vias.has(n)) m.vias.set(n, [tramo(q), pin(new T.CylinderGeometry(.095, .115, 1, 12).translate(0, .5, 0), q.p), remate(q)]); [m.I.via.geometry, m.I.poste.geometry, m.I.remate.geometry] = m.vias.get(n); };
   /* la escena sale cuando está lista del todo; si tarda, mientras tanto se ve el dibujo */
   el.classList.add('en3d'); const tarda = setTimeout(() => el.classList.remove('en3d'), 1200);
-  Promise.all([M.trae('abc'), traePuesto(puesto)]).then(() => { const q = piezas(M); if (!vivo) return; m = q; m.g.visible = false; M.E.add(m.g); viste(M.nMundo || 0); m.yo.mira(puesto); m.estela.pon(est); if (M.r.extensions.has('KHR_parallel_shader_compile')) return M.r.compileAsync(m.g, M.cam, M.E); M.r.compile(m.g, M.cam, M.E); }).then(() => { if (!vivo) return; clearTimeout(tarda); m.g.visible = true; el.classList.add('en3d'); }).catch(e => { console.warn('Carrera sin 3D', e); clearTimeout(tarda); el.classList.remove('en3d'); });
+  Promise.all([M.trae('abc'), traePuesto(puesto)]).then(() => M.aRatos(obra)).then(q => { if (!vivo) return; m = q; viste(M.nMundo || 0); m.yo.mira(puesto); m.estela.pon(est); clearTimeout(tarda); M.E.add(m.g); el.classList.add('en3d'); }).catch(e => { console.warn('Carrera sin 3D', e); clearTimeout(tarda); el.classList.remove('en3d'); });
 
   const letraDe = e => { const q = (e.dataset.par || '').split('|')[0]; return M.geos.abc['l_' + q] ? q : ''; };
   const nueva = e => { const c = e.classList, tipo = c.contains('ficha') ? 'ficha' : c.contains('ray') ? 'ray' : c.contains('manchita') ? 'mancha' : c.contains('trampolin') ? 'tramp' : c.contains('rizo') ? 'rizo' : c.contains('rampa') ? 'rampa' : c.contains('flechas') ? 'turbo' : '', o = { e, tipo, t: 0, f: Math.random() * 6, x: 0, y: 0 };
@@ -130,15 +130,15 @@ const carrera = { sel: '.pantalla.carrera, .etapa.carrera', crea(el, M) {
     else if (o.tipo === 'ficha') { const si = el.querySelectorAll('.marcador .si'), bien = si.length > nSi; o.t = 0; o.x0 = o.x; o.y0 = o.y; o.bien = bien; if (bien) { nSi = si.length; const b = si[nSi - 1].getBoundingClientRect(), q = el.getBoundingClientRect(); o.a = [X(b.left - q.left + b.width / 2), Y(b.top - q.top + b.height / 2), b.width / 2 * k]; brota(16, { est: true, x: o.x, y: o.y, z: .5, vel: 5.4, r: .38, dur: .8, c: FIESTA }); r.vap += 1.6; } else { brota(9, { x: o.x, y: o.y, z: .3, vel: 3, r: .17, dur: .5, g: 2, c: cs('#cfc6df', '#9a8fb0', '#ffffff') }); r.vdip -= 2.2; } vuelan.push(o); return; }
     suelta(o);
   };
-  return { encuadre: () => (M.H > M.W ? { ojo: 6.4 } : { ojo: 5 }), mide() { textos = ''; },
+  return { corre: true, encuadre: () => (M.H > M.W ? { ojo: 6.4 } : { ojo: 5 }), mide() { textos = ''; },
     cuadro(dt, t) {
       if (!m) return; mide(); if (M.nMundo !== undefined) viste(M.nMundo); const { I } = m, XX = px * k, dX = clamp(XX - X0, 0, 2); X0 = XX; if (dt > .004) { const v = dX / dt / (Math.min(W * .34, 430) * k); vel += (Math.min(3, v) - vel) * Math.min(1, dt * 8); }
-      const rapido = el.classList.contains('rapido'), empuje = suave(vel, 1.5, 2.6), u = Math.min(k * 100, pisos[1] * .72); for (const o of Object.values(I)) o.count = 0;
+      const rapido = el.classList.contains('rapido'), empuje = suave(vel, 1.5, 2.6), u = Math.min(k * 100, pisos[1] * .72); for (const n in I) I[n].count = 0;
       /* objetos de la pista */
-      const hay = new Set(cosas.children); for (const e of hay) if (!vistos.has(e)) vistos.set(e, nueva(e));
+      for (let e = cosas.firstElementChild; e; e = e.nextElementSibling) if (!vistos.has(e)) vistos.set(e, nueva(e));
       let zr = null, tr = null, ra = null, tu = null, brilla = null;
       for (const [e, o] of vistos) {
-        if (!hay.has(e)) { vistos.delete(e); quitado(o); continue; } const [a, b] = lee(e); o.x = X(a); o.y = Y(b); o.t += dt; if (Math.abs(o.x) > W * k / 2 + 4) { if (o.f3) o.f3.o.visible = false; if (o.tipo !== 'rizo') continue; }
+        if (e.parentNode !== cosas) { vistos.delete(e); quitado(o); continue; } const [a, b] = lee(e); o.x = X(a); o.y = Y(b); o.t += dt; if (Math.abs(o.x) > W * k / 2 + 4) { if (o.f3) o.f3.o.visible = false; if (o.tipo !== 'rizo') continue; }
         if (o.tipo === 'ficha') { const f = o.f3, q = tam * k * .53; o.y += tam * k * .5; if (e.classList.contains('adios')) o.ad = (o.ad || 0) + dt; const s = o.ad ? Math.max(0, 1 - o.ad / .38) : Math.min(1, .3 + o.t * 6), g = o.ad ? o.ad * 9 : .30 * Math.sin(t * 2.6 + o.f); f.o.visible = s > .02; f.o.position.set(o.x, o.y + Math.abs(Math.sin(t * 3.1 + o.f)) * .05 + (o.ad || 0) * 1.5, 0); f.o.rotation.set(-.05, g, .05 * Math.sin(t * 2.1 + o.f)); f.o.scale.setScalar(Math.max(.001, q * s)); if (!o.ad && e.classList.contains('brilla')) brilla = o; }
         else if (o.tipo === 'ray') pon(I.ray, o.x, o.y + .20 * u + .10 + Math.sin(t * 4 + a * .02) * .05, 0, 0, Math.sin(t * 3.6 + a * .012) * 1.05, -.12, .52 * u);
         else if (o.tipo === 'mancha') { const q = Math.sin(t * 11 + o.f) * .13, w = u * 1.12; pon(I.mancha, o.x, o.y, 0, 0, -.12, Math.sin(t * 5.5 + o.f) * .06, w * (1 - q * .6), w * (1 + q), w * (1 - q * .6)); pon(I.ojos, o.x, o.y, 0, 0, -.12, Math.sin(t * 5.5 + o.f) * .06, w * (1 - q * .6), w * (1 + q), w * (1 - q * .6)); }
@@ -159,7 +159,7 @@ const carrera = { sel: '.pantalla.carrera, .etapa.carrera', crea(el, M) {
       /* partículas y líneas de velocidad */
       for (let i = part.length - 1; i >= 0; i--) { const p = part[i]; p.t += dt; const s = p.t / p.dur; if (s >= 1) { part[i] = part.at(-1); part.pop(); continue; } p.vy -= p.g * dt; p.x += p.vx * dt - dX; p.y += p.vy * dt; p.z += p.vz * dt; const e = p.r * (p.crece ? Math.sin(Math.min(1, s * 1.15 + .12) * Math.PI) * (1 + p.crece * s) : Math.min(1, s * 9 + .3) * Math.pow(1 - s, .7)); pon(p.est ? I.estrella : I.gota, p.x, p.y, p.z, 0, p.est ? Math.sin(p.a + p.t * p.w) * .9 : 0, p.a + p.t * p.w, e, e, e, p.c); }
       if (rapido || empuje > .1) for (const q of rayas) { q.x -= dt * q.v * 2.6; if (q.x < -1.3) { q.x = 1.3; q.y = rnd(-.05, 1); } const w = W * k / 2 + 1; pon(I.raya, q.x * w, q.y * M.enc.alto * .78, q.z, 0, 0, 0, q.l * (.4 + empuje) * 1.1, .022, .022); }
-      for (const o of Object.values(I)) { o.instanceMatrix.needsUpdate = true; if (o.instanceColor) o.instanceColor.needsUpdate = true; }
+      for (const n in I) sube(I[n]);
     },
     cierra() { vivo = false; clearTimeout(tarda); if (m) { M.E.remove(m.g); for (const f of m.fichas) { f.el = null; f.o.visible = false; } } } };
 
@@ -192,5 +192,6 @@ const carrera = { sel: '.pantalla.carrera, .etapa.carrera', crea(el, M) {
 const cBlanco = C('#eafff0'), TONOS = ['#ffffff', '#f4ece6', '#ffffff', '#eee6e0', '#faf6f0'].map(C);
 export const guiones = [carrera];
 /* con el juego ya en marcha se van bajando las esculturas, para que la primera carrera empiece lista */
-export const ensaya = M => [piezas(M).g];
-export const inicia = M => { M.alTema.push(() => { tira(P); P = null; }); }; // lo que necesita lo va trayendo adelanta.js
+
+export const previas = () => [obra], ensaya = M => [obra.ya(M).g];
+export const inicia = M => { M.alTema.push(() => { tira(obra.olvida()); }); }; // lo que necesita lo va trayendo adelanta.js

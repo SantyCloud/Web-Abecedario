@@ -15,13 +15,17 @@ const simplifica = (t, o, si, V, c, e) => {
   if (si && !t.g1) { const g = t.g0 = o.geometry, [x, y] = V.ventana(Math.min(c, 1), 0); t.g1 = (g.index || g.attributes.position).count > 450 && g.attributes.viento ? sencilla(g, (y - x) * .009 / e) : g; }
   if (t.g1) o.geometry = si ? t.g1 : t.g0;
 };
+/* a qué distancia queda una pieza, por grupos: el motor pinta primero lo de delante (0 = figuras; el suelo 6, lo lejano 7) */
+const hondo = c => c > -1.2 ? 1 : c > -4 ? 2 : c > -9 ? 3 : c > -16 ? 4 : 5;
+/* Todas las siembras llevan la misma matriz (las copias ya van en su sitio del camino, contado desde «ori»): así three se la manda a la gráfica una vez y no una por malla. */
+const desliza = (o, x) => { const e = o.matrix.elements; if (e[12] !== x) { e[12] = x; o.matrixWorldNeedsUpdate = true; } };
 export class Siembra {
   static ligera = false; static salta = 2;
   /* el sol y el trozo de mundo que recibe sombra: lo pone el motor. d: hacia el sol · o: centro · a, b: ejes · m: medio lado · v: sube si cambia */
   static sol = { d: new T.Vector3(1, 1, 1).normalize(), o: new T.Vector3(), a: new T.Vector3(1, 0, 0), b: new T.Vector3(0, 1, 0), m: 9, v: 0 };
   constructor(g, m, sitios, alto, { sombra = true, recibe = true, menuda = false, fina = false } = {}) {
-    const n = sitios.length, cabe = Math.ceil(n * 1.6) + 2, malla = (g, m) => { const o = new T.InstancedMesh(g, m, cabe); o.frustumCulled = false; o.count = 0; return o; };
-    Object.assign(this, { n, cabe, menuda, fina, x0: NaN, v: -1, fase: turno++ * .618 % 1 * PASO, o: malla(g, m) }); this.o.receiveShadow = recibe;
+    const n = sitios.length, cabe = Math.ceil(n * 1.6) + 2, malla = (g, m) => { const o = new T.InstancedMesh(g, m, cabe); o.frustumCulled = o.matrixAutoUpdate = false; o.count = 0; return o; };
+    Object.assign(this, { n, cabe, menuda, fina, x0: NaN, v: -1, fase: turno++ * .618 % 1 * PASO, o: malla(g, m) }); this.o.receiveShadow = recibe; this.o.userData.hondo = hondo(sitios.reduce((a, d) => a + d.c, 0) / (n || 1));
     if (sombra) { this.som = malla(sombra === true ? g : sombra, m.side === T.DoubleSide ? mDoble : mNormal); this.som.castShadow = true; this.som.layers.set(1); }
     /* de cada sitio: matriz, color y caja que ocupa [s, a lo largo, a lo alto, a lo ancho, radio] */
     g.boundingBox || g.computeBoundingBox(); this.q = new Float32Array(n * 16); this.b = new Float32Array(n * 8); this.k = sitios.some(d => d.col) ? new Float32Array(n * 3).fill(1) : null; if (this.k) this.o.instanceColor = new T.InstancedBufferAttribute(new Float32Array(cabe * 3), 3);
@@ -31,12 +35,12 @@ export class Siembra {
   simple(si, V) { if (this.fina) return; let c = -99, e = 0; if (!this.g1) for (let i = 0; i < this.n; i++) { c = Math.max(c, this.b[i * 8 + 5]); e = Math.max(e, this.q[i * 16 + 5]); } simplifica(this, this.o, si, V, c, e); }
   /* X: cuánto ha avanzado el camino · V: vista { ventana(c, r) → [desde, hasta], ve(s, y, c, radio), bajo?(c) → altura del borde de abajo de la pantalla } · v: versión de la vista */
   mueve(X, V, v) {
-    const x0 = Math.floor((X - this.fase) / PASO) * PASO + this.fase; if (x0 !== this.x0 || v !== this.v) { this.x0 = x0; this.v = v; this.rehaz(x0, V); }
-    this.o.position.x = x0 - X; if (this.som) this.som.position.x = x0 - X;
+    const x0 = Math.floor((X - this.fase) / PASO) * PASO + this.fase, ori = Math.floor(X / 960) * 960; if (x0 !== this.x0 || v !== this.v || ori !== this.ori) { this.x0 = x0; this.v = v; this.ori = ori; this.rehaz(x0, V); }
+    desliza(this.o, ori - X); if (this.som) desliza(this.som, ori - X);
   }
   rehaz(x0, V) {
-    const { b, q, k, cabe, o } = this, L = Siembra.sol, som = this.som?.castShadow ? this.som : null, a = o.instanceMatrix.array, sa = som?.instanceMatrix.array, co = o.instanceColor?.array, salta = Siembra.ligera && this.menuda ? Siembra.salta : 1; let n = 0, ns = 0;
-    const pon = (d, i, t, s) => { t *= 16; i *= 16; for (let x = 0; x < 16; x++) d[t + x] = q[i + x]; d[t + 12] = s; };
+    const { b, q, k, cabe, o } = this, L = Siembra.sol, xo = x0 - this.ori, som = this.som?.castShadow ? this.som : null, a = o.instanceMatrix.array, sa = som?.instanceMatrix.array, co = o.instanceColor?.array, salta = Siembra.ligera && this.menuda ? Siembra.salta : 1; let n = 0, ns = 0;
+    const pon = (d, i, t, s) => { t *= 16; i *= 16; for (let x = 0; x < 16; x++) d[t + x] = q[i + x]; d[t + 12] = s + xo; };
     for (let i = 0; i < this.n; i += salta) {
       const j = i * 8, a0 = b[j + 1] - HOLGURA - PASO, a1 = b[j + 2] + HOLGURA, y1 = b[j + 4], c = b[j + 5], r = b[j + 7], y = (b[j + 3] + y1) / 2, cm = (c + b[j + 6]) / 2, sube = V.bajo ? y1 - V.bajo(c) : 9; if (sube < -.35) continue; // queda por debajo de la pantalla
       /* la sombra cae del lado contrario al sol: cuenta aunque la pieza no se vea */
@@ -59,7 +63,7 @@ export function porTramos(g) {
   const mio = new T.BufferAttribute(sale, 1); g.setIndex(mio); return (a, b) => { if (g.index !== mio) return g.setDrawRange(0, Infinity); const lim = q => pone[Math.max(0, Math.min(N, q))], i = lim(Math.floor((a - x0) / 2) - 1); g.setDrawRange(i * 3, (lim(Math.floor((b - x0) / 2) + 1) - i) * 3); };
 }
 
-/* Caja de herramientas que recibe cada mundo. */
+/* Caja de herramientas que recibe cada mundo. crea(K) puede ser una function*: así se construye a ratos. */
 export function creaKit({ solVista, detalle = 1, contraluz = [1, .93, .5] }) {
   siembraAzar(7); // cada mundo sale siempre igual, se haga cuando se haga
   const g = new T.Group(), lejos = new T.Group(), T0 = { value: 0 }, sv = { value: solVista }, cl = { value: new T.Vector3(...contraluz) }, S = [], largas = []; let suelo = null;
@@ -76,28 +80,29 @@ export function creaKit({ solVista, detalle = 1, contraluz = [1, .93, .5] }) {
     /* pone una pieza sembrada: K.pon(geometría, material, sitios, { sombra, recibe, menuda, lejos: [c, geometría sencilla para las que están más allá de c] }) */
     pon(geo, m, sitios, { lejos: le, ...o } = {}) { if (le) { const atras = sitios.filter(d => d.c < le[0]); sitios = sitios.filter(d => d.c >= le[0]); if (atras.length) K.pon(le[1], m, atras, o); } const x = new Siembra(geo, m, sitios, K.alto, o); S.push(x); g.add(x.o); if (x.som) g.add(x.som); return x; },
     /* copias quietas de la lejanía (nubes): sitios [[x, y, z, ancho, alto, fondo]…]; solo se dibujan las que entran en pantalla */
-    quietas(geo, m, sitios) { const o = new T.InstancedMesh(geo, m, sitios.length), W = new T.Matrix4(); o.frustumCulled = false; geo.computeBoundingSphere(); const R = geo.boundingSphere.radius; let hecho = -1; S.push({ mueve(X, V, v) { if (v === hecho) return; hecho = v; let n = 0; for (const [x, y, z, a, b = a, f = a] of sitios) { const [de, ha] = V.ventana(z, R * a); if (x > de && x < ha) o.setMatrixAt(n++, W.makeScale(a, b, f).setPosition(x, y, z)); } o.count = n; o.instanceMatrix.needsUpdate = true; }, simple(si, V) { simplifica(this, o, si, V, Math.max(...sitios.map(q => q[2])), Math.max(...sitios.map(q => q[3])) / 1.8); } }); lejos.add(o); return o; },
+    quietas(geo, m, sitios) { const o = new T.InstancedMesh(geo, m, sitios.length), W = new T.Matrix4(); o.frustumCulled = false; o.userData.hondo = 7; geo.computeBoundingSphere(); const R = geo.boundingSphere.radius; let hecho = -1; S.push({ mueve(X, V, v) { if (v === hecho) return; hecho = v; let n = 0; for (const [x, y, z, a, b = a, f = a] of sitios) { const [de, ha] = V.ventana(z, R * a); if (x > de && x < ha) o.setMatrixAt(n++, W.makeScale(a, b, f).setPosition(x, y, z)); } o.count = n; o.instanceMatrix.needsUpdate = true; }, simple(si, V) { simplifica(this, o, si, V, Math.max(...sitios.map(q => q[2])), Math.max(...sitios.map(q => q[3])) / 1.8); } }); lejos.add(o); return o; },
     /* malla larga de por sí (el mar, un río) que se mueve con el suelo */
-    larga(o) { o.frustumCulled = false; larga(o.geometry); suelo.add(o); return o; },
+    larga(o) { o.frustumCulled = false; o.userData.hondo = 6; larga(o.geometry); suelo.add(o); return o; },
     /* n sitios repartidos a lo largo, entre los anchos c0 y c1 */
     fila: (n, c0, c1, f = () => ({})) => { const N = Math.max(1, Math.round(n * detalle)); return Array.from({ length: N }, (_, i) => ({ s: (i + az(.15, .85)) * LARGO / N, c: az(c0, c1), ...f(i) })); },
-    /* suelo ondulado que se repite cada 24 (alto(s, c) y color(s, c, y, n) deben repetirse cada 24 en s) */
-    suelo({ alto, color, desde = -26, hasta = 8, nx = 168, nz = 46, mat }) {
+    /* suelo ondulado (yield* K.suelo(…): se hace por tiras) que se repite cada 24 (alto(s, c) y color(s, c, y, n) deben repetirse cada 24 en s) */
+    *suelo({ alto, color, desde = -26, hasta = 8, nx = 168, nz = 46, mat }) {
       K.alto = alto; const P = new Pieza(), v = new T.Vector3(), n = new T.Vector3();
-      for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const s = -84 + i / nx * 168, c = desde + Math.pow(j / nz, .8) * (hasta - desde), h = .1; v.set(s, alto(s, c), c); n.set(alto(s - h, c) - alto(s + h, c), 2 * h, alto(s, c - h) - alto(s, c + h)).normalize(); P.vert(v, n, color(s, c, v.y, n)); }
-      for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const o = j * (nx + 1) + i; P.i.push(o, o + nx + 1, o + 1, o + 1, o + nx + 1, o + nx + 2); }
-      suelo = new T.Mesh(P.geo(), mat || new T.MeshStandardMaterial({ vertexColors: true, roughness: .95 })); suelo.receiveShadow = true; suelo.frustumCulled = false; larga(suelo.geometry); g.add(suelo); return suelo;
+      for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const s = -84 + i / nx * 168, c = desde + Math.pow(j / nz, .8) * (hasta - desde), h = .1; v.set(s, alto(s, c), c); n.set(alto(s - h, c) - alto(s + h, c), 2 * h, alto(s, c - h) - alto(s, c + h)).normalize(); P.vert(v, n, color(s, c, v.y, n)); if (i === nx && j % 12 === 11) yield; }
+      for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const o = j * (nx + 1) + i; P.i.push(o, o + nx + 1, o + 1, o + 1, o + nx + 1, o + nx + 2); } yield;
+      suelo = new T.Mesh(P.geo(), mat || new T.MeshStandardMaterial({ vertexColors: true, roughness: .95 })); suelo.receiveShadow = true; suelo.frustumCulled = false; suelo.userData.hondo = 6; larga(suelo.geometry); g.add(suelo); return suelo;
     },
     /* algo suelto que avanza con el camino en el sitio (s, c): K.suelto(objeto, { s, c, dy, r: radio }) */
-    suelto(o, d) { d.m = { elements: [] }; const y = d.y ?? K.alto(d.s, d.c) + (d.dy || 0); S.push({ mueve(X, V) { const r = d.r || 1, [de] = V.ventana(d.c, r); let s = d.s - X; s = (((s - de) % LARGO) + LARGO) % LARGO + de; o.position.set(s, y, d.c); o.visible = V.ve(s, y, d.c, r); } }); g.add(o); return o; },
-    termina(extra = {}) { const antes = new Float64Array(7); let version = 0, vista = null, por = 0; return { g, lejos, alto: K.alto, T0,
+    suelto(o, d) { d.m = { elements: [] }; o.traverse(q => { q.userData.hondo ??= hondo(d.c); }); const y = d.y ?? K.alto(d.s, d.c) + (d.dy || 0); S.push({ mueve(X, V) { const r = d.r || 1, [de] = V.ventana(d.c, r); let s = d.s - X; s = (((s - de) % LARGO) + LARGO) % LARGO + de; o.position.set(s, y, d.c); o.visible = V.ve(s, y, d.c, r); } }); g.add(o); return o; },
+    termina(extra = {}) { lejos.traverse(o => { o.userData.hondo ??= 7; }); g.traverse(o => { o.userData.hondo ??= 3; }); const antes = new Float64Array(7); let version = 0, vista = null, por = 0; return { g, lejos, alto: K.alto, T0,
       mueve(X, V) {
         const [a, b] = V.ventana(-26, 0), [c, d] = V.ventana(3, 0), h = [a, b, c, d, V.bajo ? V.bajo(3) : 0, V.bajo ? V.bajo(-6) : 0, Siembra.sol.v]; if (V !== vista || h.some((q, i) => Math.abs(q - antes[i]) > .1)) { vista = V; antes.set(h); version++; }
         /* las versiones sencillas se hacen de una en una, una por cuadro, para que no haya tirón */
         const ancha = b - a > 24; Siembra.salta = ancha ? 3 : 2; if (Siembra.ligera && ancha && por < S.length) { while (por < S.length && !S[por].simple) por++; S[por++]?.simple(true, V); }
         for (const s of S) s.mueve(X, V, version); if (suelo) { const x = suelo.position.x = -(X % 24); for (const [f, z0, z1] of largas) { const [p, q] = V.ventana(z0, 0), [r, t] = V.ventana(Math.min(z1, 3), 0); f(Math.min(p, r) - x, Math.max(q, t) - x); } }
       },
-      ligera(si) { Siembra.ligera = si; version++; por = 0; if (!si) for (const s of S) s.simple?.(false); for (const s of S) if (s.som) s.som.visible = s.som.castShadow = !(si && s.o.material === verde); },
+      /* sencilla: la sombra la echan solo las figuras */
+      ligera(si, sencilla = false) { Siembra.ligera = si; version++; por = 0; if (!si) for (const s of S) s.simple?.(false); for (const s of S) if (s.som) s.som.visible = s.som.castShadow = !(sencilla || si && s.o.material === verde); if (!g.userData.sombras) g.userData.sombras = new Map(); g.traverse(o => { if (!o.isMesh || S.some(s => s.som === o)) return; const q = g.userData.sombras; if (sencilla && !q.has(o)) q.set(o, o.castShadow); if (q.has(o)) o.castShadow = !sencilla && q.get(o); }); },
       suelta() { const v = new Set(S.flatMap(s => [s.g0, s.g1].filter(x => x))); for (const r of [g, lejos]) r.traverse(o => { if (o.geometry) v.add(o.geometry); if (o.isInstancedMesh) o.dispose(); [].concat(o.material || []).forEach(m => m !== mDoble && m !== mNormal && v.add(m)); }); v.forEach(x => x.dispose()); }, ...extra }; } };
   return K;
 }

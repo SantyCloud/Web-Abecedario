@@ -189,9 +189,8 @@ globalThis.J = globalThis.J || {};
 
   /* Convierte una franja [y0, y1] del cuadro en una capa. */
   const capa = (y0, y1, vel, pintar) => {
-    const z = new Lienzo();
-    pintar(z);
-    return { svg: z.svg(0, y0, ANCHO, y1 - y0), alto: (y1 - y0) / ALTO, base: (ALTO - y1) / ALTO, vel };
+    /* se dibuja la primera vez que se pide: con el juego en 3D no hace falta, y al abrir se nota */
+    let svg = ''; return { get svg() { if (!svg) { const z = new Lienzo(); pintar(z); svg = z.svg(0, y0, ANCHO, y1 - y0); } return svg; }, alto: (y1 - y0) / ALTO, base: (ALTO - y1) / ALTO, vel };
   };
 
   /* ───────────── Piezas que comparten varios mundos ───────────── */
@@ -1063,6 +1062,7 @@ globalThis.J = globalThis.J || {};
     if (!imagenes.has(svg)) imagenes.set(svg, new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = fondo(svg).slice(5, -2); }));
     return imagenes.get(svg);
   };
+  let fino = 1; // baja una sola vez, si el aparato no llega: el paisaje que corre se pinta con menos puntos
   J.pintarEscena = (el, n, { suelo = true, brillo = 0, mueve = false } = {}) => {
     const e = J.escena[n];
     if (el._escena) el._escena.quitar();
@@ -1076,11 +1076,12 @@ globalThis.J = globalThis.J || {};
     if (mueve) {
       const c = document.createElement('canvas'), g = c.getContext('2d');
       c.className = 'capa'; c.setAttribute('aria-hidden', 'true');
-      c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none';
+      c.style.cssText = 'position:absolute;left:0;top:0;right:0;bottom:0;width:100%;height:100%;z-index:-1;pointer-events:none';
       el.prepend(c); hechas.push(c);
-      let tejas = [], turno = 0;
+      let tejas = [], turno = 0, antes = 0, suma = 0, van = 0, malas = 0;
       mover = (nuevo = px) => {
         px = nuevo;
+        if (fino === 1) { const a = performance.now(), d = a - antes; antes = a; if (d < 200 && ++van) suma += d; if (van > 80) { malas = suma / van > 25 ? malas + 1 : 0; if (malas > 1) { fino = 0.75; medir(); } suma = van = 0; } }
         g.clearRect(0, 0, c.width, c.height);
         for (const t of tejas) {
           let x = -Math.round((((px * t.r * t.vel) % t.w) + t.w) % t.w);
@@ -1090,7 +1091,7 @@ globalThis.J = globalThis.J || {};
       medir = async () => {
         const w = el.clientWidth, h = el.clientHeight, yo = ++turno;
         if (!w || !h) return;
-        const r = Math.min(globalThis.devicePixelRatio || 1, w * h > 700000 ? 1.25 : 1.75), nuevas = [];
+        const r = Math.min(globalThis.devicePixelRatio || 1, w * h > 700000 ? 1.25 : 1.75) * fino, nuevas = [];
         for (const q of datos) {
           const img = await imagenDe(q.svg);
           if (!vivo || yo !== turno) return;
@@ -1107,7 +1108,7 @@ globalThis.J = globalThis.J || {};
         if (brillo > 0 && i === e.capas.length - 1) {
           const velo = document.createElement('div');
           velo.className = 'capa-velo';
-          velo.style.cssText = `position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:${brillo};background:radial-gradient(ellipse 72% 44% at 50% 42%, ${e.velo} 0 38%, ${e.velo}99 62%, ${e.velo}00 100%)`;
+          velo.style.cssText = `position:absolute;left:0;top:0;right:0;bottom:0;z-index:-1;pointer-events:none;opacity:${brillo};background:radial-gradient(ellipse 72% 44% at 50% 42%, ${e.velo} 0 38%, ${e.velo}99 62%, ${e.velo}00 100%)`;
           raiz.append(velo); hechas.push(velo);
         }
         const d = document.createElement('div');

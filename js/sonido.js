@@ -132,19 +132,19 @@ J.audio = J.audio || {};
   J.musica = nombre => {
     if (tema === temas[nombre]) return;
     tema = temas[nombre]; paso = 0; sig = 0;
-    reloj ||= setInterval(late, 90);
+    reloj = reloj || setInterval(late, 90);
   };
 
   /* ---------- Voz ----------
      J.di('m:atrapa', 'comun:bien1') dice las locuciones en orden y promete el final.
      Una llamada nueva calla a la anterior. */
   const packs = {}, bufs = new Map();
-  const bajaPack = (voz, pack) => packs[voz + '/' + pack] ||= new Promise(ok => {
+  const bajaPack = (voz, pack) => packs[voz + '/' + pack] || (packs[voz + '/' + pack] = new Promise(ok => {
     const s = document.createElement('script');
     s.src = `audio/${voz}/${pack}.js${J.V}`; s.onload = () => ok(true);
     s.onerror = () => { delete packs[voz + '/' + pack]; ok(false); };
     document.head.append(s);
-  });
+  }));
   J.preparaVoz = (...ps) => Promise.all(ps.map(p => bajaPack(J.E.voz, p)));
   const clip = async ref => {
     const [pack, id] = ref.split(':'), clave = J.E.voz + '/' + pack;

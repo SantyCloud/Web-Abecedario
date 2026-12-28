@@ -1,4 +1,4 @@
-import { T, mergeGeometries, RoundedBoxGeometry, tinta, hoja, Pieza, mat4, C, TAU } from '../piezas.js';
+import { T, mergeGeometries, RoundedBoxGeometry, tinta, hoja, Pieza, mat4, C, TAU, porPartes } from '../piezas.js';
 import { plastico } from '../modelos.js';
 /* Borrón, la mancha de tinta. par = cara|vida|disfraz.
    - El cuerpo (3d/borron.bin) tiembla como gelatina en su propio material, y la boca es un hueco de verdad: su forma sale de los
@@ -39,15 +39,21 @@ const TRAZOS = {
 };
 const aplana = d => { const t = d.match(/[MCLZ]|-?[\d.]+/g), P = []; let i = 0, c = '', x = 0, y = 0; while (i < t.length) { if (/[A-Z]/.test(t[i])) { c = t[i++]; if (c === 'Z') continue; } if (c === 'C') { const [a, b, e, f, g, h] = t.slice(i, i += 6).map(Number); for (let k = 1; k <= 10; k++) { const u = k / 10, v = 1 - u; P.push([v * v * v * x + 3 * v * v * u * a + 3 * v * u * u * e + u * u * u * g, v * v * v * y + 3 * v * v * u * b + 3 * v * u * u * f + u * u * u * h]); } x = g; y = h; } else { x = +t[i++]; y = +t[i++]; P.push([x, y]); } } return P; };
 const TW = 112, TH = 56, X0 = -.95, Y0 = .70, AN = 1.9, AL = .95;
-let bocas = null;
-function haceBocas() { // distancia (con signo) de cada punto al borde de cada boca
-  if (bocas) return bocas; const t = [0, 1].map(() => new Uint16Array(TW * TH * 4)), h = T.DataUtils.toHalfFloat;
-  CARAS.forEach((c, n) => { const P = aplana(TRAZOS[c]).map(([x, y]) => [(x - 150) / 100, (290 - y) / 100]), ab = linea.has(c), m = P.length;
-    for (let j = 0; j < TH; j++) for (let i = 0; i < TW; i++) { const x = X0 + (i + .5) / TW * AN, y = Y0 + (j + .5) / TH * AL; let d = 9, s = 1;
-      for (let k = ab ? 1 : 0; k < m; k++) { const [ax, ay] = P[k], [bx, by] = P[(k + m - 1) % m], ex = bx - ax, ey = by - ay, wx = x - ax, wy = y - ay, u = Math.max(0, Math.min(1, (wx * ex + wy * ey) / (ex * ex + ey * ey || 1))); d = Math.min(d, Math.hypot(wx - ex * u, wy - ey * u)); if (!ab && (ay > y) !== (by > y) && x < ex * (y - ay) / ey + ax) s = -s; }
-      t[n >> 2][(j * TW + i) * 4 + n % 4] = h(ab ? d + .004 : d * s); } });
-  return bocas = t.map(a => { const q = new T.DataTexture(a, TW, TH, T.RGBAFormat, T.HalfFloatType); q.magFilter = q.minFilter = T.LinearFilter; q.needsUpdate = true; return q; });
-}
+/* distancia (con signo) de cada punto al borde de cada boca. Va cara a cara, y los trazos se miran por grupos: el grupo que queda más lejos que lo ya
+   encontrado (o que lo del punto de al lado), y que tampoco cruza la fila, ni se mira */
+const bocas = porPartes(function* () {
+  const t = [0, 1].map(() => new Uint16Array(TW * TH * 4)), h = T.DataUtils.toHalfFloat, GR = 8;
+  for (let n = 0; n < CARAS.length; n++) {
+    const c = CARAS[n], P = aplana(TRAZOS[c]).map(([x, y]) => [(x - 150) / 100, (290 - y) / 100]), ab = linea.has(c), m = P.length, k0 = ab ? 1 : 0, ns = m - k0, g = t[n >> 2], q = n % 4, D = new Float64Array(ns * 6), grupos = Math.ceil(ns / GR), B = new Float64Array(grupos * 5);
+    for (let k = 0; k < ns; k++) { const [ax, ay] = P[k + k0], [bx, by] = P[(k + k0 + m - 1) % m], ex = bx - ax, ey = by - ay; D.set([ax, ay, ex, ey, 1 / (ex * ex + ey * ey || 1), by], k * 6); }
+    for (let b = 0; b < grupos; b++) { let x0 = 9, x1 = -9, y0 = 9, y1 = -9; for (let k = b * GR; k < Math.min(ns, (b + 1) * GR); k++) { const ax = D[k * 6], ay = D[k * 6 + 1], bx = ax + D[k * 6 + 2], by = D[k * 6 + 5]; x0 = Math.min(x0, ax, bx); x1 = Math.max(x1, ax, bx); y0 = Math.min(y0, ay, by); y1 = Math.max(y1, ay, by); } B.set([x0, x1, y0, y1], b * 5); }
+    for (let j = 0; j < TH; j++) { const y = Y0 + (j + .5) / TH * AL; let cerca = 9; for (let i = 0; i < TW; i++) { const x = X0 + (i + .5) / TW * AN; let d = cerca * cerca, s = 1;
+      for (let b = 0; b < grupos; b++) { const o = b * 5, cx = x < B[o] ? B[o] - x : x > B[o + 1] ? x - B[o + 1] : 0, cy = y < B[o + 2] ? B[o + 2] - y : y > B[o + 3] ? y - B[o + 3] : 0; if (cx * cx + cy * cy > d && (ab || cy > 0 || cx > 0 && x > B[o + 1])) continue;
+        for (let k = b * GR, f = Math.min(ns, k + GR); k < f; k++) { const e = k * 6, ay = D[e + 1], ex = D[e + 2], ey = D[e + 3], wx = x - D[e], wy = y - ay; let u = (wx * ex + wy * ey) * D[e + 4]; u = u < 0 ? 0 : u > 1 ? 1 : u; const rx = wx - ex * u, ry = wy - ey * u, r = rx * rx + ry * ry; if (r < d) d = r; if (!ab && ay > y !== D[e + 5] > y && wx < ex * wy / ey) s = -s; } }
+      d = Math.sqrt(d); cerca = d + AN / TW * 1.001; g[(j * TW + i) * 4 + q] = h(ab ? d + .004 : d * s); } if (j % 14 === 13) yield; }
+  }
+  return t.map(a => { const q = new T.DataTexture(a, TW, TH, T.RGBAFormat, T.HalfFloatType); q.magFilter = q.minFilter = T.LinearFilter; q.needsUpdate = true; return q; });
+});
 
 /* ---------- materiales ---------- */
 const GEL = `uniform float uT, uOnda, uGo, uTapa; vec3 gel(vec3 p) { p.y -= max(0., p.y - 2.1) * uTapa * uGo; float a = atan(p.x, p.z), ab = smoothstep(.9, .1, p.y) * (1. - uGo), ar = smoothstep(1.95, 2.6, p.y), pu = max(0., p.y - 2.1) * uGo;
@@ -80,22 +86,22 @@ const matOjo = U => { const m = new T.MeshPhysicalMaterial({ color: '#fff', roug
       .replace('#include <color_fragment>', `vec2 q = (vL.xy * vec2(1., 1.12) - uMira.xy) / uMira.z; float fre = step(0., vL.z), ir = disco(q, 1.) * fre, d = length(q); vec3 iris = mix(vec3(.14, .50, .01), vec3(.56, .93, .03), smoothstep(-.75, .45, q.y)); iris = mix(iris, vec3(.05, .26, .01), smoothstep(.80, .98, d)); iris += vec3(.25, .22, .02) * smoothstep(.75, .55, length(q - vec2(0., -.25))) * smoothstep(.45, .6, d);
         diffuseColor.rgb = mix(vec3(.97, .96, 1.), iris, ir); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.012, .003, .04), disco(q, .56) * fre); diffuseColor.rgb *= mix(.66, 1., smoothstep(1., .45, vL.y));`)
       .replace('#include <emissivemap_fragment>', 'float luz = max(disco(q - vec2(-.30, .34), .29), disco(q - vec2(.34, -.36), .13)) * fre; totalEmissiveRadiance += vec3(1.) * luz + iris * ir * (1. - disco(q, .56)) * .28; diffuseColor.rgb *= 1. - luz;'); }; return m; };
-/* cosas que comparten todos los Borrones (se hacen la primera vez) */
+/* cosas que comparten todos los Borrones: se hacen la primera vez, a ratos y nada más llegar la escultura */
 let A = null;
-function comun(G) {
-  if (A) return A; haceBocas(); A = { G };
-  A.rosa = plastico({ color: '#ff4fbc', roughness: .35, brillo: .8, sombra: false, filo: '#ffc4ec', fuerza: .5, calor: .25 }); A.blanco = plastico({ color: '#ffffff', roughness: .3, brillo: .8, sombra: false, fuerza: .1, calor: .15 }); A.lengua = plastico({ color: '#ff4f92', roughness: .4, sombra: false, fuerza: .2, calor: .35 });
+const comun = porPartes(function* (M) {
+  while (!bocas.poco()) yield; const [uS0, uS1] = bocas.ya(), A = { G: M.geos.borron, uS0, uS1 };
+  A.rosa = plastico({ color: '#ff4fbc', roughness: .35, brillo: .8, sombra: false, filo: '#ffc4ec', fuerza: .5, calor: .25 }); A.blanco = plastico({ color: '#ffffff', roughness: .3, brillo: .8, sombra: false, fuerza: .1, calor: .15 }); A.lengua = plastico({ color: '#ff4f92', roughness: .4, sombra: false, fuerza: .2, calor: .35 }); yield;
   A.agua = plastico({ color: '#5fd4ff', roughness: .08, brillo: 1, sombra: false, filo: '#ffffff', fuerza: .9, calor: .35 });
-  const bo = new T.SphereGeometry(1, 26, 18).scale(1.02, .92, .87), bp = bo.attributes.position; for (let i = 0; i < bp.count; i++) if (bp.getZ(i) < .22) bp.setZ(i, .22 + bp.getZ(i) * .04); bo.translate(0, 1.45, 0); A.fondo = tinta(bo, P => C('#47062f').lerp(C('#a5136a'), S(P.z - P.y * .35, -.35, .40))); A.matFondo = new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide });
-  A.esf = new T.SphereGeometry(1, 28, 20); A.leng = new T.SphereGeometry(1, 20, 12); A.diente = new RoundedBoxGeometry(.2, .27, .13, 4, .06); A.diente.translate(0, -.075, 0);
-  const lid = [new T.SphereGeometry(1, 26, 9, 0, TAU, 0, Math.PI / 2), new T.TorusGeometry(.985, .06, 7, 28).rotateX(Math.PI / 2)]; A.parpado = mergeGeometries(lid);
-  const cj = new T.QuadraticBezierCurve3(V(-.25, -.05, -.05), V(-.01, .17, .05), V(.25, .0, -.06)).getPoints(16); A.ceja = tubo(cj, u => .082 - .030 * u, 12);
+  const bo = new T.SphereGeometry(1, 26, 18).scale(1.02, .92, .87), bp = bo.attributes.position; for (let i = 0; i < bp.count; i++) if (bp.getZ(i) < .22) bp.setZ(i, .22 + bp.getZ(i) * .04); bo.translate(0, 1.45, 0); A.fondo = tinta(bo, P => C('#47062f').lerp(C('#a5136a'), S(P.z - P.y * .35, -.35, .40))); A.matFondo = new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide }); yield;
+  A.esf = new T.SphereGeometry(1, 28, 20); A.leng = new T.SphereGeometry(1, 20, 12); A.diente = new RoundedBoxGeometry(.2, .27, .13, 4, .06); A.diente.translate(0, -.075, 0); yield;
+  const lid = [new T.SphereGeometry(1, 26, 9, 0, TAU, 0, Math.PI / 2), new T.TorusGeometry(.985, .06, 7, 28).rotateX(Math.PI / 2)]; A.parpado = mergeGeometries(lid); yield;
+  const cj = new T.QuadraticBezierCurve3(V(-.25, -.05, -.05), V(-.01, .17, .05), V(.25, .0, -.06)).getPoints(16); A.ceja = tubo(cj, u => .082 - .030 * u, 12); yield;
   const curva = (a, b, c, d) => new T.CubicBezierCurve(...[a, b, c, d].map(q => new T.Vector2(...q))).getPoints(16).map(q => sv(q.x, q.y, .035)), recta = (a, b) => [...Array(7)].map((_, i) => sv(L(a[0], b[0], i / 6), L(a[1], b[1], i / 6), .045));
-  A.risa = mergeGeometries([tubo(curva([80, 126], [88, 92], [132, 90], [143, 122]), () => .064), tubo(curva([166, 120], [172, 90], [211, 90], [219, 120]), () => .06)]);
-  A.golpe = mergeGeometries([[[86, 96], [134, 118]], [[134, 118], [88, 141]], [[219, 94], [174, 116]], [[174, 116], [217, 139]]].map(([a, b]) => tubo(recta(a, b), () => .064)));
-  A.gotita = new T.LatheGeometry([[0, -.13], [.045, -.118], [.078, -.085], [.09, -.04], [.078, .01], [.05, .065], [.022, .12], [0, .16]].map(p => new T.Vector2(...p)), 16); A.goteo = new T.SphereGeometry(.075, 14, 10);
+  A.risa = mergeGeometries([tubo(curva([80, 126], [88, 92], [132, 90], [143, 122]), () => .064), tubo(curva([166, 120], [172, 90], [211, 90], [219, 120]), () => .06)]); yield;
+  A.golpe = mergeGeometries([[[86, 96], [134, 118]], [[134, 118], [88, 141]], [[219, 94], [174, 116]], [[174, 116], [217, 139]]].map(([a, b]) => tubo(recta(a, b), () => .064))); yield;
+  A.gotita = new T.LatheGeometry([[0, -.13], [.045, -.118], [.078, -.085], [.09, -.04], [.078, .01], [.05, .065], [.022, .12], [0, .16]].map(p => new T.Vector2(...p)), 16); A.goteo = new T.SphereGeometry(.075, 14, 10); yield;
   return A;
-}
+});
 
 /* ---------- disfraces: una sola pieza con color por vértice cada uno ---------- */
 const col = c => { const q = C(c); return () => q; };
@@ -159,8 +165,8 @@ for (const p of Object.values(POSE)) for (const [i, b] of p.brazos.entries()) p.
 const GOLPE = [[0, 1, 1, 0], [.14, 1.30, .56, 0], [.32, .82, 1.22, .09], [.5, 1.14, .84, -.07], [.68, .94, 1.07, .035], [.84, 1.03, .97, 0], [1, 1, 1, 0]];
 const golpea = u => { let i = 1; while (i < 6 && u > GOLPE[i][0]) i++; const a = GOLPE[i - 1], b = GOLPE[i], k = S(u, a[0], b[0]); return [1, 2, 3].map(j => L(a[j], b[j], k)); };
 
-function creaBorron(G) {
-  comun(G); const U = { uT: { value: 0 }, uOnda: { value: 0 }, uGo: { value: 0 }, uTapa: { value: 0 }, uS0: { value: bocas[0] }, uS1: { value: bocas[1] }, uB0: { value: new T.Vector4(1, 0, 0, 0) }, uB1: { value: new T.Vector4() }, uBase: { value: new T.Color() }, uClaro: { value: new T.Color() }, uHondo: { value: new T.Color() }, uLabio: { value: 0 }, uMof: { value: 0 }, uAbre: { value: 0 } };
+function creaBorron(M) {
+  A ||= comun.ya(M); const G = A.G, U = { uT: { value: 0 }, uOnda: { value: 0 }, uGo: { value: 0 }, uTapa: { value: 0 }, uS0: { value: A.uS0 }, uS1: { value: A.uS1 }, uB0: { value: new T.Vector4(1, 0, 0, 0) }, uB1: { value: new T.Vector4() }, uBase: { value: new T.Color() }, uClaro: { value: new T.Color() }, uHondo: { value: new T.Color() }, uLabio: { value: 0 }, uMof: { value: 0 }, uAbre: { value: 0 } };
   const o = new T.Group(), gel = new T.Group(), F = new T.Group(), sombrero = new T.Group(); o.add(gel); gel.add(F); const mC = matCuerpo(U), mB = plastico({ color: '#6328c4', roughness: .34, brillo: 1, sombra: false, filo: '#ff9ade', fuerza: .7, calor: .25 }), mL = matGel({ color: '#a874f0', roughness: .35, filo: '#ffffff', fuerza: .3, calor: .3 }, U);
   const pon = (g, m, p = F) => { const q = new T.Mesh(g, m); p.add(q); return q; }, cuerpo = pon(G.cuerpo, mC), letras = pon(G.letras, mL), fondo = pon(A.fondo, A.matFondo), lengua = pon(A.leng, A.lengua), diente = pon(A.diente, A.blanco); cuerpo.frustumCulled = false;
   F.add(sombrero);
@@ -172,10 +178,12 @@ function creaBorron(G) {
   return { o, gel, F, U, cuerpo, letras, lengua, diente, eye, cejas, cerr, lagr, br, gts, sombrero, mC, mB, mL };
 }
 
+let viene = null; // la promesa de tenerlo todo
 export const borron = {
-  caja: [300, 300], ancla: [150, 290], unidad: 100, reserva: 2, trae: (_, M = borron.M) => M.trae('borron'),
+  caja: [300, 300], ancla: [150, 290], unidad: 100, reserva: 2,
+  trae(_, M = borron.M) { if (!viene) { const p = viene = M.trae('borron').then(() => M.aRatos(comun)).then(() => { p.hecho = true; }); p.catch(() => { viene = null; }); } return viene; },
   crea(par, M) {
-    const G = M.geos.borron, B = creaBorron(G), { U, eye, br } = B, w = CARAS.map((_, i) => +!i); let cara = 'burlon', vida = 1, vq = 1, traje = '', anillo = 0, tG = -9, tGolpe = false, ult = -9, tTraga = -9, traga = false, e = 0, ve = 0, onda = 0, gota = false, azar = Math.random() * 9;
+    const B = creaBorron(M), { U, eye, br } = B, w = CARAS.map((_, i) => +!i); let cara = 'burlon', vida = 1, vq = 1, traje = '', anillo = 0, tG = -9, tGolpe = false, ult = -9, tTraga = -9, traga = false, e = 0, ve = 0, onda = 0, gota = false, azar = Math.random() * 9;
     const est = { ojos: POSE.burlon.ojos.map(q => [...q]), cejas: POSE.burlon.cejas.map(q => [...q]), diente: [...POSE.burlon.diente], lengua: [...POSE.burlon.lengua], labio: 0, mof: 0, cer: { risa: 0, golpe: 0 }, lag: [0, 0] };
     const ya = { v: true };
     function pinta(v) { const t = 1 - v; [U.uBase.value, U.uClaro.value, U.uHondo.value, B.mB.color, B.mL.color].forEach((c, i) => c.copy(TINTAS[i][0]).lerp(TINTAS[i][1], t * .85)); }
@@ -188,7 +196,7 @@ export const borron = {
         const cl = !!el?.classList?.contains('borron-golpe'); if (cl && !tGolpe) { tG = t; onda = 1; } tGolpe = cl; const tr = !!el && !!el.closest?.('.traga'); if (tr && !traga) tTraga = t; traga = tr;
         const u = (t - tG) / .7, s = t - tTraga, come = s > .55 && s < 2.4; let c = u >= 0 && u < 1 ? 'golpe' : come ? 'risa' : cara; const Q = POSE[c]; if (come && s > .9 && Math.floor(s / .1) !== Math.floor((s - dt) / .1)) ve += .8;
         CARAS.forEach((n, i) => { w[i] += (+(n === c) - w[i]) * k; }); U.uB0.value.set(w[0], w[1], w[2], w[3]); U.uB1.value.set(w[4], w[5], w[6], 0); const mz = (a, b, q) => b.forEach((x, i) => { a[i] += (x - a[i]) * q; });
-        vq += (vida - vq) * k2; pinta(vq); const go = vq < .15; if (go !== gota) { gota = go; B.cuerpo.geometry = go ? G.gota : G.cuerpo; B.letras.visible = !go; if (!fijo) ve += 3; } U.uGo.value = +go; U.uT.value = T1 * (quieto < 1 ? .4 : 1); onda *= Math.exp(-dt * 2.6); U.uOnda.value = onda;
+        vq += (vida - vq) * k2; pinta(vq); const go = vq < .15; if (go !== gota) { gota = go; B.cuerpo.geometry = go ? A.G.gota : A.G.cuerpo; B.letras.visible = !go; if (!fijo) ve += 3; } U.uGo.value = +go; U.uT.value = T1 * (quieto < 1 ? .4 : 1); onda *= Math.exp(-dt * 2.6); U.uOnda.value = onda;
         const f = go ? .56 : (.68 + .22 * Math.max(vq, .15)); B.F.scale.setScalar(f); B.F.position.y = go ? .6 - 1.62 * .56 : 0;
         // gelatina: muelle, temblor y golpe
         ve += (-190 * e - 9 * ve) * dt; e = T.MathUtils.clamp(e + ve * dt, -.3, .3); const a = Math.sin(T1 * 2.4) * .018 * quieto, [gx, gy, gz] = u >= 0 && u < 1 ? golpea(u) : [1, 1, 0], ri = w[1], br2 = go && c === 'feliz' ? Math.abs(Math.sin(T1 * 4.2)) * quieto : 0, tm = w[3] + w[5];

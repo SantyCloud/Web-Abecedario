@@ -46,7 +46,7 @@
 .tres .hoja, .tres .estante { --m: #ff9a3d; --a: #fff1cf; --b: #ffdc92; background: linear-gradient(var(--a), var(--b)); scrollbar-width: none;
   box-shadow: inset 0 5px 7px #2b154038, inset 0 0 0 2px #2b154014, 0 0 0 7px var(--m), 0 -2px 0 7px #ffffff8f, 0 -2px 0 7px var(--m), 0 7px 0 7px #2b154059, 0 7px 0 7px var(--m), 0 18px 26px 6px #2b154066; }
 .tres .hoja::-webkit-scrollbar, .tres .estante::-webkit-scrollbar, .tres .cajon::-webkit-scrollbar { display: none; }
-.tres .hoja { --lado: max(15px, var(--izq), var(--der), calc(50vw - 540px)); inset: calc(var(--barra) + 12px) var(--lado) calc(20px + var(--aba)); border-radius: 30px; padding: 14px 11px 22px; }
+.tres .hoja { --lado: max(15px, var(--izq), var(--der), calc(50vw - 540 * var(--g))); inset: calc(var(--barra) + 12px) var(--lado) calc(20px + var(--aba)); border-radius: 30px; padding: 14px 11px 22px; }
 .tres .p-abc .hoja { --m: #17b5a4; --a: #e3fff7; --b: #a9ecdf; --canto: #5dbcae; } .tres .p-recreo .hoja { --m: #ff6d4d; --a: #ffeadf; --b: #ffc3ae; --canto: #dd8a72; } .tres .p-album .hoja { --canto: #dba451; }
 .tres .p-entrar .hoja { --m: #7a4dff; --a: #eee6ff; --b: #cdbcff; --canto: #9c86dd; } .tres .p-niveles .hoja { --m: #ffc21c; --a: #8d63ff; --b: #6a3bf0; padding: 14px 11px 8px; color: var(--tinta); }
 .tres .p-niveles section { padding: 12px 10px 16px; box-shadow: inset 0 4px 5px #ffffff80, inset 0 -5px 0 #2b154026, 0 5px 0 #2b154066, 0 11px 12px #2b154040; } .tres .p-niveles .rejilla { --canto: #2b154059; }
@@ -79,7 +79,7 @@
 .tres .p-codigo { background: none; } .tres .p-codigo .rayos { opacity: .8; } .tres .dos > i { color: #fff; -webkit-text-stroke: 7px #34175a; paint-order: stroke fill; } .tres .codigo .carta-c { border: 6px solid var(--sol); --canto: var(--sol2); }
 
 /* ---- zona de mayores: el mismo juguete, más sobrio ---- */
-.tres #mayores { background: linear-gradient(#fffaf0, #f6ecff); width: min(706px, calc(100vw - 38px)); max-height: calc(100dvh - 46px); overflow: hidden auto; scrollbar-width: none; box-shadow: inset 0 3px 0 #fff, 0 0 0 7px #7a4dff, 0 -2px 0 7px #cdb8ff, 0 7px 0 7px #4a22c4, 0 20px 40px 6px #14062399; }
+.tres #mayores { background: linear-gradient(#fffaf0, #f6ecff); width: min(706px, calc(100vw - 38px)); max-height: calc(100 * var(--vh) - 46px); overflow: hidden auto; scrollbar-width: none; box-shadow: inset 0 3px 0 #fff, 0 0 0 7px #7a4dff, 0 -2px 0 7px #cdb8ff, 0 7px 0 7px #4a22c4, 0 20px 40px 6px #14062399; }
 .tres #mayores::backdrop { background: #2b154099; } .tres .panel header h2 { margin: 0; font-size: 27px; } .tres .panel h3 { color: #5a2fe0; }
 .tres .cuentas button { background: linear-gradient(#a283ff, #7a4dff 60%, #6a3bf0); box-shadow: inset 0 2px 0 #d9ccff, inset 0 -3px 0 #5427cf, 0 5px 0 #3f1aa8, 0 10px 11px -2px #2b154059; text-shadow: 0 2px 0 #3a14a866; } .tres .cuentas button:active { transform: translateY(4px); }
 .tres .panel section { margin-top: 18px; padding: 2px 14px 14px; border-radius: 22px; background: #fff; box-shadow: inset 0 -3px 0 #e6dcf7, 0 3px 0 #cbbbe8, 0 8px 12px #2b15401f; } .tres .panel section h3 { margin-top: 12px; }

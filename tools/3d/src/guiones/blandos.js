@@ -1,4 +1,4 @@
-import { T } from '../piezas.js';
+import { T, porPartes } from '../piezas.js';
 import { plastico } from '../modelos.js';
 import { taller } from './mesa.js';
 /* Squishies y pop pop. El HTML manda (sitio, clases y toques); aquí se dibujan:
@@ -84,10 +84,14 @@ const cara = m => { const l = [], X = x => x - m.w / 2, Y = y => m.h / 2 - y, bo
 /* sombra de la figura entera: su silueta desenfocada en una textura pequeña */
 const huella = guarda(clave => { const [n, a] = clave.split('|'), m = globalThis.J.molde(n, a === 'v'), e = 96 / Math.max(m.w, m.h), W = Math.ceil(m.w * e) + 32, H = Math.ceil(m.h * e) + 32, k = Object.assign(document.createElement('canvas'), { width: W, height: H }), g = k.getContext('2d'); g.shadowColor = '#1a0c33'; g.shadowBlur = 13; g.shadowOffsetX = 1000; g.beginPath(); for (const [x, y] of m.borde) g.lineTo(16 + x * e - 1000, 16 + y * e); g.closePath(); g.fill(); const t = new T.CanvasTexture(k), r = new T.Mesh(new T.PlaneGeometry(W / e, H / e), new T.MeshBasicMaterial({ map: t, transparent: true, opacity: .55, depthWrite: false, fog: false })); return r; });
 const gBrillo = guarda(() => { const g = new T.PlaneGeometry(1.5, 1.5); return g; }), mBrillo = guarda(() => new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, uniforms: { uO: { value: 1 } }, vertexShader: 'varying vec2 p; void main(){ p = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'varying vec2 p; void main(){ float d = length(p), o = smoothstep(.36, .46, d) * smoothstep(.72, .46, d); gl_FragColor = vec4(vec3(.42, 1., .68) * o * o * .6, 1.); }' }));
+/* lo pesado de cada figura (se guarda), por partes para que abrir el juego no pare la página */
+const moldeDe = par => { const [forma, a] = par.split('|'); return globalThis.J.molde(forma || 'corazon', a !== 'h'); }, nombre = m => `${m.nombre}|${m.alto ? 'v' : 'h'}`;
+const cuerpoDe = guarda(k => silicona(moldeDe(k))), caraDe = guarda(k => cara(moldeDe(k)));
+const partes = guarda(par => porPartes(function* () { const k = nombre(moldeDe(par)); yield; cuerpoDe(k); yield; mSilicona(k); caraDe(k); yield; huella(k); yield; gFuera(); gDentro(); }));
 const popit = {
-  capa: 'mesa', caja: [200, 200], ancla: [100, 100], unidad: 200, clave: par => par, reserva: 1, trae: abc,
+  capa: 'mesa', caja: [200, 200], ancla: [100, 100], unidad: 200, clave: par => par, reserva: 1, trae: par => M.sinPrisa(partes(par), abc()),
   crea(par) {
-    const [forma, a] = par.split('|'), m = globalThis.J.molde(forma || 'corazon', a !== 'h'), clave = `${m.nombre}|${m.alto ? 'v' : 'h'}`, o = new T.Group(), g = new T.Group(), cuerpo = malla(silicona(m), mSilicona(clave)), k = cara(m), s = huella(clave).clone(); s.position.set(0, -.16, -G - .12); s.renderOrder = 2; g.add(s, cuerpo); if (k) g.add(malla(k, mate())); o.add(g);
+    const m = moldeDe(par), clave = nombre(m), o = new T.Group(), g = new T.Group(), cuerpo = malla(cuerpoDe(clave), mSilicona(clave)), k = caraDe(clave), s = huella(clave).clone(); s.position.set(0, -.16, -G - .12); s.renderOrder = 2; g.add(s, cuerpo); if (k) g.add(malla(k, mate())); o.add(g);
     const bs = m.hoyos.map(([x, y]) => { const c = globalThis.J.colorMolde(m, y), e = new T.Group(), d = malla(gFuera(), mBurb(tono(c))), l = malla(null, pasta('#ffffff', 1)), b = malla(null, pasta(honda(c), 1)), z = malla(gBrillo(), mBrillo()); z.position.z = -.03; z.renderOrder = 3; z.visible = false; e.position.set(x - m.w / 2, m.h / 2 - y, 0); e.add(d, l, b, z); g.add(e); return { e, d, l, b, z, c, x: 0, v: 0, den: null, letra: '', mal: 0, t: 9 }; });
     /* x: 1 fuera … −1 hundida, con muelle. Se cambia de pieza al pasar por el plano */
     const pinto = (q, dentro, gris, gusto) => { const n = `${dentro}${gris}${gusto}${q.letra}`; if (n === q.den) return; q.den = n; q.d.geometry = dentro ? gDentro() : gFuera(); const c = dentro && !gusto ? VERDE : gris ? GRIS : tono(q.c); q.d.material = mBurb(c); q.b.material = pasta(honda(dentro && !gusto ? VERDE : gris ? GRIS : q.c), 1); const r = q.letra && (dentro ? letraDentro : letraFuera)(q.letra); q.l.geometry = r ? r.l : vacia; q.b.geometry = r ? r.b : vacia; };
@@ -102,7 +106,7 @@ const popit = {
         g.scale.setScalar(u); if (!el || info.foto) { s.visible = false; g.scale.setScalar(u * .95); g.rotation.set(-.12, .22, 0); return; }
         g.rotation.set(-.10 + .025 * Math.sin(t * 1.1), .07 * Math.sin(t * .8), 0); deFrente(o, info, .7);
       },
-      suelta() { cuerpo.geometry.dispose(); k?.dispose(); } };
+    };
   },
 };
 export const tipos = { repisas, popit };

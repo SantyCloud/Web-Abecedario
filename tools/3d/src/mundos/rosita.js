@@ -62,7 +62,7 @@ function viste(mundo, n, { nombres = {}, ambiente, tierra, gama = {}, suelo, nub
     crea(K) {
       const t = taller(K), { pon, suelo: haz, quietas, termina } = K; let suelto = null;
       K.pon = (g, m, sitios, o = {}) => { const q = t.G(o.tono), s = t.suma(m); t.geo(g, q, s); return pon(g, m, sitios.map(d => t.sitio(d, q, s)), o); };
-      K.suelo = o => { const f = o.color, c = new T.Color(); return suelto = haz({ ...o, color: (s, a, y, v) => { c.copy(f(s, a, y, v)); return suelo ? suelo(c, s, a, y, v) : rosea(c, base); } }); };
+      K.suelo = function* (o) { const f = o.color, c = new T.Color(); return suelto = yield* haz({ ...o, color: (s, a, y, v) => { c.copy(f(s, a, y, v)); return suelo ? suelo(c, s, a, y, v) : rosea(c, base); } }); };
       /* nubes: de la sombra a la luz, según lo claras que fueran */
       K.quietas = (g, m, l, tres = nubes) => { const [n0, n1, n2] = tres.map(C), a = g.attributes.color, c = new T.Color(); t.hecho.add(g).add(m); for (let i = 0; i < a.count; i++) { c.lerpColors(n0, n1, suave(a.getX(i), .25, .95)); a.setXYZ(i, c.r, c.g, c.b); } if (m.emissive) m.emissive.copy(n2); return quietas(g, m, l); };
       /* lo nuevo de este mundo, con sus colores ya buenos */

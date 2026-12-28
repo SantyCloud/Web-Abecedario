@@ -24,6 +24,14 @@ globalThis.J = globalThis.J || {};
      Cada pantalla recibe p: todo lo que registra (toques, relojes, animaciones) se
      apaga al cerrarla, y sus esperas dejan de responder. */
   J.enPausa = () => document.hidden || $('#mayores').open;
+  /* La hora de cada cuadro, pareja: hay navegadores que la dan a saltitos de uno o dos milisegundos y todo lo que corre tiembla. Aquí cada paso vale un cuadro justo de la pantalla
+     (o dos, si se ha perdido alguno) y lo que falte o sobre se devuelve poco a poco: el total es el de verdad. La usan el juego y el 3D. mira: solo saber qué hora sería */
+  const hora = { u: 0, s: 0, debe: 0, T: 16.7, raro: 0 };
+  J.reloj = (t, mira) => {
+    const h = hora, real = t - h.u; if (mira || real <= 0) return h.s + real; h.u = t; const n = Math.round(real / h.T); let paso = real;
+    if (n && real < 100 && Math.abs(real - n * h.T) < h.T * .3) { paso = n * h.T; h.raro = 0; if (n === 1) h.T += (real - h.T) * .08; } else if (real < 40 && ++h.raro > 5) { h.T = real; h.raro = 0; }
+    h.debe += real - paso; const d = Math.abs(h.debe) > h.T ? h.debe : h.debe * .12; h.debe -= d; return h.s += paso + d;
+  };
   const contexto = (padreEl, clase) => {
     const el = J.n(`<div class="${clase}"></div>`, padreEl), ab = new AbortController(), relojes = new Set(), hijos = new Set();
     let vivo = true, ayuda = null, tAyuda;
@@ -34,8 +42,8 @@ globalThis.J = globalThis.J || {};
       cancela(t) { clearTimeout(t); relojes.delete(t); },
       espera: ms => new Promise(ok => p.despues(ms, ok)),
       cuadro(fn) {
-        let ant = performance.now(), sigue = true;
-        const f = t => { if (!vivo || !sigue) return; const dt = Math.min(0.05, (t - ant) / 1000); ant = t; let r; try { r = fn(dt); } catch (e) { console.error(e); } if (r !== false) requestAnimationFrame(f); }; // un fallo suelto no congela el juego
+        let ant = J.reloj(performance.now(), true), sigue = true;
+        const f = t => { if (!vivo || !sigue) return; t = J.reloj(t); const dt = J.tres?.M.telon ? 0 : Math.min(0.05, Math.max(0, t - ant) / 1000); ant = t; let r; try { r = fn(dt); } catch (e) { console.error(e); } if (r !== false) requestAnimationFrame(f); }; // un fallo suelto no congela el juego
         requestAnimationFrame(f);
         return () => { sigue = false; };
       },
@@ -65,7 +73,7 @@ globalThis.J = globalThis.J || {};
     J.calla(); actual?.cerrar(); J.barra({}); J.ponTema(J.E.tema); // el progreso puede haber llegado de otro aparato
     J.dondeEstoy = nombre;
     document.body.dataset.pantalla = nombre;
-    actual = contexto($('#escena'), 'pantalla p-' + nombre); $('.cargando')?.remove();
+    actual = contexto($('#escena'), 'pantalla p-' + nombre); { const c = $('.cargando'); if (!(J.tresd && J.tres.M.guardaCarga?.(c))) c?.remove(); } // en 3D la quita el motor, cuando la portada ya está pintada
     J.pantallas[nombre](actual, arg);
   };
 
@@ -102,36 +110,37 @@ globalThis.J = globalThis.J || {};
 
   /* ---------- Partículas (un solo lienzo encima de todo) ---------- */
   const lienzo = $('#particulas'), g = lienzo.getContext('2d');
-  let ps = [], anda = false, W = 0, H = 0;
-  const mide = () => { const r = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; lienzo.width = W * r; lienzo.height = H * r; g.setTransform(r, 0, 0, r, 0, 0); };
-  addEventListener('resize', mide); mide();
+  let ps = [], anda = false, W = 0, H = 0, R = 0;
+  /* El lienzo ocupa toda la pantalla y mezclarlo con lo de debajo cuesta: solo existe para el navegador mientras vuela algo. En un aparato flojo va con menos puntos (el escalón lo sabe el motor 3D). */
+  const finura = () => Math.min(J.tresd && J.tres?.M?.nivel > 3 ? 1.25 : 2, devicePixelRatio || 1), alDia = () => { if (!anda && (!W || R !== finura())) mide(); };
+  const mide = () => { R = finura(); W = innerWidth; H = innerHeight; lienzo.width = W * R; lienzo.height = H * R; };
+  lienzo.width = lienzo.height = 1; lienzo.style.display = 'none'; addEventListener('resize', () => { if (anda) mide(); else W = 0; });
   /* al girar, el teléfono puede avisar antes de haber recolocado las muescas: un momento después se mide otra vez */
   let giro = 0; addEventListener('resize', e => { if (!e.isTrusted) return; clearTimeout(giro); giro = setTimeout(() => dispatchEvent(new Event('resize')), 400); });
   const COLORES = ['#ffd23f', '#ff6b4a', '#19c3b1', '#7a4dff', '#ff5fa2', '#fff'];
   const pinta = t => {
-    const dt = Math.min(0.04, (t - pinta.t) / 1000 || 0.016); pinta.t = t;
-    g.clearRect(0, 0, W, H);
-    ps = ps.filter(q => (q.v -= dt) > 0 && q.y < H + 40);
-    for (const q of ps) {
-      q.vy += q.g * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.a += q.w * dt; q.vx *= 1 - q.r * dt;
-      g.save(); g.translate(q.x, q.y); g.rotate(q.a); g.globalAlpha = Math.min(1, q.v * 2.5); g.fillStyle = q.c;
-      if (J.tresd && J.chispa3d) J.chispa3d(g, q);
-      else if (q.f === 'e') { g.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? q.s * 0.45 : q.s, k = i * Math.PI / 5; g.lineTo(Math.sin(k) * r, -Math.cos(k) * r); } g.fill(); }
+    const dt = Math.min(0.04, (t - pinta.t) / 1000 || 0.016), tres = J.tresd && J.chispa3d; pinta.t = t;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, lienzo.width, lienzo.height);
+    let n = 0; for (const q of ps) {
+      if ((q.v -= dt) <= 0 || q.y >= H + 40) continue; ps[n++] = q;
+      q.vy += q.g * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.a += q.w * dt; q.vx *= 1 - q.r * dt; if (q.y < -40) continue; // aún no ha entrado
+      g.globalAlpha = Math.min(1, q.v * 2.5); if (tres) { J.chispa3d(g, q, R); continue; }
+      const c = Math.cos(q.a) * R, s = Math.sin(q.a) * R; g.setTransform(c, s, -s, c, q.x * R, q.y * R); g.fillStyle = q.c;
+      if (q.f === 'e') { g.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? q.s * 0.45 : q.s, k = i * Math.PI / 5; g.lineTo(Math.sin(k) * r, -Math.cos(k) * r); } g.fill(); }
       else if (q.f === 'c') { g.beginPath(); g.arc(0, 0, q.s, 0, 7); g.fill(); }
       else if (q.f === 'h') { const s = q.s / 10; g.rotate(-q.a + Math.sin(q.a) * 0.35); g.beginPath(); g.moveTo(0, 10 * s); g.bezierCurveTo(-16 * s, -1 * s, -9 * s, -14 * s, 0, -5 * s); g.bezierCurveTo(9 * s, -14 * s, 16 * s, -1 * s, 0, 10 * s); g.fill(); }
       else g.fillRect(-q.s / 2, -q.s / 3, q.s * Math.abs(Math.cos(q.a * 2)) + 1, q.s * 0.66);
-      g.restore();
     }
-    if (ps.length) requestAnimationFrame(pinta); else { anda = false; g.clearRect(0, 0, W, H); }
+    ps.length = n; if (n) requestAnimationFrame(pinta); else { anda = false; lienzo.style.display = 'none'; }
   };
-  const lanza = q => { if (ps.length < 420) ps.push(q); if (!anda) { anda = true; pinta.t = performance.now(); requestAnimationFrame(pinta); } };
+  const lanza = q => { if (ps.length < 420) ps.push(q); if (!anda) { alDia(); anda = true; lienzo.style.display = ''; pinta.t = performance.now(); requestAnimationFrame(pinta); } };
   const az = (a, b) => a + Math.random() * (b - a);
   J.chispas = (x, y, { n = 16, colores = COLORES, forma = 'e', vel = 320 } = {}) => {
     if (J.quieto) n = Math.ceil(n / 3);
     for (let i = 0; i < n; i++) { const a = az(0, 6.3), v = az(0.3, 1) * vel; lanza({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 80, g: 500, r: 1.5, a: az(0, 6), w: az(-6, 6), s: az(5, 11), c: J.uno(colores), f: forma, v: az(0.4, 0.9) }); }
   };
   J.confeti = (n = 130) => {
-    if (J.quieto) n = 24;
+    if (J.quieto) n = 24; alDia();
     for (let i = 0; i < n; i++) lanza({ x: az(0, W), y: az(-H * 0.4, -10), vx: az(-60, 60), vy: az(120, 320), g: 120, r: 0.5, a: az(0, 6), w: az(-7, 7), s: az(8, 15), c: J.uno(COLORES), f: Math.random() < 0.2 ? 'e' : 'r', v: az(2, 3.6) });
   };
   J.centroDe = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };

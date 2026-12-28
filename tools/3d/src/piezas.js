@@ -10,7 +10,24 @@ export const az = (a = 1, b) => { semilla = (semilla * 16807) % 2147483647; cons
 /* hace algo con el azar sin gastar la tirada común (versiones sencillas de una pieza) */
 export const aparte = f => { const s = semilla, r = f(); semilla = s; return r; };
 export const elige = l => l[Math.floor(az(l.length))];
+/* Un trabajo largo, por partes: f es una function* y cada yield, un buen sitio para dejarlo y seguir luego. Se hace una sola vez.
+   ya(…) lo acaba ahora mismo, si falta algo, y lo da · poco(…) hace el trozo siguiente y dice si ya está · olvida() para hacerlo de nuevo.
+   Cada trabajo lleva su propio azar: sale igual hecho de un tirón que a ratos. */
+export const porPartes = f => { let it = null, sale, hecho = false, s = 7;
+  const w = { get hecho() { return hecho; }, poco(...a) { if (hecho) return true; const antes = semilla; if (it) semilla = s; try { const r = (it ||= f(...a)).next(); if (r.done) { sale = r.value; hecho = true; it = null; } } catch (e) { it = null; throw e; } finally { s = semilla; semilla = antes; } return hecho; },
+    ya(...a) { while (!hecho) w.poco(...a); return sale; }, olvida() { const v = hecho ? sale : null; it = null; hecho = false; sale = undefined; return v; } }; return w; };
+/* suelta el hilo un momento (para que se pinte o se atienda un toque) y sigue enseguida */
+const puerta = new MessageChannel(), esperan = []; puerta.port1.onmessage = () => esperan.shift()?.(); puerta.port1.unref?.();
+export const cede = () => new Promise(ok => { esperan.push(ok); puerta.port2.postMessage(0); });
+/* varias cosas de las que se guardan al pedirlas la primera vez, de una en una */
+export const deUnaEnUna = (...l) => porPartes(function* (...a) { for (const f of l) { f(...a); yield; } });
+/* una function* de corrido, hasta el final */
+export const deUna = it => { let r; do r = it.next(); while (!r.done); return r.value; };
 export const C = c => new T.Color(c), mez = (a, b, t) => a.clone().lerp(b, T.MathUtils.clamp(t, 0, 1));
+/* Copias que cambian en cada cuadro: manda a la gráfica solo las «count» que hay, no la lista entera. Si no hay ninguna, nada (y el motor no la pinta): no hace falta
+   esconderla, y escondida no se prepararía su programa antes de que salga. */
+const manda = (a, n) => { a.clearUpdateRanges(); a.addUpdateRange(0, n * a.itemSize); a.needsUpdate = true; };
+export const sube = o => { if (o.count) { manda(o.instanceMatrix, o.count); if (o.instanceColor) manda(o.instanceColor, o.count); } };
 /* ---- geometría con color y viento por vértice ---- */
 export class Pieza { constructor() { this.p = []; this.n = []; this.c = []; this.v = []; this.i = []; }
   vert(p, n, c, v = 0) { this.p.push(p.x, p.y, p.z); this.n.push(n.x, n.y, n.z); this.c.push(c.r, c.g, c.b); this.v.push(v); return this.v.length - 1; }

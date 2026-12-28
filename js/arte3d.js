@@ -52,7 +52,7 @@ globalThis.J = globalThis.J || {};
   };
   J.reserva = (el, par) => { const h = el.tagName === 'svg' && dibuja[el.dataset.f3]?.(par.split('|')); if (h) el.innerHTML = h.replace(/^\s*<svg[^>]*>|<\/svg>\s*$/g, ''); };
   J.sinHueco = im => { const s = im.closest('svg'), [id, sil] = s.dataset.par.split('|'); im.removeAttribute('href'); if (s.dataset.f3 === 'dino') s.innerHTML = A.dino(id, { silueta: !!sil }).replace(/^\s*<svg[^>]*>|<\/svg>\s*$/g, ''); else J.reserva(s, s.dataset.par); }; // la foto de una lista no llega
-  J.pon3d = si => { if (si === J.tresd) return; J.tresd = si; for (const k in nuevas) if (si) { A[k] ||= J[k]; J[k] = nuevas[k]; } else if (A[k]) J[k] = A[k]; document.documentElement.classList.toggle('tres', si); ponIconos(si); if (J.tres) J.tres.M.activa = si; };
+  J.pon3d = si => { if (si === J.tresd) return; J.tresd = si; for (const k in nuevas) if (si) { A[k] = A[k] || J[k]; J[k] = nuevas[k]; } else if (A[k]) J[k] = A[k]; document.documentElement.classList.toggle('tres', si); ponIconos(si); if (J.tres) J.tres.M.activa = si; };
   J.originales = A;
   /* 3D sí o no en este aparato: ?3d y ?2d mandan; luego lo que elijan los mayores; luego, si ya falló aquí o no tiene WebGL 2, dibujo. */
   const CLAVE = 'rapi-graficos', lee = () => { try { return localStorage.getItem(CLAVE) || ''; } catch { return ''; } };
@@ -71,7 +71,7 @@ globalThis.J = globalThis.J || {};
         if (!J.tres) await new Promise((si, no) => { const s = document.createElement('script'); s.src = 'js/3d.js' + J.V; s.onload = si; s.onerror = () => no(Error('no carga')); document.head.append(s); });
         if (tarde) return; await J.tres.arranca({ caja }); if (tarde) { J.tres.M.activa = false; J.tres.M.lienzo.remove(); } // llega cuando ya se juega dibujado: que no se encienda por detrás
       })();
-      await Promise.race([va, tope]); const vuelve = () => { J.pon3d(false); if (J.dondeEstoy) J.ir(['titulo', 'mapa'].includes(J.dondeEstoy) ? J.dondeEstoy : 'mapa', { recien: true }); }; J.tres.M.alMorir = vuelve; J.tres.M.alAtascarse = () => { J.graficos('lento:' + Date.now()); const fin = setInterval(() => { if (!J.tresd) clearInterval(fin); else if (['titulo', 'mapa'].includes(J.dondeEstoy)) { clearInterval(fin); vuelve(); } }, 400); /* que acabe antes lo que está haciendo */ }; J.pon3d(true); setTimeout(() => traeCosas([...new Set([...J.pegatinas, ...Object.values(J.palabras).map(p => p[1])])]), 6000); return true;
+      await Promise.race([va, tope]); const vuelve = () => { J.pon3d(false); if (J.dondeEstoy) J.ir(['titulo', 'mapa'].includes(J.dondeEstoy) ? J.dondeEstoy : 'mapa', { recien: true }); }; J.tres.M.alMorir = vuelve; J.tres.M.alAtascarse = () => { J.graficos('lento:' + Date.now()); const fin = setInterval(() => { if (!J.tresd) clearInterval(fin); else if (['titulo', 'mapa'].includes(J.dondeEstoy)) { clearInterval(fin); vuelve(); } }, 400); /* que acabe antes lo que está haciendo */ }; J.pon3d(true); if (!navigator.connection?.saveData) setTimeout(() => traeCosas([...new Set([...J.pegatinas, ...Object.values(J.palabras).map(p => p[1])])]), 6000); return true;
     } catch (e) { console.warn('Sin 3D:', e); tarde = true; J.pon3d(false); return false; } finally { caja.classList.remove('cargando3d'); }
   };
 }

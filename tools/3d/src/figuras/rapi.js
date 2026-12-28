@@ -2,6 +2,7 @@ import * as T from 'three';
 import { plastico } from '../modelos.js';
 import { M } from '../motor.js';
 import { sombraRala, sombraJunta, mallaSombra } from '../mundos/aligera.js';
+import { sube } from '../piezas.js';
 /* Rapi, el protagonista: esqueleto, ropa, poses y estelas. Para usarlo en un guion:
      const R = creaRapi(M.geos.rapi); algo.add(R.yo); viste(R, J.E.puesto);      // mira a +z, pies en y = 0, mide 2,2
      cada cuadro: posa(R, pose, fase, t, dt, { x, y, salto, alza, brio, rueda, mareo })  → mezcla sola al cambiar de pose
@@ -270,7 +271,7 @@ export function creaEstela(_ = M, tipo = 'polvo') {
       vd.set(...v).normalize(); let c = 0, paso = d.cada / max(.02, fuerza) * Math.hypot(...v);
       for (let i = 0; i < l.length; i++) { const q = l[i], k = q.t / q.vida; if (d.cinta) { const s = (1 - k) * min(1, k * 8 + .4), z = l[i + 1]; if (z) { va.set(q.x - z.x, q.y - z.y, q.z - z.z); paso = va.length(); if (paso > .01) vd.copy(va).divideScalar(paso); } /* cada tramo llega hasta el siguiente, vaya a la velocidad que vaya */ paso = max(paso, .06 * e); for (let j = 0; j < 6; j++) { const h = .085 * e * s; m4.compose(pv.set(q.x, q.y + (5 - j) * h, q.z), q4.setFromUnitVectors(EX, vd), sv.set(paso * .75, h * 1.1, h * 1.1)); im.setMatrixAt(c, m4); im.setColorAt(c++, kc.set(d.cinta[j])); } continue; }
         const s = lerp(d.tam[0], d.tam[1], k) * min(1, k * 9 + .3) * min(1, (1 - k) * 3.5) * q.s * e * (d.tumba ? 1 + .15 * sin(q.t * 40 + q.g) : 1); if (d.tumba) q4.setFromUnitVectors(EY, va.copy(vd).multiplyScalar(d.tumba).addScaledVector(EY, .3 + .7 * k).normalize()); else q4.setFromEuler(d.recto ? eu.set(0, .5 * sin(q.t * 4 + q.g), d.recto * sin(q.t * 6 + q.g)) : eu.set(0, d.gira ? q.g * .3 : 0, q.g + q.w * q.t)); if (d.colores) im.setColorAt(c, kc.setRGB(...d.colores[q.n % d.colores.length])); im.setMatrixAt(c++, m4.compose(pv.set(q.x + (d.onda || 0) * .2 * sin(q.t * 7 + q.g), q.y, q.z), q4, sv.setScalar(max(.001, s)))); }
-      im.count = c; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true;
+      im.count = c; sube(im);
     }, suelta() { vivo = false; if (im) { o.remove(im); im.dispose(); im = null; } } };
   E.pon(tipo); return E;
 }

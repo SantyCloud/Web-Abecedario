@@ -45,6 +45,7 @@ El progreso se guarda en el navegador de cada aparato; no se envía a ningún si
 | `js/sonido.js` | Música y efectos (sintetizados) y voz |
 | `js/arte-*.js`, `css/arte.css` | Personajes, dinos y mundos dibujados, para los aparatos sin 3D |
 | `js/dibujos.js` | Dibujos de las palabras |
+| `js/viejos.js` | Lo que les falta a los navegadores viejos (desde Safari 13.4, Chrome 80 y Firefox 74); los demás ni lo descargan. Sin escribir `??=` ni `\|\|=` en `js/`, el resto lo arregla él |
 | `img/cosas/` | Los mismos dibujos en 3D (se generan con `tools/cosas3d.py`) |
 | `audio/` | Locuciones, un archivo por letra |
 | `tools/` | Lo que genera los dibujos y las voces |
@@ -72,7 +73,9 @@ No se envía el nombre del niño. Quien conozca un código puede ver y cambiar e
 
 ## El 3D
 
-Un solo lienzo de [Three.js](https://threejs.org) (licencia MIT) va por detrás de la página y dibuja cada figura donde el juego dice; las reglas no cambian. Si el aparato va justo, baja la finura él solo; si no puede con el 3D, el juego sigue con los dibujos. Para comparar: `?2d` y `?3d` al final de la dirección.
+Un solo lienzo de [Three.js](https://threejs.org) (licencia MIT) va por detrás de la página y dibuja cada figura donde el juego dice; las reglas no cambian. Hay ocho niveles de calidad (0, el mejor; 7, el más ligero): el juego mide el aparato en la portada, elige uno y, si después va justo, baja él solo; si no puede con el 3D, sigue con los dibujos. Mientras se mira la portada o el mapa prepara la siguiente letra, para que nada se pare al abrirse.
+
+Para probar, al final de la dirección: `?2d` y `?3d` comparan; `?fps` enseña en una esquina cómo va (cuadros por segundo, nivel, tirones; no se envía a ningún sitio); `?calidad=0` a `?calidad=7` fija un nivel. Se juntan con `&`: `?3d&fps&calidad=4`.
 
 - El código está en `tools/3d/src/` y las esculturas en `tools/3d/escultura/` (Python). La guía para cambiar o añadir algo es `tools/3d/LEEME.md`.
 - Para volver a montar `js/3d.js`: `npm i three@0.188 esbuild` en `tools/3d` y `ESTRICTO=1 node tools/3d/monta.mjs`.

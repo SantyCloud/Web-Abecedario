@@ -60,7 +60,7 @@ globalThis.J = globalThis.J || {};
      fuerte, más días tarda en volver al repaso. */
   const DIA = 864e5;
   J.hoy = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  J.ficha = id => J.E.letras[id] ||= { paso: 0, fuerza: 0, ok: 0, mal: 0, vence: 0, dias: [], conf: {} };
+  J.ficha = id => J.E.letras[id] || (J.E.letras[id] = { paso: 0, fuerza: 0, ok: 0, mal: 0, vence: 0, dias: [], conf: {} });
   J.anota = (id, bien, otra) => {
     const f = J.ficha(id), h = J.hoy();
     if (bien) {

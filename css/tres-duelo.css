@@ -8,7 +8,7 @@
 .tres .plato { background: none; box-shadow: none; animation-name: asoma; } .tres .plato > svg { width: min(74%, calc(19 * var(--vh))); filter: drop-shadow(0 3px 0 #2b154033); } .tres .plato.brilla { animation: none; } .tres .plato.comido { opacity: 0 !important; }
 .tres .plato b { background: #fff; border-radius: 99px; padding: 0 .6em .05em; margin-top: 10px; box-shadow: 0 4px 0 #2b154033; }
 .tres .dino-g { margin-bottom: calc(6px + 1.5 * var(--vh)); }
-@media (orientation: landscape) and (min-height: 501px) { .tres .plato { flex-basis: min(calc(27 * var(--vh)), 230px); } .tres .dino-g { width: min(calc(36 * var(--vh)), 400px); } }
+@media (orientation: landscape) and (min-height: 501px) { .tres .plato { flex-basis: min(calc(27 * var(--vh)), calc(230 * var(--g))); } .tres .dino-g { width: min(calc(36 * var(--vh)), calc(400 * var(--g))); } }
 @media (orientation: portrait) { .tres .dino-g { width: min(calc(44 * var(--vh)), 74vw, 430px); } .tres .arena .pista-g { width: min(38vw, 200px, calc(22 * var(--vh))); } }
 @media (max-height: 500px) and (orientation: landscape) { .tres .borron-j { width: calc(49 * var(--vh)); } .tres .dino-g { width: min(27vw, calc(44 * var(--vh))); } .tres .plato > svg { width: min(74%, calc(31 * var(--vh))); } }
 /* jefe: la bola lanzada y la tinta son del lienzo */

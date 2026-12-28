@@ -1,4 +1,4 @@
-import { T, mergeGeometries } from '../piezas.js';
+import { T, mergeGeometries, cede } from '../piezas.js';
 import { plastico } from '../modelos.js';
 /* Los objetos: huevo, regalo, trofeo y rayito, y piezas sueltas para otros guiones (rayoGeo, monedaGeo, estrellaGeo, doradoMat, Confeti).
    El regalo y los trofeos son esculturas pintadas por vértice (escultura/cosas.py → 3d/cosas.bin y 3d/trofeos.bin).
@@ -116,9 +116,10 @@ function estampa(id) {
     const J = globalThis.J, W = 384, H = 456, s = (J.originales?.huevo || J.huevo)(id, 0), base = /<path d="M80 8[^>]*fill="(#[0-9a-f]{3,8})"/i.exec(s.replace(/<clipPath.*?<\/clipPath>/, ''))?.[1] || '#ffffff', marca = /<g clip-path="url\(#([^)]+)\)">/.exec(s)?.[1];
     let d = s.slice(s.indexOf(`<g clip-path="url(#${marca})">`)).replace(`clip-path="url(#${marca})"`, '').replace(/<path [^>]*fill-rule="evenodd"[^>]*\/>/g, '').replace(/<path [^>]*opacity="\.55"\/>(?=<\/g><\/svg>)/, '').replace(/<\/g><\/svg>$/, '');
     const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 160 190">${d}</svg>`); await im.decode();
-    const c = Object.assign(document.createElement('canvas'), { width: W, height: H }), g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, W, H); const q = g.getImageData(0, 0, W, H).data, n = W * H; let a = new Float32Array(n), b = new Float32Array(n); for (let i = 0; i < n; i++) a[i] = q[i * 4 + 3] / 255;
-    for (const paso of [1, W, 1, W]) { for (let i = 0; i < n; i++) { let z = 0; for (let k = -2; k <= 2; k++) z += a[Math.min(n - 1, Math.max(0, i + k * paso))]; b[i] = z / 5; } [a, b] = [b, a]; }
-    g.globalCompositeOperation = 'destination-over'; g.fillStyle = base; g.fillRect(0, 0, W, H); const f = g.getImageData(0, 0, W, H).data, u = new Uint8Array(n * 4); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x, j = ((H - 1 - y) * W + x) * 4; u[j] = f[i * 4]; u[j + 1] = f[i * 4 + 1]; u[j + 2] = f[i * 4 + 2]; u[j + 3] = a[i] * 255; }
+    await cede(); const c = Object.assign(document.createElement('canvas'), { width: W, height: H }), g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, W, H); const q = g.getImageData(0, 0, W, H).data, n = W * H; let a = new Float32Array(n), b = new Float32Array(n); for (let i = 0; i < n; i++) a[i] = q[i * 4 + 3] / 255;
+    /* el relieve, suavizado en cuatro pasadas; entre una y otra se suelta el hilo: así no da un tirón al asomar un huevo */
+    for (const p of [1, W, 1, W]) { await cede(); const m = p * 2, f = n - m, borde = (i, h) => { for (; i < h; i++) { let z = 0; for (let k = -2; k <= 2; k++) z += a[Math.min(n - 1, Math.max(0, i + k * p))]; b[i] = z / 5; } }; borde(0, m); for (let i = m; i < f; i++) b[i] = (a[i - m] + a[i - p] + a[i] + a[i + p] + a[i + m]) / 5; borde(f, n); [a, b] = [b, a]; }
+    await cede(); g.globalCompositeOperation = 'destination-over'; g.fillStyle = base; g.fillRect(0, 0, W, H); const f = new Uint32Array(g.getImageData(0, 0, W, H).data.buffer), u = new Uint8Array(n * 4), o = new Uint32Array(u.buffer); for (let y = 0; y < H; y++) for (let x = 0, i = y * W, j = (H - 1 - y) * W; x < W; x++, i++, j++) { o[j] = f[i]; u[j * 4 + 3] = a[i] * 255; }
     const t = new T.DataTexture(u, W, H); t.colorSpace = T.SRGBColorSpace; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.anisotropy = 4; t.needsUpdate = true;
     const e = { t, base, mat: [], usos: 0, hora: performance.now() }; listas.set(id, e); limpia(); return e;
   })(); p.catch(() => estampas.delete(id)); estampas.set(id, p); return p;
@@ -206,9 +207,22 @@ function sello(f, c) {
   g.translate(0, 2.5); g.fillStyle = g.strokeStyle = t(-.2); g.lineWidth = 4; forma(1); g.fill(); g.stroke(); g.translate(0, -3.5); const d = g.createLinearGradient(-8, -28, 10, 28); d.addColorStop(0, t(.14)); d.addColorStop(.5, c); d.addColorStop(1, t(-.09)); g.fillStyle = g.strokeStyle = d; g.lineWidth = 3; forma(.97); g.fill(); g.stroke();
   g.fillStyle = '#ffffffb8'; g.beginPath(); f !== 'e' ? g.ellipse(-9 - (f === 'h' ? 2 : 0), -11, 8, 5, -.7, 0, 7) : g.ellipse(-4.5, -11, 2.6, 7, .38, 0, 7); g.fill(); sellos.set(k, o); return o;
 }
-function chispa3d(g, q) {
-  if ('ech'.includes(q.f)) { if (q.f !== 'c') g.rotate(q.f === 'h' ? Math.sin(q.a) * .35 - q.a : -q.a * .55); const s = q.s * 1.2, im = sello(q.f, q.c); g.drawImage(im, -s * 1.12, -s * 1.12, s * 2.24, s * 2.24); return; }
-  const k = Math.cos(q.a * 2), w = q.s * Math.abs(k) + 1.5, h = q.s * .66; g.beginPath(); g.moveTo(-w / 2, -h / 2); g.quadraticCurveTo(0, -h / 2 - h * .3 * k, w / 2, -h / 2); g.lineTo(w / 2, h / 2); g.quadraticCurveTo(0, h / 2 - h * .3 * k, -w / 2, h / 2); g.closePath(); g.fill(); g.fillStyle = k > 0 ? `rgba(255,255,255,${(.42 * k * k).toFixed(2)})` : `rgba(43,21,64,${(.34 * (1 - k * k) + .12).toFixed(2)})`; g.fill();
+/* El papelito: 24 posturas de media vuelta por color, ya pintadas (el lado claro, de canto y el oscuro). Doscientos a la vez, trazados uno a uno, pesaban más que toda la escena. */
+const tiras = new Map(), POSTURAS = 24, LADO = 40, FINO = 30, PAPELITO = 15; // el más grande que hay, a dos puntos y pico por píxel
+function tiraDe(c) {
+  if (tiras.has(c)) return tiras.get(c); const o = Object.assign(document.createElement('canvas'), { width: LADO * POSTURAS, height: FINO }), g = o.getContext('2d'), e = LADO / 18;
+  for (let i = 0; i < POSTURAS; i++) {
+    const k = 1 - 2 * i / (POSTURAS - 1), w = PAPELITO * Math.abs(k) + 1.5, h = PAPELITO * .66; g.setTransform(e, 0, 0, e, LADO * (i + .5), FINO / 2); g.fillStyle = c;
+    g.beginPath(); g.moveTo(-w / 2, -h / 2); g.quadraticCurveTo(0, -h / 2 - h * .3 * k, w / 2, -h / 2); g.lineTo(w / 2, h / 2); g.quadraticCurveTo(0, h / 2 - h * .3 * k, -w / 2, h / 2); g.closePath(); g.fill(); g.fillStyle = k > 0 ? `rgba(255,255,255,${(.42 * k * k).toFixed(2)})` : `rgba(43,21,64,${(.34 * (1 - k * k) + .12).toFixed(2)})`; g.fill();
+  }
+  tiras.set(c, o); return o;
+}
+/* R: puntos del lienzo por píxel */
+function chispa3d(g, q, R) {
+  const suelta = q.f === 'e' || q.f === 'c' || q.f === 'h', a = q.f === 'e' ? q.a * .45 : q.f === 'h' ? Math.sin(q.a) * .35 : q.a, c = Math.cos(a) * R, s = Math.sin(a) * R; g.setTransform(c, s, -s, c, q.x * R, q.y * R);
+  if (suelta) { const l = q.s * 1.2; g.drawImage(sello(q.f, q.c), -l * 1.12, -l * 1.12, l * 2.24, l * 2.24); return; }
+  const k = Math.cos(q.a * 2), i = Math.round((1 - k) / 2 * (POSTURAS - 1)), w = Math.min(LADO, Math.ceil(Math.abs(k) * 17) * 2 + 8), e = q.s * 18 / PAPELITO / LADO; // solo el trozo que ocupa
+  g.drawImage(tiraDe(q.c), i * LADO + (LADO - w) / 2, 0, w, FINO, -w * e / 2, -FINO * e / 2, w * e, FINO * e);
 }
 export function inicia(M) {
   regalo.M = trofeo.M = M; const J = globalThis.J; if (!J || !globalThis.document) return; J.chispa3d = chispa3d;

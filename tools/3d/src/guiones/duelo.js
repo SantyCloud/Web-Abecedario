@@ -1,4 +1,4 @@
-import { T, mergeGeometries, mergeVertices, RoundedBoxGeometry, TAU, C, mez, tinta } from '../piezas.js';
+import { T, mergeGeometries, mergeVertices, RoundedBoxGeometry, TAU, C, mez, tinta, porPartes, deUna, deUnaEnUna, sube } from '../piezas.js';
 import { plastico } from '../modelos.js';
 import { caramelo } from '../figuras/letras.js';
 import { esRosita, tono, tira } from '../mundos/rosita.js';
@@ -34,7 +34,7 @@ class Bolitas {
       if (q.caida) { const a = Math.min(1, (q.t - q.caida) * 9); e3.set(e * (1 + 1.5 * a), e * (1 - .82 * a), e * (1 + 1.1 * a)); q4.identity(); } else { const l = 1 + Math.min(.8, v * (q.estira || 0)); e3.set(e / Math.sqrt(l), e * l, e / Math.sqrt(l)); q4.setFromEuler(eu.set(0, 0, Math.atan2(-q.vx, q.vy))); }
       o.setMatrixAt(i, m4.compose(P.set(q.x, q.y, q.z), q4, e3)); o.setColorAt(i++, q.c2 ? col.copy(q.c).lerp(q.c2, Math.min(1, k * 1.6)) : q.c);
     }
-    o.count = i; o.visible = i > 0; o.instanceMatrix.needsUpdate = o.instanceColor.needsUpdate = true;
+    o.count = i; o.visible = i > 0; sube(o);
   }
 }
 /* halo de luz: un disco difuso que suma */
@@ -101,9 +101,9 @@ const piezasPuente = una(() => {
 function pared(alto, hondo) { const nx = 144, nz = 14, p = [], ix = [], k = TAU / 24; for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const x = -36 + i / 2, v = Math.max(0, j - 1) / (nz - 1), y0 = alto(x, FONDO); p.push(x, j ? y0 - .06 - v * (hondo + 1.5) : y0 - .02, FONDO + (j ? .1 + v * .5 + .22 * Math.sin(x * k * 7 + v * 5) * Math.sin(v * 3.1) + .14 * Math.sin(x * k * 17 + v * 9) * Math.sin(v * 3.1) : -.5)); }
   for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const o = j * (nx + 1) + i; ix.push(o, o + nx + 1, o + 1, o + 1, o + nx + 1, o + nx + 2); } const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setIndex(ix); g.computeVertexNormals(); return g; }
 
-const puente = { sel: '.puente', crea(el, M) {
+const puente = { sel: '.puente', antes: () => [puenteYa], crea(el, M) {
   const fila = el.querySelector('.fila'), corre = fila.querySelector('.corredor'), tablas = [...fila.querySelectorAll('.tabla')].map(t => ({ el: t, x: 0, t0: -1, puesta: false })), G = new T.Group(), cañon = new T.Group(), propias = [], Z = piezasPuente(), polvo = new Bolitas(40, juguete('#ffffff', { brillo: 0, roughness: .9 }), { sombra: false });
-  let W = 0, k = 1, w = 1, rio = -5, alto = 12, ojo = 3, suelo = .6, mundo = null, cortado = null, abc = null, vivo = true, ultima = -1, golpe = -9, paso = 1, fx = 0, xi = 0, xd = 0;
+  let W = 0, k = 1, w = 1, rio = -5, alto = 12, ojo = 3, suelo = .6, mundo = null, cortado = null, abc = null, vivo = true, ultima = -1, golpe = -9, paso = 1, fx = 0, xi = 0, xd = 0, obra = null;
   const suelta = () => { propias.splice(0).forEach(g => g.dispose()); }, mia = g => (propias.push(g), g);
   const malla = (g, m, en = G, som = true) => { const o = new T.Mesh(g, m); o.castShadow = som; o.receiveShadow = true; en.add(o); return o; };
   M.E.add(G, cañon, polvo.o); M.trae('abc').then(g => { abc = g; if (vivo) letras(); }, () => {});
@@ -114,9 +114,9 @@ const puente = { sel: '.puente', crea(el, M) {
     const { cam, enc } = M, H = M.H; W = M.W; if (!W || !tablas.length) return; const pr = corre.offsetWidth / 260 * 94 || 60;
     alto = H / pr; suelo = 1 - (sitio(fila, M)[1] + 3) / H; Object.assign(enc, { alto, suelo, ojo: ojo = lim((1 - suelo) * alto * .62, 1.6, 3.6) }); M.k = k = alto / H; M.d = alto / 2 / Math.tan(enc.fov / 2 * Math.PI / 180); M.ojo = V3(0, ojo, M.d); cam.rotation.set(0, 0, 0); M.lente(0, 0);
     M.vista = { ventana(c, rr) { const q = Math.max(.02, (M.d - c) / M.d), h = W * k / 2 * q; return [cam.position.x * (1 - q) - h - rr, cam.position.x * (1 - q) + h + rr]; }, ve: (s, y, c) => c < FONDO - .15 };
-    monta();
+    obra = porPartes(function* () { if (M.mundo && M.mundo !== mundo) { corta(M.mundo); yield; } yield* monta(); });
   }
-  function monta() {
+  function* monta() { // por partes: al abrir se hace a ratos (obra)
     suelta(); for (const o of [...G.children]) if (o.userData.suyo) { G.remove(o); o.dispose?.(); } cañon.clear(); w = tablas[0].el.offsetWidth * k; rio = -lim(suelo * alto * .56, w * 1.7, 5.2);
     const l = esRosita() ? TIERRAS_ROSITA : TIERRAS, q = l[M.nMundo] || l[0], n = tablas.length, U = rocaMat().userData.U, ru = rioMat().uniforms, mio = (g, m, som) => { const o = malla(mia(g), m, G, som); o.userData.suyo = true; return o; }; U.uA.value.set(q.roca[0]); U.uB.value.set(q.roca[1]); ru.uH.value.set(q.rio[0]); ru.uK.value.set(q.rio[1]); ru.uE.value.set(q.rio[2]);
     for (const t of tablas) { t.x = (t.el.offsetLeft + t.el.offsetWidth / 2) * k; t.g.scale.setScalar(w); t.h.scale.setScalar(w); t.h.position.set(t.x, -w / 2, -.02); t.giro = ((t.el.dataset.i * 37) % 7 - 3) * .006; }
@@ -126,31 +126,30 @@ const puente = { sel: '.puente', crea(el, M) {
     for (const [x, d] of [[xi - LA / 2 - .06, 1], [xd + LA / 2 + .06, -1]]) {
       const r = new RoundedBoxGeometry(LA, hondo, prof, 5, .4); r.deleteAttribute('uv'); const o = mio(r, rocaMat()); o.position.set(x, -hondo / 2 - .1, zc);
       const tapa = new RoundedBoxGeometry(LA + .12, .3, prof + .16, 4, .14), fr = goteo(LA, .1, d > 0 ? 3 : 8), ca = goteo(prof - .3, .1, 5); fr.translate(-LA / 2, -.08, prof / 2 - .03); ca.rotateY(Math.PI / 2); if (d < 0) ca.scale(-1, 1, 1); ca.translate(d * (LA / 2 - .03), -.08, prof / 2 - .15); if (d < 0) { const ix = ca.index.array; for (let i = 0; i < ix.length; i += 3) [ix[i], ix[i + 1]] = [ix[i + 1], ix[i]]; ca.computeVertexNormals(); }
-      const a = mio(tinte(junta([tapa.translate(0, -.13, 0), fr, ca])), alfombraMat()); a.position.set(x, 0, zc);
+      const a = mio(tinte(junta([tapa.translate(0, -.13, 0), fr, ca])), alfombraMat()); a.position.set(x, 0, zc); yield;
     }
     /* cuerdas y postes por detrás, y patas hasta el río */
     const cuerda = (y, com, z, g = .045) => { const pt = []; for (let i = -1; i <= n; i++) for (let j = 0; j < 5; j++) { const u = j / 5; pt.push(V3(xi + (i + u) * paso, y - com * 4 * u * (1 - u), z)); } pt.push(V3(xi + (n + 1) * paso, y, z)); return new T.TubeGeometry(new T.CatmullRomCurve3(pt), pt.length * 2, g, 6); };
     const viga = new T.CylinderGeometry(.13, .13, (n + 2) * paso + 1, 12).rotateZ(Math.PI / 2).translate(xi + n * paso / 2, -.24, z0); mio(color(viga, tono('#a35a1c')), maderaMat());
-    mio(junta([cuerda(.86, .2, z0), cuerda(.45, .12, z0), cuerda(-w * .3, .03, -CUBO * w * .5, .07), cuerda(-w * .78, .03, -CUBO * w * .5, .07)]), Z.cuerda);
+    mio(junta([cuerda(.86, .2, z0), cuerda(.45, .12, z0), cuerda(-w * .3, .03, -CUBO * w * .5, .07), cuerda(-w * .78, .03, -CUBO * w * .5, .07)]), Z.cuerda); yield;
     const ps = new T.InstancedMesh(Z.poste, maderaMat(), n + 3); for (let i = -1; i <= n + 1; i++) ps.setMatrixAt(i + 1, m4.makeTranslation(xi + i * paso, 0, z0)); ps.castShadow = true; ps.frustumCulled = false; ps.userData.suyo = true; G.add(ps);
     const hp = -rio - w * .2 + .4, zp = -.24 * w, palo = (x0, y0, x1, y1, z, g = .1) => { const l = Math.hypot(x1 - x0, y1 - y0), c = new T.CylinderGeometry(g, g * 1.08, l, 10); c.rotateZ(Math.atan2(y1 - y0, x1 - x0) - Math.PI / 2); c.translate((x0 + x1) / 2, (y0 + y1) / 2, z); return c; };
-    const pata = junta([...[zp, zp - .75].flatMap(z => [color(palo(0, -w * .2, 0, -w * .2 - hp, z, .13), tono('#a35a1c')), color(new T.TorusGeometry(.15, .045, 8, 16).rotateX(Math.PI / 2).translate(0, -w - .28, z), tono('#f6deac'))]), color(palo(0, 0, 0, 1, 0, .1).rotateX(Math.PI / 2).translate(0, -w - .16, zp - .85), tono('#c4741f'))]), np = Math.floor(n / 2) + 1, pa = new T.InstancedMesh(mia(pata), maderaMat(), np); for (let i = 0; i < np; i++) pa.setMatrixAt(i, m4.makeTranslation(xi + (i * 2 + 1) * paso, 0, 0)); pa.count = Math.floor(n / 2); pa.castShadow = true; pa.frustumCulled = false; pa.userData.suyo = true; G.add(pa); ru.uP.value.set(paso * 2, 0, zp); ru.uL.value.x = FONDO + .75; ru.uL.value.w = 1.1;
+    const pata = junta([...[zp, zp - .75].flatMap(z => [color(palo(0, -w * .2, 0, -w * .2 - hp, z, .13), tono('#a35a1c')), color(new T.TorusGeometry(.15, .045, 8, 16).rotateX(Math.PI / 2).translate(0, -w - .28, z), tono('#f6deac'))]), color(palo(0, 0, 0, 1, 0, .1).rotateX(Math.PI / 2).translate(0, -w - .16, zp - .85), tono('#c4741f'))]), np = Math.floor(n / 2) + 1, pa = new T.InstancedMesh(mia(pata), maderaMat(), np); for (let i = 0; i < np; i++) pa.setMatrixAt(i, m4.makeTranslation(xi + (i * 2 + 1) * paso, 0, 0)); pa.count = Math.floor(n / 2); pa.castShadow = true; pa.frustumCulled = false; pa.userData.suyo = true; G.add(pa); ru.uP.value.set(paso * 2, 0, zp); ru.uL.value.x = FONDO + .75; ru.uL.value.w = 1.1; yield;
     /* meta: banderines y bandera de rayo en la orilla de llegada */
     const mastil = color(new T.CylinderGeometry(.07, .09, 3, 12).translate(0, 1.5, 0), '#ffffff'), tela = new T.PlaneGeometry(1.25, .8, 14, 4); tela.translate(.66, 2.5, 0); { const p = tela.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, .13 * Math.sin(p.getX(i) * 5)); tela.computeVertexNormals(); }
-    const bandera = mio(junta([mastil, color(bola(.15, 0, 3.05, 0, 1, 1, 1, 14), '#ffd23f'), color(tela, tono('#ff5a3d'))]), banderaMat()); bandera.position.set(xd + 1.5, 0, -1.5);
+    const bandera = mio(junta([mastil, color(bola(.15, 0, 3.05, 0, 1, 1, 1, 14), '#ffd23f'), color(tela, tono('#ff5a3d'))]), banderaMat()); bandera.position.set(xd + 1.5, 0, -1.5); yield;
     /* pared del fondo y río */
-    const a = M.mundo?.alto || (() => 0), pa2 = pared(a, -rio), go = goteo(24, .12, 11), go3 = [0, 1, 2].map(i => { const g = go.clone().translate(-36 + i * 24, 0, 0), p = g.attributes.position; for (let j = 0; j < p.count; j++) p.setXYZ(j, p.getX(j), p.getY(j) + a(p.getX(j), FONDO) + .05, p.getZ(j) + FONDO + .12); return g; }); go.dispose();
+    const a = M.mundo?.alto || (() => 0), pa2 = pared(a, -rio), go = goteo(24, .12, 11), go3 = [0, 1, 2].map(i => { const g = go.clone().translate(-36 + i * 24, 0, 0), p = g.attributes.position; for (let j = 0; j < p.count; j++) p.setXYZ(j, p.getX(j), p.getY(j) + a(p.getX(j), FONDO) + .05, p.getZ(j) + FONDO + .12); return g; }); go.dispose(); yield;
     const m = malla(mia(pa2), rocaMat(), cañon, false), gg = malla(mia(tinte(junta(go3), .55)), alfombraMat(), cañon, false); m.frustumCulled = gg.frustumCulled = false; const ag = malla(mia(new T.PlaneGeometry(80, 30).rotateX(-Math.PI / 2)), rioMat(), cañon, false); ag.position.set(0, rio, FONDO + 15); ag.userData.quieto = true;
   }
   /* el paisaje se corta donde empieza el cañón */
   function corta(m) {
     cortado?.forEach(([g, ix]) => { g.setIndex(ix); }); cortado = null; mundo = m; if (!m) return; cortado = [];
     m.g.traverse(o => { const g = o.geometry; if (!o.isMesh || o.isInstancedMesh || !g.index) return; if (!g.boundingBox) g.computeBoundingBox(); const b = g.boundingBox; if (b.max.x - b.min.x < 80 || b.max.z < FONDO) return; const ix = g.index, p = g.attributes.position, l = []; for (let i = 0; i < ix.count; i += 3) { const q = [ix.getX(i), ix.getX(i + 1), ix.getX(i + 2)]; if (q.every(v => p.getZ(v) <= FONDO - .2)) l.push(...q); } g.setIndex(l); cortado.push([g, ix]); });
-    monta();
   }
-  return { encuadre: { tipo: 'puente', sombra: 10, centro: [0, 0, -.8], pon: mide },
+  return { encuadre: { tipo: 'puente', sombra: 10, centro: [0, 0, -.8], pon: mide }, get obra() { return obra; },
     cuadro(dt, t) {
-      if (!W) return; if (M.mundo && M.mundo !== mundo) corta(M.mundo); const su = 1 - (sitio(fila, M)[1] + 3) / M.H; if (Math.abs(su - M.enc.suelo) > .002) { M.enc.suelo = suelo = su; } M.lente(Math.sin(t * .35) * .16, Math.sin(t * .27) * .05);
+      if (!W) return; if (M.mundo && M.mundo !== mundo) { corta(M.mundo); deUna(monta()); } const su = 1 - (sitio(fila, M)[1] + 3) / M.H; if (Math.abs(su - M.enc.suelo) > .002) { M.enc.suelo = suelo = su; } M.lente(Math.sin(t * .35) * .16, Math.sin(t * .27) * .05);
       fx = (fila.getBoundingClientRect().left - W / 2) * k; G.position.x = fx; M.X = -fx; const u = rioMat().uniforms; u.uT.value = t; u.uX.value = M.X; u.uL.value.y = fx + xi; u.uL.value.z = fx + xd; u.uP.value.y = fx + xi + paso; for (const o of cañon.children) if (!o.userData.quieto) o.position.x = -(M.X % 24);
       let espera = null; const medio = W * k / 2 + w; tablas.forEach((q, i) => {
         const si = q.el.classList.contains('puesta'); if (q.el.classList.contains('espera')) espera = q;
@@ -198,23 +197,23 @@ const BIS = [0, 1.17, -.78]; // bisagra de la boca
 const curva = (l, n) => new T.SplineCurve(l.map(q => new T.Vector2(...q))).getPoints(n).map(p => [Math.max(0, p.x), p.y]);
 const sonrie = g => { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); p.setXYZ(i, x, y + .15 * x * x * sua(y, .5, 1.1) * (1 - sua(y, 1.4, 2)), z * (z > 0 ? 1.04 : .9)); } g.computeVertexNormals(); return g; };
 const punta = (r, h, x, y, z, rx = 0, rz = 0) => { const g = new T.SphereGeometry(1, 16, 14), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const yy = p.getY(i), f = yy > 0 ? 1 - .62 * yy : 1; p.setXYZ(i, p.getX(i) * r * f, yy * h * (yy < 0 ? .4 : 1), p.getZ(i) * r * f); } g.computeVertexNormals(); g.rotateX(rx); g.rotateZ(rz); g.translate(x, y, z); return g; };
-const glotones = new Map();
-function piezasGloton(c) {
-  if (glotones.has(c)) return glotones.get(c); const a = C(c), osc = mez(a, C('#3a0f4a'), .28), cla = mez(a, C('#fff6c8'), .62), rosa = mez(a, C('#ff4f8a'), .55), bis = g => g.translate(-BIS[0], -BIS[1], -BIS[2]);
+const glotones = new Map(), piezasGloton = c => { if (!glotones.has(c)) glotones.set(c, porPartes(() => hazGloton(c))); return glotones.get(c); };
+function* hazGloton(c) {
+  comunG(); yield; const a = C(c), osc = mez(a, C('#3a0f4a'), .28), cla = mez(a, C('#fff6c8'), .62), rosa = mez(a, C('#ff4f8a'), .55), bis = g => g.translate(-BIS[0], -BIS[1], -BIS[2]);
   const manchas = [[.75, 1.75, -.1, .17], [-.82, 1.62, -.05, .14], [-.55, 2.08, -.1, .13], [.98, .8, .1, .14], [-1.0, .62, .12, .12], [.5, 2.12, -.3, .12]];
   const piel = p => { const m = mez(osc, a, sua(p.y, -.1, .75)); if (p.z > .2) m.lerp(cla, .95 * sua(1 - (p.x * p.x / .46 + (p.y - .42) ** 2 / .30), 0, .22) * (p.y < 1.12 ? 1 : 0)); for (const [x, y, z, r] of manchas) m.lerp(osc, .8 * sua(r - Math.hypot(p.x - x, p.y - y, (p.z - z) * .6), 0, .03)); for (const d of [-1, 1]) m.lerp(rosa, .75 * sua(.24 - Math.hypot(p.x - d * .84, (p.y - 1.42) * 1.2, (p.z - .62) * .8), 0, .16)); return m; };
-  const bajo = tinta(sonrie(torno(curva([[0, .1], [.5, .1], [.83, .2], [1.02, .5], [1.10, .86], [1.09, 1.07], [1.03, 1.15], [.95, 1.13]], 34), 80)), piel), alto = tinta(sonrie(torno(curva([[.95, 1.2], [1.04, 1.19], [1.10, 1.3], [1.07, 1.62], [.92, 1.93], [.64, 2.14], [.3, 2.24], [0, 2.25]], 34), 80)), piel);
-  const patas = [-1, 1].flatMap(d => [tinta(bola(.35, d * .54, .13, .5, 1.05, .52, 1.25), () => a), ...[-1, 0, 1].map(i => color(bola(.085, d * .54 + i * .2, .1, .9 - Math.abs(i) * .07, 1, .85, 1, 12), '#fff3d6'))]);
-  const cola = new T.TubeGeometry(new T.CatmullRomCurve3([V3(.4, .45, -.6), V3(1.05, .3, -.55), V3(1.5, .42, -.35), V3(1.62, .82, -.2)]), 26, 1, 16), cp = cola.attributes.position, cv = cola.parameters.path; for (let i = 0; i <= 26; i++) { const q = cv.getPointAt(i / 26), r = .40 * (1 - i / 26) + .05; for (let j = 0; j <= 16; j++) { const n = i * 17 + j; cp.setXYZ(n, q.x + (cp.getX(n) - q.x) * r, q.y + (cp.getY(n) - q.y) * r, q.z + (cp.getZ(n) - q.z) * r); } } cola.computeVertexNormals();
-  const morro = tinta(bola(.46, 0, 1.53, .82, 1.3, .60, .72, 28), () => a), nariz = [-1, 1].map(d => color(bola(.052, d * .2, 1.66, 1.10, 1, .75, .5, 12), '#5a1030'));
-  const cuerpo = junta([bajo, ...patas, tinta(cola, () => a), color(bola(.09, 1.62, .84, -.2, 1, 1, 1, 12), c)]), cabeza = bis(junta([alto, morro, ...nariz])), cresta = bis(color(junta([punta(.17, .46, 0, 2.18, .16, -.05), punta(.14, .34, -.46, 2.05, .05, 0, .5), punta(.14, .34, .46, 2.05, .05, 0, -.5), punta(.16, .4, 0, 2.12, -.32, -.45)]), '#ffd23f'));
+  const bajo = tinta(sonrie(torno(curva([[0, .1], [.5, .1], [.83, .2], [1.02, .5], [1.10, .86], [1.09, 1.07], [1.03, 1.15], [.95, 1.13]], 34), 80)), piel), alto = tinta(sonrie(torno(curva([[.95, 1.2], [1.04, 1.19], [1.10, 1.3], [1.07, 1.62], [.92, 1.93], [.64, 2.14], [.3, 2.24], [0, 2.25]], 34), 80)), piel); yield;
+  const patas = [-1, 1].flatMap(d => [tinta(bola(.35, d * .54, .13, .5, 1.05, .52, 1.25), () => a), ...[-1, 0, 1].map(i => color(bola(.085, d * .54 + i * .2, .1, .9 - Math.abs(i) * .07, 1, .85, 1, 12), '#fff3d6'))]); yield;
+  const cola = new T.TubeGeometry(new T.CatmullRomCurve3([V3(.4, .45, -.6), V3(1.05, .3, -.55), V3(1.5, .42, -.35), V3(1.62, .82, -.2)]), 26, 1, 16), cp = cola.attributes.position, cv = cola.parameters.path; for (let i = 0; i <= 26; i++) { const q = cv.getPointAt(i / 26), r = .40 * (1 - i / 26) + .05; for (let j = 0; j <= 16; j++) { const n = i * 17 + j; cp.setXYZ(n, q.x + (cp.getX(n) - q.x) * r, q.y + (cp.getY(n) - q.y) * r, q.z + (cp.getZ(n) - q.z) * r); } } cola.computeVertexNormals(); yield;
+  const morro = tinta(bola(.46, 0, 1.53, .82, 1.3, .60, .72, 28), () => a), nariz = [-1, 1].map(d => color(bola(.052, d * .2, 1.66, 1.10, 1, .75, .5, 12), '#5a1030')); yield;
+  const cuerpo = junta([bajo, ...patas, tinta(cola, () => a), color(bola(.09, 1.62, .84, -.2, 1, 1, 1, 12), c)]), cabeza = bis(junta([alto, morro, ...nariz])), cresta = bis(color(junta([punta(.17, .46, 0, 2.18, .16, -.05), punta(.14, .34, -.46, 2.05, .05, 0, .5), punta(.14, .34, .46, 2.05, .05, 0, -.5), punta(.16, .4, 0, 2.12, -.32, -.45)]), '#ffd23f')); yield;
   const dientes = (n, y, h, d, ab) => junta(Array.from({ length: n }, (_, i) => { const u = (i / (n - 1) * 2 - 1) * ab, x = Math.sin(u) * .99; return bola(.135, x, y + .15 * x * x, Math.cos(u) * .99 * 1.0, 1, h / .135, .8, 16); })); // romos y redonditos: que haga gracia, no miedo
   const r = { cuerpo, cabeza, cresta, dA: bis(dientes(6, 1.21, .15, -1, .95)), dB: dientes(4, 1.13, .12, 1, .62), mano: tinta(junta([punta(.155, .42, 0, -.1, 0, Math.PI), ...[-1, 0, 1].map(i => bola(.075, i * .09, -.5, .04, 1, 1, 1, 12))]), () => a), mats: juguete('#ffffff', { vertexColors: true, roughness: .42, brillo: .6, fuerza: .4, calor: .18 }), parp: juguete(mez(a, C('#ffffff'), .08), { side: T.DoubleSide }), ceja: juguete(mez(a, C('#2a0838'), .7), { brillo: 0 }) };
-  glotones.set(c, r); return r;
+  return r;
 }
 const comunG = una(() => { const tapa = (r, a) => new T.SphereGeometry(r, 28, 10, 0, TAU, 0, a).rotateX(Math.PI / 2); return { dentro: sonrie(torno(curva([[.965, 1.13], [.93, 1.0], [.8, .78], [.45, .62], [0, .58]], 16), 48)), techo: sonrie(torno(curva([[.965, 1.2], [.93, 1.3], [.75, 1.45], [.4, 1.53], [0, 1.55]], 16), 48)).translate(-BIS[0], -BIS[1], -BIS[2]), boca: juguete('#7a1240', { side: T.DoubleSide, brillo: .3, fuerza: .1, roughness: .6 }), lengua: junta([bola(.56, 0, .93, .42, 1.1, .34, 1.0, 26)]), garganta: bola(1, 0, 1.24, -.48, .97, .74, .34, 28), fondo: new T.MeshBasicMaterial({ color: '#4a0b2d' }), rosa: juguete('#ff5f8f', { roughness: .35 }), marfil: juguete('#ffffff', { roughness: .25, brillo: 1 }), oro: oroMat(), ojo: bola(.33, 0, 0, 0, 1, 1.08, 1, 32), iris: tapa(.336, .72).scale(1, 1.08, 1), pupila: tapa(.340, .47).scale(1, 1.08, 1), luz: tapa(.346, .17).scale(1, 1.08, 1), lucecita: tapa(.346, .09).scale(1, 1.08, 1), tapa: new T.SphereGeometry(.352, 28, 14, 0, TAU, 0, Math.PI / 2), mIris: juguete('#7a3df5', { roughness: .3, brillo: 1 }), mPup: juguete('#1c0830', { roughness: .15, brillo: 1 }), mLuz: new T.MeshBasicMaterial({ color: '#ffffff' }) }; });
-const gloton = { capa: 'mundo', caja: [300, 260], ancla: [150, 250], unidad: 100, reserva: 1, clave: par => par, crea(par) {
-  const Z = piezasGloton(par || '#5cc94f'), K = comunG(), o = new T.Group(), yo = new T.Group(), sube = new T.Group(), pon = (g, m, en = yo) => { const q = new T.Mesh(g, m); q.castShadow = q.receiveShadow = true; en.add(q); return q; }; o.add(yo); sube.position.set(...BIS); yo.add(sube);
+const gloton = { capa: 'mundo', caja: [300, 260], ancla: [150, 250], unidad: 100, reserva: 1, clave: par => par, trae: par => gloton.M?.sinPrisa(piezasGloton(par || '#5cc94f')), crea(par) {
+  const Z = piezasGloton(par || '#5cc94f').ya(), K = comunG(), o = new T.Group(), yo = new T.Group(), sube = new T.Group(), pon = (g, m, en = yo) => { const q = new T.Mesh(g, m); q.castShadow = q.receiveShadow = true; en.add(q); return q; }; o.add(yo); sube.position.set(...BIS); yo.add(sube);
   pon(Z.cuerpo, Z.mats); pon(K.dentro, K.boca).castShadow = false; const ga = pon(K.garganta, K.fondo); ga.castShadow = ga.receiveShadow = false; pon(Z.dB, K.marfil); const len = pon(K.lengua, K.rosa); pon(Z.cabeza, Z.mats, sube); pon(K.techo, K.boca, sube).castShadow = false; pon(Z.dA, K.marfil, sube); pon(Z.cresta, K.oro, sube);
   const ojos = [-1, 1].map(d => { const g = new T.Group(), m = new T.Group(); g.position.set(d * .42 - BIS[0], 1.99 - BIS[1], .68 - BIS[2]); g.scale.setScalar(1.14); g.rotation.set(-.05, d * .10, 0); sube.add(g); g.add(m); pon(K.ojo, K.marfil, g); pon(K.iris, K.mIris, m); pon(K.pupila, K.mPup, m); const l = pon(K.luz, K.mLuz, m), l2 = pon(K.lucecita, K.mLuz, m); l.rotation.set(-.30, .26, 0); l2.rotation.set(.34, -.26, 0); m.children.forEach(q => { q.castShadow = false; }); const pa = pon(K.tapa, Z.parp, g), ce = pon(new T.CapsuleGeometry(.045, .3, 4, 10).rotateZ(Math.PI / 2), Z.ceja, g); ce.position.set(0, .40, .16); ce.castShadow = false; return { g, m, pa, ce, d }; });
   const brazos = [-1, 1].map(d => { const g = new T.Group(); g.position.set(d * 1.02, .84, .30); yo.add(g); pon(Z.mano, Z.mats, g); return { g, d }; });
@@ -246,7 +245,7 @@ const TINTA = ['#3a1a5e', '#5a2a9c', '#2b1046', '#7a3fd0', '#4a2080'];
 const mancha = una(() => [3, 8, 14].map(se => { let k = se * 7919; const az = (a, b) => { k = (k * 16807) % 2147483647; return a + k / 2147483647 * (b - a); }, n = 7, br = Array.from({ length: n }, (_, i) => ({ a: (i + az(-.28, .28)) * TAU / n, l: az(.14, .55), w: az(.15, .24) })), pt = []; for (let i = 0; i < 120; i++) { const a = i / 120 * TAU; let r = .8 + .05 * Math.sin(a * 3 + se); for (const b of br) { const d = Math.atan2(Math.sin(a - b.a), Math.cos(a - b.a)) / b.w; r += b.l * Math.exp(-(d ** 4)); } pt.push(new T.Vector2(Math.cos(a) * r, Math.sin(a) * r)); }
   const g = suaviza(new T.ExtrudeGeometry(new T.Shape(pt), { depth: .02, bevelSize: .10, bevelThickness: .13, bevelSegments: 5 })); return junta([color(g, '#ffffff'), ...br.filter(b => b.l > .3).map(b => { const r = 1.02 + b.l + .22; return color(bola(b.w * .75, Math.cos(b.a) * r, Math.sin(b.a) * r, .04, 1, 1, .6, 14), '#ffffff'); })]); }));
 const tintaMat = una(() => juguete('#5a28a6', { roughness: .16, brillo: 1, filo: '#b98cff', fuerza: .9, calor: .2 }));
-const jefe = { sel: '.jefe', crea(el, M) {
+const jefe = { sel: '.jefe', antes: () => [jefeYa], crea(el, M) {
   const q = s => el.querySelector(s), malo = q('.borron-j'), rapi = q('.rapi-j'), ops = q('.opciones'), man = q('.mancha-p'), vida = q('.vida i'), G = new T.Group(), hud = new T.Group();
   M.E.add(G); M.cam.add(hud);
   const gotas = new Bolitas(64, juguete('#ffffff', { roughness: .18, brillo: 1, filo: '#b98cff', fuerza: .6 })), luces = new Bolitas(90, halos(), { sombra: false, geo: chispa() }); const estela = new Bolitas(70, velos(), { sombra: false, geo: chispa() }); G.add(gotas.o, estela.o, luces.o);
@@ -288,4 +287,7 @@ const tintaMat2 = una(() => { const m = tintaMat().clone(); m.onBeforeCompile = 
 
 export const tipos = { cartel, plato, gloton };
 export const guiones = [puente, comilon, jefe];
-export const inicia = M => { cartel.M = M; M.alTema.push(() => unas.forEach(f => f())); };
+/* lo compartido, de una cosa en una (adelanta.js), y una malla de cada material para tener sus programas */
+const comunes = [piezasPuente, maderaMat, alfombraMat, banderaMat, oroMat, rocaMat, rioMat, chispa, sombraMat, halos, velos, platoGeo, platoMat, comunG, mancha, tintaMat, tintaMat2], previa = deUnaEnUna(...comunes), puenteYa = deUnaEnUna(piezasPuente, maderaMat, alfombraMat, rocaMat, rioMat), jefeYa = deUnaEnUna(mancha, tintaMat, tintaMat2);
+export const previas = () => [previa], ensaya = () => { const Z = piezasPuente(), g = new T.BoxGeometry(1, 1, 1), l = []; tinta(g, () => C('#fff')); for (const m of new Set([maderaMat(), alfombraMat(), banderaMat(), oroMat(), rocaMat(), rioMat(), sombraMat(), platoMat(), tintaMat(), tintaMat2(), ...Object.values(Z).filter(m => m?.isMaterial)])) l.push(new T.Mesh(g, m)); l.push(new T.InstancedMesh(g, maderaMat(), 1)); return l; };
+export const inicia = M => { cartel.M = gloton.M = M; M.alTema.push(() => { unas.forEach(f => f()); for (const p of [previa, puenteYa, jefeYa]) p.olvida(); }); };

@@ -1,6 +1,6 @@
 /* 3D · carrera (todo dentro de .tres). Con .en3d la escena ya está lista y el dibujo se esconde; las cajas siguen marcando el sitio. */
 .tres .carrera.en3d .railes, .tres .carrera.en3d .velocidad, .tres .carrera.en3d .giro > div { display: none; }
-.tres .carrera.en3d .cosas > :not(.ficha), .tres .carrera.en3d .cosas > :not(.ficha) *, .tres .carrera.en3d .cosas > :not(.ficha)::before { visibility: hidden; }
+.tres .carrera.en3d .cosas > :not(.ficha), .tres .carrera.en3d .cosas > :not(.ficha) *, .tres .carrera.en3d .cosas > :not(.ficha)::before { visibility: hidden; } .tres .carrera.en3d .cosas > :not(.ficha) * { animation: none; } /* no se ven: que tampoco giren */
 .tres .carrera.en3d .ficha { background: none; border-color: transparent; box-shadow: none; outline: none; opacity: 1; } .tres .carrera.en3d .ficha:not(.conletra) .gl { visibility: hidden; }
 /* marcador: cápsula de caramelo con huecos; cada ficha cogida llega volando y lo llena de oro */
 .tres .carrera .marcador { gap: 6px; padding: 7px 10px; border-radius: 30px; background: linear-gradient(#8d62ff, #5a2fe0 55%, #4a22c4); border: 3px solid #fff; box-shadow: 0 5px 0 #2b154073, 0 10px 18px #2b154033, inset 0 3px 0 #ffffff59, inset 0 -4px 0 #2b154040; }

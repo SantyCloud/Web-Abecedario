@@ -1,4 +1,4 @@
-import { T, mergeVertices } from '../piezas.js';
+import { T, mergeVertices, porPartes } from '../piezas.js';
 import { plastico } from '../modelos.js';
 import { tono, tira } from '../mundos/rosita.js';
 /* Conocer y trazar la letra. Las reglas siguen en js/juegos.js: aquí solo se lee lo que dice la página y se pinta en 3D.
@@ -14,13 +14,13 @@ const redondo = (K, w, h, r) => { const a = w / 2, b = h / 2, f = new K(); f.mov
 /* losa redondeada (centrada, grosor z, canto e); con hueco = ancho del marco queda un marco */
 const losa = (w, h, r, z, e, hueco = 0) => { const f = redondo(T.Shape, w - 2 * e, h - 2 * e, r - e); if (hueco) f.holes.push(redondo(T.Path, w - 2 * hueco + 2 * e, h - 2 * hueco + 2 * e, Math.max(e, r - hueco + e))); const g = new T.ExtrudeGeometry(f, { depth: z - 2 * e, bevelSize: e, bevelThickness: e, bevelSegments: 5, curveSegments: 10 }); g.translate(0, 0, e - z / 2); return lisa(g); };
 const mat = (color, { luz = 0, ...o } = {}) => { const m = plastico({ color, roughness: .34, brillo: .8, sombra: false, filo: '#ffffff', fuerza: .4, calor: .18, ...o }); m.emissive.set(color).multiplyScalar(luz); m.fog = false; return m; }; // luz: brillo propio, para que el color no se apague en ningún mundo
-let F = null; // lo que no cambia entre letras se hace una vez
-function fijas() {
-  if (F) return F; const m = { oro: mat(tono('#ffcf14'), { luz: .44, filo: tono('#fff6c0') }), rayo: mat('#ffd81c', { roughness: .25, luz: .42, filo: '#ffffff' }), nata: mat(tono('#fff4dc'), { roughness: .6, brillo: 0, calor: 0, luz: .34 }), palo: mat(tono('#ff6b4a'), { filo: tono('#ffd0a0') }), coral: mat('#ff5a38', { sombra: true, roughness: .28, brillo: 1 }), viol: mat('#7646ff', { sombra: true, roughness: .28, brillo: 1 }), turq: mat('#14c9b2', { luz: .12 }), dorso: mat(tono('#7440f2'), { calor: .25 }), verde: mat('#4df08c', { roughness: .22, brillo: 1, calor: .5 }), blanco: mat('#ffffff', { roughness: .3 }), negro: mat('#1c0b33', { roughness: .15, brillo: 1, calor: 0 }), lima: mat('#9be015', { calor: .6 }), rosa: mat('#ff5fc0', { calor: .5 }) };
-  const f = new T.Shape(); [[1.5, 6], [-4.2, -1], [-.7, -1], [-1.5, -6], [4.2, 1], [.7, 1]].forEach(([x, y], i) => f[i ? 'lineTo' : 'moveTo'](x, y)); f.closePath(); const rayo = lisa(new T.ExtrudeGeometry(f, { depth: 1.2, bevelSize: .9, bevelThickness: .9, bevelSegments: 4, curveSegments: 2 })); rayo.translate(0, 0, -.6);
+/* lo que no cambia entre letras se hace una vez; a ratos si se pide con tiempo */
+const fija = porPartes(function* () {
+  const m = { oro: mat(tono('#ffcf14'), { luz: .44, filo: tono('#fff6c0') }), rayo: mat('#ffd81c', { roughness: .25, luz: .42, filo: '#ffffff' }), nata: mat(tono('#fff4dc'), { roughness: .6, brillo: 0, calor: 0, luz: .34 }), palo: mat(tono('#ff6b4a'), { filo: tono('#ffd0a0') }), coral: mat('#ff5a38', { sombra: true, roughness: .28, brillo: 1 }), viol: mat('#7646ff', { sombra: true, roughness: .28, brillo: 1 }), turq: mat('#14c9b2', { luz: .12 }), dorso: mat(tono('#7440f2'), { calor: .25 }), verde: mat('#4df08c', { roughness: .22, brillo: 1, calor: .5 }), blanco: mat('#ffffff', { roughness: .3 }), negro: mat('#1c0b33', { roughness: .15, brillo: 1, calor: 0 }), lima: mat('#9be015', { calor: .6 }), rosa: mat('#ff5fc0', { calor: .5 }) };
+  const f = new T.Shape(); [[1.5, 6], [-4.2, -1], [-.7, -1], [-1.5, -6], [4.2, 1], [.7, 1]].forEach(([x, y], i) => f[i ? 'lineTo' : 'moveTo'](x, y)); f.closePath(); const rayo = lisa(new T.ExtrudeGeometry(f, { depth: 1.2, bevelSize: .9, bevelThickness: .9, bevelSegments: 4, curveSegments: 2 })); rayo.translate(0, 0, -.6); yield;
   const a = new T.Shape(); [[-9, -3.6], [1, -3.6], [1, -9], [12, 0], [1, 9], [1, 3.6], [-9, 3.6]].forEach(([x, y], i) => a[i ? 'lineTo' : 'moveTo'](x, y)); a.closePath(); const flecha = lisa(new T.ExtrudeGeometry(a, { depth: 2, bevelSize: 1.5, bevelThickness: 1.6, bevelSegments: 5, curveSegments: 2 }));
-  return F = { m, rayo, flecha, esf: new T.SphereGeometry(1, 28, 18), aro: new T.TorusGeometry(1, .16, 10, 36), raya: new T.CapsuleGeometry(.95, 5, 3, 8), palo: new T.CylinderGeometry(1, 1, 1, 18), onda: new T.RingGeometry(.86, 1, 40) };
-}
+  yield; return { m, rayo, flecha, esf: new T.SphereGeometry(1, 28, 18), aro: new T.TorusGeometry(1, .16, 10, 36), raya: new T.CapsuleGeometry(.95, 5, 3, 8), palo: new T.CylinderGeometry(1, 1, 1, 18), onda: new T.RingGeometry(.86, 1, 40) };
+}), fijas = () => fija.ya(), antes = () => [fija];
 const pieza = (g, m, padre, sombra = true) => { const o = new T.Mesh(g, m); o.castShadow = sombra; o.receiveShadow = true; padre?.add(o); return o; };
 /* material de caramelo con una franja de luz que lo recorre al acabar */
 function conDestello(m) { const u = { value: -999 }, a = m.onBeforeCompile, k = m.customProgramCacheKey(); m.customProgramCacheKey = () => k + 'destello'; m.onBeforeCompile = s => { a(s); s.uniforms.uDes = u; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vDe;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvDe = (modelMatrix * vec4(position, 1.)).xy;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vDe; uniform float uDes;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\nfloat fd = vDe.x + vDe.y * .5 - uDes; totalEmissiveRadiance += vec3(1., 1., .85) * .95 * smoothstep(.55, 0., abs(fd));'); }; m.userData.des = u; return m; }
@@ -52,22 +52,23 @@ function matPlaca(R) {
       .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal = normalize(normalMatrix * vec3(-(hondo(vG.x + .15) - hondo(vG.x - .15)) / .3 * vG.yz, 1.)); nonPerturbedNormal = normal;'); };
   return m;
 }
-function placa(w, h, ts, R, X, Y) {
+function* placa(w, h, ts, R, X, Y) { // por filas: se hace a ratos al abrir
   const paso = 1.25, nx = Math.ceil(w / paso), ny = Math.ceil(h / paso), N = (nx + 1) * (ny + 1), p = new Float32Array(N * 3), n = new Float32Array(N * 3), dg = new Float32Array(N * 3), ix = [], tr = [], hon = fondo(R), K = 3.5;
   for (const { q } of ts) { let a = q[0], sg = []; tr.push(sg); if (q.length < 2) sg.push([X(a.x), Y(a.y), 0, 0, 1]); for (let i = 1; i < q.length; i++) { const b = q[i], c = q[i + 1]; if (c && Math.abs((b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x)) < .012 * Math.hypot(b.x - a.x, b.y - a.y) && !b.esq) continue; const x = X(b.x) - X(a.x), y = Y(b.y) - Y(a.y); sg.push([X(a.x), Y(a.y), x, y, x * x + y * y || 1]); a = b; if (b.esq) tr.push(sg = []); } }
-  for (let j = 0, k = 0; j <= ny; j++) for (let i = 0; i <= nx; i++, k++) {
+  for (let j = 0, k = 0; j <= ny; j++) { if (j % 6 === 5) yield; for (let i = 0; i <= nx; i++, k++) {
     const x = (i / nx - .5) * w, y = (j / ny - .5) * h; let d = 1e9, gx = 0, gy = 0;
-    for (const sg of tr) { let d2 = 1e9, ux = 0, uy = 0; for (const [ax, ay, bx, by, l] of sg) { const px = x - ax, py = y - ay, t = clamp((px * bx + py * by) / l, 0, 1), dx = px - bx * t, dy = py - by * t, e = dx * dx + dy * dy; if (e < d2) { d2 = e; ux = dx; uy = dy; } }
+    for (const sg of tr) { let d2 = 1e9, ux = 0, uy = 0; for (let z = 0; z < sg.length; z++) { const s = sg[z], bx = s[2], by = s[3], px = x - s[0], py = y - s[1], t = Math.max(0, Math.min(1, (px * bx + py * by) / s[4])), dx = px - bx * t, dy = py - by * t, e = dx * dx + dy * dy; if (e < d2) { d2 = e; ux = dx; uy = dy; } }
       const e = Math.sqrt(d2) || 1e-4, kk = K * Math.min(1, 1.5 * (1 - (gx * ux + gy * uy) / e)) + .001, f = Math.max(0, kk - Math.abs(d - e)) / kk, m = e < d ? 1 - f / 2 : f / 2; gx += (ux / e - gx) * m; gy += (uy / e - gy) * m; d = Math.min(d, e) - f * f * kk / 4; } // los trazos se funden donde se juntan
-    p.set([x, y, -hon * (1 - suave(d, R * .5, R))], k * 3); n[k * 3 + 2] = 1; dg.set([d, gx, gy], k * 3);
+    const o = k * 3; p[o] = x; p[o + 1] = y; p[o + 2] = -hon * (1 - suave(d, R * .5, R)); n[o + 2] = 1; dg[o] = d; dg[o + 1] = gx; dg[o + 2] = gy;
     if (i < nx && j < ny) ix.push(k, k + 1, k + nx + 1, k + 1, k + nx + 2, k + nx + 1);
-  }
+  } }
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setAttribute('normal', new T.BufferAttribute(n, 3)); g.setAttribute('dg', new T.BufferAttribute(dg, 3)); g.setIndex(ix); return g;
 }
-const traza = { sel: '.traza', crea(el, M) {
+const traza = { sel: '.traza', antes, crea(el, M) {
   const f = fijas(), svg = el.querySelector('svg'), vb = svg.viewBox.baseVal, cx = vb.x + vb.width / 2, cy = vb.y + vb.height / 2, X = x => x - cx, Y = y => cy - y, fina = el.classList.contains('fina'), R = fina ? 11 : 16.5, r = R * .82, W = vb.width + 8, H = vb.height + 8;
   const vias = [...svg.querySelectorAll('.hecho')], ts = vias.map(v => recorre(v, v.getTotalLength() < 1)), g = new T.Group(), tab = new T.Group(), let3 = new T.Group(), suelta = []; g.add(tab, let3); M.E.add(g); el.classList.add('en3d');
-  const gp = placa(W - 8, H - 8, ts, R, X, Y), mp = matPlaca(R); pieza(gp, mp, tab, false); const gm = losa(W, H, 17, 15, 3, 7.5); pieza(gm, f.m.oro, tab).position.z = -1; suelta.push(gp, mp, gm);
+  const mp = matPlaca(R), hueco = new T.BufferGeometry(), tabla = pieza(hueco, mp, tab, false), marco = pieza(hueco, f.m.oro, tab); marco.position.z = -1; suelta.push(mp);
+  const obra = porPartes(function* () { suelta.push(tabla.geometry = yield* placa(W - 8, H - 8, ts, R, X, Y)); yield; suelta.push(marco.geometry = losa(W, H, 17, 15, 3, 7.5)); });
   const palos = [-.3, .3].map(k => { const o = pieza(f.palo, f.m.palo, tab); o.position.set(k * W, 0, -9); return o; });
   /* letra de caramelo, trazo a trazo */
   const cara = conDestello(mat('#12c9b4', { roughness: .2, brillo: 1, calor: .34, filo: '#d8fffa', fuerza: .7 })); suelta.push(cara);
@@ -82,7 +83,7 @@ const traza = { sel: '.traza', crea(el, M) {
   const mano = J.n(`<i class="mano-g">${J.ic.mano}</i>`, el), corredor = el.querySelector('.corredor');
   let gemas = [], primera = null, act = -1, t0 = M.t, tMueve = M.t, tLista = 0, desde = V3(), tSalta = -9, u = 1, cola = [], xr = null, zR = .9, pose = '';
   const pon = V3(), ojo = V3(), alza = (v, z) => v.lerp(ojo, z / ojo.z); // alza algo hacia la cámara sin que se mueva de debajo del dedo
-  return { encuadre: () => { zR = M.H > M.W ? .9 : 0; const C = svg.getScreenCTM(); return { suelo: zR ? .08 : C ? +clamp(1 - (C.d * (vb.y + vb.height + 4) + C.f) / M.H - .015, .03, .1).toFixed(2) : .05 }; }, // tumbado, el camino queda justo debajo del tablero
+  return { obra, encuadre: () => { zR = M.H > M.W ? .9 : 0; const C = svg.getScreenCTM(); return { suelo: zR ? .08 : C ? +clamp(1 - (C.d * (vb.y + vb.height + 4) + C.f) / M.H - .015, .03, .1).toFixed(2) : .05 }; }, // tumbado, el camino queda justo debajo del tablero
     cuadro(dt, t) {
       const C = svg.getScreenCTM(); if (!C || !C.a) return; u = M.punto(C.a * cx + C.e, C.d * cy + C.f, M.d, P) * C.a; const e0 = rebote((t - t0) / .45); g.position.copy(P); ojo.copy(M.cam.position).sub(P).divideScalar(u); g.scale.setScalar(u * (.75 + .25 * e0)); g.rotation.x = -.5 * (1 - Math.min(1, (t - t0) / .35));
       for (const o of palos) { const al = P.y / u + 4, y0 = H / 2 - 4; o.visible = al > y0; o.scale.set(4.2, Math.max(1, al - y0), 4.2); o.position.y = -(al + y0) / 2; }
@@ -124,7 +125,7 @@ function tinta() {
   return { m, U, g: new T.PlaneGeometry(2.8, 2.4, 72, 60) };
 }
 let TI = null;
-const conoce = { sel: '.conoce', crea(el, M) {
+const conoce = { sel: '.conoce', antes, crea(el, M) {
   const f = fijas(), duo = el.querySelector('.duo'), gota = el.querySelector('.gota'), cajaC = el.querySelector('.cartas'), g = new T.Group(), suelta = []; let vivo = true, m = null, cartas = [], t0 = M.t, prop = 0, n = 0, tN = -9, tL = 0, geoC = null, propC = 0;
   M.trae('abc').then(abc => { if (!vivo) return; M.E.add(g); el.classList.add('en3d'); t0 = M.t; TI ||= tinta();
     const [a, b] = [...duo.getAttribute('aria-label').split(' ')], cj = [J.caja(a), J.caja(b)]; m = { cj, tab: new T.Group(), ls: [a, b].map((c, i) => { const o = pieza(abc['l_' + c], i ? f.m.viol : f.m.coral, null), e = new T.Group(); e.add(o); g.add(e); return e; }) }; g.add(m.tab);
@@ -152,4 +153,6 @@ const conoce = { sel: '.conoce', crea(el, M) {
     cierra() { vivo = false; M.E.remove(g); if (m) m.tab.children.forEach(o => o.geometry.dispose()); cartas.forEach(c => M.E.remove(c.o)); geoC?.forEach(x => x.dispose()); } };
 } };
 export const guiones = [conoce, traza];
-export const inicia = M => M.alTema.push(() => { tira(F); F = null; });
+const placas = []; // para que sus programas no se suelten entre lección y lección
+export const previas = antes, ensaya = () => { const f = fija.ya(); TI ||= tinta(); if (!placas.length) for (const r of [11, 16.5]) placas.push(matPlaca(r)); return [...Object.values(f.m), ...placas, TI.m].map(m => new T.Mesh(m === TI.m ? TI.g : f.esf, m)); };
+export const inicia = M => M.alTema.push(() => { tira(fija.olvida()); });

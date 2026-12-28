@@ -20,7 +20,7 @@
 .popit { position: absolute; z-index: 2; touch-action: none; animation: asoma .5s cubic-bezier(.3, 1.5, .6, 1) both; } .popit > .molde { position: absolute; inset: 0; overflow: visible; filter: drop-shadow(0 10px 10px #2b154038); }
 .burb { position: absolute; width: calc(var(--p) * .99); height: calc(var(--p) * .99); translate: -50% -50%; border-radius: 50%; display: grid; grid-template: 100% / 100%; place-items: center; }
 .burb::before { content: ''; position: absolute; inset: 6%; border-radius: 50%; background: radial-gradient(circle at 34% 24%, #fffffff2 0 7%, #fff6 15%, #fff0 42%), radial-gradient(circle at 50% 42%, #fff0 52%, #2b154057 100%), var(--c); box-shadow: 0 0 0 calc(var(--p) * .03) #2b15402e, 0 calc(var(--p) * .05) calc(var(--p) * .05) #2b15403d; transition: transform .1s; }
-.burb .gl { position: relative; width: 56%; height: 56%; overflow: visible; filter: drop-shadow(0 0 1.5px #2b1540) drop-shadow(0 2px 0 #2b1540a6); } .burb .gl-t { stroke: #fff; }
+.burb .gl { position: relative; margin: auto; width: 56%; height: 56%; overflow: visible; filter: drop-shadow(0 0 1.5px #2b1540) drop-shadow(0 2px 0 #2b1540a6); } .burb .gl-t { stroke: #fff; }
 /* la ayuda: un aro dice cuál es y la mano, pequeña, no tapa a las vecinas */
 .burb .manita { left: 60%; top: 56%; width: calc(var(--p) * .56); height: calc(var(--p) * .56); } .burb:has(> .manita) { z-index: 3; } .burb:has(> .manita)::after { content: ''; position: absolute; inset: 1%; border-radius: 50%; border: calc(var(--p) * .055) solid #fff; box-shadow: 0 0 0 calc(var(--p) * .025) #2b1540b3, 0 0 calc(var(--p) * .14) calc(var(--p) * .05) #fff; animation: bur-aro .85s ease-in-out infinite; }
 @keyframes bur-aro { 50% { transform: scale(1.08); } }

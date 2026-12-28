@@ -28,7 +28,8 @@ globalThis.J = globalThis.J || {};
       h: { hoyos: [-1, 0, 1].flatMap(y => [-1.55, -.55, .45, 1.45].map((x, i) => [x + (y ? 0 : .12), y * [1.04, 1, .98, .95][i]])), trazos: [...[-1, 1].flatMap(l => [[-1.5, l * 1.04, .6, .6, l * 1.02, .62], [.6, l * 1.02, .62, 2.1, l * .66, .58], [2.1, l * .66, .58, 3.15, l * .06, .32], [-1.35, l * 1.1, .56, -2.35, l * 1.5, .22]]), [2.4, 0, .8, 3.5, 0, .2], [-1.9, 0, .5, -2.75, 0, .1], [-1.9, -.45, .34, -2.45, -.5, .08], [-1.9, .45, .34, -2.45, .5, .08]], ojos: [[2.42, -.12, .17], [3.0, -.12, .17]], boca: [2.71, .07, .16], mofletes: [[2.2, .2, .12], [3.18, .16, .11]] } },
   };
   /* distancia a una bolita o a un trazo que se afila */
-  const lejos = (x, y, [a, b, r, c, d, s]) => { if (c === undefined) return Math.hypot(x - a, y - b) - r; const u = c - a, v = d - b, t = Math.max(0, Math.min(1, ((x - a) * u + (y - b) * v) / (u * u + v * v || 1))); return Math.hypot(x - a - u * t, y - b - v * t) - r - (s - r) * t; };
+  const largo = (x, y) => Math.sqrt(x * x + y * y);
+  const lejos = (x, y, q) => { const r = q[2]; x -= q[0]; y -= q[1]; if (q.length < 4) return largo(x, y) - r; const u = q[3] - q[0], v = q[4] - q[1], t = Math.max(0, Math.min(1, (x * u + y * v) / (u * u + v * v || 1))); return largo(x - u * t, y - v * t) - r - (q[5] - r) * t; };
   const hechos = {};
   /* color del molde a la altura y: el arcoíris va de la primera fila de burbujas a la última */
   J.colorMolde = (m, y) => m.colores[Math.max(0, Math.min(m.colores.length - 1, Math.round((y - m.y0) / (m.y1 - m.y0) * (m.colores.length - 1))))];
@@ -36,7 +37,7 @@ globalThis.J = globalThis.J || {};
   J.molde = (nombre, alto) => {
     const clave = nombre + (alto ? 'v' : 'h'); if (hechos[clave]) return hechos[clave];
     const T = MOLDES[nombre], F = T[alto ? 'v' : 'h'], cs = [...F.hoyos.map(([x, y]) => [x, y, T.gordo]), ...F.trazos];
-    const blanda = (l, x, y, k, d) => { for (const c of l) { const e = lejos(x, y, c), h = Math.max(0, k - Math.abs(d - e)) / k; d = Math.min(d, e) - h * h * k / 4; } return d; };
+    const blanda = (l, x, y, k, d) => { for (let i = 0; i < l.length; i++) { const e = lejos(x, y, l[i]), h = k - Math.abs(d - e); d = Math.min(d, e); if (h > 0) d -= h / k * (h / k) * k / 4; } return d; };
     const f = (x, y) => blanda(F.puas || [], x, y, .06, blanda(cs, x, y, T.k, 9)), P = .06; // las púas se funden poco, para que piquen
     const xs = [...cs, ...(F.puas || [])].flatMap(c => [c[0], c[3] ?? c[0]]), ys = [...cs, ...(F.puas || [])].flatMap(c => [c[1], c[4] ?? c[1]]), x0 = Math.min(...xs) - 1, y0 = Math.min(...ys) - 1.2, nx = Math.ceil((Math.max(...xs) + 1 - x0) / P), ny = Math.ceil((Math.max(...ys) + 1.2 - y0) / P);
     const V = new Float32Array((nx + 1) * (ny + 1)), v = (i, j) => V[j * (nx + 1) + i]; for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) V[j * (nx + 1) + i] = f(x0 + i * P, y0 + j * P);

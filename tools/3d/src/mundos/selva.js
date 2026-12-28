@@ -45,28 +45,28 @@ export function adornosMapa(K) {
     { geo: piedra(), mat: K.duro, e: [.4, 1.1], n: 9 }, { geo: costillas(), mat: K.duro, e: [.5, .62], n: 1.2 },
   ];
 }
-export function crea(K) {
+export function* crea(K) { // cada yield, un buen sitio para dejarlo y seguir luego (motor.js, haceMundo)
   const a = C('#2f8f3c'), b = C('#84c944'), t = C('#7a4a2c');
-  K.suelo({ alto, color: (s, c) => mez(a, b, .5 + .3 * Math.sin(s * TAU / 24 * 3 + c * 1.3) + .25 * Math.sin(c * 2.1 + s * TAU / 24 * 5)).lerp(t, .8 * (1 - suave(Math.abs(c), .95, 1.55))) });
+  yield* K.suelo({ alto, color: (s, c) => mez(a, b, .5 + .3 * Math.sin(s * TAU / 24 * 3 + c * 1.3) + .25 * Math.sin(c * 2.1 + s * TAU / 24 * 5)).lerp(t, .8 * (1 - suave(Math.abs(c), .95, 1.55))) }); yield;
   // camino de tablas y flechas
   const tabla = enterrada(tinta(new RoundedBoxGeometry(.44, .16, 2.05, 2, .05), (p, n) => mez(C('#a85a26'), C('#ffbf73'), .5 + p.y * 3.2 + .13 * Math.sin(p.z * 9 + p.x * 14) - Math.max(0, Math.abs(p.x) - .16) * 5)), -.03);
-  K.pon(tabla, K.duro, Array.from({ length: 100 }, (_, i) => ({ s: i * .48, c: az(-.03, .03), y: -.08, ry: az(-.018, .018), rz: az(-.012, .012), col: C('#ffffff').multiplyScalar(az(.78, 1.1)) })), { sombra: new T.BoxGeometry(.43, .15, 2.03) });
-  K.pon(flecha(), K.duro, Array.from({ length: 24 }, (_, i) => ({ s: Math.floor(i / 2) * 4 + (i % 2) * .5, c: 0, y: -.002, ry: 0, e: .55 })), { sombra: false });
+  K.pon(tabla, K.duro, Array.from({ length: 100 }, (_, i) => ({ s: i * .48, c: az(-.03, .03), y: -.08, ry: az(-.018, .018), rz: az(-.012, .012), col: C('#ffffff').multiplyScalar(az(.78, 1.1)) })), { sombra: new T.BoxGeometry(.43, .15, 2.03) }); yield;
+  K.pon(flecha(), K.duro, Array.from({ length: 24 }, (_, i) => ({ s: Math.floor(i / 2) * 4 + (i % 2) * .5, c: 0, y: -.002, ry: 0, e: .55 })), { sombra: false }); yield;
   // borde: piedras, matas, setas, flores
-  const pi = piedra(), hi = enterrada(pi, -.10); K.pon(hi, K.duro, [...K.fila(26, 1.25, 1.5, () => ({ e: az(.25, .6), dy: .02 })), ...K.fila(30, -1.55, -1.25, () => ({ e: az(.3, .75), dy: .03 })), ...K.fila(10, -5, -2.5, () => ({ e: az(.8, 1.9), dy: .1 }))], { sombra: basta(pi, .2), lejos: [-2.5, enterrada(piedra(5), -.12)] });
-  K.pon(mata(), K.verde, [...K.fila(760, 1.15, 4.8, () => ({ e: az(.7, 1.5) })), ...K.fila(560, -6, -1.2, () => ({ e: az(.8, 1.7) }))], { sombra: false, menuda: true });
-  const se = seta(), sb = basta(se, .11); K.pon(se, K.duro, [...K.fila(9, 1.6, 2.6, () => ({ e: az(.7, 1.35), rz: az(-.12, .12) })), ...K.fila(10, -3, -1.6, () => ({ e: az(.8, 1.7), rz: az(-.12, .12) }))], { sombra: sb }); K.pon(seta('#ff5a7d'), K.duro, K.fila(8, -4, -1.6, () => ({ e: az(.6, 1.2), rz: az(-.15, .15) })), { sombra: sb });
+  const pi = piedra(), hi = enterrada(pi, -.10); K.pon(hi, K.duro, [...K.fila(26, 1.25, 1.5, () => ({ e: az(.25, .6), dy: .02 })), ...K.fila(30, -1.55, -1.25, () => ({ e: az(.3, .75), dy: .03 })), ...K.fila(10, -5, -2.5, () => ({ e: az(.8, 1.9), dy: .1 }))], { sombra: basta(pi, .2), lejos: [-2.5, enterrada(piedra(5), -.12)] }); yield;
+  K.pon(mata(), K.verde, [...K.fila(760, 1.15, 4.8, () => ({ e: az(.7, 1.5) })), ...K.fila(560, -6, -1.2, () => ({ e: az(.8, 1.7) }))], { sombra: false, menuda: true }); yield;
+  const se = seta(), sb = basta(se, .11); K.pon(se, K.duro, [...K.fila(9, 1.6, 2.6, () => ({ e: az(.7, 1.35), rz: az(-.12, .12) })), ...K.fila(10, -3, -1.6, () => ({ e: az(.8, 1.7), rz: az(-.12, .12) }))], { sombra: sb }); K.pon(seta('#ff5a7d'), K.duro, K.fila(8, -4, -1.6, () => ({ e: az(.6, 1.2), rz: az(-.15, .15) })), { sombra: sb }); yield;
   const sf = aparte(() => { const P = new Pieza(); for (let k = 0; k < 6; k++) hoja(P, mat4(0, .42, 0, k * TAU / 6, -.42), { l: .2, a: .085, cae: .7, plana: true, n: 2, base: BL, punta: BL, nervio: BL }); hoja(P, mat4(0, 0, 0, 0, -Math.PI / 2), { l: .42, a: .02, cae: 0, plana: true, n: 2, base: BL, punta: BL, nervio: BL }); return P.geo(); });
-  for (const [c, z] of [['#ff6b4a'], ['#ff77b8'], ['#ffffff', '#ffb52e'], ['#ffd23f', '#ff7a2e']]) K.pon(flor(c, z), K.verde, [...K.fila(12, 1.5, 3.4, () => ({ e: az(.8, 1.4) })), ...K.fila(12, -3.6, -1.5, () => ({ e: az(.9, 1.6) }))], { sombra: sf });
+  for (const [c, z] of [['#ff6b4a'], ['#ff77b8'], ['#ffffff', '#ffb52e'], ['#ffd23f', '#ff7a2e']]) K.pon(flor(c, z), K.verde, [...K.fila(12, 1.5, 3.4, () => ({ e: az(.8, 1.4) })), ...K.fila(12, -3.6, -1.5, () => ({ e: az(.9, 1.6) }))], { sombra: sf }); yield;
   // plantas
-  K.pon(helecho({}), K.verde, [...K.fila(12, 1.9, 3.4, () => ({ e: az(.6, .95) })), ...K.fila(20, -4.4, -1.9, () => ({ e: az(.8, 1.4) }))]);
-  K.pon(helecho({ base: VE.tur.clone().multiplyScalar(.6), punta: VE.tuc, frondas: 9 }), K.verde, K.fila(12, -5, -2.4, () => ({ e: az(.9, 1.5) })), { tono: 'lila' });
-  K.pon(planta({}), K.verde, [...K.fila(13, -5.2, -2.4, () => ({ e: az(.8, 1.35) })), ...K.fila(5, 2.8, 3.8, () => ({ e: az(.45, .65) }))], { tono: 'fresa' });
-  K.pon(planta({ hojas: 11, l: 2.5, a: .46, cae: 1.0, alza: 1.25, base: VE.tur.clone().multiplyScalar(.55), punta: VE.med, nervio: VE.tuc }), K.verde, K.fila(11, -7.5, -4.6, () => ({ e: az(.8, 1.25) })));
-  const unArbusto = f => arbusto(C('#0a5a3f'), C('#7fd050'), f), abs = aparte(() => unArbusto(-1)), ab = unArbusto(1); K.pon(ab, K.verde, K.fila(20, -8, -4.2, () => ({ e: az(1, 1.9) })), { sombra: abs, tono: 'lila' });
-  const ar = f => arbol(4.4, .42, C('#0b5f43'), C('#93db55'), f), as = aparte(() => ar(-1)); K.pon(ar(1), K.verde, K.fila(5, -9.5, -6.6, () => ({ e: az(.9, 1.1) })), { sombra: as, tono: 'cerezo' }); K.pon(arbol(5, .5, C('#0b6152'), C('#62cc8a'), 0), K.verde, K.fila(6, -15, -11, () => ({ e: az(.85, 1.15) })), { sombra: false, tono: 'cerezo' });
-  K.pon(bosque(C('#167a5c'), C('#7fd58a')), K.verde, K.fila(15, -19, -11, () => ({ e: az(.75, 1.25), dy: -.3 })), { sombra: false, tono: 'cerezo' }); K.pon(bosque(C('#3a9c86'), C('#9fe0b4')), K.verde, K.fila(13, -27, -20, () => ({ e: az(1.3, 2) })), { sombra: false, tono: 'lila' });
-  const co = costillas(); K.pon(co, K.duro, [{ s: 9, c: -6.4, e: 1.25, ry: .25 }, { s: 33, c: -7, e: 1.45, ry: -.2 }], { sombra: basta(co, .13) });
-  K.quietas(nube(), new T.MeshStandardMaterial({ vertexColors: true, roughness: 1, fog: false, emissive: '#bfe6e0', emissiveIntensity: .35 }), [[-5.5, 7.6, -20, 1.5], [3, 9.6, -24, 1.9], [8, 5.6, -22, 1.2], [-1.5, 11.6, -26, 1.3], [-12, 9, -24, 1.8]]);
+  K.pon(helecho({}), K.verde, [...K.fila(12, 1.9, 3.4, () => ({ e: az(.6, .95) })), ...K.fila(20, -4.4, -1.9, () => ({ e: az(.8, 1.4) }))]); yield;
+  K.pon(helecho({ base: VE.tur.clone().multiplyScalar(.6), punta: VE.tuc, frondas: 9 }), K.verde, K.fila(12, -5, -2.4, () => ({ e: az(.9, 1.5) })), { tono: 'lila' }); yield;
+  K.pon(planta({}), K.verde, [...K.fila(13, -5.2, -2.4, () => ({ e: az(.8, 1.35) })), ...K.fila(5, 2.8, 3.8, () => ({ e: az(.45, .65) }))], { tono: 'fresa' }); yield;
+  K.pon(planta({ hojas: 11, l: 2.5, a: .46, cae: 1.0, alza: 1.25, base: VE.tur.clone().multiplyScalar(.55), punta: VE.med, nervio: VE.tuc }), K.verde, K.fila(11, -7.5, -4.6, () => ({ e: az(.8, 1.25) }))); yield;
+  const unArbusto = f => arbusto(C('#0a5a3f'), C('#7fd050'), f), abs = aparte(() => unArbusto(-1)), ab = unArbusto(1); K.pon(ab, K.verde, K.fila(20, -8, -4.2, () => ({ e: az(1, 1.9) })), { sombra: abs, tono: 'lila' }); yield;
+  const ar = f => arbol(4.4, .42, C('#0b5f43'), C('#93db55'), f), as = aparte(() => ar(-1)); K.pon(ar(1), K.verde, K.fila(5, -9.5, -6.6, () => ({ e: az(.9, 1.1) })), { sombra: as, tono: 'cerezo' }); K.pon(arbol(5, .5, C('#0b6152'), C('#62cc8a'), 0), K.verde, K.fila(6, -15, -11, () => ({ e: az(.85, 1.15) })), { sombra: false, tono: 'cerezo' }); yield;
+  K.pon(bosque(C('#167a5c'), C('#7fd58a')), K.verde, K.fila(15, -19, -11, () => ({ e: az(.75, 1.25), dy: -.3 })), { sombra: false, tono: 'cerezo' }); K.pon(bosque(C('#3a9c86'), C('#9fe0b4')), K.verde, K.fila(13, -27, -20, () => ({ e: az(1.3, 2) })), { sombra: false, tono: 'lila' }); yield;
+  const co = costillas(); K.pon(co, K.duro, [{ s: 9, c: -6.4, e: 1.25, ry: .25 }, { s: 33, c: -7, e: 1.45, ry: -.2 }], { sombra: basta(co, .13) }); yield;
+  K.quietas(nube(), new T.MeshStandardMaterial({ vertexColors: true, roughness: 1, fog: false, emissive: '#bfe6e0', emissiveIntensity: .35 }), [[-5.5, 7.6, -20, 1.5], [3, 9.6, -24, 1.9], [8, 5.6, -22, 1.2], [-1.5, 11.6, -26, 1.3], [-12, 9, -24, 1.8]]); yield;
   return K.termina();
 }

@@ -4,8 +4,8 @@
    --vel: segundos que dura una zancada (.45s si no se dice nada); se puede poner
    en el propio svg o en cualquier contenedor. */
 
-/* Llenan el ancho de su caja; :where deja que cualquier regla de fuera lo cambie */
-:where(.rapi, .borron, .particula, .rayito) { display: block; width: 100%; height: auto; overflow: visible; }
+/* Llenan su caja (lo dice «svg» en estilo.css) y pueden asomar */
+.rapi, .borron, .particula, .rayito { overflow: visible; }
 .rapi { --v: var(--vel, .45s); }
 .rapi g, .borron g { transform-box: view-box; transform-origin: 0 0; }
 

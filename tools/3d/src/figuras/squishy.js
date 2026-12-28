@@ -41,7 +41,7 @@ function material(sil) {
       .replace('#include <begin_vertex>', 'vec3 transformed = pB;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec4 vR, vMa; varying float vHoyo; uniform float uT, uBri, uSil, uPal; float gFina = 0.; vec3 gCol = vec3(1.); ${CARA}
       float zona(float d) { float w = fwidth(d) * .75 + .002; return smoothstep(-w, w, d); }`)
-      .replace('#include <lights_physical_pars_fragment>', T.ShaderChunk.lights_physical_pars_fragment.replace('vec3 irradiance = dotNL * directLight.color;', // la luz da la vuelta a la forma y entra por lo fino
+      .replace('#include <lights_physical_pars_fragment>', T.ShaderChunk.lights_physical_pars_fragment.replaceAll('vec3 irradiance = dotNL * directLight.color;', // la luz da la vuelta a la forma y entra por lo fino
         `float nl = dot(geometryNormal, directLight.direction); vec3 wr = vec3(.60, .50, .48), irradiance = saturate((nl + wr) / (1. + wr)) * directLight.color * .84; reflectedLight.directDiffuse += gCol * gCol * directLight.color * (saturate(-nl) * gFina * .16 + .035);`))
       .replace('#include <color_fragment>', `#include <color_fragment>
         gFina = vMa.w; float bri = 0., ojo = 0., tin = 0.; vec2 oUV = vec2(0.); float hoyo = max(vHoyo, 0.);

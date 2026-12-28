@@ -5,7 +5,7 @@ globalThis.J = globalThis.J || {};
 {
   /* Dirección de la base de datos (Firebase Realtime Database); reglas en tools/firebase-reglas.json.
      Vacía: los códigos no aparecen y el progreso vive solo en cada aparato. */
-  J.NUBE ??= '';
+  J.NUBE = J.NUBE ?? '';
   J.hayNube = () => !!J.NUBE;
 
   /* Dibujos fáciles de nombrar y muy distintos entre sí. El orden de los dos da igual. */

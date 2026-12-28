@@ -1,4 +1,4 @@
-import { T, mergeGeometries, tinta, C, mez, TAU } from '../piezas.js';
+import { T, mergeGeometries, tinta, C, mez, TAU, porPartes } from '../piezas.js';
 import { plastico } from '../modelos.js';
 import { caramelo } from '../figuras/letras.js';
 /* «Mis squishies»: el rincón de mimos. El squishy elegido lo pone su espejo (el HTML dice dónde está, cuánto se estira y dónde aprieta el dedo);
@@ -33,20 +33,20 @@ const flor = (r, n, k) => { const s = new T.Shape(); for (let i = 0; i <= n * 10
 const alfombra = q => mergeGeometries([[1.98, 16, .09, .06, 0], [1.76, 16, .07, .07, 1], [1.5, 1, 0, .08, 2]].map(([r, n, k, h, i]) => { const g = new T.ExtrudeGeometry(n > 1 ? flor(r, n, k) : new T.Shape().absarc(0, 0, r, 0, TAU), { depth: h - .03, bevelSize: .03, bevelThickness: .03, bevelSegments: 3, curveSegments: 60 }); g.rotateX(-Math.PI / 2); return tinta(g, () => C(q.alfombra[i])); }));
 const corazon = (() => { let g; return () => { if (g) return g; const s = new T.Shape(); s.moveTo(0, -.92); s.bezierCurveTo(-.30, -.62, -1, -.18, -1, .34); s.bezierCurveTo(-1, .76, -.68, .94, -.44, .94); s.bezierCurveTo(-.20, .94, 0, .74, 0, .52); s.bezierCurveTo(0, .74, .20, .94, .44, .94); s.bezierCurveTo(.68, .94, 1, .76, 1, .34); s.bezierCurveTo(1, -.18, .30, -.62, 0, -.92); g = new T.ExtrudeGeometry(s, { depth: .3, bevelSize: .22, bevelThickness: .26, bevelSegments: 4, curveSegments: 7, bevelOffset: -.2 }); g.translate(0, 0, -.15); return g; }; })();
 const destello = (() => { let g; return () => { if (g) return g; const s = new T.Shape(); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU, r = i % 2 ? .24 : 1; i ? s.lineTo(Math.sin(a) * r, Math.cos(a) * r) : s.moveTo(0, r); } return g = new T.ExtrudeGeometry(s, { depth: .08, bevelSize: .06, bevelThickness: .08, bevelSegments: 2, bevelOffset: -.04 }); }; })();
-const hechas = new Map();
-function piezas(tema) {
-  if (hechas.has(tema)) return hechas.get(tema); const q = TEMA[tema], [s1, s2] = q.suelo.map(C), can = C(q.canto), pel = peluche(), R = 4.4;
+/* las piezas de cada ambiente, una vez; a ratos si se piden con tiempo */
+const obras = {}, obra = tema => obras[tema] ||= porPartes(function* () {
+  const q = TEMA[tema], [s1, s2] = q.suelo.map(C), can = C(q.canto), pel = peluche(), R = 4.4;
   const perfil = [[0, 0], [R - .16, 0], [R - .06, -.03], [R, -.12], [R, -.5], [R - .1, -.6]].reverse().map(l => new T.Vector2(...l)), piso = new T.Mesh(tinta(new T.LatheGeometry(perfil, 96), P => P.y < -.02 ? can : mez(s1, s2, lima((Math.hypot(P.x, P.z) - 1.4) / 2.8))), peluche({ roughness: .6 }));
   const arco = tinta(mergeGeometries(q.arco.map((c, i) => tinta(new T.TorusGeometry(2.42 - i * .175, .096, 12, 72, Math.PI), P => C(c)))), (P => { const r = Math.hypot(P.x, P.y); return C(q.arco[lima(Math.round((2.42 - r) / .175), 0, 5)]); }));
-  const m = { q, cojin: new T.Mesh(cojin(q), pel), alfombra: new T.Mesh(alfombra(q), peluche({ roughness: .95 })), piso, arco: new T.Mesh(arco, pel), pies: new T.Mesh(nubes(q, [[-1.98, .02, .1, .82], [1.98, .02, .1, .82]]), pel), fondo: new T.Mesh(nubes(q, [[-3.5, -.1, -3.2, 1.3], [-1.9, -.25, -4.1, 1.2], [.1, -.3, -4.3, 1.3], [2.1, -.2, -4, 1.25], [3.7, -.1, -3.1, 1.35], [-5, 0, -2, 1.5], [5.1, 0, -2, 1.5]]), pel) };
-  for (const k of ['cojin', 'alfombra', 'piso', 'pies']) m[k].receiveShadow = true; for (const k of ['cojin', 'arco', 'pies']) m[k].castShadow = true; hechas.set(tema, m); return m;
-}
+  yield; const co = cojin(q); yield; const al = alfombra(q); yield; const m = { q, cojin: new T.Mesh(co, pel), alfombra: new T.Mesh(al, peluche({ roughness: .95 })), piso, arco: new T.Mesh(arco, pel), pies: new T.Mesh(nubes(q, [[-1.98, .02, .1, .82], [1.98, .02, .1, .82]]), pel), fondo: new T.Mesh(nubes(q, [[-3.5, -.1, -3.2, 1.3], [-1.9, -.25, -4.1, 1.2], [.1, -.3, -4.3, 1.3], [2.1, -.2, -4, 1.25], [3.7, -.1, -3.1, 1.35], [-5, 0, -2, 1.5], [5.1, 0, -2, 1.5]]), pel) };
+  for (const k of ['cojin', 'alfombra', 'piso', 'pies']) m[k].receiveShadow = true; for (const k of ['cojin', 'arco', 'pies']) m[k].castShadow = true; return m;
+}), piezas = tema => obra(tema).ya(), temaDe = M => (M.tema || J.E.tema) === 'rosita' ? 'rosita' : 'aventura';
 const muchos = (g, m, n) => { const o = new T.InstancedMesh(g, m, n); o.instanceColor = new T.InstancedBufferAttribute(new Float32Array(n * 3).fill(1), 3); o.frustumCulled = false; O.scale.setScalar(0); O.updateMatrix(); for (let i = 0; i < n; i++) o.setMatrixAt(i, O.matrix); return o; };
 
 /* ---------- la pantalla ---------- */
 const sitio = (e, M) => { let x = 0, y = 0; for (let q = e; q && q !== M.caja; q = q.offsetParent) { x += q.offsetLeft; y += q.offsetTop; } return { x, y, w: e.offsetWidth, h: e.offsetHeight }; }; // sin contar animaciones
-const rincon = { sel: '.p-squishies', crea(el, M) {
-  const tema = (M.tema || J.E.tema) === 'rosita' ? 'rosita' : 'aventura', m = piezas(tema), G = new T.Group(), letras = new T.Group(), mimo = el.querySelector('.mimo'), esc = el.querySelector('.escaparate'), let2 = el.querySelector('.letras-s'), arco = new T.Group(), tonos = m.q.flota.map(c => C(c));
+const rincon = { sel: '.p-squishies', antes: M => [obra(temaDe(M))], suMundo: M => 'mimos-' + temaDe(M), crea(el, M) {
+  const tema = temaDe(M), m = piezas(tema), G = new T.Group(), letras = new T.Group(), mimo = el.querySelector('.mimo'), esc = el.querySelector('.escaparate'), let2 = el.querySelector('.letras-s'), arco = new T.Group(), tonos = m.q.flota.map(c => C(c));
   const NC = 40, ND = 12, NF = 9, cor = muchos(corazon(), mCor ||= brillante(), NC), des = muchos(destello(), mDes ||= brillante({ color: '#ffd94a', calor: .7 }), ND), flo = muchos(corazon(), mCor, NF), cs = Array.from({ length: NC }, () => ({ v: 0 })); let W = 0, H = 0, vivo = true, t0 = M.t, dicho = '', brinco = -9, antes = '', cede = 0, vc = 0, iC = 0, hw = 2.2, luce = 0;
   arco.add(m.arco, m.pies); arco.position.set(0, SUELO + .06, -1.75); m.piso.position.y = SUELO - .07; m.alfombra.position.y = SUELO - .07; m.fondo.position.y = SUELO + .1; G.add(m.cojin, m.alfombra, m.piso, m.fondo, arco, letras, cor, des, flo); G.visible = false; M.E.add(G); el.classList.add('en3d'); for (let i = 0; i < NF; i++) flo.setColorAt(i, tonos[i % 4]);
   const suelta = (x, y, n, fz) => { for (let k = 0; k < n; k++) { const i = iC = (iC + 1) % NC, a = az(-.9, .9); Object.assign(cs[i], { x: x + az(-.25, .25), y: y + az(-.1, .25), z: .75 + az(-.1, .3), vx: Math.sin(a) * az(.7, 1.7) * fz + x * .5, vy: az(1.2, 2.5) * fz, vz: az(-.1, .5), e: az(.075, .15), v: az(1, 1.7), v0: 0, f: az(0, 6) }); cs[i].v0 = cs[i].v; cor.setColorAt(i, tonos[Math.floor(az(0, 3.99))]); } cor.instanceColor.needsUpdate = true; };

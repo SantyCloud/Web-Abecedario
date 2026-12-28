@@ -9,7 +9,7 @@
 .p-squishies { --m: #9a7bff; --a: #fbf6ff; --b: #dccfff; --tabla: #fffdf8; --tabla2: #c6b1f0; --canto1: #c8b2ff; --canto2: #ab90f5; background: radial-gradient(60% 34% at 50% 27%, #fff 0, #fff0 100%), linear-gradient(#a9dcff, #e3d2ff 45%, #ffd3e8); }
 .rosita .p-squishies { --m: #ff7fb2; --a: #fff6fa; --b: #ffd3e4; --tabla: #fffaf6; --tabla2: #ffb9d3; --canto1: #ffb6d2; --canto2: #ff92bb; background: radial-gradient(60% 34% at 50% 27%, #fff 0, #fff0 100%), linear-gradient(#ffc3dc, #ffdfe6 45%, #ffe9d6); }
 .mimos { position: absolute; inset: var(--barra) 0 0; display: grid; grid-template: 47% 1fr / 1fr; }
-.escaparate { position: relative; --mimo: min(52vw, calc(29.5 * var(--vh)), 420px); --pie: max(68px, 21%); }
+.escaparate { position: relative; --mimo: min(52vw, calc(29.5 * var(--vh)), calc(420 * var(--g))); --pie: max(68px, 21%); }
 .escaparate .mimo { position: absolute; left: 50%; bottom: var(--pie); margin-left: calc(var(--mimo) * -.5); width: var(--mimo); }
 .escaparate .mimo::before { content: ''; position: absolute; left: 12%; right: 12%; bottom: -1%; height: 15%; border-radius: 50%; background: radial-gradient(closest-side, #6b3fa866, #6b3fa800); }
 .sq-llega { animation: sq-llega .85s both; } .vacia > .squishy { --foto: var(--mimo); }
@@ -68,8 +68,8 @@
   .vitrina { margin: 26px calc(var(--der) + 9px) calc(20px + var(--aba)) 6px; }
 }
 @media (max-height: 500px) and (orientation: landscape) { .mimos { inset-block-start: calc(var(--barra) - 6px); } .baldas { --foto: 74px; } .vitrina { margin-top: 37px; margin-bottom: max(16px, var(--aba)); border-radius: 22px; } .vitrina h2 { top: -25px; } .menu .squishy { width: 34px; height: 34px; margin: -4px 0 -2px; } }
-@media (min-height: 501px) and (orientation: landscape) { .escaparate { --mimo: min(25.5vw, calc(50 * var(--vh)), 460px); --pie: 25%; } }
-@media (min-width: 700px) and (min-height: 600px) { .menu .squishy { width: 64px; height: 64px; } .baldas { --foto: 122px; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); padding-top: 34px; scroll-padding-top: 8px; } .vitrina { margin-top: 40px; border-radius: 34px; } .vitrina h2 { top: -36px; } .etiq { width: 44px; height: 33px; bottom: 6px; } .sq::before { background-size: 100% 12px, 100% 23px, calc(100% / 8) 10px, calc(100% / 8) 12px; } }
-@media (max-width: 380px) { .baldas { --foto: 77px; grid-template-columns: repeat(4, 1fr); } }
+@media (min-height: 501px) and (orientation: landscape) { .escaparate { --mimo: min(25.5vw, calc(50 * var(--vh)), calc(460 * var(--g))); --pie: 25%; } }
+@media (min-width: 700px) and (min-height: 600px) { .menu .squishy { width: 64px; height: 64px; } .baldas { --foto: calc(122 * var(--g)); grid-template-columns: repeat(auto-fill, minmax(calc(126 * var(--g)), 1fr)); padding-top: 34px; scroll-padding-top: 8px; } .vitrina { margin-top: 40px; border-radius: 34px; } .vitrina h2 { top: -36px; } .etiq { width: 44px; height: 33px; bottom: 6px; } .sq::before { background-size: 100% 12px, 100% 23px, calc(100% / 8) 10px, calc(100% / 8) 12px; } }
+@media (max-width: 380px) { .baldas { --foto: min(77px, 25vw - 10px); grid-template-columns: repeat(4, 1fr); } }
 .tres .etiq :is(.gl-l, .gl-b2) { stroke: none; }
 @media (prefers-reduced-motion: reduce) { .sq.sel > .squishy, .sq.oro .etiq::before, .sq.oro .etiq::after { animation: none; } }

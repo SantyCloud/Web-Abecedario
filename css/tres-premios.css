@@ -1,29 +1,34 @@
 /* 3D · premios (todo dentro de .tres): regalo, nacimiento, trofeo, final, historia, siesta, taller y Mi mundo */
 .tres .premio { background: none; } .tres .premio .rayos { display: none; }
 /* regalo: salta en su podio; cada toque lo aplasta */
-.tres .premio .caja { width: min(calc(54 * var(--vmin)), 400px); margin-top: calc(-3 * var(--vh)); } .tres .premio .abierta { translate: none; }
+.tres .premio .caja { width: min(calc(54 * var(--vmin)), calc(400 * var(--g))); margin-top: calc(-3 * var(--vh)); } .tres .premio .abierta { translate: none; }
 .tres .premio .caja > svg { transform-origin: 50% 92%; } .tres .premio .caja:not(.abierta) > svg { animation: regalo-salta 1.5s .5s infinite; }
 .tres .premio .tiembla { animation: toque3d .35s; transform-origin: 50% 92%; }
 .tres .premio .abierta > svg { animation: regalo-abre .6s cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes regalo-salta { 0%, 38%, 100% { transform: none; } 46% { transform: scale(1.08, .88); } 60% { transform: translateY(-13%) scale(.95, 1.07) rotate(-4deg); } 72% { transform: scale(1.09, .88); } 80% { transform: translateY(-3%) scale(.98, 1.03) rotate(2deg); } 88% { transform: scale(1.02, .97); } }
 @keyframes toque3d { 18% { transform: scale(1.16, .80); } 45% { transform: scale(.92, 1.12) rotate(-5deg); } 70% { transform: scale(1.05, .95) rotate(4deg); } }
 @keyframes regalo-abre { 0% { transform: scale(1.25, .62); } 45% { transform: scale(.88, 1.18); } }
-.tres .premio .dentro { top: 29%; } .tres .dentro .pega { width: min(calc(46 * var(--vmin)), 330px); aspect-ratio: 1; filter: none; }
+.tres .premio .dentro { top: 29%; } .tres .dentro .pega { width: min(calc(46 * var(--vmin)), calc(330 * var(--g))); aspect-ratio: 1; filter: none; }
 .tres .premio .dentro .sale { animation: premio-sale 1s cubic-bezier(.25, 1.25, .5, 1) both; } @keyframes premio-sale { 0% { transform: translateY(75%) scale(.12); } 55% { transform: translateY(-14%) scale(1.12); } }
 .tres .pega.viva > svg, .tres .pegada.viva > svg { visibility: hidden; }
 .tres .monton { color: #ffd838; -webkit-text-stroke: 12px var(--tinta); filter: drop-shadow(0 7px 0 #2b1540) drop-shadow(0 12px 10px #1a084f80); }
-.tres .premio .rapi-lado { bottom: auto; width: min(calc(43 * var(--vmin)), 300px); }
+.tres .premio .rapi-lado { bottom: auto; width: min(calc(43 * var(--vmin)), calc(300 * var(--g))); }
 .tres .nombre-d { color: #fff; filter: drop-shadow(0 6px 0 var(--tinta)) drop-shadow(0 12px 10px #1a084f80); }
 /* nacimiento */
-.tres .nido { width: min(calc(50 * var(--vmin)), calc(34 * var(--vh)), 400px); margin-top: calc(-7 * var(--vh)); } .tres .nido .roto { translate: none; }
+.tres .nido { width: min(calc(50 * var(--vmin)), calc(34 * var(--vh)), calc(400 * var(--g))); margin-top: calc(-7 * var(--vh)); } .tres .nido .roto { translate: none; }
 .tres .huevo-g > svg { transform-origin: 50% 95%; } .tres .huevo-g:not(.roto) > .huevo-tiembla { animation: huevo-baila 1.7s infinite; } .tres .huevo-g > .huevo-f2.huevo-tiembla { animation-duration: .8s; }
 @keyframes huevo-baila { 0%, 45%, 100% { transform: none; } 52% { transform: rotate(-9deg); } 60% { transform: rotate(8deg); } 68% { transform: translateY(-5%) rotate(-6deg) scale(.97, 1.04); } 76% { transform: rotate(4deg) scale(1.03, .97); } 86% { transform: rotate(-2deg); } }
 .tres .nace .bebe { left: -19%; right: -19%; transform-origin: 50% 94%; } .tres .nace .bebe.sale { animation: nace-salta 1.25s both; }
 @keyframes nace-salta { 0% { transform: translateY(-14%) scale(.12); animation-timing-function: cubic-bezier(.1, .7, .4, 1); } 42% { transform: translateY(-42%) scale(.92, 1.10) rotate(-6deg); animation-timing-function: cubic-bezier(.6, 0, .9, .5); } 66% { transform: scale(1.14, .82); } 80% { transform: translateY(-7%) scale(.96, 1.05); } 92% { transform: scale(1.03, .97); } }
 /* trofeo y final */
-.tres .trofeo .podio { display: block; width: min(calc(62 * var(--vmin)), 440px); margin-bottom: calc(7 * var(--vh)); position: relative; } .tres .trofeo .copa { width: 100%; } .tres .trofeo .rapi-p { position: fixed; width: min(calc(46 * var(--vmin)), 320px); }
-.tres .fin .coro { gap: 0 .4vw; } .tres .fin .coro svg { filter: drop-shadow(0 3px 2px #1a084f66); } .tres .fin .podio { justify-content: center; gap: 0; width: min(calc(74 * var(--vmin)), 540px); margin-bottom: calc(12 * var(--vh)); } .tres .fin .rapi-p { width: 60%; margin-right: -6%; } .tres .fin .podio .v-borron { width: 66%; margin: 0 -8% 0 -16%; }
+.tres .trofeo .podio { display: block; width: min(calc(62 * var(--vmin)), calc(440 * var(--g))); margin-bottom: calc(7 * var(--vh)); position: relative; } .tres .trofeo .copa { width: 100%; } .tres .trofeo .rapi-p { position: fixed; width: min(calc(46 * var(--vmin)), calc(320 * var(--g))); }
+.tres .fin .coro { gap: 0 .4vw; } .tres .fin .coro svg { filter: drop-shadow(0 3px 2px #1a084f66); } .tres .fin .podio { justify-content: center; gap: 0; width: min(calc(74 * var(--vmin)), calc(540 * var(--g))); margin-bottom: calc(12 * var(--vh)); } .tres .fin .rapi-p { width: 60%; margin-right: -6%; } .tres .fin .podio .v-borron { width: 66%; margin: 0 -8% 0 -16%; }
 /* tres pegatinas de golpe */ .tres .trio { bottom: calc(100px + var(--aba)); } .tres .trio .pega { aspect-ratio: 1; filter: none; }
+/* de pie, el trofeo sube lo justo para que las pegatinas no lo tapen; en pantallas anchas van a su derecha, en grupo */
+@media (orientation: portrait) { .tres .trofeo:has(.trio) .podio { margin-bottom: max(calc(7 * var(--vh)), min(calc(62 * var(--vmin)), 440px) - calc(100 * var(--vh)) + var(--barra) + 190px + var(--aba) + 2 * min(calc(24 * var(--vmin)), 150px)); } }
+@media (orientation: landscape) and (min-height: 701px) { .tres .fin .coro { width: min(calc(100 * var(--vh)), 100vw - 356px); } } /* el coro, sin meterse bajo los rayitos */
+@media (max-height: 520px) and (orientation: portrait) { .tres .nido { width: calc(29 * var(--vh)); margin-top: calc(-13 * var(--vh)); } .nace .nombre-d { font-size: 40px; bottom: calc(98px + var(--aba)); } .tres .premio .rapi-lado { width: calc(37 * var(--vmin)); } }
+@media (orientation: landscape) and (min-height: 501px) { .tres .trio { left: calc(50vw + 31 * var(--vmin) + 8px); right: calc(var(--der) + 8px); top: var(--barra); bottom: calc(100px + var(--aba)); flex-wrap: wrap; align-content: center; } .tres .trio .pega { width: min(calc(24 * var(--vmin)), 150px, (50vw - 31 * var(--vmin) - 44px) / 2); } }
 /* historia y siesta */
 .tres .letras3d .v-letras i { visibility: hidden; } .tres .v-letras i { background: none; border-color: transparent; animation: none; } .tres .vineta > .v-rapi { bottom: calc(20% - calc(2 * var(--vmin))); } .tres .vineta > .v-borron { bottom: calc(20% - calc(1.8 * var(--vmin))); }
 /* taller: el probador va en el lienzo */
@@ -35,5 +40,5 @@
 body > .arrastra { transition: scale .15s; } .tres body > .arrastra { scale: 1.08; }
 .tres .p-mundo .fondos button { box-shadow: 0 4px 0 #2b154040, inset 0 3px 5px #ffffff90; }
 @media (min-height: 501px) and (max-height: 700px) and (orientation: landscape) { .tres .premio .caja { width: calc(46 * var(--vh)); margin-top: calc(-8 * var(--vh)); } .tres .nido { width: calc(40 * var(--vh)); margin-top: calc(-14 * var(--vh)); } .tres .nido ~ .nombre-d { left: 6vw; bottom: 42%; } .tres .fin .podio { width: calc(54 * var(--vh)); margin: calc(8 * var(--vh)) 0 0; } .tres .fin .coro { width: calc(88 * var(--vh)); } } /* tableta baja tumbada: el nombre, al lado (no tapa la letra de la panza), y Rapi no tapa a los del coro */
-@media (max-height: 500px) and (orientation: landscape) { .tres .trio { right: auto; left: calc(var(--izq) + 10px); bottom: 46%; gap: 6px; } .tres .tablero { bottom: calc(100px + var(--aba)); } .tres .premio .caja { width: calc(54 * var(--vh)); margin-top: calc(-4 * var(--vh)); } .tres .nido { width: calc(44 * var(--vh)); margin-top: calc(-6 * var(--vh)); } .tres .trofeo .podio { width: calc(58 * var(--vh)); margin-bottom: 0; } .tres .fin .podio { width: calc(66 * var(--vh)); margin-bottom: calc(4 * var(--vh)); } }
+@media (max-height: 500px) and (orientation: landscape) { .tres .trio { right: auto; left: calc(var(--izq) + 10px); bottom: 46%; gap: 6px; } .tres .trio .pega { width: min(calc(24 * var(--vmin)), 150px, (50vw - 29 * var(--vh) - var(--izq) - 24px) / 3); } .tres .tablero { bottom: calc(100px + var(--aba)); } .tres .premio .caja { width: calc(54 * var(--vh)); margin-top: calc(-4 * var(--vh)); } .tres .nido { width: calc(44 * var(--vh)); margin-top: calc(-6 * var(--vh)); } .tres .trofeo .podio { width: calc(58 * var(--vh)); margin-bottom: 0; } .tres .fin .podio { width: calc(66 * var(--vh)); margin-bottom: calc(4 * var(--vh)); } }
 @media (prefers-reduced-motion: reduce) { .tres .premio .caja > svg, .tres .huevo-g > svg { animation: none !important; } }

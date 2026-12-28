@@ -1,4 +1,4 @@
-import { T, mergeGeometries, RoundedBoxGeometry, Pieza, C, mez, suave, TAU, tinta } from '../piezas.js';
+import { T, mergeGeometries, RoundedBoxGeometry, Pieza, C, mez, suave, TAU, tinta, porPartes, deUna } from '../piezas.js';
 import { plastico } from '../modelos.js';
 import { creaKit } from '../mundos/base.js';
 import { caramelo } from '../figuras/letras.js';
@@ -24,8 +24,10 @@ const h2 = (x, y) => { const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; r
 const dado = n => () => { n = n * 16807 % 2147483647; return n / 2147483647; };
 
 /* ---------- materiales propios, con la curva del suelo ---------- */
-const U = { uDob: { value: new T.Vector2(0, .02) }, uT: { value: 0 } };
-const DOBLA = 'float dq = max(0., uDob.x - transformed.z); transformed.y -= uDob.y * dq * dq;', RUIDO = 'float hm(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); } float rm(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hm(i), hm(i + vec2(1, 0)), f.x), mix(hm(i + vec2(0, 1)), hm(i + vec2(1, 1)), f.x), f.y); }';
+/* El azar del suelo y del agua, en una textura pequeña: cada mancha es una sola lectura en vez de cuatro senos por punto. */
+const uRu = { value: (() => { const z = dado(7), t = new T.DataTexture(Uint8Array.from({ length: 65536 }, () => z() * 256), 256, 256, T.RedFormat); t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = t.magFilter = T.LinearFilter; t.needsUpdate = true; return t; })() };
+const U = { uDob: { value: new T.Vector2(0, .02) }, uT: { value: 0 }, uRu };
+const DOBLA = 'float dq = max(0., uDob.x - transformed.z); transformed.y -= uDob.y * dq * dq;', RUIDO = 'uniform sampler2D uRu; float hm(vec2 p){ return texture2D(uRu, (floor(p) + .5) / 256.).r; } float rm(vec2 p){ vec2 i = floor(p), f = fract(p); return texture2D(uRu, (i + f * f * (3. - 2. * f) + .5) / 256.).r; }';
 const dobla = (m, k, { atr = '', pasa = '', cab = '', color = '', normal = '', luz = '' } = {}) => { m.onBeforeCompile = s => { Object.assign(s.uniforms, U);
   s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nuniform vec2 uDob; varying vec3 vP; ${atr}`).replace('#include <begin_vertex>', `#include <begin_vertex>\nvP = position; ${pasa} ${DOBLA}`);
   s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vP; uniform float uT; ${cab} ${RUIDO}`).replace('#include <color_fragment>', `#include <color_fragment>\n${color}`).replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${normal}`).replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\n${luz}`); }; m.customProgramCacheKey = () => 'mapa' + k; return m; };
@@ -48,7 +50,7 @@ const pedestal = (est, ap) => una('p' + est + ap, () => {
 const MED = ap => [0, .272 * Math.cos(VISTA[ap].med) + .035, .47];
 const sombraPedestal = ap => una('pedS' + ap, () => { const b = () => C('#fff'), m = torno([[0, -.05], [.262, -.03], [.272, .05], [0, .05]], b, 20); m.applyMatrix4(new T.Matrix4().makeRotationX(Math.PI / 2 - VISTA[ap].med)); m.translate(...MED(ap)); return mergeGeometries([torno([[.46, -.6], [.45, .055], [.395, .15], [0, .132]], b, 24), m]); });
 const mPed = plastico({ color: '#ffffff', vertexColors: true, roughness: .34, brillo: .9, sombra: false, filo: '#ffffff', fuerza: .4, calor: .1 }), mCartel = plastico({ color: '#3a1a66', roughness: .42, brillo: .6, sombra: false, filo: '#a67bff', fuerza: .5 }), mMarco = plastico({ color: '#ffc61f', roughness: .35, brillo: .8, sombra: false, filo: '#fff3b0', fuerza: .5, calor: .2 }), mPalo = plastico({ color: '#b86a35', roughness: .6, sombra: false, fuerza: .3 });
-const luces = f => new T.MeshBasicMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, fog: false, vertexColors: true, ...f });
+const luces = f => new T.MeshBasicMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, forceSinglePass: true, fog: false, vertexColors: true, ...f });
 const halo = () => una('halo', () => { const g = new T.RingGeometry(.40, .80, 48, 4); g.rotateX(-Math.PI / 2); return tinta(g, p => C('#ffb52e').multiplyScalar(.6 * Math.pow(Math.max(0, 1 - (Math.hypot(p.x, p.z) - .40) / .40), 1.7))); }), aro = () => una('aro', () => { const g = new T.RingGeometry(.46, .60, 56, 2); g.rotateX(-Math.PI / 2); return tinta(g, p => C('#ffc84a').multiplyScalar(Math.abs(Math.hypot(p.x, p.z) - .53) < .02 ? .8 : 0)); });
 /* figura apagada: mismo material, sin color */
 const grises = new WeakMap(), gris = m => { if (!m.isMeshStandardMaterial) return m; if (!grises.has(m)) { const q = m.clone(); q.onBeforeCompile = (s, r) => { m.onBeforeCompile(s, r); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight = mix(outgoingLight, vec3(dot(outgoingLight, vec3(.3, .59, .11))) * vec3(.86, .82, 1.06), .84) * .86;\n#include <opaque_fragment>'); }; q.customProgramCacheKey = () => m.customProgramCacheKey() + '|gris'; grises.set(m, q); } return grises.get(m); };
@@ -57,24 +59,29 @@ const grises = new WeakMap(), gris = m => { if (!m.isMeshStandardMaterial) retur
 const sombras = o => { let m = 0; const l = []; o.updateMatrixWorld(true); o.traverse(q => { if (!q.isMesh || q.userData.rala) return; const g = q.geometry; g.boundingSphere || g.computeBoundingSphere(); q.receiveShadow = true; l.push(q); m = Math.max(m, q.userData.radio = g.boundingSphere.radius * q.matrixWorld.getMaxScaleOnAxis()); }); for (const q of l) { q.castShadow = !q.material.transparent && q.userData.radio > m * .45; if (q.castShadow) sombraRala(q, .1); else if (q.userData.som) q.userData.som.castShadow = false; } };
 
 /* ---------- cielo: mezcla seguida de los colores de dos mundos ---------- */
-const mCielo = new T.ShaderMaterial({ depthWrite: false, depthTest: false, uniforms: { uA: { value: C('#fff') }, uB: { value: C('#fff') }, uG: { value: C('#fff') }, uH: { value: .85 }, uE: { value: 0 }, uP: { value: 1 }, uT: U.uT }, vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 1., 1.); }',
+const mCielo = new T.ShaderMaterial({ depthWrite: false, uniforms: { uA: { value: C('#fff') }, uB: { value: C('#fff') }, uG: { value: C('#fff') }, uH: { value: .85 }, uE: { value: 0 }, uP: { value: 1 }, uT: U.uT, uRu }, vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 1., 1.); }',
   fragmentShader: `varying vec2 u; uniform vec3 uA, uB, uG; uniform float uH, uE, uP, uT; ${RUIDO} void main(){ float y = (u.y - uH) / (1. - uH); vec3 c = mix(uA, uB, smoothstep(-.1, 1.25, y)); float d = length((u - vec2(.72, uH + .01)) * vec2(uP, 1.)); c += uG * (.42 * exp(-d * 7.) + .16 * exp(-d * 2.4)) * (1. - uE * .5); vec2 q = u * vec2(uP, 1.) * 46., i = floor(q); float h = hm(i); c += uE * step(.80, h) * smoothstep(.22, .0, length(fract(q) - .5)) * (.5 + .5 * sin(uT * 2. + h * 50.)); gl_FragColor = vec4(c, 1.);\n#include <colorspace_fragment>\n}` });
+const nubeGeo = () => una('nube', () => sinDentro(nube('#d6dcf4', '#ffffff', NUBE.slice(0, 5), 11), NUBE.slice(0, 5), [1, .84, .82])), nubeSom = () => una('nubeS', () => basta(nube('#fff', '#fff', NUBE.slice(0, 5), 9), .3)), nubeLejos = () => una('nubel', () => nube('#e6ecfa', '#ffffff', NUBE, 14));
 const mNube = new T.MeshStandardMaterial({ vertexColors: true, roughness: 1, emissive: '#ffffff', emissiveIntensity: .16 });
 const mSom = new T.MeshBasicMaterial(), mSomD = new T.MeshBasicMaterial({ side: T.DoubleSide }), ADORNOS = []; // piezas de cada mundo, una vez
-function piezasDe(M, n) {
-  if (ADORNOS[n]) return ADORNOS[n]; const q = M.mundos[n], K = creaKit({ solVista: M.dirSol, detalle: M.detalle, contraluz: q.ambiente.contraluz }); let l = []; try { l = (q.adornosMapa || M.mundos[0].adornosMapa)(K); } catch (e) { console.error(e); }
-  for (const p of l) { p.geo.computeBoundingBox(); const b = p.geo.boundingBox; p.r = Math.max(b.max.x, -b.min.x, b.max.z, -b.min.z) * .82; p.h = b.max.y; p.tri = (p.geo.index ? p.geo.index.count : p.geo.attributes.position.count) / 3; if (p.sombra !== false) p.som = sencilla(p.geo, .2); if (p.tri > 600) p.geo = sencilla(p.geo, .065, false); } return ADORNOS[n] = { K, l };
-}
+const piezasDe = (M, n) => ADORNOS[n] ||= porPartes(function* () {
+  const q = M.mundos[n], K = creaKit({ solVista: M.dirSol, detalle: M.detalle, contraluz: q.ambiente.contraluz }); let l = []; try { l = (q.adornosMapa || M.mundos[0].adornosMapa)(K); } catch (e) { console.error(e); } yield;
+  for (const p of l) { p.geo.computeBoundingBox(); const b = p.geo.boundingBox; p.r = Math.max(b.max.x, -b.min.x, b.max.z, -b.min.z) * .82; p.h = b.max.y; p.tri = (p.geo.index ? p.geo.index.count : p.geo.attributes.position.count) / 3; if (p.sombra !== false) { p.som = sencilla(p.geo, .2); yield; } if (p.tri > 600) { p.geo = sencilla(p.geo, .065, false); yield; } } return { K, l };
+});
 
 /* ---------- la isla: camino, relieve, mar y adornos para unas medidas dadas ---------- */
 let guardada = null; // la última isla, para volver al mapa sin rehacerla
 /* al cambiar los colores de los mundos se hace todo de nuevo */
-export const inicia = M => M.alTema.push(() => { guardada?.suelta(); guardada = null; tira(ADORNOS.map(a => a?.l)); ADORNOS.length = 0; mCartel.color.set(tono('#3a1a66')); mMarco.color.set(tono('#ffc61f')); mPalo.color.set(tono('#b86a35')); });
-/* una pieza de cada material, para prepararlos con la portada quieta (adelanta.js) */
+export const inicia = M => M.alTema.push(() => { guardada?.suelta(); guardada = null; tira(ADORNOS.map(a => a?.olvida()?.l)); ADORNOS.length = 0; mCartel.color.set(tono('#3a1a66')); mMarco.color.set(tono('#ffc61f')); mPalo.color.set(tono('#b86a35')); });
+/* lo que se puede ir haciendo antes de abrirlo (adelanta.js): los adornos del mundo que toca y las piezas de los nodos */
+const nodosYa = porPartes(function* () { for (const ap of [M0.H > M0.W, M0.H <= M0.W]) { for (const e in COLOR) { pedestal(e, ap); yield; } sombraPedestal(ap); yield; } halo(); aro(); yield; nubeGeo(); yield; nubeSom(); yield; nubeLejos(); yield; });
+let M0 = null; export const previas = M => { M0 = M; const n = globalThis.J.L[globalThis.J.siguiente() || 'a']?.mundo ?? 0; return [nodosYa, piezasDe(M, n), ...(n < 4 ? [piezasDe(M, n + 1)] : []), ...(n ? [piezasDe(M, n - 1)] : [])]; };
+/* una pieza de cada material, para prepararlos con la portada quieta */
 export const ensaya = async M => {
   const J = globalThis.J, sig = J.siguiente() || 'a', geo = una('ensayo', () => tinta(new T.BoxGeometry(.1, .1, .1), () => C('#fff'))), l = [], pon = (m, varias) => { const o = varias ? new T.InstancedMesh(geo, m, 1) : new T.Mesh(geo, m); if (varias) o.instanceColor = new T.InstancedBufferAttribute(new Float32Array(3), 3); o.receiveShadow = true; l.push(o); };
-  for (const m of [mTierra, mCamino, mAgua, mPed, mMarco, mCartel, mCielo]) pon(m); for (const m of new Set([mPed, mNube, ...piezasDe(M, J.L[sig]?.mundo ?? 0).l.map(p => p.mat)])) pon(m, true);
-  const h = M.tipos.huevo, par = sig + '|0'; await h.trae?.(par, M); for (const m of [q => q, gris]) { const { o } = h.crea(par, M); o.traverse(q => { if (q.isMesh) { q.material = Array.isArray(q.material) ? q.material.map(m) : m(q.material); q.receiveShadow = true; } }); l.push(o); } return l;
+  for (const m of [mTierra, mCamino, mAgua, mPed, mMarco, mCartel, mCielo]) pon(m); for (const m of new Set([mPed, mNube, ...ADORNOS.flatMap(a => a?.hecho ? a.ya().l.map(p => p.mat) : [])])) pon(m, true);
+  for (const m of [luces({}), caramelo('#7a7299'), new T.MeshBasicMaterial({ map: new T.DataTexture(new Uint8Array(4), 1, 1), transparent: true, toneMapped: false })]) pon(m); l.push(new T.InstancedMesh(geo, new T.MeshStandardMaterial({ vertexColors: true, roughness: 1, fog: false, emissive: '#ffffff', emissiveIntensity: .3 }), 1));
+  for (const [tipo, par, ...g] of [['huevo', sig + '|0', q => q, gris], ['borron', 'burlon|1.00|' + (J.mundos[J.L[sig]?.mundo ?? 0].disfraz || ''), gris]]) { const h = M.tipos[tipo]; await h.trae?.(par, M); for (const m of g) { const { o } = h.crea(par, M); o.traverse(q => { if (q.isMesh) { q.material = Array.isArray(q.material) ? q.material.map(m) : m(q.material); q.receiveShadow = true; } }); l.push(o); } } return l;
 };
 class Isla {
   constructor(M, d) {
@@ -90,20 +97,29 @@ class Isla {
   /* cuánto falta para la orilla: positivo en tierra */
   costa(a, b) { const { ap, medio: w } = this, o = (rui(a * .42, b > 0 ? 4 : 19) - .5) * 1.5 + (rui(a * 1.25, b > 0 ? 9 : 31) - .5) * .5, m = ap ? w + o - Math.abs(b) : b > 0 ? 3.05 + o * .55 - b : 8.6 + o + b; return Math.min(m, (a - this.ini) * .9 + o * .4, (this.fin - a) * .9 + o * .4); }
   alto(a, b) { const d = this.dist(a, b), co = this.costa(a, b), l = suave(d, 1.05, 3.4), f = this.ap ? 0 : suave(-b, 3.6, 9.5), h = l * (.16 + .62 * rui(a * .5 + 5, b * .5) * suave(co, .2, 1.8)) + f * (.5 + 2.1 * rui(a * .27, b * .3 + 8)); return T.MathUtils.lerp(-1.15, h, suave(co, -.75, .42)); }
-  trozo(i) {
-    const { ap, lado: [b0, b1] } = this, a0 = i * TROZO, na = ap ? 28 : 26, nb = Math.round((b1 - b0) / (ap ? .27 : .31)), da = TROZO / na, db = (b1 - b0) / nb, H = new Float32Array((na + 3) * (nb + 3)), K = nb + 3; for (let i = -1; i <= na + 1; i++) for (let j = -1; j <= nb + 1; j++) H[(i + 1) * K + j + 1] = this.alto(a0 + i * da, b0 + j * db);
+  *trozo(i) {
+    const { ap, lado: [b0, b1] } = this, a0 = i * TROZO, na = ap ? 28 : 26, nb = Math.round((b1 - b0) / (ap ? .27 : .31)), da = TROZO / na, db = (b1 - b0) / nb, H = new Float32Array((na + 3) * (nb + 3)), K = nb + 3; for (let i = -1; i <= na + 1; i++) for (let j = -1; j <= nb + 1; j++) H[(i + 1) * K + j + 1] = this.alto(a0 + i * da, b0 + j * db); yield;
     const P = new Pieza(), W = new Pieza(), or = [], es = [], n = V3(), v = V3(), c = C('#fff'), q = C('#fff'), arr = V3(0, 1, 0), co = [];
-    for (let i = 0; i <= na; i++) for (let j = 0; j <= nb; j++) { const a = a0 + i * da, b = b0 + j * db, o = (i + 1) * K + j + 1, y = H[o], ga = (H[o + K] - H[o - K]) / (2 * da), gb = (H[o + 1] - H[o - 1]) / (2 * db), s = this.costa(a, b), d = this.dist(a, b), m = this.mundo(a + (rui(a * .9, b * .9) - .5) * 2.2, .22); co.push(s);
+    for (let i = 0; i <= na; i++) { if (i % 7 === 6) yield; for (let j = 0; j <= nb; j++) { const a = a0 + i * da, b = b0 + j * db, o = (i + 1) * K + j + 1, y = H[o], ga = (H[o + K] - H[o - K]) / (2 * da), gb = (H[o + 1] - H[o - 1]) / (2 * db), s = this.costa(a, b), d = this.dist(a, b), m = this.mundo(a + (rui(a * .9, b * .9) - .5) * 2.2, .22); co.push(s);
       this.color('a', m, c).lerp(this.color('b', m, q), T.MathUtils.clamp(suave(rui(a * .55 + 40, b * .55), .25, .75) * .75 + y * .22, 0, 1)); c.lerp(this.color('borde', m, q), .38 * (1 - suave(d, .55, 1.05))); c.lerp(this.color('arena', m, q), (1 - suave(s + (rui(a * 2, b * 2) - .5) * .3, .22, .62)) * .95); if (y < MAR) c.multiplyScalar(.8);
       this.xz(-ga, -gb, 1, n).normalize(); P.vert(this.xz(a, b, y, v), n, c);
-      const mw = this.mundo(a + (rui(a * .5, b * .3) - .5) * 2, 1.3); this.color('agua', mw, c).lerp(this.color('hondo', mw, q), suave(-s, .3, 4.5)); W.vert(this.xz(a, b, MAR, v), arr, c); or.push(s); this.color('espuma', mw, q); es.push(q.r, q.g, q.b, T.MathUtils.lerp(this.col[mw[0]].cosmos, this.col[Math.min(4, mw[0] + 1)].cosmos, mw[1])); }
+      const mw = this.mundo(a + (rui(a * .5, b * .3) - .5) * 2, 1.3); this.color('agua', mw, c).lerp(this.color('hondo', mw, q), suave(-s, .3, 4.5)); W.vert(this.xz(a, b, MAR, v), arr, c); or.push(s); this.color('espuma', mw, q); es.push(q.r, q.g, q.b, T.MathUtils.lerp(this.col[mw[0]].cosmos, this.col[Math.min(4, mw[0] + 1)].cosmos, mw[1])); } } yield;
     for (let i = 0; i < na; i++) for (let j = 0; j < nb; j++) { const o = i * (nb + 1) + j, A1 = o + nb + 1, B1 = o + 1, D = A1 + 1, x = Math.max(co[o], co[A1], co[B1], co[D]), y = Math.min(co[o], co[A1], co[B1], co[D]), t = ap ? [o, A1, B1, B1, A1, D] : [o, B1, A1, B1, D, A1]; if (x > -.95) P.i.push(...t); if (y < .35) W.i.push(...t); }
-    const g = new T.Group(), t = new T.Mesh(P.geo(), mTierra), wg = W.geo(); wg.setAttribute('orilla', new T.Float32BufferAttribute(or, 1)); wg.setAttribute('espuma', new T.Float32BufferAttribute(es, 4)); const w = new T.Mesh(wg, mAgua); for (const x of [t, w]) { x.receiveShadow = true; x.frustumCulled = false; g.add(x); } this.g.add(g); return g;
+    const g = new T.Group(), t = new T.Mesh(P.geo(), mTierra), wg = W.geo(); wg.setAttribute('orilla', new T.Float32BufferAttribute(or, 1)); wg.setAttribute('espuma', new T.Float32BufferAttribute(es, 4)); const w = new T.Mesh(wg, mAgua); for (const x of [t, w]) { x.userData.hondo = 6; x.receiveShadow = true; x.frustumCulled = false; g.add(x); } this.g.add(g); return g;
+  }
+  /* todo lo que se ve entre a0 y a1 (y el mundo «otro»), a ratos */
+  *prepara(a0, a1, otro) {
+    for (let i = Math.floor(a0 / TROZO); i <= Math.floor(a1 / TROZO); i++) if (!this.trozos.has(i)) { const g = yield* this.trozo(i); if (this.trozos.has(i)) { this.g.remove(g); g.children.forEach(x => x.geometry.dispose()); } else { g.visible = false; this.trozos.set(i, g); } yield; }
+    const l = this.limites; for (let m = 0; m < 5; m++) if (!this.sembrados?.has(m) && (m === otro || l[m] < a1 + 5 && (m < 4 ? l[m + 1] : this.fin) > a0 - 5)) { const p = piezasDe(this.M, m); while (!p.poco()) yield; yield* this.siembra(m); yield; }
+  }
+  /* con el mapa puesto: lo de al lado y, si está parado, los mundos que faltan. Unos milisegundos por cuadro, para que deslizar no dé tirones */
+  sigue(a0, a1, parado) {
+    a0 -= TROZO; a1 += TROZO; if (!this.va) { const l = this.limites, otro = parado ? l.findIndex((_, m) => !this.sembrados?.has(m)) : -1; let falta = otro >= 0; for (let i = Math.floor(a0 / TROZO); i <= Math.floor(a1 / TROZO); i++) falta ||= !this.trozos.has(i); if (!falta) return; this.va = porPartes(() => this.prepara(a0, a1, otro)); }
+    const fin = performance.now() + 4; do if (this.va.poco()) this.va = null; while (this.va && performance.now() < fin);
   }
   /* solo existen los trozos cercanos */
   mira(a0, a1) {
-    const i0 = Math.floor(a0 / TROZO), i1 = Math.floor(a1 / TROZO), hay = i => this.trozos.has(i); let hecho = false; for (let i = i0; i <= i1; i++) if (!hay(i)) { this.trozos.set(i, this.trozo(i)); hecho = true; }
-    if (!hecho) for (const i of [i1 + 1, i0 - 1]) if (!hay(i)) { this.trozos.set(i, this.trozo(i)); break; } // y uno de más, para cuando siga
+    const i0 = Math.floor(a0 / TROZO), i1 = Math.floor(a1 / TROZO); for (let i = i0; i <= i1; i++) if (!this.trozos.has(i)) this.trozos.set(i, deUna(this.trozo(i)));
     const p0 = Math.max(0, Math.floor((a0 - this.k0[0]) / this.paso) - 6), p1 = Math.max(p0, Math.ceil((a1 - this.k0[0]) / this.paso) + 6); this.pista.geometry.setDrawRange(p0 * this.porPaso, (p1 - p0) * this.porPaso); // del camino, solo el tramo que se ve
     for (const [i, g] of this.trozos) g.visible = i >= i0 && i <= i1; if (this.trozos.size > 14) for (const [i, g] of this.trozos) if (i < i0 - 2 || i > i1 + 2) { g.children.forEach(x => x.geometry.dispose()); this.g.remove(g); this.trozos.delete(i); break; }
   }
@@ -112,7 +128,7 @@ class Isla {
     for (let i = 0; i <= pasos; i++) { const a = a0 + (this.aF - a0) * i / pasos, b = this.cam(a), p = (this.cam(a + .04) - this.cam(a - .04)) / .08, l = Math.sqrt(1 + p * p), m = this.mundo(a, .25), punta = Math.min(1, i / 5); this.largo.push([a, b, p]);
       perf.forEach(([u, y, t], j) => { const w = u * Math.sqrt(punta), s = perf[Math.min(N - 1, j + 1)], r = perf[Math.max(0, j - 1)], dy = (s[1] - r[1]) / (s[0] - r[0]); this.color(t ? 'camino' : 'borde', m, c); if (t) c.lerp(q.set('#ffffff'), .10 + .10 * (1 - Math.abs(u) / .56)); else c.lerp(q.set('#ffffff'), y > .08 ? .22 : 0); n.set(0, 1, 0); this.xz(p / l * dy, -dy / l, 1, n).normalize(); P.vert(this.xz(a - p / l * w, b + w / l, y * punta - (1 - punta) * .12, v), n, c); }); }
     for (let i = 0; i < pasos; i++) for (let j = 0; j < N - 1; j++) { const o = i * N + j, A1 = o + N, B1 = o + 1, D = A1 + 1; P.i.push(...(this.ap ? [o, A1, B1, B1, A1, D] : [o, B1, A1, B1, D, A1])); }
-    this.porPaso = (N - 1) * 6; this.paso = (this.aF - a0) / pasos; const g = P.geo(); this.pista = new T.Mesh(g, mCamino); this.pista.receiveShadow = true; this.pista.frustumCulled = false; this.g.add(this.pista);
+    this.porPaso = (N - 1) * 6; this.paso = (this.aF - a0) / pasos; const g = P.geo(); this.pista = new T.Mesh(g, mCamino); this.pista.receiveShadow = true; this.pista.userData.hondo = 5; this.pista.frustumCulled = false; this.g.add(this.pista);
   }
   /* huellas redondas: doradas hasta donde ha llegado */
   losas() {
@@ -120,33 +136,41 @@ class Isla {
     this.pon(una('losa', () => torno([[.155, -.03], ...redondo(.155, .045, .035, 4), [0, .05]], () => C('#ffffff'), 20)), mPed, l, { sombra: false, r: .2, h: .1 });
   }
   /* sombra: sí, no, o la pieza sencilla que la hace (en la capa 1, que solo ve la luz) */
-  pon(geo, mat, sitios, { sombra = true, r, h }) { if (!sitios.length) return null; const o = new T.InstancedMesh(geo, mat, sitios.length), q = new T.Quaternion(), e = new T.Euler(), v = V3(), s = V3(); o.frustumCulled = false; o.count = 0; /* hasta que «cuadro» las coloque: si no, un instante salen todas amontonadas al principio de la isla */ o.castShadow = sombra === true; o.receiveShadow = true; for (const d of sitios) { this.xz(d.a, d.b, d.y, v); d.m = new T.Matrix4().compose(v, q.setFromEuler(e.set(d.rx || 0, d.ry, 0)), s.setScalar(d.e)); d.r = r * d.e; d.h = h * d.e; d.x = v.x; d.z = v.z; } o.instanceColor = new T.InstancedBufferAttribute(new Float32Array(sitios.length * 3).fill(1), 3); const x = { o, l: sitios }; if (sombra.isBufferGeometry) { const q = x.so = new T.InstancedMesh(sombra, mat.side === T.DoubleSide ? mSomD : mSom, 0); q.instanceMatrix = o.instanceMatrix; q.frustumCulled = false; q.castShadow = true; q.layers.set(1); this.g.add(q); } this.siembras.push(x); this.g.add(o); return x; }
+  pon(geo, mat, sitios, { sombra = true, r, h }) { if (!sitios.length) return null; const o = new T.InstancedMesh(geo, mat, sitios.length), q = new T.Quaternion(), e = new T.Euler(), v = V3(), s = V3(); o.frustumCulled = false; o.userData.hondo = 3; o.count = 0; /* hasta que «cuadro» las coloque: si no, un instante salen todas amontonadas al principio de la isla */ o.castShadow = sombra === true; o.receiveShadow = true; for (const d of sitios) { this.xz(d.a, d.b, d.y, v); d.m = new T.Matrix4().compose(v, q.setFromEuler(e.set(d.rx || 0, d.ry, 0)), s.setScalar(d.e)); d.r = r * d.e; d.h = h * d.e; d.x = v.x; d.z = v.z; } o.instanceColor = new T.InstancedBufferAttribute(new Float32Array(sitios.length * 3).fill(1), 3); const x = { o, l: sitios }; if (sombra.isBufferGeometry) { const q = x.so = new T.InstancedMesh(sombra, mat.side === T.DoubleSide ? mSomD : mSom, 0); q.instanceMatrix = o.instanceMatrix; q.frustumCulled = false; q.castShadow = true; q.layers.set(1); this.g.add(q); } this.siembras.push(x); this.g.add(o); return x; }
   /* ¿algo de radio r y alto h en (a, b) taparía un nodo, un cartel o el camino? */
   tapa(a, b, r, h, y = 0) { const { ap, tf } = this, x = ap ? b : a, z = ap ? a : b; for (const n of [...this.nodos, ...this.carteles]) { const nx = ap ? n.b : n.a, nz = ap ? n.a : n.b, w = n.w * .5; if (Math.abs(x - nx) < r + w * (n.ancho || .95) && z + r > nz - w * .9 && z - (y + h) / tf - r * .6 < nz + w * 1.4) return true; } return false; }
   /* los adornos de un mundo, cuando se acerca */
-  siembra(n) {
-    (this.sembrados ||= new Set()).add(n); const { K, l } = piezasDe(this.M, n), z = dado(97 + n * 131), a0 = Math.max(this.ini, this.limites[n]), a1 = n < 4 ? this.limites[n + 1] : this.fin, [b0, b1] = this.ap ? [-this.medio, this.medio] : [-9, 3], area = (a1 - a0) * (b1 - b0) / 150, puestos = [], tono = this.cerrado[n] ? C('#b3add8') : C('#ffffff'), { ap, tf } = this; this.kits = [...(this.kits || []), K]; const carga = l.reduce((s, p) => s + p.tri * (p.n || 10) * (p.sombra === false ? .6 : 1), 0) * area / (a1 - a0), cabe = Math.min(1, (ap ? 4000 : 2500) / carga);
-    for (const p of [...l].sort((x, y) => y.h * (y.e?.[1] || 1) - x.h * (x.e?.[1] || 1))) { const s = [], N = Math.max(1, Math.round((p.n || 10) * area * (p.tri > 700 ? cabe : 1.35) * this.M.detalle)), [e0, e1] = p.e || [.8, 1.2]; for (let i = 0; i < N * 9 && s.length < N; i++) { const a = a0 + z() * (a1 - a0), b = b0 + z() * (b1 - b0), e = (e0 + z() * (e1 - e0)) * (i > N * 5 ? .62 : 1) * (!ap && b < -4 ? 1.12 : 1), r = p.r * e, h = p.h * e, d = this.dist(a, b); if (d < .74 + Math.min(r, .5) * .9 || d < .78 + r * .72 || this.costa(a, b) < .40 + Math.min(1, r) * .55 || this.tapa(a, b, r, h * .9) || !ap && h > 1 && b < -6.2) continue;
+  *siembra(n) {
+    (this.sembrados ||= new Set()).add(n); const { K, l } = piezasDe(this.M, n).ya(), z = dado(97 + n * 131), a0 = Math.max(this.ini, this.limites[n]), a1 = n < 4 ? this.limites[n + 1] : this.fin, [b0, b1] = this.ap ? [-this.medio, this.medio] : [-9, 3], area = (a1 - a0) * (b1 - b0) / 150, puestos = [], tono = this.cerrado[n] ? C('#b3add8') : C('#ffffff'), { ap, tf } = this; this.kits = [...(this.kits || []), K]; const carga = l.reduce((s, p) => s + p.tri * (p.n || 10) * (p.sombra === false ? .6 : 1), 0) * area / (a1 - a0), cabe = Math.min(1, (ap ? 4000 : 2500) / carga);
+    for (const p of [...l].sort((x, y) => y.h * (y.e?.[1] || 1) - x.h * (x.e?.[1] || 1))) { const s = [], N = Math.max(1, Math.round((p.n || 10) * area * (p.tri > 700 ? cabe : 1.35) * this.M.detalle)), [e0, e1] = p.e || [.8, 1.2]; yield; for (let i = 0; i < N * 9 && s.length < N; i++) { const a = a0 + z() * (a1 - a0), b = b0 + z() * (b1 - b0), e = (e0 + z() * (e1 - e0)) * (i > N * 5 ? .62 : 1) * (!ap && b < -4 ? 1.12 : 1), r = p.r * e, h = p.h * e, d = this.dist(a, b); if (d < .74 + Math.min(r, .5) * .9 || d < .78 + r * .72 || this.costa(a, b) < .40 + Math.min(1, r) * .55 || this.tapa(a, b, r, h * .9) || !ap && h > 1 && b < -6.2) continue;
       if (h > .9) { let mal = false; for (let q = .5; q < h / tf + .3 && !mal; q += .5) mal = (ap ? this.dist(a - q, b) : this.dist(a, b - q)) < .55 + r * .5; if (mal) continue; } if (puestos.some(q => Math.hypot(q[0] - a, q[1] - b) < (q[2] + r) * .72)) continue;
       puestos.push([a, b, r]); s.push({ a, b, e, y: this.alto(a, b) - .03, ry: z() * TAU, col: tono.clone().multiplyScalar(.92 + z() * .14) }); } this.pon(p.geo, p.mat, s, { sombra: p.som || false, r: p.r, h: p.h }); }
   }
   /* nubes: tapan los mundos cerrados (sin esconder letras) y pasean por las orillas */
   nubes() {
     const z = dado(41), l = [], { ap, nodos } = this; for (let n = 0; n < 5; n++) { const a0 = this.limites[n], a1 = n < 4 ? this.limites[n + 1] : this.fin + 1, ce = this.cerrado[n], N = Math.round((a1 - a0) * (ce ? 2.6 : .32)), w = this.medio; let i = 0; for (let k = 0; k < N * 8 && i < N; k++) { const a = a0 + (ce ? .4 : 0) + z() * (a1 - a0), e = ce ? (k < N * 3 ? .62 + z() * .5 : .34 + z() * .3) : .4 + z() * .35, y = ce ? .8 + z() * .7 : 1 + z() * .8, b = ap ? (ce ? (z() * 2 - 1) * (w + .8) : (z() < .5 ? -1 : 1) * (w + .5 + z() * 1.5)) : (ce ? -9.5 + z() * 13 : -8.5 + z() * 3); if (this.tapa(a, b, e * 1.45, e * .8, y) || l.some(q => Math.hypot((q.a - a) * (ap ? 1.3 : .8), (q.b - b) * (ap ? .8 : 1.3)) < (q.e + e) * .82)) continue; i++; l.push({ a, b, y, e, ry: (z() - .5) * .5, f: z() * TAU, col: this.col[n].nube }); } }
-    const bo = NUBE.slice(0, 5), geo = una('nube', () => sinDentro(nube('#d6dcf4', '#ffffff', bo, 11), bo, [1, .84, .82])); this.nube = this.pon(geo, mNube, l, { r: 2.2, h: .9, sombra: una('nubeS', () => basta(nube('#fff', '#fff', bo, 9), .3)) });
+    this.nube = this.pon(nubeGeo(), mNube, l, { r: 2.2, h: .9, sombra: nubeSom() });
   }
-  /* cada cuadro: coloca lo que se ve, siguiendo la curva */
-  cuadro(V, t) { for (const { o, so, l } of this.siembras) { const a = o.instanceMatrix.array, c = o.instanceColor.array; let n = 0; for (const d of l) { if (!V.ve(d.x, d.z, d.r, d.h)) continue; a.set(d.m.elements, n * 16); a[n * 16 + 13] = d.y - V.baja(d.z) + (d.f ? Math.sin(t * .6 + d.f) * .10 : 0); if (d.f) a[n * 16 + 12] = d.x + Math.sin(t * .23 + d.f) * .22; c[n * 3] = d.col.r; c[n * 3 + 1] = d.col.g; c[n * 3 + 2] = d.col.b; n++; } o.count = n; o.visible = n > 0; if (so) { so.count = n; so.visible = n > 0; } o.instanceMatrix.needsUpdate = true; o.instanceColor.needsUpdate = true; } }
+  /* cada cuadro: coloca lo que se ve, siguiendo la curva. Con el mapa quieto (igual) solo se mueven las nubes; los colores se mandan cuando cambian las que se ven */
+  cuadro(V, t, igual) {
+    const sin = !!this.M.sencilla, otra = sin !== this.sin; this.sin = sin; /* con materiales sencillos, aquí también la sombra la echan solo las figuras y los pedestales */
+    for (const x of this.siembras) {
+      if (otra) x.hecho = false; if (x.vuela === undefined) x.vuela = x.l.some(d => d.f); if (igual && x.hecho && !x.vuela) continue; const { o, so, l } = x, a = o.instanceMatrix.array; let n = 0, h = 7, i = 0;
+      for (const d of l) { i++; if (!V.ve(d.x, d.z, d.r, d.h)) continue; a.set(d.m.elements, n * 16); a[n * 16 + 13] = d.y - V.baja(d.z) + (d.f ? Math.sin(t * .6 + d.f) * .10 : 0); if (d.f) a[n * 16 + 12] = d.x + Math.sin(t * .23 + d.f) * .22; h = Math.imul(h, 31) + i | 0; n++; }
+      o.count = n; if (so) so.count = sin ? 0 : n; if (n) { o.instanceMatrix.clearUpdateRanges(); o.instanceMatrix.addUpdateRange(0, n * 16); o.instanceMatrix.needsUpdate = true; }
+      if (!x.hecho || h !== x.h) { const c = o.instanceColor.array; let j = 0; for (const d of l) if (V.ve(d.x, d.z, d.r, d.h)) { c[j++] = d.col.r; c[j++] = d.col.g; c[j++] = d.col.b; } x.h = h; o.instanceColor.needsUpdate = true; } x.hecho = true;
+    }
+  }
   suelta() { for (const g of this.trozos.values()) g.children.forEach(x => x.geometry.dispose()); this.pista.geometry.dispose(); for (const s of this.siembras) { s.o.dispose(); s.so?.dispose(); } }
 }
 
 /* ---------- el guion ---------- */
-const mapa = { sel: '.p-mapa', crea(el, M) {
+const mapa = { sel: '.p-mapa', suMundo: null, crea(el, M) {
   const tira = el.querySelector('.tira'); if (!tira) return {}; M.ponMundo(null); el.classList.add('en3dm'); tira.dataset.suyo = '';
-  const cam = M.cam, raiz = new T.Group(), cielo = new T.Mesh(new T.PlaneGeometry(2, 2), mCielo), lejanas = new T.InstancedMesh(una('nubel', () => nube('#e6ecfa', '#ffffff', NUBE, 14)), new T.MeshStandardMaterial({ vertexColors: true, roughness: 1, fog: false, emissive: '#ffffff', emissiveIntensity: .3 }), 7); cielo.frustumCulled = lejanas.frustumCulled = false; cielo.renderOrder = -10; raiz.add(cielo, lejanas); M.E.add(raiz);
+  const cam = M.cam, raiz = new T.Group(), cielo = new T.Mesh(new T.PlaneGeometry(2, 2), mCielo), lejanas = new T.InstancedMesh(nubeLejos(), new T.MeshStandardMaterial({ vertexColors: true, roughness: 1, fog: false, emissive: '#ffffff', emissiveIntensity: .3 }), 7); cielo.frustumCulled = lejanas.frustumCulled = false; lejanas.userData.hondo = 7; cielo.renderOrder = 90; /* después de lo opaco: solo cuesta donde se ve */ raiz.add(cielo, lejanas); M.E.add(raiz);
   /* la sombra de todos los pedestales de letra, de una vez y con una pieza sencilla */
   const somPed = new T.InstancedMesh(sombraPedestal(false), mSom, 40); somPed.count = 0; somPed.frustumCulled = false; somPed.castShadow = true; somPed.layers.set(1); raiz.add(somPed);
-  let isla = null, nodos = [], carteles = [], W = 0, H = 0, ap = true, vi = VISTA.true, k = 1, F = 0, listo = false, vivo = true, x0 = 0, xh = 14, fov = 30, cerca = 7, curva = .02, luz = '', sol = '', abc = null, rapi = null, cuantas = 0, nl = [], tx = 1, ty = 1, viejosC = [], quieto = 0;
+  let isla = null, nodos = [], carteles = [], W = 0, H = 0, ap = true, vi = VISTA.true, k = 1, F = 0, listo = false, vivo = true, x0 = 0, xh = 14, fov = 30, cerca = 7, curva = .02, luz = '', sol = '', abc = null, rapi = null, cuantas = 0, nl = [], tx = 1, ty = 1, viejosC = [], quieto = 0, obra = null, sx = 0, sy = 0, sx1 = -1, sy1 = -1, F1 = NaN, F2 = NaN, ni = null; tira.style.opacity = 0;
   const V = { baja: z => { const q = Math.max(0, x0 - z); return curva * q * q; }, ve(x, z, r, h) { if (z < x0 - xh - r - h * 1.6 - .5 || z > x0 + cerca + r + h * 1.4) return false; return Math.abs(x - cam.position.x) < fondo(z, 0) * tx + r; } };
   const fondo = (z, y) => (cam.position.z - z) * Math.cos(vi.fi) + (cam.position.y - y + V.baja(z)) * Math.sin(vi.fi);
   const scroll = () => ap ? tira.scrollTop : tira.scrollLeft, foco = () => ap ? (scroll() + vi.foco * H) * k / Math.sin(vi.fi) : (scroll() + W / 2) * k;
@@ -160,17 +184,21 @@ const mapa = { sel: '.p-mapa', crea(el, M) {
       if (!ap) { let mejor = 1e9; for (const y of H < 500 ? [-2.95] : H < 620 ? [-3.8] : [-3.8, -4.4]) for (let x = z0 + w / 2 + (i ? -w / 2 : H < 500 ? 2 : 1); x < z0 + w / 2 + (H < 620 ? 7.5 : 5); x += .3) { const c = Math.abs(x - z0 - w / 2 - 1) * .12 - y * .1 + nodos.reduce((s, n) => s + Math.max(0, w / 2 + n.w * .42 - Math.abs(x - n.a)) * Math.max(0, y + 1 - n.b + n.w * (n.jefe ? 1.15 : .95) / Math.tan(vi.fi)), 0); if (c < mejor) { mejor = c; a = x; b = y; } } }
       carteles.push({ h, a, b, w, ancho: 1, al }); });
     const meta = nodos.find(n => n.es), limites = zonas.map(largo), datos = { ap, nodos, carteles, limites, cerrado: zonas.map(z => z.classList.contains('cerrada')), meta: meta ? meta.a : nodos.at(-1).a + 1, medio: W * k / 2 * (ap ? .90 : 1), lado: ap ? [-(fondoLejos() * tx + .8), fondoLejos() * tx + .8] : [-(xh + 3.5), cerca + 1.5], tf: Math.tan(vi.fi) * .92 }, clave = JSON.stringify([ap, W, H, k, datos.meta, datos.cerrado, nodos.map(n => n.clave), M.mundos.map(q => !!q.tierra)]);
-    if (isla) raiz.remove(isla.g); if (guardada?.clave !== clave) { guardada?.suelta(); guardada = new Isla(M, datos); guardada.clave = clave; guardada.nubes(); } isla = guardada; raiz.add(isla.g); for (const n of nodos) if (n.g) monta(n); quitaCarteles();
-    if (!listo) F = foco(); luz = sol = ''; pon(true); cuadro(0, M.t); listo = true;
+    /* la isla se hace a ratos, y mientras el motor no pinta */
+    obra = porPartes(function* () {
+      if (isla) raiz.remove(isla.g); if (guardada?.clave !== clave) { guardada?.suelta(); guardada = null; const q = new Isla(M, datos); yield; q.nubes(); q.clave = clave; guardada = q; yield; } isla = guardada; while (isla.va && !isla.va.poco()) yield; isla.va = null; raiz.add(isla.g); for (const n of nodos) if (n.g) monta(n); quitaCarteles();
+      if (!listo) F = foco(); luz = sol = ''; yield* isla.prepara(...tramo()); pon(true); cuadro(0, M.t); listo = true; tira.style.opacity = '';
+    });
   }
+  const tramo = () => ap ? [F - xh - 2.5, F + cerca + 1] : [F - fondoLejos() * tx - .5, F + fondoLejos() * tx + .5];
   const fondoLejos = () => (V.atras + xh) * Math.cos(vi.fi) + (V.alto + curva * xh * xh) * Math.sin(vi.fi);
   /* cámara, luces y cielo según por dónde vaya */
   function pon(todo) {
-    const x = ap ? 0 : F; x0 = ap ? F : 0; cam.position.set(x, V.alto, x0 + V.atras); cam.updateMatrixWorld(true); U.uDob.value.x = x0;
-    const [n, q] = isla.mundo(F, 3.2), c = n + '|' + q.toFixed(3); if (c !== luz) { luz = c; const p = M.mundos[n].ambiente, r = M.mundos[Math.min(4, n + 1)].ambiente; M.ambiente(p, r, q); M.niebla = [T.MathUtils.lerp(4, 5, q), 30]; const u = mCielo.uniforms; u.uA.value.copy(M.E.fog.color); u.uB.value.set(p.entorno[2]).lerp(A1.set(r.entorno[2]), q); u.uG.value.copy(M.sol.color); u.uE.value = T.MathUtils.lerp(isla.col[n].cosmos, isla.col[Math.min(4, n + 1)].cosmos, q); sol = ''; const nu = isla.color('nube', [n, q], A1); lejanas.material.color.copy(nu); }
+    if (M.niebla !== ni) luz = ''; /* otro ha vuelto a poner las luces (cambio de escalón) */ else if (!todo && F === F2) return; F2 = F; const x = ap ? 0 : F; x0 = ap ? F : 0; cam.position.set(x, V.alto, x0 + V.atras); cam.updateMatrixWorld(true); U.uDob.value.x = x0;
+    const [n, q] = isla.mundo(F, 3.2), c = n + '|' + q.toFixed(3); if (c !== luz) { luz = c; const p = M.mundos[n].ambiente, r = M.mundos[Math.min(4, n + 1)].ambiente; M.ambiente(p, r, q); ni = M.niebla = [T.MathUtils.lerp(4, 5, q), 30]; const u = mCielo.uniforms; u.uA.value.copy(M.E.fog.color); u.uB.value.set(p.entorno[2]).lerp(A1.set(r.entorno[2]), q); u.uG.value.copy(M.sol.color); u.uE.value = T.MathUtils.lerp(isla.col[n].cosmos, isla.col[Math.min(4, n + 1)].cosmos, q); sol = ''; const nu = isla.color('nube', [n, q], A1); lejanas.material.color.copy(nu); }
     M.rayos.visible = false; M.polvo.position.set(x, 0, x0);
     const s = Math.round(F / 1.5) * 1.5, ks = s + luz; if (ks !== sol) { sol = ks; M.enc.centro = ap ? [0, 0, s - 2.2] : [s, 0, -1.5]; M.colocaSol(); }
-    const [i, j] = ap ? [F - xh - 2.5, F + cerca + 1] : [F - fondoLejos() * tx - .5, F + fondoLejos() * tx + .5]; isla.mira(i, j); for (let m = 0; m < 5; m++) { const l = isla.limites, a = l[m], b = m < 4 ? l[m + 1] : isla.fin; if (!isla.sembrados?.has(m) && a < j + 5 && b > i - 5) { isla.siembra(m); if (!todo) break; } }
+    const [i, j] = tramo(); isla.mira(i, j); for (let m = 0; m < 5; m++) { const l = isla.limites, a = l[m], b = m < 4 ? l[m + 1] : isla.fin; if (!isla.sembrados?.has(m) && a < j + 5 && b > i - 5) { deUna(isla.siembra(m)); if (!todo) break; } }
     if (todo || !nl.length) nl = [[.10, .035, 26, 1.1], [.36, .055, 30, 1.25], [.60, .02, 28, .9], [.86, .06, 31, 1.35], [.24, .10, 34, .8], [.72, .105, 34, .85], [1.0, .015, 27, .9]].map(([px, py, d, e]) => { const D = M.d + d - 8, u = M.punto(px * W, H * (1 - vi.hor - py * (ap ? 1 : 1.5)), D, A); return { p: A.clone().sub(B.set(x, 0, x0)), e: e * H * u * (ap ? .042 : .062), v: px * 7 }; });
   }
   const A1 = new T.Color(), m4 = new T.Matrix4();
@@ -199,17 +227,18 @@ const mapa = { sel: '.p-mapa', crea(el, M) {
     const x = ap ? c.b : c.a, z = ap ? c.a : c.b; g.position.set(x, Math.max(0, isla.alto(c.a, c.b)), z); c.y = g.position.y; raiz.add(g);
   }
   /* pone el botón de un nodo encima de su pedestal */
-  const sitio = (n, x, y, z) => { const f = fondo(z, y), s = M.d / f, X = W / 2 * (1 + (x - cam.position.x) / (f * tx)), Y = H / 2 * (1 - ((y - V.baja(z) - cam.position.y) * Math.cos(vi.fi) + (cam.position.z - z) * Math.sin(vi.fi)) / (f * ty)) - .12 * n.alt * s, t = `translate3d(${(X - n.px + tira.scrollLeft).toFixed(1)}px,${(Y - n.py + tira.scrollTop).toFixed(1)}px,0) scale(${s.toFixed(3)})`; if (n.t !== t) { n.t = t; n.el.style.transform = t; } if (n.oc) { n.oc = false; n.el.style.visibility = ''; } };
+  const sitio = (n, x, y, z) => { const f = fondo(z, y), s = M.d / f, X = W / 2 * (1 + (x - cam.position.x) / (f * tx)), Y = H / 2 * (1 - ((y - V.baja(z) - cam.position.y) * Math.cos(vi.fi) + (cam.position.z - z) * Math.sin(vi.fi)) / (f * ty)) - .12 * n.alt * s, t = `translate3d(${(X - n.px + sx).toFixed(1)}px,${(Y - n.py + sy).toFixed(1)}px,0) scale(${s.toFixed(3)})`; if (n.t !== t) { n.t = t; n.el.style.transform = t; } if (n.oc) { n.oc = false; n.el.style.visibility = ''; } };
   const quita = n => { if (n.oc) return; n.oc = true; n.t = ''; n.el.style.visibility = 'hidden'; n.el.style.transform = ''; };
   function cuadro(dt, t) {
-    if (!isla) return; U.uT.value = t; for (const q of isla.kits || []) q.T0.value = t; isla.cuadro(V, t); const cx = ap ? 0 : F;
+    if (!isla) return; sx = tira.scrollLeft; sy = tira.scrollTop; /* una vez, antes de tocar nada: preguntarlo entre botón y botón obliga a recolocar la página */ const igual = dt > 0 && F === F1 && sx === sx1 && sy === sy1; F1 = F; sx1 = sx; sy1 = sy;
+    U.uT.value = t; for (const q of isla.kits || []) q.T0.value = t; isla.cuadro(V, t, igual); const cx = ap ? 0 : F;
     nl.forEach((q, i) => lejanas.setMatrixAt(i, m4.makeScale(q.e, q.e, q.e).setPosition(A.copy(q.p).add(B.set(cx + Math.sin(t * .06 + q.v) * .8, 0, x0))))); lejanas.instanceMatrix.needsUpdate = true;
     let mejor = null, md = 1e9, ns = 0; for (const n of nodos) {
       const x = ap ? n.b : n.a, z = ap ? n.a : n.b, ve = V.ve(x, z, n.w * .6, n.w * .9), d = Math.abs(n.a - F); if (!ve) { quita(n); if (n.g) n.g.visible = false; if (n.fig && d > (ap ? xh + 9 : 26)) suelta(n); if (d < (ap ? xh + 5 : fondoLejos() * tx + 5) && !n.fig && !n.pide && !n.sin && d < md) { md = d; mejor = n; } continue; }
       if (!n.fig && !n.pide && !n.sin && d - 50 < md) { md = d - 50; mejor = n; } if (!n.g) monta(n); const g = n.g; g.visible = true; const q = t - n.toca, bo = q < .6 ? Math.sin(q * 21) * Math.exp(-q * 6) * .13 : 0, no = n.el.classList.contains('no-n') ? Math.sin(t * 42) * .09 : 0; g.scale.set(n.w * (1 + bo), n.w * (1 - bo), n.w * (1 + bo)); g.position.set(x + no, .03 - V.baja(z), z); g.rotation.y = Math.atan2(cam.position.x - x, cam.position.z - z); if (ns < 40 && !n.jefe) { g.updateMatrix(); somPed.setMatrixAt(ns++, g.matrix); }
       if (n.es) { const l = t * .85 % 1; n.aro.scale.setScalar(.95 + l * .5); n.aro.material.color.setScalar((1 - l) * .8); n.haz.material.color.setScalar(.8 + .2 * Math.sin(t * 3)); n.letra && n.letra.scale.setScalar(n.le * (1 + .06 * Math.sin(t * 4.2))); }
       if (n.fig) { const { f, caja, e, info: o } = n.fig; if (n.sale < 1) n.sale = Math.min(1, n.sale + dt * 2.4); const p = n.sale, r = p >= 1 ? 1 : 1 + 2.4 * Math.pow(p - 1, 3) + 1.4 * Math.pow(p - 1, 2); caja.scale.setScalar(Math.max(.001, e * r)); caja.rotation.z = n.es && !n.jefe ? Math.sin(t * 5) * Math.max(0, Math.sin(t * 1.7)) * .13 : 0; if (n.est !== 'no' || !n.quieta) { o.t += dt; o.w = o.h = n.w / k / 2; f.cuadro?.(dt || .016, t, o, n.fig.el); n.quieta = true; } }
-      sitio(n, x, .05, z);
+      if (!igual || !n.t || n.oc) sitio(n, x, .05, z);
     }
     somPed.count = ns; somPed.geometry = sombraPedestal(ap); somPed.visible = ns > 0; somPed.instanceMatrix.needsUpdate = true; if (mejor && cuantas < 3) trae(mejor);
     for (const c of carteles) { const x = ap ? c.b : c.a, z = ap ? c.a : c.b; if (!V.ve(x, z, c.w * .6, 1.6)) { if (c.g) c.g.visible = false; continue; } if (!c.g) cartel(c); c.g.visible = true; c.g.position.y = c.y - V.baja(z); }
@@ -218,9 +247,9 @@ const mapa = { sel: '.p-mapa', crea(el, M) {
   const baja = e => { const b = e.target.closest?.('.nodo'), n = b && nodos.find(q => q.el === b); if (n) n.toca = M.t; }; tira.addEventListener('pointerdown', baja, { passive: true });
   M.trae('abc').then(g => { if (!vivo) return; abc = g; for (const n of nodos) if (n.g) monta(n); }, () => {}); traeListo();
   function traeListo() { setTimeout(() => vivo && traeRapi(), 0); }
-  return { mundo: null, encuadre: { tipo: 'mapa', mesa: 4, sombra: 11, alto: 12, pon: mide }, nodos: () => nodos,
+  return { mundo: null, encuadre: { tipo: 'mapa', mesa: 4, sombra: 11, alto: 12, pon: mide }, nodos: () => nodos, get obra() { return obra; },
     cuadro(dt, t) { if (!isla) return; if (!rapi && nodos.length) traeRapi(); const q = foco(), d = q - F; F = Math.abs(d) > 30 ? q : Math.abs(d) < .002 ? q : F + d * (1 - Math.exp(-dt * 13)); pon(Math.abs(d) > 8); cuadro(dt, t);
-      quieto = Math.abs(d) < .01 ? quieto + dt : 0; if (quieto > 1) { quieto = .5; const m = [0, 1, 2, 3, 4].find(m => !isla.sembrados.has(m)); if (m !== undefined) isla.siembra(m); } // parado, va preparando los mundos que faltan
+      quieto = Math.abs(d) < .01 ? quieto + dt : 0; isla.sigue(...tramo(), quieto > 1);
     },
     cierra() { vivo = false; M.E.remove(raiz); for (const n of nodos) { suelta(n); n.aro?.material.dispose(); n.haz?.material.dispose(); } rapi?.f?.suelta?.(); quitaCarteles(); somPed.dispose(); lejanas.dispose(); lejanas.material.dispose(); cielo.geometry.dispose(); M.polvo.position.set(0, 0, 0); if (isla) raiz.remove(isla.g); } };
 } };

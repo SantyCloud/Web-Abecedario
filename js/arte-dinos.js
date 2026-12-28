@@ -35,11 +35,11 @@ globalThis.J = globalThis.J || {};
   };
   const gira = (h, hacia, g) => { const d = ((hacia - h + 540) % 360) - 180; return h + Math.sign(d) * Math.min(Math.abs(d), g); };
   const memo = {};
-  const tono = (hex, kL, kC, hacia, g) => memo[hex + kL + hacia] ||= (() => {
+  const tono = (hex, kL, kC, hacia, g) => memo[hex + kL + hacia] || (memo[hex + kL + hacia] = (() => {
     let [L, C, h] = aLch(hex);
     if (C < 0.03) { h = hacia; C = 0.05; }
     return aHex(Math.min(0.99, L * kL), C * kC, gira(h, hacia, g));
-  })();
+  })());
   const sombra = c => tono(c, 0.7, 1.02, 300, 20);
   const umbra = c => {                                // la de barrigas y mandíbulas claras
     const [L, C, h] = aLch(c);

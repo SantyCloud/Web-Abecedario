@@ -15,7 +15,8 @@
   };
   const tinta = (s, suelo) => s.replace(/#(?:[0-9a-f]{6}|[0-9a-f]{3})(?![0-9a-f])/gi, c => cambia(c.toLowerCase(), suelo)), hay = () => document.documentElement.classList.contains('rosita');
   const suyas = J.escena, sueltos = J.adornos; let rosas = null;
-  const viste = () => suyas.map((e, n) => ({ ...e, cielo: `linear-gradient(180deg,${CIELOS[n]})`, velo: VELOS[n], capas: e.capas.map((c, i) => ({ ...c, svg: tinta(c.svg, i > 2 && n !== 3) })), suelo: { ...e.suelo, svg: tinta(e.suelo.svg, true) } }));
-  Object.defineProperty(J, 'escena', { get: () => hay() ? rosas ||= viste() : suyas });
+  const otra = (c, suelo) => { let s = ''; return { alto: c.alto, base: c.base, vel: c.vel, get svg() { return s || (s = tinta(c.svg, suelo)); } }; };
+  const viste = () => suyas.map((e, n) => ({ ...e, cielo: `linear-gradient(180deg,${CIELOS[n]})`, velo: VELOS[n], capas: e.capas.map((c, i) => otra(c, i > 2 && n !== 3)), suelo: otra(e.suelo, true) }));
+  Object.defineProperty(J, 'escena', { get: () => hay() ? rosas || (rosas = viste()) : suyas });
   J.adornos = n => hay() ? sueltos(n).map(s => tinta(s, n === 0)) : sueltos(n);
 }

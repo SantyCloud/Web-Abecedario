@@ -513,7 +513,7 @@ globalThis.J = globalThis.J || {};
             const voz = p.di(`${id}:de_${buena}`); await p.espera(750);
             const [x0, y0] = J.centroDe(b), [x1, y1] = J.centroDe(dino);
             dino.classList.add('abre');
-            await b.animate([{ transform: 'none' }, { transform: `translate(${(x1 - x0) / 2}px,${(y1 - y0) / 2 - 90}px) scale(.8) rotate(-12deg)`, offset: 0.5 }, { transform: `translate(${x1 - x0}px,${y1 - y0 + 30}px) scale(.18) rotate(20deg)`, opacity: 0.9 }], { duration: 620, easing: 'ease-in', fill: 'forwards' }).finished.catch(() => {});
+            await b.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${(x1 - x0) / 2}px,${(y1 - y0) / 2 - 90}px) scale(.8) rotate(-12deg)`, offset: 0.5 }, { transform: `translate(${x1 - x0}px,${y1 - y0 + 30}px) scale(.18) rotate(20deg)`, opacity: 0.9 }], { duration: 620, easing: 'ease-in', fill: 'forwards' }).finished.catch(() => {});
             dino.classList.remove('abre'); J.anima(dino, 'mastica', 900); J.fx.nam(); J.vuelaRayitos(dino, 3);
             await voz; await p.espera(500); ok();
           } else {
