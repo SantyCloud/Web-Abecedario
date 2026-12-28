@@ -33,38 +33,38 @@
 <link rel="apple-touch-icon" href="icono-180.png">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="fonts/lilita-one-latin-400-normal.woff2" crossorigin>
-<link rel="stylesheet" href="css/arte.css?v=8309e270">
-<link rel="stylesheet" href="css/estilo.css?v=8309e270">
-<link rel="stylesheet" href="css/tres.css?v=8309e270">
-<link rel="stylesheet" href="css/tres-carrera.css?v=8309e270">
-<link rel="stylesheet" href="css/tres-mapa.css?v=8309e270">
-<link rel="stylesheet" href="css/tres-mesa.css?v=8309e270">
-<link rel="stylesheet" href="css/tres-duelo.css?v=8309e270">
-<link rel="stylesheet" href="css/tres-trazo.css?v=8309e270">
-<link rel="stylesheet" href="css/tres-premios.css?v=8309e270">
-<link rel="stylesheet" href="css/tres-papel.css?v=8309e270">
-<link rel="stylesheet" href="css/tres-blandos.css?v=8309e270">
-<link rel="stylesheet" href="css/tres-elige.css?v=8309e270">
-<link rel="stylesheet" href="css/tres-coleccion.css?v=8309e270">
-<link rel="stylesheet" href="css/tres-rosita.css?v=8309e270">
-<link rel="stylesheet" href="css/color.css?v=8309e270">
+<link rel="stylesheet" href="css/arte.css?v=a14e211a">
+<link rel="stylesheet" href="css/estilo.css?v=a14e211a">
+<link rel="stylesheet" href="css/tres.css?v=a14e211a">
+<link rel="stylesheet" href="css/tres-carrera.css?v=a14e211a">
+<link rel="stylesheet" href="css/tres-mapa.css?v=a14e211a">
+<link rel="stylesheet" href="css/tres-mesa.css?v=a14e211a">
+<link rel="stylesheet" href="css/tres-duelo.css?v=a14e211a">
+<link rel="stylesheet" href="css/tres-trazo.css?v=a14e211a">
+<link rel="stylesheet" href="css/tres-premios.css?v=a14e211a">
+<link rel="stylesheet" href="css/tres-papel.css?v=a14e211a">
+<link rel="stylesheet" href="css/tres-blandos.css?v=a14e211a">
+<link rel="stylesheet" href="css/tres-elige.css?v=a14e211a">
+<link rel="stylesheet" href="css/tres-coleccion.css?v=a14e211a">
+<link rel="stylesheet" href="css/tres-rosita.css?v=a14e211a">
+<link rel="stylesheet" href="css/color.css?v=a14e211a">
 <script>
 /* A los navegadores viejos les falta algo de esto: se lo pone js/viejos.js, antes que nada. En los demás ni se descarga. (Aquí y al final, solo JavaScript
    de antes: cualquier navegador tiene que entenderlo, aunque sea para decir que no puede.) */
 (function (d, q, bien) {
   addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT' && !/\/(3d\.js|datos-en|audio\/)/.test(e.target.src)) window.FALTA = true; }, true); /* sin el 3D o sin una voz se puede jugar; sin el inglés, en español */
   try { d.createDocumentFragment().querySelector(':has(a)'); bien = [].at && ''.replaceAll && window.HTMLDialogElement && window.AudioContext && q('translate', '0') && q('aspect-ratio', '1') && q('inset', '0'); } catch (e) {}
-  if (!bien) d.write('<script src="js/viejos.js?v=8309e270"><\/script>');
+  if (!bien) d.write('<script src="js/viejos.js?v=a14e211a"><\/script>');
 })(document, function (p, v) { return CSS.supports(p, v); });
 </script>
 <script>
 /* Lo primero: el idioma (como en js/idioma.js), quien juega y sus colores ya en la pantalla de carga, y pedir ahora lo que la portada en 3D necesita (el motor y las
    esculturas), a la vez que lo demás. modelos.js recoge esas descargas de YA; si alguna falla, la pide él. */
-globalThis.J = { hayIngles: false }; /* true: el selector «Español | English» de la portada, para todos. No hay que tocar nada más. */
+globalThis.J = { hayIngles: true }; /* true: el selector «Español | English» de la portada, para todos. No hay que tocar nada más. */
 {
   const lee = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, V = document.querySelector('link[href*="estilo.css"]').href.match(/\?v=\w+$|$/)[0], q = location.search, en = (q.match(/[?&](?:idioma=)?(es|en)\b/) || [0, lee('rapi-idioma')])[1] === 'en' ? '-en' : '';
   let E = {}; try { E = JSON.parse(en && lee('rapi-letras-v1-en') || lee('rapi-letras-v1')) || {}; } catch {}
-  const amigo = (E.puesto?.personaje || 'rapi').replace(/\W/g, ''), raiz = document.documentElement; if (en) raiz.lang = 'en'; if (J.hayIngles || en || /[?&](es|en|idioma)\b/.test(q)) raiz.classList.add('dos-idiomas'); raiz.classList.toggle('rosita', E.tema === 'rosita');
+  const amigo = (E.puesto?.personaje || 'rapi').replace(/\W/g, ''), raiz = document.documentElement; if (en) raiz.lang = 'en', raiz.translate = false; /* que el traductor del navegador no convierta «apple» en «manzana» */ if (J.hayIngles || en || /[?&](es|en|idioma)\b/.test(q)) raiz.classList.add('dos-idiomas'); raiz.classList.toggle('rosita', E.tema === 'rosita');
   const pide = (as, href) => document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as, href })), foto = new URL(`3d/fotos/heroe-${amigo}-correr.webp`, location.href).href;
   raiz.style.setProperty('--quien', `url(${foto})`); pide('image', foto);
   if (globalThis.WebGL2RenderingContext && !/[?&]2d\b/.test(q) && (/[?&]3d\b/.test(q) || !(g => g === 'dibujo' || g.startsWith('lento') && Date.now() - (+g.slice(6) || 0) < 6048e5)(lee('rapi-graficos')))) {
@@ -86,24 +86,24 @@ globalThis.J = { hayIngles: false }; /* true: el selector «Español | English»
 </header>
 <canvas id="particulas" aria-hidden="true"></canvas>
 <dialog id="mayores"></dialog>
-<script src="js/datos.js?v=8309e270"></script>
-<script src="js/dibujos.js?v=8309e270"></script>
-<script src="js/idioma.js?v=8309e270"></script>
-<script src="js/trazos.js?v=8309e270"></script>
-<script src="js/arte-rapi.js?v=8309e270"></script>
-<script src="js/arte-dinos.js?v=8309e270"></script>
-<script src="js/arte-mundos.js?v=8309e270"></script>
-<script src="js/rosita.js?v=8309e270"></script>
-<script src="js/guardado.js?v=8309e270"></script>
-<script src="js/nube.js?v=8309e270"></script>
-<script src="js/sonido.js?v=8309e270"></script>
-<script src="js/nucleo.js?v=8309e270"></script>
-<script src="js/moldes.js?v=8309e270"></script>
-<script src="js/juegos.js?v=8309e270"></script>
-<script src="js/pantallas.js?v=8309e270"></script>
-<script src="js/aparato.js?v=8309e270"></script>
-<script src="js/arte3d.js?v=8309e270"></script>
-<script src="js/principal.js?v=8309e270"></script>
+<script src="js/datos.js?v=a14e211a"></script>
+<script src="js/dibujos.js?v=a14e211a"></script>
+<script src="js/idioma.js?v=a14e211a"></script>
+<script src="js/trazos.js?v=a14e211a"></script>
+<script src="js/arte-rapi.js?v=a14e211a"></script>
+<script src="js/arte-dinos.js?v=a14e211a"></script>
+<script src="js/arte-mundos.js?v=a14e211a"></script>
+<script src="js/rosita.js?v=a14e211a"></script>
+<script src="js/guardado.js?v=a14e211a"></script>
+<script src="js/nube.js?v=a14e211a"></script>
+<script src="js/sonido.js?v=a14e211a"></script>
+<script src="js/nucleo.js?v=a14e211a"></script>
+<script src="js/moldes.js?v=a14e211a"></script>
+<script src="js/juegos.js?v=a14e211a"></script>
+<script src="js/pantallas.js?v=a14e211a"></script>
+<script src="js/aparato.js?v=a14e211a"></script>
+<script src="js/arte3d.js?v=a14e211a"></script>
+<script src="js/principal.js?v=a14e211a"></script>
 <script>
 /* Si el juego no puede empezar (navegador muy antiguo, o sin internet), se dice, en vez de dejar la pantalla de carga para siempre. El idioma se mira aquí otra vez,
    con la misma regla: en un navegador muy antiguo no se ha ejecutado nada de lo de arriba. */

@@ -81,13 +81,21 @@ Está hecho y probado, pero **apagado**: con `SIN_RED = false`, en `js/aparato.j
 
 El mismo juego, para aprender el abecedario en inglés de Estados Unidos: 26 letras, otras palabras, otro orden, otros nombres de dinos y otros squishies. Tiene su propio progreso: cambiar de idioma no borra ni mezcla nada.
 
-- **Verla:** añade `?en` a la dirección. Con `?idioma` sale en la portada el selector «Español | English»; para pasar al otro idioma hay que mantener el dedo en su botón, y así un niño no lo cambia sin querer.
-- **Enseñar el selector a todos:** en `index.html`, al principio del primer guion, cambia `hayIngles: false` por `hayIngles: true`, y ejecuta `node tools/sella.mjs`.
+- **Elegirla:** en la portada, arriba a la derecha, con el selector «Español | English». Para pasar al otro idioma hay que mantener el dedo en su botón, y así un niño no lo cambia sin querer. Lo elegido se recuerda en ese aparato; en iPad y iPhone, el icono de la pantalla de inicio guarda lo suyo aparte y allí se elige otra vez.
+- **De entrada sale en español,** también con el aparato en inglés: en ese caso «English» llama un poco la primera vez, sin cambiar solo.
+- **Probarla sin elegirla:** añade `?en` (o `?es`) a la dirección. Vale para esa vez.
+- **Quitar el selector:** en `index.html`, al principio del guion que empieza con `globalThis.J`, cambia `hayIngles: true` por `hayIngles: false`, y ejecuta `node tools/sella.mjs`. Quien ya eligió inglés lo sigue viendo, para poder volver.
 - **Cambiar algo:** edita los archivos de `tools/en/` (`letras`, `dinos`, `squishies`, `textos` y `dibujos-en`) y ejecuta `node tools/datos-en.mjs`, que escribe `js/datos-en.js`. No lo escribe si falta una traducción, un dibujo o una escultura. `js/datos-en.js` no se edita a mano.
 - **Textos nuevos:** en el código se escriben `J.t('texto en español')`, y su traducción, en `tools/en/textos.json`.
 - **Voces:** `tools/frases-en.json` y `tools/voces-en.py` escriben `audio/en/`. Si falta una voz, el juego sigue sin ella.
 
 Si `js/datos-en.js` no llega o está roto, el juego se abre en español.
+
+### Las voces en inglés
+
+**Cómo se regeneran.** Las 665 frases están en `tools/frases-en.json` y las graba `tools/voces-en.py` en el propio ordenador, sin cuenta y, una vez bajados los modelos, sin conexión; al principio de ese archivo está lo que hay que instalar. Para repetir una: `python tools/voces-en.py graba --modelos DIR --trabajo TOMAS --solo '^b/nombre$' --otra-vez` y, cuando convenza, `python tools/voces-en.py empaqueta --trabajo TOMAS`, `node tools/parte-voces.mjs` y `node tools/sella.mjs`. Lo que no tenga tomas en `TOMAS` se queda como estaba, así que no hace falta grabarlo todo; de hecho, no conviene: varias decenas están escogidas a mano y no saldrían iguales. De cada frase se hacen varias tomas y un programa elige; para quedarse con otra, se oyen los `.wav` de `TOMAS/tomas/en/<letra>/` y se cambia el número de `elegida` en el `.json` de esa frase. Los fonemas van a mano: los nombres de las letras en `NOMBRES`, las palabras que el diccionario dice mal en `DICC` (ahí está «Rapi», que es *RAH-pee*) y los sonidos sueltos («buh», «sss») en `SONIDO`.
+
+**Con qué licencia.** La voz es sintética: [Kokoro v1.0](https://github.com/hexgrad/kokoro), con licencia Apache 2.0, que permite usarla y publicarla, también en algo de pago. Mezcla dos de sus voces: «af_heart» y «af_sarah», casi siempre al 60 y 40 %. Los programas que revisan las tomas (Whisper y Allosaurus) solo hacen falta para grabar: en el juego no hay nada suyo. Los créditos están en `audio/CREDITOS.md`.
 
 ## Seguir en otro aparato
 

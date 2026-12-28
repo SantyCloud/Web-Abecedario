@@ -1051,7 +1051,7 @@
    "donde": "panel",
    "clase": "visible",
    "es": "En iPad y iPhone, el icono guarda su propio progreso: ponlo antes de que empiece a jugar o tráele una copia.",
-   "en": "On iPad and iPhone, the Home Screen icon keeps its own progress. Add it before your child starts playing, or bring a copy over to it."
+   "en": "On iPad and iPhone, the Home Screen icon keeps its own language and progress. Add it before your child starts playing, or bring a copy over to it. The first time you open the icon, choose English on the title screen."
   },
   {
    "archivo": "js/pantallas.js",

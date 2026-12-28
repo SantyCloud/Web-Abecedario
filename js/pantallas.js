@@ -15,13 +15,14 @@ globalThis.J = globalThis.J || {};
   /* Idioma: una pastilla arriba a la derecha, con cada uno escrito en su lengua. Lo pulsado es lo que hay (J.idioma), no lo guardado: si el inglés no
      cargó se ve «Español» y se puede volver a tocar. Cada idioma tiene su progreso; cambiar no borra nada. El otro idioma se pone manteniendo el dedo
      (el botón se llena): un toque suelto, que puede ser de un niño, solo saca el aviso, escrito en la lengua de ese botón. */
-  const botonIdiomas = () => J.eligeIdioma ? `<div class="idiomas" role="group" aria-label="${J.t('Idioma del juego')}">${[['es', 'Español'], ['en', 'English']].map(([k, t]) => `<button lang="${k}" data-idioma="${k}" aria-pressed="${k === J.idioma}">${t}</button>`).join('')}<b class="manten" role="status"></b></div>` : '';
+  const botonIdiomas = () => J.eligeIdioma ? `<div class="idiomas" role="group" aria-label="${J.t('Idioma del juego')}">${[['es', 'Español'], ['en', 'English']].map(([k, t]) => `<button lang="${k}" data-idioma="${k}" aria-pressed="${k === J.idioma}"${k === 'en' && J.quizaIngles && !J.E.conocido ? ' class="tuyo"' : ''}>${t}</button>`).join('')}<b class="manten" role="status"></b></div>` : '';
   const eligeIdioma = p => {
     const caja = p.el.querySelector('.idiomas'), aviso = caja.querySelector('.manten'), boton = e => e.target.closest('button'), puesto = b => b.getAttribute('aria-pressed') === 'true'; let va = null, quita = 0;
     const cambia = b => { va = null; J.fx.toque(); caja.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); J.ponIdioma(b.dataset.idioma); };
     const deja = () => { if (!va) return; const { b, t } = va; va = null; p.cancela(t); b.classList.remove('va'); aviso.lang = b.lang; aviso.textContent = { es: 'Mantén pulsado', en: 'Press and hold' }[b.lang]; p.cancela(quita); quita = p.despues(2600, () => { aviso.textContent = ''; }); };
     p.al(caja, 'pointerdown', e => { const b = boton(e); deja(); if (!b || puesto(b)) return; b.classList.add('va'); va = { b, t: p.despues(700, () => cambia(b)) }; });
     for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) p.al(caja, ev, deja);
+    p.al(caja, 'pointermove', e => { if (!va) return; const r = va.b.getBoundingClientRect(); if (e.clientX < r.left - 12 || e.clientX > r.right + 12 || e.clientY < r.top - 12 || e.clientY > r.bottom + 12) deja(); }); // un dedo que se escurre fuera del botón no avisa él solo
     p.al(caja, 'contextmenu', e => e.preventDefault()); // en Android, mantener el dedo abriría un menú
     p.al(caja, 'click', e => { const b = boton(e); if (b && (puesto(b) || !e.detail)) cambia(b); }); // con teclado o lector de pantalla (detail 0) no hace falta mantener
   };

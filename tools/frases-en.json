@@ -1,0 +1,4699 @@
+[
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "hola",
+  "texto": "Hi! I’m Rapi, the fastest raptor in the valley. Come run with me!",
+  "decir": [
+   "Hi! I’m Rah-pee, the fastest raptor in the valley. Come run with me!",
+   "Hi! I’m Rápi, the fastest raptor in the valley. Come run with me!"
+  ],
+  "consejo": "Rapi se dice «RAH-pee», con la a de «father». Oírla siempre: si sale «RAY-pee», suena a una palabra fea; usar las de «decir»."
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "hola2",
+  "texto": "You’re back! Yay! Let’s run!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "historia",
+  "texto": "Oh no! Borrón, the big ink blob, swallowed all the letters! Will you help me save them?",
+  "decir": [
+   "Oh no! Bo-rrone, the big ink blob, swallowed all the letters! Will you help me save them?"
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "elige",
+  "texto": "Tap the glowing egg."
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "elige_jefe",
+  "texto": "It’s Borrón! Tap him to get the letters back.",
+  "decir": [
+   "It’s Bo-rrone! Tap him to get the letters back."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "elige_fin",
+  "texto": "You found them all! Tap any dino you want to play with."
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "elige_puente",
+  "texto": "The alphabet bridge is ready! Tap the shiny trophy."
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "elige_quien",
+  "texto": "Tap one to say hi."
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "hay_compra",
+  "texto": "Wow, look at all your zaps! Tap Dress-Up to get something new!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "bloqueada",
+  "texto": "Not yet! Save more letters first!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "bien1",
+  "texto": "Great job!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "bien2",
+  "texto": "That’s right!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "bien3",
+  "texto": "Awesome!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "bien4",
+  "texto": "Fantastic!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "bien5",
+  "texto": "Way to go!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "bien6",
+  "texto": "Wow, so fast!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "bien7",
+  "texto": "You did it!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "bien8",
+  "texto": "Yes! You got it!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "bien9",
+  "texto": "Amazing!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "bien10",
+  "texto": "Perfect!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "racha3",
+  "texto": "Three in a row! Turbo!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "racha5",
+  "texto": "Five in a row! Super turbo!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "casi1",
+  "texto": "So close! Try again."
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "casi2",
+  "texto": "Not that one. You can do it!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "casi3",
+  "texto": "Good try! Listen one more time."
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "casi4",
+  "texto": "Oops! Let’s try again."
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "mira",
+  "texto": "Look, it’s this one."
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "i_traza",
+  "texto": "Put your finger on Rapi and follow the track.",
+  "decir": [
+   "Put your finger on Rah-pee and follow the track."
+  ],
+  "consejo": "Rapi se dice «RAH-pee», con la a de «father». Oírla siempre: si sale «RAY-pee», suena a una palabra fea; usar las de «decir»."
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "i_traza2",
+  "texto": "Start at the glowing dot."
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "i_carrera",
+  "texto": "Let’s race! Tap up high or down low to move Rapi.",
+  "decir": [
+   "Let’s race! Tap up high or down low to move Rah-pee."
+  ],
+  "consejo": "Rapi se dice «RAH-pee», con la a de «father». Oírla siempre: si sale «RAY-pee», suena a una palabra fea; usar las de «decir»."
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "i_carrera2",
+  "texto": "Let’s race! Tap up high or down low."
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "i_globos",
+  "texto": "Pop the balloons!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "i_comilon",
+  "texto": "This dino is so hungry! Let’s feed him!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "i_parejas",
+  "texto": "Match each big letter with its little letter."
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "i_palabra",
+  "texto": "Uh-oh! This word is missing a letter. Which one is it?"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "i_arma",
+  "texto": "Let’s build the word! Tap the first letter, then the next one!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "i_puente",
+  "texto": "Let’s build the alphabet bridge. What letter comes next?"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "i_calienta",
+  "texto": "Let’s warm up our engines! Let’s play with some letters you know."
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "i_escucha",
+  "texto": "Tap the letter to hear it."
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "empieza",
+  "texto": "What letter does it start with?"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "hermana",
+  "texto": "Find the little letter that matches!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "loop",
+  "texto": "Hold on tight! Here comes a loop!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "turbo",
+  "texto": "Turbo!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "meta",
+  "texto": "We made it to the finish line!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "niveles",
+  "texto": "Here are the levels. Tap the one that’s glowing!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "codigo",
+  "texto": "This is your secret code! It’s two pictures. Try to remember them!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "pon_codigo",
+  "texto": "Tap the two pictures in your code."
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "codigo_no",
+  "texto": "Uh-oh, I can’t find that code. Let’s try again!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "regalo",
+  "texto": "A gift! Tap it to open it."
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "pegatina",
+  "texto": "A new sticker for your world!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "rayitos",
+  "texto": "You won lots of zaps!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "huevo",
+  "texto": "Look, the egg is wiggling! Tap it to help your dino hatch."
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "album",
+  "texto": "These are your dinos. Tap one to say hi."
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "taller",
+  "texto": "Let’s play dress-up! What should I wear today?"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "faltan",
+  "texto": "You need more zaps. Play a little more!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "estreno",
+  "texto": "I love it! So fancy!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "mimundo",
+  "texto": "This is your world. Drag your stickers anywhere you like."
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "recreo",
+  "texto": "It’s recess! Pick a game."
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "abc",
+  "texto": "This is the alphabet. Tap a letter to hear it."
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "jefe",
+  "texto": "It’s Borrón! Tap the right letter to throw it at him!",
+  "decir": [
+   "It’s Bo-rrone! Tap the right letter to throw it at him!"
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "jefe_1",
+  "texto": "Ha, ha, ha! These letters are mine!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "jefe_2",
+  "texto": "Hee, hee! That tickles!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "jefe_3",
+  "texto": "Oh no! I’m shrinking!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "jefe_4",
+  "texto": "Yum, yum! I’m going to eat the whole alphabet!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "jefe_5",
+  "texto": "Achoo! The letters are getting away!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "jefe_fin",
+  "texto": "You beat Borrón! The letters are free!",
+  "decir": [
+   "You beat Bo-rrone! The letters are free!"
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "mundo0",
+  "texto": "Wake-Up Jungle! Rise and shine! Our letter hunt starts here!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "mundo1",
+  "texto": "Bubble Beach! Splish, splash!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "mundo2",
+  "texto": "Candy Volcano! Careful, it’s hot, hot, hot!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "mundo3",
+  "texto": "Frosty Mountain! Brrr, it’s so cold!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "mundo4",
+  "texto": "Neon Moon! Three, two, one, blast off!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "final",
+  "texto": "You saved all the letters! You’re an alphabet champion!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "final_borron",
+  "texto": "I’m sorry I swallowed the letters. Will you teach me how to read them?"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "descanso",
+  "texto": "Phew! That was a lot of running! Rapi needs a break, and so do you! Let’s rest and play again later!",
+  "decir": [
+   "Phew! That was a lot of running! Rah-pee needs a break, and so do you! Let’s rest and play again later!"
+  ],
+  "consejo": "Rapi se dice «RAH-pee», con la a de «father». Oírla siempre: si sale «RAY-pee», suena a una palabra fea; usar las de «decir»."
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "descanso2",
+  "texto": "Phew! That was a lot of running! Let’s rest and play again later!"
+ },
+ {
+  "voz": "en",
+  "pack": "comun",
+  "id": "adios",
+  "texto": "See you soon!"
+ },
+ {
+  "voz": "en",
+  "pack": "m",
+  "id": "nombre",
+  "texto": "M.",
+  "decir": [
+   "This is the letter… ‖M.",
+   "Look! ‖M.",
+   "Em."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "m",
+  "id": "esta",
+  "texto": "This is the letter M!"
+ },
+ {
+  "voz": "en",
+  "pack": "m",
+  "id": "suena",
+  "texto": "M says mmm. Mmm, monkey!",
+  "decir": [
+   "M says… mmmm. Mmmm… monkey!"
+  ],
+  "consejo": "Boca cerrada. Con tres emes basta: con más parece que piensa."
+ },
+ {
+  "voz": "en",
+  "pack": "m",
+  "id": "may",
+  "texto": "This is big M."
+ },
+ {
+  "voz": "en",
+  "pack": "m",
+  "id": "min",
+  "texto": "And this is little M."
+ },
+ {
+  "voz": "en",
+  "pack": "m",
+  "id": "traza",
+  "texto": "Let’s write the letter M!"
+ },
+ {
+  "voz": "en",
+  "pack": "m",
+  "id": "atrapa",
+  "texto": "Catch the M! M is for monkey!"
+ },
+ {
+  "voz": "en",
+  "pack": "m",
+  "id": "explota",
+  "texto": "Pop the M! M is for monkey!"
+ },
+ {
+  "voz": "en",
+  "pack": "m",
+  "id": "toca",
+  "texto": "Tap the M! M is for monkey!"
+ },
+ {
+  "voz": "en",
+  "pack": "m",
+  "id": "lanza",
+  "texto": "Throw the M! M is for monkey!"
+ },
+ {
+  "voz": "en",
+  "pack": "m",
+  "id": "cual",
+  "texto": "Which one starts with M?"
+ },
+ {
+  "voz": "en",
+  "pack": "m",
+  "id": "esa",
+  "texto": "That’s an M."
+ },
+ {
+  "voz": "en",
+  "pack": "m",
+  "id": "rescate",
+  "texto": "You saved the letter M!"
+ },
+ {
+  "voz": "en",
+  "pack": "m",
+  "id": "dino",
+  "texto": "Milo hatched! Milo starts with M!"
+ },
+ {
+  "voz": "en",
+  "pack": "m",
+  "id": "p_monkey",
+  "texto": "Monkey.",
+  "decir": [
+   "Look! ‖Monkey."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "m",
+  "id": "de_monkey",
+  "texto": "M is for monkey."
+ },
+ {
+  "voz": "en",
+  "pack": "m",
+  "id": "p_moon",
+  "texto": "Moon.",
+  "decir": [
+   "Look! ‖Moon."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "m",
+  "id": "de_moon",
+  "texto": "M is for moon."
+ },
+ {
+  "voz": "en",
+  "pack": "m",
+  "id": "p_mouse",
+  "texto": "Mouse.",
+  "decir": [
+   "Look! ‖Mouse."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "m",
+  "id": "de_mouse",
+  "texto": "M is for mouse."
+ },
+ {
+  "voz": "en",
+  "pack": "m",
+  "id": "p_milk",
+  "texto": "Milk.",
+  "decir": [
+   "Look! ‖Milk."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "m",
+  "id": "de_milk",
+  "texto": "M is for milk."
+ },
+ {
+  "voz": "en",
+  "pack": "m",
+  "id": "p_map",
+  "texto": "Map.",
+  "decir": [
+   "Look! ‖Map."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "m",
+  "id": "p_mad",
+  "texto": "Mad.",
+  "decir": [
+   "Look! ‖Mad."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "m",
+  "id": "p_man",
+  "texto": "Man.",
+  "decir": [
+   "Look! ‖Man."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "a",
+  "id": "nombre",
+  "texto": "A.",
+  "decir": [
+   "This is the letter… ‖A.",
+   "Look! ‖A.",
+   "Ay."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "a",
+  "id": "esta",
+  "texto": "This is the letter A!"
+ },
+ {
+  "voz": "en",
+  "pack": "a",
+  "id": "suena",
+  "texto": "A says aaa. Aaa, aaa, apple!",
+  "decir": [
+   "Listen to the A: apple, alligator, astronaut!"
+  ],
+  "consejo": "a de «apple», boca abierta. NUNCA «ah» (ese es el sonido de la O corta en EE. UU.) ni «ei». No pedir «aaa» suelto: puede salir «triple A». Sacarlo recortando «apple» o «at»."
+ },
+ {
+  "voz": "en",
+  "pack": "a",
+  "id": "may",
+  "texto": "This is big A."
+ },
+ {
+  "voz": "en",
+  "pack": "a",
+  "id": "min",
+  "texto": "And this is little A."
+ },
+ {
+  "voz": "en",
+  "pack": "a",
+  "id": "traza",
+  "texto": "Let’s write the letter A!"
+ },
+ {
+  "voz": "en",
+  "pack": "a",
+  "id": "atrapa",
+  "texto": "Catch the A! A is for apple!"
+ },
+ {
+  "voz": "en",
+  "pack": "a",
+  "id": "explota",
+  "texto": "Pop the A! A is for apple!"
+ },
+ {
+  "voz": "en",
+  "pack": "a",
+  "id": "toca",
+  "texto": "Tap the A! A is for apple!"
+ },
+ {
+  "voz": "en",
+  "pack": "a",
+  "id": "lanza",
+  "texto": "Throw the A! A is for apple!"
+ },
+ {
+  "voz": "en",
+  "pack": "a",
+  "id": "cual",
+  "texto": "Which one starts with A?"
+ },
+ {
+  "voz": "en",
+  "pack": "a",
+  "id": "esa",
+  "texto": "That’s an A."
+ },
+ {
+  "voz": "en",
+  "pack": "a",
+  "id": "rescate",
+  "texto": "You saved the letter A!"
+ },
+ {
+  "voz": "en",
+  "pack": "a",
+  "id": "dino",
+  "texto": "Abby hatched! Abby starts with A!"
+ },
+ {
+  "voz": "en",
+  "pack": "a",
+  "id": "p_apple",
+  "texto": "Apple.",
+  "decir": [
+   "Look! ‖Apple."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "a",
+  "id": "de_apple",
+  "texto": "A is for apple."
+ },
+ {
+  "voz": "en",
+  "pack": "a",
+  "id": "p_alligator",
+  "texto": "Alligator.",
+  "decir": [
+   "Look! ‖Alligator."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "a",
+  "id": "de_alligator",
+  "texto": "A is for alligator."
+ },
+ {
+  "voz": "en",
+  "pack": "a",
+  "id": "p_astronaut",
+  "texto": "Astronaut.",
+  "decir": [
+   "Look! ‖Astronaut."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "a",
+  "id": "de_astronaut",
+  "texto": "A is for astronaut."
+ },
+ {
+  "voz": "en",
+  "pack": "a",
+  "id": "p_ant",
+  "texto": "Ant.",
+  "decir": [
+   "Look! ‖Ant."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "s",
+  "id": "nombre",
+  "texto": "S.",
+  "decir": [
+   "This is the letter… ‖S.",
+   "Look! ‖S.",
+   "Ess."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "s",
+  "id": "esta",
+  "texto": "This is the letter S!"
+ },
+ {
+  "voz": "en",
+  "pack": "s",
+  "id": "suena",
+  "texto": "S says sss. Sss, sss, sun!",
+  "decir": [
+   "S says ssss… ssssun!",
+   "S says ssss, like a snake. Sun!"
+  ],
+  "consejo": "Solo aire."
+ },
+ {
+  "voz": "en",
+  "pack": "s",
+  "id": "may",
+  "texto": "This is big S."
+ },
+ {
+  "voz": "en",
+  "pack": "s",
+  "id": "min",
+  "texto": "And this is little S."
+ },
+ {
+  "voz": "en",
+  "pack": "s",
+  "id": "traza",
+  "texto": "Let’s write the letter S!"
+ },
+ {
+  "voz": "en",
+  "pack": "s",
+  "id": "atrapa",
+  "texto": "Catch the S! S is for sun!"
+ },
+ {
+  "voz": "en",
+  "pack": "s",
+  "id": "explota",
+  "texto": "Pop the S! S is for sun!"
+ },
+ {
+  "voz": "en",
+  "pack": "s",
+  "id": "toca",
+  "texto": "Tap the S! S is for sun!"
+ },
+ {
+  "voz": "en",
+  "pack": "s",
+  "id": "lanza",
+  "texto": "Throw the S! S is for sun!"
+ },
+ {
+  "voz": "en",
+  "pack": "s",
+  "id": "cual",
+  "texto": "Which one starts with S?"
+ },
+ {
+  "voz": "en",
+  "pack": "s",
+  "id": "esa",
+  "texto": "That’s an S."
+ },
+ {
+  "voz": "en",
+  "pack": "s",
+  "id": "rescate",
+  "texto": "You saved the letter S!"
+ },
+ {
+  "voz": "en",
+  "pack": "s",
+  "id": "dino",
+  "texto": "Sunny hatched! Sunny starts with S!"
+ },
+ {
+  "voz": "en",
+  "pack": "s",
+  "id": "p_sun",
+  "texto": "Sun.",
+  "decir": [
+   "Look! ‖Sun."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "s",
+  "id": "de_sun",
+  "texto": "S is for sun."
+ },
+ {
+  "voz": "en",
+  "pack": "s",
+  "id": "p_socks",
+  "texto": "Socks.",
+  "decir": [
+   "Look! ‖Socks."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "s",
+  "id": "de_socks",
+  "texto": "S is for socks."
+ },
+ {
+  "voz": "en",
+  "pack": "s",
+  "id": "p_soap",
+  "texto": "Soap.",
+  "decir": [
+   "Look! ‖Soap."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "s",
+  "id": "de_soap",
+  "texto": "S is for soap."
+ },
+ {
+  "voz": "en",
+  "pack": "s",
+  "id": "p_seal",
+  "texto": "Seal.",
+  "decir": [
+   "Look! ‖Seal."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "s",
+  "id": "de_seal",
+  "texto": "S is for seal."
+ },
+ {
+  "voz": "en",
+  "pack": "s",
+  "id": "p_sad",
+  "texto": "Sad.",
+  "decir": [
+   "Look! ‖Sad."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "t",
+  "id": "nombre",
+  "texto": "T.",
+  "decir": [
+   "This is the letter… ‖T.",
+   "Look! ‖T.",
+   "Tee."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "t",
+  "id": "esta",
+  "texto": "This is the letter T!"
+ },
+ {
+  "voz": "en",
+  "pack": "t",
+  "id": "suena",
+  "texto": "T… t, t, turtle!",
+  "decir": [
+   "T… t-t-t-turtle!",
+   "Listen to the T: turtle, tiger, taco!"
+  ],
+  "consejo": "Sin voz, seco: solo el golpe de aire. NUNCA «tuh» ni el nombre «tee». Si la voz no lo hace, recortarlo de «turtle». En el texto, «t» es el SONIDO, no el nombre."
+ },
+ {
+  "voz": "en",
+  "pack": "t",
+  "id": "may",
+  "texto": "This is big T."
+ },
+ {
+  "voz": "en",
+  "pack": "t",
+  "id": "min",
+  "texto": "And this is little T."
+ },
+ {
+  "voz": "en",
+  "pack": "t",
+  "id": "traza",
+  "texto": "Let’s write the letter T!"
+ },
+ {
+  "voz": "en",
+  "pack": "t",
+  "id": "atrapa",
+  "texto": "Catch the T! T is for turtle!"
+ },
+ {
+  "voz": "en",
+  "pack": "t",
+  "id": "explota",
+  "texto": "Pop the T! T is for turtle!"
+ },
+ {
+  "voz": "en",
+  "pack": "t",
+  "id": "toca",
+  "texto": "Tap the T! T is for turtle!"
+ },
+ {
+  "voz": "en",
+  "pack": "t",
+  "id": "lanza",
+  "texto": "Throw the T! T is for turtle!"
+ },
+ {
+  "voz": "en",
+  "pack": "t",
+  "id": "cual",
+  "texto": "Which one starts with T?"
+ },
+ {
+  "voz": "en",
+  "pack": "t",
+  "id": "esa",
+  "texto": "That’s a T."
+ },
+ {
+  "voz": "en",
+  "pack": "t",
+  "id": "rescate",
+  "texto": "You saved the letter T!"
+ },
+ {
+  "voz": "en",
+  "pack": "t",
+  "id": "dino",
+  "texto": "Tommy hatched! Tommy starts with T!"
+ },
+ {
+  "voz": "en",
+  "pack": "t",
+  "id": "p_turtle",
+  "texto": "Turtle.",
+  "decir": [
+   "Look! ‖Turtle."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "t",
+  "id": "de_turtle",
+  "texto": "T is for turtle."
+ },
+ {
+  "voz": "en",
+  "pack": "t",
+  "id": "p_tiger",
+  "texto": "Tiger.",
+  "decir": [
+   "Look! ‖Tiger."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "t",
+  "id": "de_tiger",
+  "texto": "T is for tiger."
+ },
+ {
+  "voz": "en",
+  "pack": "t",
+  "id": "p_taco",
+  "texto": "Taco.",
+  "decir": [
+   "Look! ‖Taco."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "t",
+  "id": "de_taco",
+  "texto": "T is for taco."
+ },
+ {
+  "voz": "en",
+  "pack": "t",
+  "id": "p_tooth",
+  "texto": "Tooth.",
+  "decir": [
+   "Look! ‖Tooth."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "t",
+  "id": "de_tooth",
+  "texto": "T is for tooth."
+ },
+ {
+  "voz": "en",
+  "pack": "t",
+  "id": "p_ten",
+  "texto": "Ten.",
+  "decir": [
+   "Look! ‖Ten."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "t",
+  "id": "p_tent",
+  "texto": "Tent.",
+  "decir": [
+   "Look! ‖Tent."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "t",
+  "id": "p_tub",
+  "texto": "Tub.",
+  "decir": [
+   "Look! ‖Tub."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "p",
+  "id": "nombre",
+  "texto": "P.",
+  "decir": [
+   "This is the letter… ‖P.",
+   "Look! ‖P.",
+   "Pee."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "p",
+  "id": "esta",
+  "texto": "This is the letter P!"
+ },
+ {
+  "voz": "en",
+  "pack": "p",
+  "id": "suena",
+  "texto": "P… p, p, pig!",
+  "decir": [
+   "P… p-p-p-pig!",
+   "Listen to the P: pig, pizza, penguin!"
+  ],
+  "consejo": "Sin voz: solo un soplo. NUNCA «puh» ni el nombre «pee». Si la voz no lo hace, recortarlo de «pig». En el texto, «p» es el SONIDO, no el nombre."
+ },
+ {
+  "voz": "en",
+  "pack": "p",
+  "id": "may",
+  "texto": "This is big P."
+ },
+ {
+  "voz": "en",
+  "pack": "p",
+  "id": "min",
+  "texto": "And this is little P."
+ },
+ {
+  "voz": "en",
+  "pack": "p",
+  "id": "traza",
+  "texto": "Let’s write the letter P!"
+ },
+ {
+  "voz": "en",
+  "pack": "p",
+  "id": "atrapa",
+  "texto": "Catch the P! P is for pig!"
+ },
+ {
+  "voz": "en",
+  "pack": "p",
+  "id": "explota",
+  "texto": "Pop the P! P is for pig!"
+ },
+ {
+  "voz": "en",
+  "pack": "p",
+  "id": "toca",
+  "texto": "Tap the P! P is for pig!"
+ },
+ {
+  "voz": "en",
+  "pack": "p",
+  "id": "lanza",
+  "texto": "Throw the P! P is for pig!"
+ },
+ {
+  "voz": "en",
+  "pack": "p",
+  "id": "cual",
+  "texto": "Which one starts with P?"
+ },
+ {
+  "voz": "en",
+  "pack": "p",
+  "id": "esa",
+  "texto": "That’s a P."
+ },
+ {
+  "voz": "en",
+  "pack": "p",
+  "id": "rescate",
+  "texto": "You saved the letter P!"
+ },
+ {
+  "voz": "en",
+  "pack": "p",
+  "id": "dino",
+  "texto": "Penny hatched! Penny starts with P!"
+ },
+ {
+  "voz": "en",
+  "pack": "p",
+  "id": "p_pig",
+  "texto": "Pig.",
+  "decir": [
+   "Look! ‖Pig."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "p",
+  "id": "de_pig",
+  "texto": "P is for pig."
+ },
+ {
+  "voz": "en",
+  "pack": "p",
+  "id": "p_pizza",
+  "texto": "Pizza.",
+  "decir": [
+   "Look! ‖Pizza."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "p",
+  "id": "de_pizza",
+  "texto": "P is for pizza."
+ },
+ {
+  "voz": "en",
+  "pack": "p",
+  "id": "p_penguin",
+  "texto": "Penguin.",
+  "decir": [
+   "Look! ‖Penguin."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "p",
+  "id": "de_penguin",
+  "texto": "P is for penguin."
+ },
+ {
+  "voz": "en",
+  "pack": "p",
+  "id": "p_pineapple",
+  "texto": "Pineapple.",
+  "decir": [
+   "Look! ‖Pineapple."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "p",
+  "id": "de_pineapple",
+  "texto": "P is for pineapple."
+ },
+ {
+  "voz": "en",
+  "pack": "p",
+  "id": "p_pin",
+  "texto": "Pin.",
+  "decir": [
+   "Look! ‖Pin."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "p",
+  "id": "p_pot",
+  "texto": "Pot.",
+  "decir": [
+   "Look! ‖Pot."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "p",
+  "id": "p_pen",
+  "texto": "Pen.",
+  "decir": [
+   "Look! ‖Pen."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "p",
+  "id": "p_plug",
+  "texto": "Plug.",
+  "decir": [
+   "Look! ‖Plug."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "c",
+  "id": "nombre",
+  "texto": "C.",
+  "decir": [
+   "This is the letter… ‖C.",
+   "Look! ‖C.",
+   "See."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "c",
+  "id": "esta",
+  "texto": "This is the letter C!"
+ },
+ {
+  "voz": "en",
+  "pack": "c",
+  "id": "suena",
+  "texto": "C… c, c, cat!",
+  "decir": [
+   "C… c-c-c-cat!",
+   "Listen to the C: cat, cow, car!"
+  ],
+  "consejo": "Solo la c dura, sin voz: un golpe de aire. NUNCA «kuh» ni el nombre «see». Si la voz no lo hace, recortarlo de «cat». En el texto, «c» es el SONIDO, no el nombre."
+ },
+ {
+  "voz": "en",
+  "pack": "c",
+  "id": "may",
+  "texto": "This is big C."
+ },
+ {
+  "voz": "en",
+  "pack": "c",
+  "id": "min",
+  "texto": "And this is little C."
+ },
+ {
+  "voz": "en",
+  "pack": "c",
+  "id": "traza",
+  "texto": "Let’s write the letter C!"
+ },
+ {
+  "voz": "en",
+  "pack": "c",
+  "id": "atrapa",
+  "texto": "Catch the C! C is for cat!"
+ },
+ {
+  "voz": "en",
+  "pack": "c",
+  "id": "explota",
+  "texto": "Pop the C! C is for cat!"
+ },
+ {
+  "voz": "en",
+  "pack": "c",
+  "id": "toca",
+  "texto": "Tap the C! C is for cat!"
+ },
+ {
+  "voz": "en",
+  "pack": "c",
+  "id": "lanza",
+  "texto": "Throw the C! C is for cat!"
+ },
+ {
+  "voz": "en",
+  "pack": "c",
+  "id": "cual",
+  "texto": "Which one starts with C?"
+ },
+ {
+  "voz": "en",
+  "pack": "c",
+  "id": "esa",
+  "texto": "That’s a C."
+ },
+ {
+  "voz": "en",
+  "pack": "c",
+  "id": "rescate",
+  "texto": "You saved the letter C!"
+ },
+ {
+  "voz": "en",
+  "pack": "c",
+  "id": "dino",
+  "texto": "Cody hatched! Cody starts with C!"
+ },
+ {
+  "voz": "en",
+  "pack": "c",
+  "id": "p_cat",
+  "texto": "Cat.",
+  "decir": [
+   "Look! ‖Cat."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "c",
+  "id": "de_cat",
+  "texto": "C is for cat."
+ },
+ {
+  "voz": "en",
+  "pack": "c",
+  "id": "p_cow",
+  "texto": "Cow.",
+  "decir": [
+   "Look! ‖Cow."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "c",
+  "id": "de_cow",
+  "texto": "C is for cow."
+ },
+ {
+  "voz": "en",
+  "pack": "c",
+  "id": "p_car",
+  "texto": "Car.",
+  "decir": [
+   "Look! ‖Car."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "c",
+  "id": "de_car",
+  "texto": "C is for car."
+ },
+ {
+  "voz": "en",
+  "pack": "c",
+  "id": "p_carrot",
+  "texto": "Carrot.",
+  "decir": [
+   "Look! ‖Carrot."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "c",
+  "id": "de_carrot",
+  "texto": "C is for carrot."
+ },
+ {
+  "voz": "en",
+  "pack": "c",
+  "id": "p_cap",
+  "texto": "Cap.",
+  "decir": [
+   "Look! ‖Cap."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "c",
+  "id": "p_can",
+  "texto": "Can.",
+  "decir": [
+   "Look! ‖Can."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "c",
+  "id": "p_crab",
+  "texto": "Crab.",
+  "decir": [
+   "Look! ‖Crab."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "c",
+  "id": "p_cup",
+  "texto": "Cup.",
+  "decir": [
+   "Look! ‖Cup."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "i",
+  "id": "nombre",
+  "texto": "I.",
+  "decir": [
+   "This is the letter… ‖I.",
+   "Look! ‖I.",
+   "Eye."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "i",
+  "id": "esta",
+  "texto": "This is the letter I!"
+ },
+ {
+  "voz": "en",
+  "pack": "i",
+  "id": "suena",
+  "texto": "I says ih. Ih, ih, igloo!",
+  "decir": [
+   "I says… ih. Ih… igloo! Ih… insect!",
+   "Listen to the I: igloo, insect, iguana!"
+  ],
+  "consejo": "Corta, entre la i y la e del español. NUNCA «ee»."
+ },
+ {
+  "voz": "en",
+  "pack": "i",
+  "id": "may",
+  "texto": "This is big I."
+ },
+ {
+  "voz": "en",
+  "pack": "i",
+  "id": "min",
+  "texto": "And this is little I."
+ },
+ {
+  "voz": "en",
+  "pack": "i",
+  "id": "traza",
+  "texto": "Let’s write the letter I!"
+ },
+ {
+  "voz": "en",
+  "pack": "i",
+  "id": "atrapa",
+  "texto": "Catch the I! I is for igloo!"
+ },
+ {
+  "voz": "en",
+  "pack": "i",
+  "id": "explota",
+  "texto": "Pop the I! I is for igloo!"
+ },
+ {
+  "voz": "en",
+  "pack": "i",
+  "id": "toca",
+  "texto": "Tap the I! I is for igloo!"
+ },
+ {
+  "voz": "en",
+  "pack": "i",
+  "id": "lanza",
+  "texto": "Throw the I! I is for igloo!"
+ },
+ {
+  "voz": "en",
+  "pack": "i",
+  "id": "cual",
+  "texto": "Which one starts with I?"
+ },
+ {
+  "voz": "en",
+  "pack": "i",
+  "id": "esa",
+  "texto": "That’s an I."
+ },
+ {
+  "voz": "en",
+  "pack": "i",
+  "id": "rescate",
+  "texto": "You saved the letter I!"
+ },
+ {
+  "voz": "en",
+  "pack": "i",
+  "id": "dino",
+  "texto": "Indy hatched! Indy starts with I!"
+ },
+ {
+  "voz": "en",
+  "pack": "i",
+  "id": "p_igloo",
+  "texto": "Igloo.",
+  "decir": [
+   "Look! ‖Igloo."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "i",
+  "id": "de_igloo",
+  "texto": "I is for igloo."
+ },
+ {
+  "voz": "en",
+  "pack": "i",
+  "id": "p_insect",
+  "texto": "Insect.",
+  "decir": [
+   "Look! ‖Insect."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "i",
+  "id": "de_insect",
+  "texto": "I is for insect."
+ },
+ {
+  "voz": "en",
+  "pack": "i",
+  "id": "p_iguana",
+  "texto": "Iguana.",
+  "decir": [
+   "Look! ‖Iguana."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "i",
+  "id": "de_iguana",
+  "texto": "I is for iguana."
+ },
+ {
+  "voz": "en",
+  "pack": "r",
+  "id": "nombre",
+  "texto": "R.",
+  "decir": [
+   "This is the letter… ‖R.",
+   "Look! ‖R.",
+   "Are."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "r",
+  "id": "esta",
+  "texto": "This is the letter R!"
+ },
+ {
+  "voz": "en",
+  "pack": "r",
+  "id": "suena",
+  "texto": "R says rrrr… rrrobot!",
+  "decir": [
+   "Listen to the R: robot, rabbit, rocket!"
+  ],
+  "consejo": "La r inglesa, como un gruñido suave, sin vibrar la lengua y pegada a «robot». NUNCA «er»: es el error que más se corrige en kinder."
+ },
+ {
+  "voz": "en",
+  "pack": "r",
+  "id": "may",
+  "texto": "This is big R."
+ },
+ {
+  "voz": "en",
+  "pack": "r",
+  "id": "min",
+  "texto": "And this is little R."
+ },
+ {
+  "voz": "en",
+  "pack": "r",
+  "id": "traza",
+  "texto": "Let’s write the letter R!"
+ },
+ {
+  "voz": "en",
+  "pack": "r",
+  "id": "atrapa",
+  "texto": "Catch the R! R is for robot!"
+ },
+ {
+  "voz": "en",
+  "pack": "r",
+  "id": "explota",
+  "texto": "Pop the R! R is for robot!"
+ },
+ {
+  "voz": "en",
+  "pack": "r",
+  "id": "toca",
+  "texto": "Tap the R! R is for robot!"
+ },
+ {
+  "voz": "en",
+  "pack": "r",
+  "id": "lanza",
+  "texto": "Throw the R! R is for robot!"
+ },
+ {
+  "voz": "en",
+  "pack": "r",
+  "id": "cual",
+  "texto": "Which one starts with R?"
+ },
+ {
+  "voz": "en",
+  "pack": "r",
+  "id": "esa",
+  "texto": "That’s an R."
+ },
+ {
+  "voz": "en",
+  "pack": "r",
+  "id": "rescate",
+  "texto": "You saved the letter R!"
+ },
+ {
+  "voz": "en",
+  "pack": "r",
+  "id": "dino",
+  "texto": "Rusty hatched! Rusty starts with R!"
+ },
+ {
+  "voz": "en",
+  "pack": "r",
+  "id": "p_robot",
+  "texto": "Robot.",
+  "decir": [
+   "Look! ‖Robot."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "r",
+  "id": "de_robot",
+  "texto": "R is for robot."
+ },
+ {
+  "voz": "en",
+  "pack": "r",
+  "id": "p_rabbit",
+  "texto": "Rabbit.",
+  "decir": [
+   "Look! ‖Rabbit."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "r",
+  "id": "de_rabbit",
+  "texto": "R is for rabbit."
+ },
+ {
+  "voz": "en",
+  "pack": "r",
+  "id": "p_rocket",
+  "texto": "Rocket.",
+  "decir": [
+   "Look! ‖Rocket."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "r",
+  "id": "de_rocket",
+  "texto": "R is for rocket."
+ },
+ {
+  "voz": "en",
+  "pack": "r",
+  "id": "p_rainbow",
+  "texto": "Rainbow.",
+  "decir": [
+   "Look! ‖Rainbow."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "r",
+  "id": "de_rainbow",
+  "texto": "R is for rainbow."
+ },
+ {
+  "voz": "en",
+  "pack": "r",
+  "id": "p_rat",
+  "texto": "Rat.",
+  "decir": [
+   "Look! ‖Rat."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "r",
+  "id": "p_run",
+  "texto": "Run.",
+  "decir": [
+   "Look! ‖Run."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "d",
+  "id": "nombre",
+  "texto": "D.",
+  "decir": [
+   "This is the letter… ‖D.",
+   "Look! ‖D.",
+   "Dee."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "d",
+  "id": "esta",
+  "texto": "This is the letter D!"
+ },
+ {
+  "voz": "en",
+  "pack": "d",
+  "id": "suena",
+  "texto": "D says duh. Duh, duh, dolphin!",
+  "decir": [
+   "D… d-d-d-dolphin!",
+   "Listen to the D: dolphin, dog, duck!"
+  ],
+  "consejo": "Seco. La «uh» de detrás es inevitable: que sea mínima."
+ },
+ {
+  "voz": "en",
+  "pack": "d",
+  "id": "may",
+  "texto": "This is big D."
+ },
+ {
+  "voz": "en",
+  "pack": "d",
+  "id": "min",
+  "texto": "And this is little D."
+ },
+ {
+  "voz": "en",
+  "pack": "d",
+  "id": "traza",
+  "texto": "Let’s write the letter D!"
+ },
+ {
+  "voz": "en",
+  "pack": "d",
+  "id": "atrapa",
+  "texto": "Catch the D! D is for dolphin!"
+ },
+ {
+  "voz": "en",
+  "pack": "d",
+  "id": "explota",
+  "texto": "Pop the D! D is for dolphin!"
+ },
+ {
+  "voz": "en",
+  "pack": "d",
+  "id": "toca",
+  "texto": "Tap the D! D is for dolphin!"
+ },
+ {
+  "voz": "en",
+  "pack": "d",
+  "id": "lanza",
+  "texto": "Throw the D! D is for dolphin!"
+ },
+ {
+  "voz": "en",
+  "pack": "d",
+  "id": "cual",
+  "texto": "Which one starts with D?"
+ },
+ {
+  "voz": "en",
+  "pack": "d",
+  "id": "esa",
+  "texto": "That’s a D."
+ },
+ {
+  "voz": "en",
+  "pack": "d",
+  "id": "rescate",
+  "texto": "You saved the letter D!"
+ },
+ {
+  "voz": "en",
+  "pack": "d",
+  "id": "dino",
+  "texto": "Dipper hatched! Dipper starts with D!"
+ },
+ {
+  "voz": "en",
+  "pack": "d",
+  "id": "p_dolphin",
+  "texto": "Dolphin.",
+  "decir": [
+   "Look! ‖Dolphin."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "d",
+  "id": "de_dolphin",
+  "texto": "D is for dolphin."
+ },
+ {
+  "voz": "en",
+  "pack": "d",
+  "id": "p_dog",
+  "texto": "Dog.",
+  "decir": [
+   "Look! ‖Dog."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "d",
+  "id": "de_dog",
+  "texto": "D is for dog."
+ },
+ {
+  "voz": "en",
+  "pack": "d",
+  "id": "p_duck",
+  "texto": "Duck.",
+  "decir": [
+   "Look! ‖Duck."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "d",
+  "id": "de_duck",
+  "texto": "D is for duck."
+ },
+ {
+  "voz": "en",
+  "pack": "d",
+  "id": "p_donut",
+  "texto": "Donut.",
+  "decir": [
+   "Look! ‖Donut."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "d",
+  "id": "de_donut",
+  "texto": "D is for donut."
+ },
+ {
+  "voz": "en",
+  "pack": "d",
+  "id": "p_drum",
+  "texto": "Drum.",
+  "decir": [
+   "Look! ‖Drum."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "f",
+  "id": "nombre",
+  "texto": "F.",
+  "decir": [
+   "This is the letter… ‖F.",
+   "Look! ‖F.",
+   "Eff."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "f",
+  "id": "esta",
+  "texto": "This is the letter F!"
+ },
+ {
+  "voz": "en",
+  "pack": "f",
+  "id": "suena",
+  "texto": "F says fff. Fff, fff, fish!",
+  "decir": [
+   "F says ffff… ffffish!",
+   "Listen to the F: fish, fire, foot!"
+  ],
+  "consejo": "Solo aire. Si deletrea «eff, eff», sacarlo de «ffffish»."
+ },
+ {
+  "voz": "en",
+  "pack": "f",
+  "id": "may",
+  "texto": "This is big F."
+ },
+ {
+  "voz": "en",
+  "pack": "f",
+  "id": "min",
+  "texto": "And this is little F."
+ },
+ {
+  "voz": "en",
+  "pack": "f",
+  "id": "traza",
+  "texto": "Let’s write the letter F!"
+ },
+ {
+  "voz": "en",
+  "pack": "f",
+  "id": "atrapa",
+  "texto": "Catch the F! F is for fish!"
+ },
+ {
+  "voz": "en",
+  "pack": "f",
+  "id": "explota",
+  "texto": "Pop the F! F is for fish!"
+ },
+ {
+  "voz": "en",
+  "pack": "f",
+  "id": "toca",
+  "texto": "Tap the F! F is for fish!"
+ },
+ {
+  "voz": "en",
+  "pack": "f",
+  "id": "lanza",
+  "texto": "Throw the F! F is for fish!"
+ },
+ {
+  "voz": "en",
+  "pack": "f",
+  "id": "cual",
+  "texto": "Which one starts with F?"
+ },
+ {
+  "voz": "en",
+  "pack": "f",
+  "id": "esa",
+  "texto": "That’s an F."
+ },
+ {
+  "voz": "en",
+  "pack": "f",
+  "id": "rescate",
+  "texto": "You saved the letter F!"
+ },
+ {
+  "voz": "en",
+  "pack": "f",
+  "id": "dino",
+  "texto": "Flora hatched! Flora starts with F!"
+ },
+ {
+  "voz": "en",
+  "pack": "f",
+  "id": "p_fish",
+  "texto": "Fish.",
+  "decir": [
+   "Look! ‖Fish."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "f",
+  "id": "de_fish",
+  "texto": "F is for fish."
+ },
+ {
+  "voz": "en",
+  "pack": "f",
+  "id": "p_fire",
+  "texto": "Fire.",
+  "decir": [
+   "Look! ‖Fire."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "f",
+  "id": "de_fire",
+  "texto": "F is for fire."
+ },
+ {
+  "voz": "en",
+  "pack": "f",
+  "id": "p_foot",
+  "texto": "Foot.",
+  "decir": [
+   "Look! ‖Foot."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "f",
+  "id": "de_foot",
+  "texto": "F is for foot."
+ },
+ {
+  "voz": "en",
+  "pack": "f",
+  "id": "p_frog",
+  "texto": "Frog.",
+  "decir": [
+   "Look! ‖Frog."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "f",
+  "id": "de_frog",
+  "texto": "F is for frog."
+ },
+ {
+  "voz": "en",
+  "pack": "f",
+  "id": "p_flag",
+  "texto": "Flag.",
+  "decir": [
+   "Look! ‖Flag."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "n",
+  "id": "nombre",
+  "texto": "N.",
+  "decir": [
+   "This is the letter… ‖N.",
+   "Look! ‖N.",
+   "En."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "n",
+  "id": "esta",
+  "texto": "This is the letter N!"
+ },
+ {
+  "voz": "en",
+  "pack": "n",
+  "id": "suena",
+  "texto": "The letter N says nnn. Nnn, nnn, nose!",
+  "decir": [
+   "N says nnnn… nnnnose!",
+   "Listen to the N: nose, nest, nine!"
+  ],
+  "consejo": "Si deletrea, sacarlo de «nnnnose»."
+ },
+ {
+  "voz": "en",
+  "pack": "n",
+  "id": "may",
+  "texto": "This is big N."
+ },
+ {
+  "voz": "en",
+  "pack": "n",
+  "id": "min",
+  "texto": "And this is little N."
+ },
+ {
+  "voz": "en",
+  "pack": "n",
+  "id": "traza",
+  "texto": "Let’s write the letter N!"
+ },
+ {
+  "voz": "en",
+  "pack": "n",
+  "id": "atrapa",
+  "texto": "Catch the N! N is for nose!"
+ },
+ {
+  "voz": "en",
+  "pack": "n",
+  "id": "explota",
+  "texto": "Pop the N! N is for nose!"
+ },
+ {
+  "voz": "en",
+  "pack": "n",
+  "id": "toca",
+  "texto": "Tap the N! N is for nose!"
+ },
+ {
+  "voz": "en",
+  "pack": "n",
+  "id": "lanza",
+  "texto": "Throw the N! N is for nose!"
+ },
+ {
+  "voz": "en",
+  "pack": "n",
+  "id": "cual",
+  "texto": "Which one starts with N?"
+ },
+ {
+  "voz": "en",
+  "pack": "n",
+  "id": "esa",
+  "texto": "That’s an N."
+ },
+ {
+  "voz": "en",
+  "pack": "n",
+  "id": "rescate",
+  "texto": "You saved the letter N!"
+ },
+ {
+  "voz": "en",
+  "pack": "n",
+  "id": "dino",
+  "texto": "Nimbus hatched! Nimbus starts with N!"
+ },
+ {
+  "voz": "en",
+  "pack": "n",
+  "id": "p_nose",
+  "texto": "Nose.",
+  "decir": [
+   "Look! ‖Nose."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "n",
+  "id": "de_nose",
+  "texto": "N is for nose."
+ },
+ {
+  "voz": "en",
+  "pack": "n",
+  "id": "p_nest",
+  "texto": "Nest.",
+  "decir": [
+   "Look! ‖Nest."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "n",
+  "id": "de_nest",
+  "texto": "N is for nest."
+ },
+ {
+  "voz": "en",
+  "pack": "n",
+  "id": "p_nine",
+  "texto": "Nine.",
+  "decir": [
+   "Look! ‖Nine."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "n",
+  "id": "de_nine",
+  "texto": "N is for nine."
+ },
+ {
+  "voz": "en",
+  "pack": "n",
+  "id": "p_noodles",
+  "texto": "Noodles.",
+  "decir": [
+   "Look! ‖Noodles."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "n",
+  "id": "de_noodles",
+  "texto": "N is for noodles."
+ },
+ {
+  "voz": "en",
+  "pack": "n",
+  "id": "p_net",
+  "texto": "Net.",
+  "decir": [
+   "Look! ‖Net."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "o",
+  "id": "nombre",
+  "texto": "O.",
+  "decir": [
+   "This is the letter… ‖O.",
+   "Look! ‖O.",
+   "Oh."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "o",
+  "id": "esta",
+  "texto": "This is the letter O!"
+ },
+ {
+  "voz": "en",
+  "pack": "o",
+  "id": "suena",
+  "texto": "O says ah. Ah, ah, octopus!",
+  "decir": [
+   "O says… ah. Ah… octopus! Ah… otter!",
+   "Listen to the O: octopus, otter, olive!"
+  ],
+  "consejo": "O corta de EE. UU.: suena como la a del español. Aquí sí se escribe «ah». NUNCA «oh»."
+ },
+ {
+  "voz": "en",
+  "pack": "o",
+  "id": "may",
+  "texto": "This is big O."
+ },
+ {
+  "voz": "en",
+  "pack": "o",
+  "id": "min",
+  "texto": "And this is little O."
+ },
+ {
+  "voz": "en",
+  "pack": "o",
+  "id": "traza",
+  "texto": "Let’s write the letter O!"
+ },
+ {
+  "voz": "en",
+  "pack": "o",
+  "id": "atrapa",
+  "texto": "Catch the O! O is for octopus!"
+ },
+ {
+  "voz": "en",
+  "pack": "o",
+  "id": "explota",
+  "texto": "Pop the O! O is for octopus!"
+ },
+ {
+  "voz": "en",
+  "pack": "o",
+  "id": "toca",
+  "texto": "Tap the O! O is for octopus!"
+ },
+ {
+  "voz": "en",
+  "pack": "o",
+  "id": "lanza",
+  "texto": "Throw the O! O is for octopus!"
+ },
+ {
+  "voz": "en",
+  "pack": "o",
+  "id": "cual",
+  "texto": "Which one starts with O?"
+ },
+ {
+  "voz": "en",
+  "pack": "o",
+  "id": "esa",
+  "texto": "That’s an O."
+ },
+ {
+  "voz": "en",
+  "pack": "o",
+  "id": "rescate",
+  "texto": "You saved the letter O!"
+ },
+ {
+  "voz": "en",
+  "pack": "o",
+  "id": "dino",
+  "texto": "Ollie hatched! Ollie starts with O!"
+ },
+ {
+  "voz": "en",
+  "pack": "o",
+  "id": "p_octopus",
+  "texto": "Octopus.",
+  "decir": [
+   "Look! ‖Octopus."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "o",
+  "id": "de_octopus",
+  "texto": "O is for octopus."
+ },
+ {
+  "voz": "en",
+  "pack": "o",
+  "id": "p_otter",
+  "texto": "Otter.",
+  "decir": [
+   "Look! ‖Otter."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "o",
+  "id": "de_otter",
+  "texto": "O is for otter."
+ },
+ {
+  "voz": "en",
+  "pack": "o",
+  "id": "p_olive",
+  "texto": "Olive.",
+  "decir": [
+   "Look! ‖Olive."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "o",
+  "id": "de_olive",
+  "texto": "O is for olive."
+ },
+ {
+  "voz": "en",
+  "pack": "l",
+  "id": "nombre",
+  "texto": "L.",
+  "decir": [
+   "This is the letter… ‖L.",
+   "Look! ‖L.",
+   "Ell."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "l",
+  "id": "esta",
+  "texto": "This is the letter L!"
+ },
+ {
+  "voz": "en",
+  "pack": "l",
+  "id": "suena",
+  "texto": "L says lll. Lll, lll, lemon!",
+  "decir": [
+   "L says llll… lllllemon!",
+   "Listen to the L: lemon, lion, leaf!"
+  ],
+  "consejo": "Lengua arriba y alargada: «lllemon»."
+ },
+ {
+  "voz": "en",
+  "pack": "l",
+  "id": "may",
+  "texto": "This is big L."
+ },
+ {
+  "voz": "en",
+  "pack": "l",
+  "id": "min",
+  "texto": "And this is little L."
+ },
+ {
+  "voz": "en",
+  "pack": "l",
+  "id": "traza",
+  "texto": "Let’s write the letter L!"
+ },
+ {
+  "voz": "en",
+  "pack": "l",
+  "id": "atrapa",
+  "texto": "Catch the L! L is for lemon!"
+ },
+ {
+  "voz": "en",
+  "pack": "l",
+  "id": "explota",
+  "texto": "Pop the L! L is for lemon!"
+ },
+ {
+  "voz": "en",
+  "pack": "l",
+  "id": "toca",
+  "texto": "Tap the L! L is for lemon!"
+ },
+ {
+  "voz": "en",
+  "pack": "l",
+  "id": "lanza",
+  "texto": "Throw the L! L is for lemon!"
+ },
+ {
+  "voz": "en",
+  "pack": "l",
+  "id": "cual",
+  "texto": "Which one starts with L?"
+ },
+ {
+  "voz": "en",
+  "pack": "l",
+  "id": "esa",
+  "texto": "That’s an L."
+ },
+ {
+  "voz": "en",
+  "pack": "l",
+  "id": "rescate",
+  "texto": "You saved the letter L!"
+ },
+ {
+  "voz": "en",
+  "pack": "l",
+  "id": "dino",
+  "texto": "Lottie hatched! Lottie starts with L!"
+ },
+ {
+  "voz": "en",
+  "pack": "l",
+  "id": "p_lemon",
+  "texto": "Lemon.",
+  "decir": [
+   "Look! ‖Lemon."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "l",
+  "id": "de_lemon",
+  "texto": "L is for lemon."
+ },
+ {
+  "voz": "en",
+  "pack": "l",
+  "id": "p_lion",
+  "texto": "Lion.",
+  "decir": [
+   "Look! ‖Lion."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "l",
+  "id": "de_lion",
+  "texto": "L is for lion."
+ },
+ {
+  "voz": "en",
+  "pack": "l",
+  "id": "p_leaf",
+  "texto": "Leaf.",
+  "decir": [
+   "Look! ‖Leaf."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "l",
+  "id": "de_leaf",
+  "texto": "L is for leaf."
+ },
+ {
+  "voz": "en",
+  "pack": "l",
+  "id": "p_lollipop",
+  "texto": "Lollipop.",
+  "decir": [
+   "Look! ‖Lollipop."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "l",
+  "id": "de_lollipop",
+  "texto": "L is for lollipop."
+ },
+ {
+  "voz": "en",
+  "pack": "l",
+  "id": "p_log",
+  "texto": "Log.",
+  "decir": [
+   "Look! ‖Log."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "g",
+  "id": "nombre",
+  "texto": "G.",
+  "decir": [
+   "This is the letter… ‖G.",
+   "Look! ‖G.",
+   "Jee."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "g",
+  "id": "esta",
+  "texto": "This is the letter G!"
+ },
+ {
+  "voz": "en",
+  "pack": "g",
+  "id": "suena",
+  "texto": "G says guh. Guh, guh, goat!",
+  "decir": [
+   "G… g-g-g-goat!",
+   "Listen to the G: goat, guitar, gorilla!"
+  ],
+  "consejo": "Solo la g dura. La «uh» de detrás es inevitable: que sea mínima."
+ },
+ {
+  "voz": "en",
+  "pack": "g",
+  "id": "may",
+  "texto": "This is big G."
+ },
+ {
+  "voz": "en",
+  "pack": "g",
+  "id": "min",
+  "texto": "And this is little G."
+ },
+ {
+  "voz": "en",
+  "pack": "g",
+  "id": "traza",
+  "texto": "Let’s write the letter G!"
+ },
+ {
+  "voz": "en",
+  "pack": "g",
+  "id": "atrapa",
+  "texto": "Catch the G! G is for goat!"
+ },
+ {
+  "voz": "en",
+  "pack": "g",
+  "id": "explota",
+  "texto": "Pop the G! G is for goat!"
+ },
+ {
+  "voz": "en",
+  "pack": "g",
+  "id": "toca",
+  "texto": "Tap the G! G is for goat!"
+ },
+ {
+  "voz": "en",
+  "pack": "g",
+  "id": "lanza",
+  "texto": "Throw the G! G is for goat!"
+ },
+ {
+  "voz": "en",
+  "pack": "g",
+  "id": "cual",
+  "texto": "Which one starts with G?"
+ },
+ {
+  "voz": "en",
+  "pack": "g",
+  "id": "esa",
+  "texto": "That’s a G."
+ },
+ {
+  "voz": "en",
+  "pack": "g",
+  "id": "rescate",
+  "texto": "You saved the letter G!"
+ },
+ {
+  "voz": "en",
+  "pack": "g",
+  "id": "dino",
+  "texto": "Gus hatched! Gus starts with G!"
+ },
+ {
+  "voz": "en",
+  "pack": "g",
+  "id": "p_goat",
+  "texto": "Goat.",
+  "decir": [
+   "Look! ‖Goat."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "g",
+  "id": "de_goat",
+  "texto": "G is for goat."
+ },
+ {
+  "voz": "en",
+  "pack": "g",
+  "id": "p_guitar",
+  "texto": "Guitar.",
+  "decir": [
+   "Look! ‖Guitar."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "g",
+  "id": "de_guitar",
+  "texto": "G is for guitar."
+ },
+ {
+  "voz": "en",
+  "pack": "g",
+  "id": "p_gorilla",
+  "texto": "Gorilla.",
+  "decir": [
+   "Look! ‖Gorilla."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "g",
+  "id": "de_gorilla",
+  "texto": "G is for gorilla."
+ },
+ {
+  "voz": "en",
+  "pack": "g",
+  "id": "p_ghost",
+  "texto": "Ghost.",
+  "decir": [
+   "Look! ‖Ghost."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "g",
+  "id": "de_ghost",
+  "texto": "G is for ghost."
+ },
+ {
+  "voz": "en",
+  "pack": "g",
+  "id": "p_gift",
+  "texto": "Gift.",
+  "decir": [
+   "Look! ‖Gift."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "h",
+  "id": "nombre",
+  "texto": "H.",
+  "decir": [
+   "This is the letter… ‖H.",
+   "Look! ‖H.",
+   "Aitch."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "h",
+  "id": "esta",
+  "texto": "This is the letter H!"
+ },
+ {
+  "voz": "en",
+  "pack": "h",
+  "id": "suena",
+  "texto": "H says hhh, like when you’re out of breath. Hhh, hhh, hat!",
+  "decir": [
+   "H, like when you’re out of breath… hah, hah, hat!",
+   "Listen to the H: hat, heart, house!"
+  ],
+  "consejo": "Un soplido de aliento, sin vocal. No escribir «huh»: suena a pregunta."
+ },
+ {
+  "voz": "en",
+  "pack": "h",
+  "id": "may",
+  "texto": "This is big H."
+ },
+ {
+  "voz": "en",
+  "pack": "h",
+  "id": "min",
+  "texto": "And this is little H."
+ },
+ {
+  "voz": "en",
+  "pack": "h",
+  "id": "traza",
+  "texto": "Let’s write the letter H!"
+ },
+ {
+  "voz": "en",
+  "pack": "h",
+  "id": "atrapa",
+  "texto": "Catch the H! H is for hat!"
+ },
+ {
+  "voz": "en",
+  "pack": "h",
+  "id": "explota",
+  "texto": "Pop the H! H is for hat!"
+ },
+ {
+  "voz": "en",
+  "pack": "h",
+  "id": "toca",
+  "texto": "Tap the H! H is for hat!"
+ },
+ {
+  "voz": "en",
+  "pack": "h",
+  "id": "lanza",
+  "texto": "Throw the H! H is for hat!"
+ },
+ {
+  "voz": "en",
+  "pack": "h",
+  "id": "cual",
+  "texto": "Which one starts with H?"
+ },
+ {
+  "voz": "en",
+  "pack": "h",
+  "id": "esa",
+  "texto": "That’s an H."
+ },
+ {
+  "voz": "en",
+  "pack": "h",
+  "id": "rescate",
+  "texto": "You saved the letter H!"
+ },
+ {
+  "voz": "en",
+  "pack": "h",
+  "id": "dino",
+  "texto": "Hank hatched! Hank starts with H!"
+ },
+ {
+  "voz": "en",
+  "pack": "h",
+  "id": "p_hat",
+  "texto": "Hat.",
+  "decir": [
+   "Look! ‖Hat."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "h",
+  "id": "de_hat",
+  "texto": "H is for hat."
+ },
+ {
+  "voz": "en",
+  "pack": "h",
+  "id": "p_heart",
+  "texto": "Heart.",
+  "decir": [
+   "Look! ‖Heart."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "h",
+  "id": "de_heart",
+  "texto": "H is for heart."
+ },
+ {
+  "voz": "en",
+  "pack": "h",
+  "id": "p_house",
+  "texto": "House.",
+  "decir": [
+   "Look! ‖House."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "h",
+  "id": "de_house",
+  "texto": "H is for house."
+ },
+ {
+  "voz": "en",
+  "pack": "h",
+  "id": "p_hand",
+  "texto": "Hand.",
+  "decir": [
+   "Look! ‖Hand."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "h",
+  "id": "de_hand",
+  "texto": "H is for hand."
+ },
+ {
+  "voz": "en",
+  "pack": "h",
+  "id": "p_hot",
+  "texto": "Hot.",
+  "decir": [
+   "Look! ‖Hot."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "h",
+  "id": "p_hen",
+  "texto": "Hen.",
+  "decir": [
+   "Look! ‖Hen."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "h",
+  "id": "p_hug",
+  "texto": "Hug.",
+  "decir": [
+   "Look! ‖Hug."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "h",
+  "id": "p_hut",
+  "texto": "Hut.",
+  "decir": [
+   "Look! ‖Hut."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "b",
+  "id": "nombre",
+  "texto": "B.",
+  "decir": [
+   "This is the letter… ‖B.",
+   "Look! ‖B.",
+   "Bee."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "b",
+  "id": "esta",
+  "texto": "This is the letter B!"
+ },
+ {
+  "voz": "en",
+  "pack": "b",
+  "id": "suena",
+  "texto": "B says buh. Buh, buh, bear!",
+  "decir": [
+   "B… b-b-b-bear!",
+   "Listen to the B: bear, ball, bus!"
+  ],
+  "consejo": "Lo más seco posible. La «uh» de detrás es inevitable: que sea mínima."
+ },
+ {
+  "voz": "en",
+  "pack": "b",
+  "id": "may",
+  "texto": "This is big B."
+ },
+ {
+  "voz": "en",
+  "pack": "b",
+  "id": "min",
+  "texto": "And this is little B."
+ },
+ {
+  "voz": "en",
+  "pack": "b",
+  "id": "traza",
+  "texto": "Let’s write the letter B!"
+ },
+ {
+  "voz": "en",
+  "pack": "b",
+  "id": "atrapa",
+  "texto": "Catch the B! B is for bear!"
+ },
+ {
+  "voz": "en",
+  "pack": "b",
+  "id": "explota",
+  "texto": "Pop the B! B is for bear!"
+ },
+ {
+  "voz": "en",
+  "pack": "b",
+  "id": "toca",
+  "texto": "Tap the B! B is for bear!"
+ },
+ {
+  "voz": "en",
+  "pack": "b",
+  "id": "lanza",
+  "texto": "Throw the B! B is for bear!"
+ },
+ {
+  "voz": "en",
+  "pack": "b",
+  "id": "cual",
+  "texto": "Which one starts with B?"
+ },
+ {
+  "voz": "en",
+  "pack": "b",
+  "id": "esa",
+  "texto": "That’s a B."
+ },
+ {
+  "voz": "en",
+  "pack": "b",
+  "id": "rescate",
+  "texto": "You saved the letter B!"
+ },
+ {
+  "voz": "en",
+  "pack": "b",
+  "id": "dino",
+  "texto": "Benny hatched! Benny starts with B!"
+ },
+ {
+  "voz": "en",
+  "pack": "b",
+  "id": "p_bear",
+  "texto": "Bear.",
+  "decir": [
+   "Look! ‖Bear."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "b",
+  "id": "de_bear",
+  "texto": "B is for bear."
+ },
+ {
+  "voz": "en",
+  "pack": "b",
+  "id": "p_ball",
+  "texto": "Ball.",
+  "decir": [
+   "Look! ‖Ball."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "b",
+  "id": "de_ball",
+  "texto": "B is for ball."
+ },
+ {
+  "voz": "en",
+  "pack": "b",
+  "id": "p_banana",
+  "texto": "Banana.",
+  "decir": [
+   "Look! ‖Banana."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "b",
+  "id": "de_banana",
+  "texto": "B is for banana."
+ },
+ {
+  "voz": "en",
+  "pack": "b",
+  "id": "p_bus",
+  "texto": "Bus.",
+  "decir": [
+   "Look! ‖Bus."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "b",
+  "id": "de_bus",
+  "texto": "B is for bus."
+ },
+ {
+  "voz": "en",
+  "pack": "b",
+  "id": "p_bat",
+  "texto": "Bat.",
+  "decir": [
+   "Look! ‖Bat."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "b",
+  "id": "p_bed",
+  "texto": "Bed.",
+  "decir": [
+   "Look! ‖Bed."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "b",
+  "id": "p_bug",
+  "texto": "Bug.",
+  "decir": [
+   "Look! ‖Bug."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "e",
+  "id": "nombre",
+  "texto": "E.",
+  "decir": [
+   "This is the letter… ‖E.",
+   "Look! ‖E.",
+   "Ee."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "e",
+  "id": "esta",
+  "texto": "This is the letter E!"
+ },
+ {
+  "voz": "en",
+  "pack": "e",
+  "id": "suena",
+  "texto": "E says eh. Eh, eh, elephant!",
+  "decir": [
+   "E says… eh. Eh… elephant! Eh… elf!",
+   "Listen to the E: elephant, elf!"
+  ],
+  "consejo": "Corta y abierta. NUNCA «ey»: es el NOMBRE de la A, y muchas voces de EE. UU. leen así «eh». Sacarlo recortando «elephant» o «Ed», no «egg»."
+ },
+ {
+  "voz": "en",
+  "pack": "e",
+  "id": "may",
+  "texto": "This is big E."
+ },
+ {
+  "voz": "en",
+  "pack": "e",
+  "id": "min",
+  "texto": "And this is little E."
+ },
+ {
+  "voz": "en",
+  "pack": "e",
+  "id": "traza",
+  "texto": "Let’s write the letter E!"
+ },
+ {
+  "voz": "en",
+  "pack": "e",
+  "id": "atrapa",
+  "texto": "Catch the E! E is for elephant!"
+ },
+ {
+  "voz": "en",
+  "pack": "e",
+  "id": "explota",
+  "texto": "Pop the E! E is for elephant!"
+ },
+ {
+  "voz": "en",
+  "pack": "e",
+  "id": "toca",
+  "texto": "Tap the E! E is for elephant!"
+ },
+ {
+  "voz": "en",
+  "pack": "e",
+  "id": "lanza",
+  "texto": "Throw the E! E is for elephant!"
+ },
+ {
+  "voz": "en",
+  "pack": "e",
+  "id": "cual",
+  "texto": "Which one starts with E?"
+ },
+ {
+  "voz": "en",
+  "pack": "e",
+  "id": "esa",
+  "texto": "That’s an E."
+ },
+ {
+  "voz": "en",
+  "pack": "e",
+  "id": "rescate",
+  "texto": "You saved the letter E!"
+ },
+ {
+  "voz": "en",
+  "pack": "e",
+  "id": "dino",
+  "texto": "Eddie hatched! Eddie starts with E!"
+ },
+ {
+  "voz": "en",
+  "pack": "e",
+  "id": "p_elephant",
+  "texto": "Elephant.",
+  "decir": [
+   "Look! ‖Elephant."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "e",
+  "id": "de_elephant",
+  "texto": "E is for elephant."
+ },
+ {
+  "voz": "en",
+  "pack": "e",
+  "id": "p_elf",
+  "texto": "Elf.",
+  "decir": [
+   "Look! ‖Elf."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "e",
+  "id": "de_elf",
+  "texto": "E is for elf."
+ },
+ {
+  "voz": "en",
+  "pack": "e",
+  "id": "p_egg",
+  "texto": "Egg.",
+  "decir": [
+   "Look! ‖Egg."
+  ],
+  "consejo": "Con e corta, como «Ed». Si dice «eyg», repetir."
+ },
+ {
+  "voz": "en",
+  "pack": "e",
+  "id": "de_egg",
+  "texto": "E is for egg."
+ },
+ {
+  "voz": "en",
+  "pack": "w",
+  "id": "nombre",
+  "texto": "W.",
+  "decir": [
+   "This is the letter… ‖W.",
+   "Look! ‖W.",
+   "Double-you."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "w",
+  "id": "esta",
+  "texto": "This is the letter W!"
+ },
+ {
+  "voz": "en",
+  "pack": "w",
+  "id": "suena",
+  "texto": "W says wuh. Wuh, wuh, watermelon!",
+  "decir": [
+   "W… w-w-w-watermelon!",
+   "Listen to the W: watermelon, wolf, window!"
+  ],
+  "consejo": "Labios redondos. La «uh» de detrás es inevitable: que sea mínima."
+ },
+ {
+  "voz": "en",
+  "pack": "w",
+  "id": "may",
+  "texto": "This is big W."
+ },
+ {
+  "voz": "en",
+  "pack": "w",
+  "id": "min",
+  "texto": "And this is little W."
+ },
+ {
+  "voz": "en",
+  "pack": "w",
+  "id": "traza",
+  "texto": "Let’s write the letter W!"
+ },
+ {
+  "voz": "en",
+  "pack": "w",
+  "id": "atrapa",
+  "texto": "Catch the W! W is for watermelon!"
+ },
+ {
+  "voz": "en",
+  "pack": "w",
+  "id": "explota",
+  "texto": "Pop the W! W is for watermelon!"
+ },
+ {
+  "voz": "en",
+  "pack": "w",
+  "id": "toca",
+  "texto": "Tap the W! W is for watermelon!"
+ },
+ {
+  "voz": "en",
+  "pack": "w",
+  "id": "lanza",
+  "texto": "Throw the W! W is for watermelon!"
+ },
+ {
+  "voz": "en",
+  "pack": "w",
+  "id": "cual",
+  "texto": "Which one starts with W?"
+ },
+ {
+  "voz": "en",
+  "pack": "w",
+  "id": "esa",
+  "texto": "That’s a W."
+ },
+ {
+  "voz": "en",
+  "pack": "w",
+  "id": "rescate",
+  "texto": "You saved the letter W!"
+ },
+ {
+  "voz": "en",
+  "pack": "w",
+  "id": "dino",
+  "texto": "Willa hatched! Willa starts with W!"
+ },
+ {
+  "voz": "en",
+  "pack": "w",
+  "id": "p_watermelon",
+  "texto": "Watermelon.",
+  "decir": [
+   "Look! ‖Watermelon."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "w",
+  "id": "de_watermelon",
+  "texto": "W is for watermelon."
+ },
+ {
+  "voz": "en",
+  "pack": "w",
+  "id": "p_wolf",
+  "texto": "Wolf.",
+  "decir": [
+   "Look! ‖Wolf."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "w",
+  "id": "de_wolf",
+  "texto": "W is for wolf."
+ },
+ {
+  "voz": "en",
+  "pack": "w",
+  "id": "p_window",
+  "texto": "Window.",
+  "decir": [
+   "Look! ‖Window."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "w",
+  "id": "de_window",
+  "texto": "W is for window."
+ },
+ {
+  "voz": "en",
+  "pack": "w",
+  "id": "p_worm",
+  "texto": "Worm.",
+  "decir": [
+   "Look! ‖Worm."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "w",
+  "id": "de_worm",
+  "texto": "W is for worm."
+ },
+ {
+  "voz": "en",
+  "pack": "w",
+  "id": "p_web",
+  "texto": "Web.",
+  "decir": [
+   "Look! ‖Web."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "k",
+  "id": "nombre",
+  "texto": "K.",
+  "decir": [
+   "This is the letter… ‖K.",
+   "Look! ‖K.",
+   "Kay."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "k",
+  "id": "esta",
+  "texto": "This is the letter K!"
+ },
+ {
+  "voz": "en",
+  "pack": "k",
+  "id": "suena",
+  "texto": "K, just like C… k, k, koala!",
+  "decir": [
+   "K, just like C… k-k-k-koala!",
+   "K sounds just like C: koala, kite, key!"
+  ],
+  "consejo": "La misma toma que la C. NUNCA «kuh» ni el nombre «kay». En el texto, «k» es el SONIDO, no el nombre."
+ },
+ {
+  "voz": "en",
+  "pack": "k",
+  "id": "may",
+  "texto": "This is big K."
+ },
+ {
+  "voz": "en",
+  "pack": "k",
+  "id": "min",
+  "texto": "And this is little K."
+ },
+ {
+  "voz": "en",
+  "pack": "k",
+  "id": "traza",
+  "texto": "Let’s write the letter K!"
+ },
+ {
+  "voz": "en",
+  "pack": "k",
+  "id": "atrapa",
+  "texto": "Catch the K! K is for koala!"
+ },
+ {
+  "voz": "en",
+  "pack": "k",
+  "id": "explota",
+  "texto": "Pop the K! K is for koala!"
+ },
+ {
+  "voz": "en",
+  "pack": "k",
+  "id": "toca",
+  "texto": "Tap the K! K is for koala!"
+ },
+ {
+  "voz": "en",
+  "pack": "k",
+  "id": "lanza",
+  "texto": "Throw the K! K is for koala!"
+ },
+ {
+  "voz": "en",
+  "pack": "k",
+  "id": "cual",
+  "texto": "Which one starts with K?"
+ },
+ {
+  "voz": "en",
+  "pack": "k",
+  "id": "esa",
+  "texto": "That’s a K."
+ },
+ {
+  "voz": "en",
+  "pack": "k",
+  "id": "rescate",
+  "texto": "You saved the letter K!"
+ },
+ {
+  "voz": "en",
+  "pack": "k",
+  "id": "dino",
+  "texto": "Kip hatched! Kip starts with K!"
+ },
+ {
+  "voz": "en",
+  "pack": "k",
+  "id": "p_koala",
+  "texto": "Koala.",
+  "decir": [
+   "Look! ‖Koala."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "k",
+  "id": "de_koala",
+  "texto": "K is for koala."
+ },
+ {
+  "voz": "en",
+  "pack": "k",
+  "id": "p_kite",
+  "texto": "Kite.",
+  "decir": [
+   "Look! ‖Kite."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "k",
+  "id": "de_kite",
+  "texto": "K is for kite."
+ },
+ {
+  "voz": "en",
+  "pack": "k",
+  "id": "p_key",
+  "texto": "Key.",
+  "decir": [
+   "Look! ‖Key."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "k",
+  "id": "de_key",
+  "texto": "K is for key."
+ },
+ {
+  "voz": "en",
+  "pack": "k",
+  "id": "p_kangaroo",
+  "texto": "Kangaroo.",
+  "decir": [
+   "Look! ‖Kangaroo."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "k",
+  "id": "de_kangaroo",
+  "texto": "K is for kangaroo."
+ },
+ {
+  "voz": "en",
+  "pack": "k",
+  "id": "p_kid",
+  "texto": "Kid.",
+  "decir": [
+   "Look! ‖Kid."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "j",
+  "id": "nombre",
+  "texto": "J.",
+  "decir": [
+   "This is the letter… ‖J.",
+   "Look! ‖J.",
+   "Jay."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "j",
+  "id": "esta",
+  "texto": "This is the letter J!"
+ },
+ {
+  "voz": "en",
+  "pack": "j",
+  "id": "suena",
+  "texto": "J says juh. Juh, juh, jellyfish!",
+  "decir": [
+   "J… j-j-j-jellyfish!",
+   "Listen to the J: jellyfish, juice, jeans!"
+  ],
+  "consejo": "Con golpe, como «jeans». No «yuh». La «uh» de detrás es inevitable: que sea mínima."
+ },
+ {
+  "voz": "en",
+  "pack": "j",
+  "id": "may",
+  "texto": "This is big J."
+ },
+ {
+  "voz": "en",
+  "pack": "j",
+  "id": "min",
+  "texto": "And this is little J."
+ },
+ {
+  "voz": "en",
+  "pack": "j",
+  "id": "traza",
+  "texto": "Let’s write the letter J!"
+ },
+ {
+  "voz": "en",
+  "pack": "j",
+  "id": "atrapa",
+  "texto": "Catch the J! J is for jellyfish!"
+ },
+ {
+  "voz": "en",
+  "pack": "j",
+  "id": "explota",
+  "texto": "Pop the J! J is for jellyfish!"
+ },
+ {
+  "voz": "en",
+  "pack": "j",
+  "id": "toca",
+  "texto": "Tap the J! J is for jellyfish!"
+ },
+ {
+  "voz": "en",
+  "pack": "j",
+  "id": "lanza",
+  "texto": "Throw the J! J is for jellyfish!"
+ },
+ {
+  "voz": "en",
+  "pack": "j",
+  "id": "cual",
+  "texto": "Which one starts with J?"
+ },
+ {
+  "voz": "en",
+  "pack": "j",
+  "id": "esa",
+  "texto": "That’s a J."
+ },
+ {
+  "voz": "en",
+  "pack": "j",
+  "id": "rescate",
+  "texto": "You saved the letter J!"
+ },
+ {
+  "voz": "en",
+  "pack": "j",
+  "id": "dino",
+  "texto": "Jet hatched! Jet starts with J!"
+ },
+ {
+  "voz": "en",
+  "pack": "j",
+  "id": "p_jellyfish",
+  "texto": "Jellyfish.",
+  "decir": [
+   "Look! ‖Jellyfish."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "j",
+  "id": "de_jellyfish",
+  "texto": "J is for jellyfish."
+ },
+ {
+  "voz": "en",
+  "pack": "j",
+  "id": "p_juice",
+  "texto": "Juice.",
+  "decir": [
+   "Look! ‖Juice."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "j",
+  "id": "de_juice",
+  "texto": "J is for juice."
+ },
+ {
+  "voz": "en",
+  "pack": "j",
+  "id": "p_jeans",
+  "texto": "Jeans.",
+  "decir": [
+   "Look! ‖Jeans."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "j",
+  "id": "de_jeans",
+  "texto": "J is for jeans."
+ },
+ {
+  "voz": "en",
+  "pack": "j",
+  "id": "p_jar",
+  "texto": "Jar.",
+  "decir": [
+   "Look! ‖Jar."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "j",
+  "id": "de_jar",
+  "texto": "J is for jar."
+ },
+ {
+  "voz": "en",
+  "pack": "j",
+  "id": "p_jet",
+  "texto": "Jet.",
+  "decir": [
+   "Look! ‖Jet."
+  ],
+  "solo_para": "armar palabras"
+ },
+ {
+  "voz": "en",
+  "pack": "u",
+  "id": "nombre",
+  "texto": "U.",
+  "decir": [
+   "This is the letter… ‖U.",
+   "Look! ‖U.",
+   "You."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "u",
+  "id": "esta",
+  "texto": "This is the letter U!"
+ },
+ {
+  "voz": "en",
+  "pack": "u",
+  "id": "suena",
+  "texto": "U says uh. Uh, uh, umbrella!",
+  "decir": [
+   "U says… uh. Uh… umbrella! Uh… up!",
+   "Listen to the U: umbrella, up, underwear!"
+  ],
+  "consejo": "Como la primera vocal de «umbrella». NUNCA «oo» ni «you»."
+ },
+ {
+  "voz": "en",
+  "pack": "u",
+  "id": "may",
+  "texto": "This is big U."
+ },
+ {
+  "voz": "en",
+  "pack": "u",
+  "id": "min",
+  "texto": "And this is little U."
+ },
+ {
+  "voz": "en",
+  "pack": "u",
+  "id": "traza",
+  "texto": "Let’s write the letter U!"
+ },
+ {
+  "voz": "en",
+  "pack": "u",
+  "id": "atrapa",
+  "texto": "Catch the U! U is for umbrella!"
+ },
+ {
+  "voz": "en",
+  "pack": "u",
+  "id": "explota",
+  "texto": "Pop the U! U is for umbrella!"
+ },
+ {
+  "voz": "en",
+  "pack": "u",
+  "id": "toca",
+  "texto": "Tap the U! U is for umbrella!"
+ },
+ {
+  "voz": "en",
+  "pack": "u",
+  "id": "lanza",
+  "texto": "Throw the U! U is for umbrella!"
+ },
+ {
+  "voz": "en",
+  "pack": "u",
+  "id": "cual",
+  "texto": "Which one starts with U?"
+ },
+ {
+  "voz": "en",
+  "pack": "u",
+  "id": "esa",
+  "texto": "That’s a U."
+ },
+ {
+  "voz": "en",
+  "pack": "u",
+  "id": "rescate",
+  "texto": "You saved the letter U!"
+ },
+ {
+  "voz": "en",
+  "pack": "u",
+  "id": "dino",
+  "texto": "Upsy hatched! Upsy starts with U!"
+ },
+ {
+  "voz": "en",
+  "pack": "u",
+  "id": "p_umbrella",
+  "texto": "Umbrella.",
+  "decir": [
+   "Look! ‖Umbrella."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "u",
+  "id": "de_umbrella",
+  "texto": "U is for umbrella."
+ },
+ {
+  "voz": "en",
+  "pack": "u",
+  "id": "p_up",
+  "texto": "Up.",
+  "decir": [
+   "Look! ‖Up."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "u",
+  "id": "de_up",
+  "texto": "U is for up."
+ },
+ {
+  "voz": "en",
+  "pack": "u",
+  "id": "p_underwear",
+  "texto": "Underwear.",
+  "decir": [
+   "Look! ‖Underwear."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "u",
+  "id": "de_underwear",
+  "texto": "U is for underwear."
+ },
+ {
+  "voz": "en",
+  "pack": "x",
+  "id": "nombre",
+  "texto": "X.",
+  "decir": [
+   "This is the letter… ‖X.",
+   "Look! ‖X.",
+   "Ex."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "x",
+  "id": "esta",
+  "texto": "This is the letter X!"
+ },
+ {
+  "voz": "en",
+  "pack": "x",
+  "id": "suena",
+  "texto": "Listen to the X at the end: fox… box… six!",
+  "decir": [
+   "Listen to the X at the end: fox, box, six!"
+  ],
+  "consejo": "No se pide suelto: se oye al final de «fox… box… six». No escribir «foxxx»: la voz puede leer «XXX»."
+ },
+ {
+  "voz": "en",
+  "pack": "x",
+  "id": "may",
+  "texto": "This is big X."
+ },
+ {
+  "voz": "en",
+  "pack": "x",
+  "id": "min",
+  "texto": "And this is little X."
+ },
+ {
+  "voz": "en",
+  "pack": "x",
+  "id": "traza",
+  "texto": "Let’s write the letter X!"
+ },
+ {
+  "voz": "en",
+  "pack": "x",
+  "id": "atrapa",
+  "texto": "Catch the X, like in fox!"
+ },
+ {
+  "voz": "en",
+  "pack": "x",
+  "id": "explota",
+  "texto": "Pop the X, like in fox!"
+ },
+ {
+  "voz": "en",
+  "pack": "x",
+  "id": "toca",
+  "texto": "Tap the X, like in fox!"
+ },
+ {
+  "voz": "en",
+  "pack": "x",
+  "id": "lanza",
+  "texto": "Throw the X, like in fox!"
+ },
+ {
+  "voz": "en",
+  "pack": "x",
+  "id": "cual",
+  "texto": "Which one ends with X?"
+ },
+ {
+  "voz": "en",
+  "pack": "x",
+  "id": "esa",
+  "texto": "That’s an X."
+ },
+ {
+  "voz": "en",
+  "pack": "x",
+  "id": "rescate",
+  "texto": "You saved the letter X!"
+ },
+ {
+  "voz": "en",
+  "pack": "x",
+  "id": "dino",
+  "texto": "Rex hatched! Rex ends with X!"
+ },
+ {
+  "voz": "en",
+  "pack": "x",
+  "id": "p_fox",
+  "texto": "Fox.",
+  "decir": [
+   "Look! ‖Fox."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "x",
+  "id": "de_fox",
+  "texto": "Fox ends with X."
+ },
+ {
+  "voz": "en",
+  "pack": "x",
+  "id": "p_box",
+  "texto": "Box.",
+  "decir": [
+   "Look! ‖Box."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "x",
+  "id": "de_box",
+  "texto": "Box ends with X."
+ },
+ {
+  "voz": "en",
+  "pack": "x",
+  "id": "p_six",
+  "texto": "Six.",
+  "decir": [
+   "Look! ‖Six."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "x",
+  "id": "de_six",
+  "texto": "Six ends with X."
+ },
+ {
+  "voz": "en",
+  "pack": "x",
+  "id": "p_t-rex",
+  "texto": "T-rex.",
+  "decir": [
+   "Look! ‖T-rex.",
+   "Look! ‖Tee rex."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "x",
+  "id": "de_t-rex",
+  "texto": "T-rex ends with X."
+ },
+ {
+  "voz": "en",
+  "pack": "z",
+  "id": "nombre",
+  "texto": "Z.",
+  "decir": [
+   "This is the letter… ‖Z.",
+   "Look! ‖Z.",
+   "Zee."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "z",
+  "id": "esta",
+  "texto": "This is the letter Z!"
+ },
+ {
+  "voz": "en",
+  "pack": "z",
+  "id": "suena",
+  "texto": "Z says zzz. Zzz, zzz, zebra!",
+  "decir": [
+   "Z says zzzz, like a bee. Zzzzebra!",
+   "Listen to the Z: zebra, zero, zap!"
+  ],
+  "consejo": "Que zumbe como una abeja; en EE. UU. es «zee», nunca «zed»."
+ },
+ {
+  "voz": "en",
+  "pack": "z",
+  "id": "may",
+  "texto": "This is big Z."
+ },
+ {
+  "voz": "en",
+  "pack": "z",
+  "id": "min",
+  "texto": "And this is little Z."
+ },
+ {
+  "voz": "en",
+  "pack": "z",
+  "id": "traza",
+  "texto": "Let’s write the letter Z!"
+ },
+ {
+  "voz": "en",
+  "pack": "z",
+  "id": "atrapa",
+  "texto": "Catch the Z! Z is for zebra!"
+ },
+ {
+  "voz": "en",
+  "pack": "z",
+  "id": "explota",
+  "texto": "Pop the Z! Z is for zebra!"
+ },
+ {
+  "voz": "en",
+  "pack": "z",
+  "id": "toca",
+  "texto": "Tap the Z! Z is for zebra!"
+ },
+ {
+  "voz": "en",
+  "pack": "z",
+  "id": "lanza",
+  "texto": "Throw the Z! Z is for zebra!"
+ },
+ {
+  "voz": "en",
+  "pack": "z",
+  "id": "cual",
+  "texto": "Which one starts with Z?"
+ },
+ {
+  "voz": "en",
+  "pack": "z",
+  "id": "esa",
+  "texto": "That’s a Z."
+ },
+ {
+  "voz": "en",
+  "pack": "z",
+  "id": "rescate",
+  "texto": "You saved the letter Z!"
+ },
+ {
+  "voz": "en",
+  "pack": "z",
+  "id": "dino",
+  "texto": "Zippy hatched! Zippy starts with Z!"
+ },
+ {
+  "voz": "en",
+  "pack": "z",
+  "id": "p_zebra",
+  "texto": "Zebra.",
+  "decir": [
+   "Look! ‖Zebra."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "z",
+  "id": "de_zebra",
+  "texto": "Z is for zebra."
+ },
+ {
+  "voz": "en",
+  "pack": "z",
+  "id": "p_zero",
+  "texto": "Zero.",
+  "decir": [
+   "Look! ‖Zero."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "z",
+  "id": "de_zero",
+  "texto": "Z is for zero."
+ },
+ {
+  "voz": "en",
+  "pack": "z",
+  "id": "p_zap",
+  "texto": "Zap.",
+  "decir": [
+   "Look! ‖Zap."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "z",
+  "id": "de_zap",
+  "texto": "Z is for zap."
+ },
+ {
+  "voz": "en",
+  "pack": "y",
+  "id": "nombre",
+  "texto": "Y.",
+  "decir": [
+   "This is the letter… ‖Y.",
+   "Look! ‖Y.",
+   "Why."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "y",
+  "id": "esta",
+  "texto": "This is the letter Y!"
+ },
+ {
+  "voz": "en",
+  "pack": "y",
+  "id": "suena",
+  "texto": "Y says yuh. Yuh, yuh, yo-yo!",
+  "decir": [
+   "Y… y-y-y-yo-yo!",
+   "Listen to the Y: yo-yo, yarn, yawn!"
+  ],
+  "consejo": "Suave, sin golpe: que «yo-yo» no suene «jo-jo». La «uh» de detrás es inevitable: que sea mínima."
+ },
+ {
+  "voz": "en",
+  "pack": "y",
+  "id": "may",
+  "texto": "This is big Y."
+ },
+ {
+  "voz": "en",
+  "pack": "y",
+  "id": "min",
+  "texto": "And this is little Y."
+ },
+ {
+  "voz": "en",
+  "pack": "y",
+  "id": "traza",
+  "texto": "Let’s write the letter Y!"
+ },
+ {
+  "voz": "en",
+  "pack": "y",
+  "id": "atrapa",
+  "texto": "Catch the Y! Y is for yo-yo!"
+ },
+ {
+  "voz": "en",
+  "pack": "y",
+  "id": "explota",
+  "texto": "Pop the Y! Y is for yo-yo!"
+ },
+ {
+  "voz": "en",
+  "pack": "y",
+  "id": "toca",
+  "texto": "Tap the Y! Y is for yo-yo!"
+ },
+ {
+  "voz": "en",
+  "pack": "y",
+  "id": "lanza",
+  "texto": "Throw the Y! Y is for yo-yo!"
+ },
+ {
+  "voz": "en",
+  "pack": "y",
+  "id": "cual",
+  "texto": "Which one starts with Y?"
+ },
+ {
+  "voz": "en",
+  "pack": "y",
+  "id": "esa",
+  "texto": "That’s a Y."
+ },
+ {
+  "voz": "en",
+  "pack": "y",
+  "id": "rescate",
+  "texto": "You saved the letter Y!"
+ },
+ {
+  "voz": "en",
+  "pack": "y",
+  "id": "dino",
+  "texto": "Yumi hatched! Yumi starts with Y!"
+ },
+ {
+  "voz": "en",
+  "pack": "y",
+  "id": "p_yo-yo",
+  "texto": "Yo-yo.",
+  "decir": [
+   "Look! ‖Yo-yo."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "y",
+  "id": "de_yo-yo",
+  "texto": "Y is for yo-yo."
+ },
+ {
+  "voz": "en",
+  "pack": "y",
+  "id": "p_yarn",
+  "texto": "Yarn.",
+  "decir": [
+   "Look! ‖Yarn."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "y",
+  "id": "de_yarn",
+  "texto": "Y is for yarn."
+ },
+ {
+  "voz": "en",
+  "pack": "y",
+  "id": "p_yawn",
+  "texto": "Yawn.",
+  "decir": [
+   "Look! ‖Yawn."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "y",
+  "id": "de_yawn",
+  "texto": "Y is for yawn."
+ },
+ {
+  "voz": "en",
+  "pack": "q",
+  "id": "nombre",
+  "texto": "Q.",
+  "decir": [
+   "This is the letter… ‖Q.",
+   "Look! ‖Q.",
+   "Cue."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "q",
+  "id": "esta",
+  "texto": "This is the letter Q!"
+ },
+ {
+  "voz": "en",
+  "pack": "q",
+  "id": "suena",
+  "texto": "Q and U say kwuh. Kwuh, kwuh, queen!",
+  "decir": [
+   "Q always goes with U. Kw… kw… queen!",
+   "Q always goes with U: queen, question, quiet!"
+  ],
+  "consejo": "Siempre con la u: «kw». La «uh» de detrás es inevitable: que sea mínima."
+ },
+ {
+  "voz": "en",
+  "pack": "q",
+  "id": "may",
+  "texto": "This is big Q."
+ },
+ {
+  "voz": "en",
+  "pack": "q",
+  "id": "min",
+  "texto": "And this is little Q."
+ },
+ {
+  "voz": "en",
+  "pack": "q",
+  "id": "traza",
+  "texto": "Let’s write the letter Q!"
+ },
+ {
+  "voz": "en",
+  "pack": "q",
+  "id": "atrapa",
+  "texto": "Catch the Q! Q is for queen!"
+ },
+ {
+  "voz": "en",
+  "pack": "q",
+  "id": "explota",
+  "texto": "Pop the Q! Q is for queen!"
+ },
+ {
+  "voz": "en",
+  "pack": "q",
+  "id": "toca",
+  "texto": "Tap the Q! Q is for queen!"
+ },
+ {
+  "voz": "en",
+  "pack": "q",
+  "id": "lanza",
+  "texto": "Throw the Q! Q is for queen!"
+ },
+ {
+  "voz": "en",
+  "pack": "q",
+  "id": "cual",
+  "texto": "Which one starts with Q?"
+ },
+ {
+  "voz": "en",
+  "pack": "q",
+  "id": "esa",
+  "texto": "That’s a Q."
+ },
+ {
+  "voz": "en",
+  "pack": "q",
+  "id": "rescate",
+  "texto": "You saved the letter Q!"
+ },
+ {
+  "voz": "en",
+  "pack": "q",
+  "id": "dino",
+  "texto": "Quacky hatched! Quacky starts with Q!"
+ },
+ {
+  "voz": "en",
+  "pack": "q",
+  "id": "p_queen",
+  "texto": "Queen.",
+  "decir": [
+   "Look! ‖Queen."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "q",
+  "id": "de_queen",
+  "texto": "Q is for queen."
+ },
+ {
+  "voz": "en",
+  "pack": "q",
+  "id": "p_question",
+  "texto": "Question.",
+  "decir": [
+   "Look! ‖Question."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "q",
+  "id": "de_question",
+  "texto": "Q is for question."
+ },
+ {
+  "voz": "en",
+  "pack": "q",
+  "id": "p_quiet",
+  "texto": "Quiet.",
+  "decir": [
+   "Look! ‖Quiet."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "q",
+  "id": "de_quiet",
+  "texto": "Q is for quiet."
+ },
+ {
+  "voz": "en",
+  "pack": "v",
+  "id": "nombre",
+  "texto": "V.",
+  "decir": [
+   "This is the letter… ‖V.",
+   "Look! ‖V.",
+   "Vee."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "v",
+  "id": "esta",
+  "texto": "This is the letter V!"
+ },
+ {
+  "voz": "en",
+  "pack": "v",
+  "id": "suena",
+  "texto": "V says vvv. Vvv, vvv, volcano!",
+  "decir": [
+   "V says vvvv… vvvvolcano!",
+   "Listen to the V: volcano, van, violin!"
+  ],
+  "consejo": "Con dientes y labio, que vibre. Comprobar que no suena a b."
+ },
+ {
+  "voz": "en",
+  "pack": "v",
+  "id": "may",
+  "texto": "This is big V."
+ },
+ {
+  "voz": "en",
+  "pack": "v",
+  "id": "min",
+  "texto": "And this is little V."
+ },
+ {
+  "voz": "en",
+  "pack": "v",
+  "id": "traza",
+  "texto": "Let’s write the letter V!"
+ },
+ {
+  "voz": "en",
+  "pack": "v",
+  "id": "atrapa",
+  "texto": "Catch the V! V is for volcano!"
+ },
+ {
+  "voz": "en",
+  "pack": "v",
+  "id": "explota",
+  "texto": "Pop the V! V is for volcano!"
+ },
+ {
+  "voz": "en",
+  "pack": "v",
+  "id": "toca",
+  "texto": "Tap the V! V is for volcano!"
+ },
+ {
+  "voz": "en",
+  "pack": "v",
+  "id": "lanza",
+  "texto": "Throw the V! V is for volcano!"
+ },
+ {
+  "voz": "en",
+  "pack": "v",
+  "id": "cual",
+  "texto": "Which one starts with V?"
+ },
+ {
+  "voz": "en",
+  "pack": "v",
+  "id": "esa",
+  "texto": "That’s a V."
+ },
+ {
+  "voz": "en",
+  "pack": "v",
+  "id": "rescate",
+  "texto": "You saved the letter V!"
+ },
+ {
+  "voz": "en",
+  "pack": "v",
+  "id": "dino",
+  "texto": "Victor hatched! Victor starts with V!"
+ },
+ {
+  "voz": "en",
+  "pack": "v",
+  "id": "p_volcano",
+  "texto": "Volcano.",
+  "decir": [
+   "Look! ‖Volcano."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "v",
+  "id": "de_volcano",
+  "texto": "V is for volcano."
+ },
+ {
+  "voz": "en",
+  "pack": "v",
+  "id": "p_van",
+  "texto": "Van.",
+  "decir": [
+   "Look! ‖Van."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "v",
+  "id": "de_van",
+  "texto": "V is for van."
+ },
+ {
+  "voz": "en",
+  "pack": "v",
+  "id": "p_violin",
+  "texto": "Violin.",
+  "decir": [
+   "Look! ‖Violin."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "v",
+  "id": "de_violin",
+  "texto": "V is for violin."
+ },
+ {
+  "voz": "en",
+  "pack": "v",
+  "id": "p_vest",
+  "texto": "Vest.",
+  "decir": [
+   "Look! ‖Vest."
+  ]
+ },
+ {
+  "voz": "en",
+  "pack": "v",
+  "id": "de_vest",
+  "texto": "V is for vest."
+ }
+]

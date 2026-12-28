@@ -3,13 +3,14 @@
 globalThis.J = globalThis.J || {};
 {
   /* J.hayIngles: ¿se enseña a todos el selector «Español | English» de la portada? Se pone en un solo sitio, el primer guion de index.html (así la pantalla de
-     carga ya le deja sitio y nada salta). Mientras no haya voces inglesas, solo lo ve quien abre el juego con ?idioma o con ?en. */
+     carga ya le deja sitio y nada salta). Con false, solo lo ve quien abre el juego con ?idioma o con ?en. */
   J.hayIngles = !!J.hayIngles;
   const CLAVE = 'rapi-idioma', q = location.search, pide = q.match(/[?&](?:idioma=)?(es|en)\b/); let id = null; // la dirección manda sobre lo elegido otro día; igual en index.html
   try { id = localStorage.getItem(CLAVE); } catch {}
   if (pide) id = pide[1];
   J.idioma = 'es';
   J.eligeIdioma = J.hayIngles || id === 'en' || !!pide || /[?&]idioma\b/.test(q); // quien ya está en inglés siempre puede volver
+  J.quizaIngles = J.hayIngles && id === null && /^en\b/i.test(globalThis.navigator?.language || ''); // aparato en inglés y aún no ha elegido: sigue en español, pero «English» llama un poco la primera vez
   globalThis.document?.documentElement?.classList?.toggle('dos-idiomas', J.eligeIdioma);
   /* Un texto en el idioma del juego. La clave es el texto en español, con huecos {0}, {1}… para los datos: J.t('¡Hola, {0}!', nombre) */
   J.t = (s, ...v) => (J.textos?.[s] ?? s).replace(/\{(\d)\}/g, (_, n) => v[n]);

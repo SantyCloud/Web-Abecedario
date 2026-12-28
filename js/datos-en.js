@@ -274,7 +274,7 @@
     "Para dominar una letra tiene que acertarla de memoria en tres días distintos.": "A letter counts as “Knows it well” once your child gets it right from memory on three different days.",
     "En la tableta y el celular": "On your tablet or phone",
     "Para jugar a pantalla completa, como una aplicación: en iPad o iPhone abre el juego en Safari y toca Compartir y «Añadir a pantalla de inicio»; en Android, el menú de Chrome y «Añadir a pantalla de inicio».": "To play full screen, like an app: on iPad or iPhone, open the game in Safari, tap Share and then “Add to Home Screen.” On Android, open the Chrome menu and tap “Add to Home screen.”",
-    "En iPad y iPhone, el icono guarda su propio progreso: ponlo antes de que empiece a jugar o tráele una copia.": "On iPad and iPhone, the Home Screen icon keeps its own progress. Add it before your child starts playing, or bring a copy over to it.",
+    "En iPad y iPhone, el icono guarda su propio progreso: ponlo antes de que empiece a jugar o tráele una copia.": "On iPad and iPhone, the Home Screen icon keeps its own language and progress. Add it before your child starts playing, or bring a copy over to it. The first time you open the icon, choose English on the title screen.",
     "Para que no se salga sin querer: «Acceso guiado» en iPad y iPhone (Ajustes, Accesibilidad) o «Fijar pantalla» en Android.": "To keep your child from leaving the game by accident, turn on Guided Access on iPad and iPhone (Settings, Accessibility) or app pinning on Android.",
     "Todo seguido": "Play all",
     "Oír todo el abecedario": "Hear the whole alphabet",
