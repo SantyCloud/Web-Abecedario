@@ -94,26 +94,40 @@ globalThis.J = globalThis.J || {};
   ];
   J.mundos.forEach((m, n) => { m.n = n; m.letras = m.letras.split(' '); m.letras.forEach(id => { J.L[id].mundo = n; }); });
 
+  /* Con quién se juega. Todos corren igual; el progreso es el mismo. */
+  J.personajes = [
+    { id: 'rapi', nombre: 'Rapi', que: 'raptor', color: '#ff7447' }, { id: 'lulu', nombre: 'Lulú', que: 'ajolote', color: '#ff8fc0' },
+    { id: 'capi', nombre: 'Capi', que: 'capibara', color: '#c98a55' }, { id: 'mimi', nombre: 'Mimi', que: 'gatita unicornio', color: '#c9a2ff' },
+    { id: 'draki', nombre: 'Draki', que: 'dragoncito', color: '#38a8ff' },
+  ];
+  J.P = Object.fromEntries(J.personajes.map(x => [x.id, x]));
+  /* Colores de los mundos: los de siempre o en rosa. */
+  J.temas = [{ id: 'aventura', nombre: 'Aventura' }, { id: 'rosita', nombre: 'Rosita' }];
+  /* Un squishy por letra: se gana al aprenderla y su palabra empieza por ella (o la lleva dentro). Las palabras ya tienen voz. */
+  J.squishies = { a: 'abeja', e: 'elefante', i: 'iman', o: 'oso', u: 'unicornio', m: 'mono', p: 'pulpo', s: 'sandia', l: 'luna', t: 'tortuga', d: 'delfin', n: 'nube', f: 'foca', r: 'rana', c: 'conejo',
+    b: 'ballena', g: 'gato', h: 'helado', j: 'jirafa', nn: 'pina', v: 'vaca', q: 'queso', z: 'zorro', y: 'yoyo', k: 'koala', x: 'taxi', w: 'sandwich' };
+
   /* Taller: cosas que se compran con rayitos o se ganan a los jefes. */
   J.tienda = {
     casco: [
       { id: 'clasico', nombre: 'Clásico', precio: 0 }, { id: 'aviador', nombre: 'Aviador', precio: 60 },
+      { id: 'lazo', nombre: 'Lazo', precio: 80 }, { id: 'flores', nombre: 'Flores', precio: 160 }, { id: 'unicornio', nombre: 'Unicornio', precio: 360 },
       { id: 'pirata', nombre: 'Pirata', precio: 120 }, { id: 'vikingo', nombre: 'Vikingo', precio: 200 },
       { id: 'mago', nombre: 'Mago', precio: 300 }, { id: 'rey', nombre: 'Corona', precio: 450 },
       { id: 'astronauta', nombre: 'Astronauta', precio: 600 },
     ],
     color: [
-      { id: 'coral', nombre: 'Coral', precio: 0 }, { id: 'lima', nombre: 'Lima', precio: 40 },
+      { id: 'coral', nombre: 'Coral', precio: 0 }, { id: 'lima', nombre: 'Lima', precio: 40 }, { id: 'rosa', nombre: 'Rosa', precio: 60 },
       { id: 'violeta', nombre: 'Violeta', precio: 120 }, { id: 'turquesa', nombre: 'Turquesa', precio: 220 },
       { id: 'dorado', nombre: 'Dorado', precio: 500 },
     ],
     patines: [
-      { id: 'amarillo', nombre: 'Rápidos', precio: 0 }, { id: 'fuego', nombre: 'De fuego', precio: 100 },
+      { id: 'amarillo', nombre: 'Rápidos', precio: 0 }, { id: 'fuego', nombre: 'De fuego', precio: 100 }, { id: 'corazones', nombre: 'Corazones', precio: 150 },
       { id: 'hielo', nombre: 'De hielo', precio: 200 }, { id: 'neon', nombre: 'De neón', precio: 350 },
       { id: 'cohete', nombre: 'Cohete', precio: 480 },
     ],
     estela: [
-      { id: 'polvo', nombre: 'Polvo', precio: 0 }, { id: 'estrellas', nombre: 'Estrellas', precio: 40 },
+      { id: 'polvo', nombre: 'Polvo', precio: 0 }, { id: 'estrellas', nombre: 'Estrellas', precio: 40 }, { id: 'corazones', nombre: 'Corazones', precio: 90 },
       { id: 'burbujas', nombre: 'Burbujas', precio: 130 }, { id: 'arcoiris', nombre: 'Arcoíris', precio: 260 },
       { id: 'fuego', nombre: 'Fuego', precio: 400 },
     ],

@@ -10,7 +10,7 @@ globalThis.J = globalThis.J || {};
   };
   /* Atributos para que una caja de HTML tenga figura: <button ${J.f3('globo', 'B|#f00')}>. Sin 3D no estorban. */
   J.f3 = (tipo, par = '') => `data-f3="${tipo}" data-par="${J.esc(par)}"`;
-  const puesto = (o = {}) => [o.casco || 'clasico', o.color || 'coral', o.patines || 'amarillo', o.estela || 'polvo'].join('|');
+  const puesto = (o = {}) => [o.casco || 'clasico', o.color || 'coral', o.patines || 'amarillo', o.estela || 'polvo', o.personaje || 'rapi'].join('|');
   /* Figuras: [nombre de la función, tipo en el motor, función que hace el hueco]. Si el motor aún no tiene ese tipo, se queda el dibujo. */
   const nuevas = {}, figura = (nombre, tipo, hace) => { nuevas[nombre] = (...a) => (J.tres.M.tipos[tipo] ? hace(...a) : A[nombre](...a)); };
   figura('rapi', 'rapi', (o = {}) => J.hueco('rapi', (o.pose || 'quieto') + '|' + puesto(o), [260, 240], { clase: 'rapi rapi-' + (o.pose || 'quieto') }));

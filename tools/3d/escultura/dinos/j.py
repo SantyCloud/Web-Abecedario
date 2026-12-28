@@ -1,5 +1,5 @@
 # Jojo: cuellilargo con manchas de jirafa y la lengua fuera
-m,cu,pe='#e0822f','#ff8a3d','#8a4a1f'; D=Dino('j','#ffd945',v='#fff3cc',g='#ffbe35',acento=m,iris='#8a4dff',mejilla='#ff7a5a')
+m,cu,pe='#c96a1e','#ff8a3d','#8a4a1f'; D=Dino('j','#ffd945',v='#fff3cc',g='#ffcb42',acento=m,iris='#8a4dff',mejilla='#ff7a5a')
 D.cola([[8,122,4,-22],[18,140,8,-20],[42,146,18,-12]],0)
 D.mas(tubo([[40,146,18,-10],[64,144,27,-3],[92,142,30,0],[112,122,20,4],[118,92,14.5,7],[121,60,13,10]]),k=8).patas([44,99],[57,116],alto=36,uñas=pe)
 for x,y,a,q in((107,54,-74,11),(104,69,-78,13),(101,85,-72,14),(95,101,-52,14),(80,112,-26,14),(62,114,-14,12)): D.pieza(cu,pincho(x,y,q+5,q+3,a,1,punta=.16),g='#ff7026',tri=130)

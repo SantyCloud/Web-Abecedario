@@ -13,7 +13,7 @@ def caja(p,c,b,r,R=None):
     q=p-V(*c); q=q@R if R is not None else q; q=np.abs(q)-(V(*b)-r); return largo(np.maximum(q,0))+np.minimum(q.max(-1),0)-r
 def cadena(p,pts,rs):
     """tubo suave por varios puntos; devuelve distancia y posición 0..n-1 a lo largo"""
-    d=np.full(len(p),9.);t=np.zeros(len(p))
+    d=np.full(len(p),1e3);t=np.zeros(len(p))
     for i in range(len(pts)-1):
         a,b=V(*pts[i]),V(*pts[i+1]); pa=p-a; ba=b-a; h=np.clip(pa@ba/(ba@ba),0,1); q=largo(pa-h[:,None]*ba)-(rs[i]+(rs[i+1]-rs[i])*h); m=q<d; d=np.where(m,q,d); t=np.where(m,i+h,t)
     return d,t

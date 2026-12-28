@@ -6,8 +6,9 @@ D.claro(el(101,158,27,27),0).letra(101,160,34)
 hoja=svg('M4 3C-2 -16 -22 -27 -40 -21C-37 -5 -20 8 4 3Z')
 for g,z,h in((pon2(hoja,26,144,1,20),lambda x,y:-3-.10*(26-x),'cola2'),(pon2(hoja,75,143,1.05,6),lambda x,y:19-.012*(75-x)**1.0*8+3*np.sin((75-x)*.08),'brazoI'),(espejo(pon2(hoja,75,143,1.05,-2),100.5),lambda x,y:19-.10*(x-126)+3*np.sin((x-126)*.08),'brazoD')):
     if h!='cola2': D.hueso(h,74 if h[-1]=='I' else 127,142,18)
-    v=trazo('M-2 -1C-14 -8 -24 -15 -34 -18',2.2); v={'cola2':pon2(v,26,144,1,20),'brazoI':pon2(v,75,143,1.05,6),'brazoD':espejo(pon2(v,75,143,1.05,-2),100.5)}[h]
-    D.pieza(hj,inflada(g,z,4,7),h,g=hj2,tri=240).pieza(ner,corte(inflada(g,z,4.6,7),extrude(v),.5),h,tri=90)
+    x0,y0,k,a={'cola2':(26,144,1,20),'brazoI':(75,143,1.05,6),'brazoD':(75,143,1.05,-2)}[h]; a=np.radians(a); v=[(x0+k*(X*np.cos(a)-Y*np.sin(a)),y0+k*(X*np.sin(a)+Y*np.cos(a)),q) for X,Y,q in((-5,-3,1.1),(-14,-8.5,1.3),(-24,-14.5,1.2),(-33,-18,.8))]
+    if h=='brazoD': v=espejo(v,100.5)
+    D.pieza(hj,inflada(g,z,4,7),h,g=hj2,tri=260).pieza(ner,tubo([[X,Y,q,float(z(X,Y))+3.7] for X,Y,q in v],n=3),h,tri=80)
 D.cabeza('frente',100,70,.97,0,z=18,formas=([E(0,-2,0,45,41,41),E(3,17,14,37,23,31)],12),ojos=dict(x=-17,y=-7,r=15.5,x2=24,y2=-7,r2=14.5),boca=(-9,17,23,17,11),nariz=(3,9,2,8),colorete=(-31,13,6.5),morro='M-28 27A32 23 0 1 1 36 27A32 23 0 1 1 -28 27Z',pest='#0f6b48',pivote=(0,32))
 D.pega(mezcla(D.c,D.mejilla,.78),D._plano(el(37,13,6.5,5)),'cabeza',alto=.55)
 # la corola se abre como un plato: arriba queda detrás y abajo pasa por delante del cuerpo

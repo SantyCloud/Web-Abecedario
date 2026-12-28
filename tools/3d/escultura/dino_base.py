@@ -80,9 +80,9 @@ def _suave(pts,n=4):
 def tubo(pts,z=0,n=4,aplasta=1):
     """tubo de grosor variable: [x,y,radio] o [x,y,radio,z] como en el dibujo. aplasta<1: más fino en z"""
     S=_suave(pts,n); C=np.stack([S[:,0],S[:,1],(S[:,3]+z)/aplasta],-1)
-    lo,hi=(C-S[:,2:3]).min(0)-9,(C+S[:,2:3]).max(0)+9 # lejos vale 9: no hace falta calcularlo
+    lo,hi=(C-S[:,2:3]).min(0)-9,(C+S[:,2:3]).max(0)+9 # lejos basta con saber por lo bajo cuánto falta
     def f(p,con_t=False):
-        q=p if aplasta==1 else p/V(1,1,aplasta); m=((q>lo)&(q<hi)).all(1); d,t=np.full(len(q),9.),np.zeros(len(q))
+        q=p if aplasta==1 else p/V(1,1,aplasta); m=((q>lo)&(q<hi)).all(1); d,t=9+largo(np.maximum(np.maximum(lo-q,q-hi),0)),np.zeros(len(q))
         if m.any(): d[m],t[m]=cadena(q[m],C,S[:,2])
         d*=min(aplasta,1); return (d,t/(len(C)-1)) if con_t else d
     return f
@@ -142,10 +142,11 @@ def cajon(f,lo=(-25,-25,-110),hi=(225,192,120),paso=7.):
     return lo-1,hi+1
 _TE=V(1,-1,-1,-1,-1,1,-1,1,-1,1,1,1).reshape(4,3)
 def grad_(f,P,e=.12): g=sum(evalua(f,P+q*e)[:,None]*q for q in _TE); return g/np.maximum(largo(g),1e-9)[:,None]
-def afina(v,t,Z,mide=2.6):
+def afina(v,t,Z,mide=2.6,mas=None):
     """parte en trozos los triángulos por donde pasa un cambio de color, para que el borde salga curvo y limpio"""
     m=np.full(len(t),Z is None)
     for z in Z or (): a=z[t]; m|=(a.min(1)<0)&(a.max(1)>0)
+    if mas is not None: m|=mas
     A=np.sort(np.concatenate([t[m][:,[0,1]],t[m][:,[1,2]],t[m][:,[2,0]]]),1); A=np.unique(A,axis=0); A=A[largo(v[A[:,0]]-v[A[:,1]])>mide]; D={(a,b):len(v)+i for i,(a,b) in enumerate(A.tolist())}; w=np.concatenate([v,(v[A[:,0]]+v[A[:,1]])/2]); T_=[]
     for a,b,c in t.tolist():
         x,y,z=[D.get((min(p,q),max(p,q))) for p,q in((a,b),(b,c),(c,a))]
@@ -188,7 +189,13 @@ def malla_(f,lo,hi,paso,tri,B=4,zonas=()):
     for ag in(4,6,8):
         if len(t)>tri*1.08: v,t=fs.simplify(np.asarray(v,np.float32),np.asarray(t,np.int32),target_reduction=1-tri/len(t),agg=ag)
     v=v.astype(float)
-    if zonas: v=v-np.clip(evalua(f,v),-paso,paso)[:,None]*grad_(f,v); v,t=afina(v,t,[z(v) for z in zonas])
+    if zonas:
+        v=v-np.clip(evalua(f,v),-paso,paso)[:,None]*grad_(f,v); Z=[z(v) for z in zonas]; m=np.zeros(len(t),bool)
+        for z,a in zip(zonas,Z): # rayas y huecos más finos que un triángulo: se parten antes
+            s=(a[t]<0).sum(1); h=(s==0)|(s==3)
+            for i,j in((0,1),(1,2),(2,0)): m|=h&((z((v[t[:,i]]+v[t[:,j]])/2)<0)!=(s==3))
+        if m.any(): v,t=afina(v,t,Z,mas=m); Z=[z(v) for z in zonas]
+        v,t=afina(v,t,Z)
     for _ in range(3): d=evalua(f,v); v=v-np.clip(d,-paso,paso)[:,None]*grad_(f,v)
     return v,grad_(f,v),t
 K_=5. # lo que mide 1 de máscara
@@ -237,7 +244,7 @@ class Dino:
         h=b-t; s.mas(E(x,b-.37*h,z,w,.375*h,w*fondo),k=.1); s.mas(tubo([[x,b-.45*h,w*.72,z],[x,t+w*.56,w*.56,z]]),k=w*.45); return s
     def pie(s,x,z=8,k=1,color=None,uñas=CREMA,mira=12):
         a=np.radians(mira); f=lambda p:np.maximum(u(elip(p,(x,181,z-3),(17*k,15*k,15*k)),elip(p,(x+9*k*np.sin(a),183,z+9*k),(16*k,11*k,17*k)),6*k),p[:,1]-188)
-        s.pieza(color,f,'base') if color else s.mas(f,'base',5)
+        s.pieza(color,f,'base',tri=430) if color else s.mas(f,'base',5)
         if uñas:
             for t in(-40,0,40): t=np.radians(t)+a; s.bola(uñas,x+9*k*np.sin(a)+14.5*k*np.sin(t),184.2,z+9*k+15.5*k*np.cos(t),4.6*k,4.2*k,4.4*k,'base',tapa=(np.sin(t),-.5,np.cos(t)))
         return s
@@ -254,7 +261,7 @@ class Dino:
         return s
     def brazo(s,pts,lado='D',z=24,k=4,dedos=True,color=None):
         """bracito del hombro (primer punto) a la mano, con tres dedos. lado: I = izquierda de la pantalla, D = derecha"""
-        P=[(*q[:3],(q[3] if len(q)>3 else 0)+z) for q in pts]; f=tubo(P); F=[f]; a,b=np.array(P[-2]),np.array(P[-1]); d=(b-a)[[0,1,3]]; d/=np.linalg.norm(d); r=b[2]; n=np.cross(d,V(0,0,1)); n/=max(np.linalg.norm(n),1e-6); c=b[[0,1,3]]
+        P=[(*q[:3],(q[3] if len(q)>3 else 0)+z) for q in pts]; f=tubo(P); F=[f]; a,b=np.array(P[-2],float),np.array(P[-1],float); d=(b-a)[[0,1,3]]; d/=np.linalg.norm(d); r=b[2]; n=np.cross(d,V(0,0,1)); n/=max(np.linalg.norm(n),1e-6); c=b[[0,1,3]]
         if dedos: F+=[(lambda q,g:(lambda p:caps(p,c+q*r*.3,g,r*.5,r*.42)))((d*np.cos(t)+n*np.sin(t)),c+(d*np.cos(t)+n*np.sin(t))*r*1.25) for t in(-.95,0,.95)]
         h=s.hueso('brazo'+lado,*np.array(P[0])[[0,1,3]]); g=junta(*F,k=r*.35); s.pieza(color,g,h) if color else s.mas(g,h,k); return s
     # ---- zonas de color de la piel (borde nítido) ----

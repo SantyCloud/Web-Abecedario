@@ -7,7 +7,7 @@ globalThis.J = globalThis.J || {};
     v: 1, t: 0, codigo: '', nombre: '', voz: 'mx', musica: 2, descanso: 20, todo: false, conocido: false,
     letras: {}, rayitos: 0,
     tiene: { casco: ['clasico'], color: ['coral'], patines: ['amarillo'], estela: ['polvo'] },
-    puesto: { casco: 'clasico', color: 'coral', patines: 'amarillo', estela: 'polvo' },
+    puesto: { casco: 'clasico', color: 'coral', patines: 'amarillo', estela: 'polvo', personaje: 'rapi' }, tema: 'aventura', eligio: false,
     pegatinas: {}, mundo: [], fondoMundo: 0, jefes: [], final: false, tiempo: {}, calentado: '',
     sabeCorrer: false, vioTaller: false, debe: '', puente: 0,
   });
@@ -15,6 +15,7 @@ globalThis.J = globalThis.J || {};
     const n = nuevo();
     if (!d || d.v !== 1) return n;
     for (const k in n) if (d[k] !== undefined && typeof d[k] === typeof n[k]) n[k] = d[k];
+    n.puesto = { ...nuevo().puesto, ...n.puesto };
     return n;
   };
   let local = null;
@@ -47,7 +48,7 @@ globalThis.J = globalThis.J || {};
     r.letras = { ...b.letras };
     for (const id in a.letras) { const x = a.letras[id], y = b.letras[id]; if (!y || x.paso > y.paso || (x.paso === y.paso && x.ok >= y.ok)) r.letras[id] = x; }
     r.jefes = [0, 1, 2, 3, 4].map(i => !!(a.jefes[i] || b.jefes[i]));
-    for (const k of ['final', 'conocido', 'sabeCorrer', 'vioTaller']) r[k] = a[k] || b[k];
+    for (const k of ['final', 'conocido', 'sabeCorrer', 'vioTaller', 'eligio']) r[k] = a[k] || b[k];
     r.tiene = Object.fromEntries(Object.keys(a.tiene).map(k => [k, [...new Set([...a.tiene[k], ...(b.tiene[k] || [])])]]));
     r.pegatinas = max(a.pegatinas, b.pegatinas); r.tiempo = max(a.tiempo, b.tiempo);
     r.calentado = a.calentado > b.calentado ? a.calentado : b.calentado;
@@ -79,6 +80,8 @@ globalThis.J = globalThis.J || {};
   };
   J.nivel = id => { const f = J.E.letras[id]; return !f || !f.paso ? 0 : f.fuerza >= 80 && f.dias.length >= 2 ? 3 : f.fuerza >= 45 ? 2 : 1; };
   J.rescatada = id => (J.E.letras[id]?.paso || 0) >= 4;
+  /* El squishy de una letra es suyo desde que la aprende; si la domina, brilla. */
+  J.tieneSquishy = id => (J.E.letras[id]?.paso || 0) >= 1;
   J.conocidas = () => J.letras.filter(l => J.rescatada(l.id)).map(l => l.id);
   J.siguiente = () => J.letras.find(l => !J.rescatada(l.id))?.id;
   J.abierta = id => {
