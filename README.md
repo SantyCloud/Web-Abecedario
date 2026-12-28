@@ -62,3 +62,11 @@ El progreso se guarda siempre en el aparato. Para llevarlo a otro, el juego pued
 3. Poner la dirección de la base (`https://….firebaseio.com`) en `J.NUBE`, al principio de `js/nube.js`.
 
 No se envía el nombre del niño. Quien conozca un código puede ver y cambiar ese progreso.
+
+## Portada en 3D (en prueba)
+
+Se ve añadiendo `?3d` a la dirección; sin eso, el juego abre la portada dibujada de siempre. Abajo hay un botón para alternar entre las dos. Si el aparato no puede con el 3D, se queda la dibujada.
+
+- `js/3d.js` es el paquete ya preparado (incluye [Three.js](https://threejs.org), licencia MIT). `3d/rapi.bin` y `3d/letras.bin` son las esculturas.
+- El código está en `tools/3d/`: `rapi.py` y `letras.py` esculpen las figuras (necesitan numpy, scipy, scikit-image, fast-simplification, fonttools y pillow, y guardan en `out/`); `modelos.js`, `rapi.js`, `selva.js` y `portada.js` montan la escena.
+- Para volver a prepararlo: `npm i three esbuild` y `npx esbuild portada.js --bundle --minify --outfile=../../js/3d.js`.

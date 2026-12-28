@@ -27,6 +27,22 @@ globalThis.J = globalThis.J || {};
       J.nuevaVisita = true; J.ir(J.E.conocido ? conCodigo() : 'historia');
     });
     p.al('.mayores-b', 'click', () => J.mayores());
+    if (J.quiere3d()) J.pon3d(p);
+  };
+  /* Portada en 3D (de momento solo con ?3d en la dirección): se carga aparte y, si algo falla, se queda la dibujada. */
+  J.quiere3d = () => /[?&]3d\b/.test(location.search);
+  let dibujo = false; // para comparar: el botón de abajo cambia entre 3D y dibujo
+  J.pon3d = async p => {
+    const cambia = J.n(`<button class="cambia-3d">${dibujo ? 'Ver en 3D' : 'Ver dibujo'}</button>`, p.el); p.al(cambia, 'click', () => { J.fx.toque(); dibujo = !dibujo; J.ir('titulo'); });
+    if (dibujo) return;
+    p.el.classList.add('espera3d');
+    try {
+      if (!J.portada3d) await new Promise((si, no) => { const s = document.createElement('script'); s.src = 'js/3d.js'; s.onload = si; s.onerror = no; document.head.append(s); });
+      const c = await J.portada3d(p.el); if (!p.vivo) return c.cierra();
+      c.alSaltar = (x, y) => { J.fx.rizo(); J.chispas(x, y, { n: 26, vel: 460 }); };
+      let antes = 0; p.cuadro(dt => { const a = performance.now(); c.cuadro(dt, antes ? (a - antes) / 1000 : dt); antes = a; }); p.alCerrar(() => c.cierra());
+    } catch (e) { console.warn('Sin 3D:', e); cambia.remove(); }
+    p.el.classList.remove('espera3d');
   };
 
   /* ============ Historia (solo la primera vez) ============ */

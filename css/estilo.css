@@ -72,6 +72,12 @@ h2 { font: 400 clamp(26px, calc(6 * var(--vmin)), 44px)/1.05 var(--titulo); marg
 .velocidad { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .2s; background: repeating-linear-gradient(0deg, transparent 0 46px, #ffffff70 46px 49px, transparent 49px 103px, #ffffff4d 103px 105px); -webkit-mask: linear-gradient(90deg, transparent 5%, #000 50%, transparent 95%); mask: linear-gradient(90deg, transparent 5%, #000 50%, transparent 95%); background-size: 100% 211px; }
 .rapido .velocidad { opacity: 1; animation: rayas .22s linear infinite; }
 
+/* Portada en 3D: el lienzo pinta lo que aquí queda invisible, en el mismo sitio */
+.tresd { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; display: block; animation: aparece .5s both; } @keyframes aparece { from { opacity: 0; } }
+.en3d .paisaje, .en3d > .velocidad { display: none; } .en3d .logo h1, .en3d .vuelan, .en3d .corre-t { visibility: hidden; } .en3d .play { opacity: 0; animation: none; } .en3d .vuelan i { animation: none; }
+.espera3d > * { visibility: hidden; } .espera3d { background: linear-gradient(#2f9aa6, #bfe6a6); } .espera3d::after { content: 'Rapi se está poniendo los patines…'; position: absolute; inset: 0; display: grid; place-content: center; padding: 20px; text-align: center; color: #fff; font: 26px var(--titulo); }
+.cambia-3d { position: absolute; z-index: 10; left: var(--izq); bottom: calc(10px + var(--aba)); background: #ffffffd9; border-radius: 22px; padding: 0 16px; height: 44px; font: 17px var(--titulo); box-shadow: 0 4px 0 #2b154030; }
+.en3d .quien { position: relative; box-shadow: 0 4px 0 #2b154030; } .en3d .mayores-b { box-shadow: 0 4px 0 #2b154030; }
 /* Historia */
 .vineta > div { position: absolute; bottom: 17%; }
 .v-rapi { left: 4%; width: min(calc(46 * var(--vmin)), 380px); } .v-borron { right: 3%; width: min(calc(54 * var(--vmin)), 440px); }
