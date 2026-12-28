@@ -28,7 +28,7 @@ globalThis.J = globalThis.J || {};
   /* letra sobre papel: caramelo dibujado; una letra con volumen se pide con data-f3 en su caja */
   nuevas.glifo = (c, o = {}) => A.glifo(c, o).replace(/<path class="gl-t" d="([^"]+)" stroke-width="([\d.]+)"\/>/, (p, d, g) => `<path class="gl-s" d="${d}" stroke-width="${g}"/>${p}<path class="gl-l" d="${d}" stroke-width="${g * .5}"/><path class="gl-b2" d="${d}" stroke-width="${g * .14}"/>`);
   nuevas.bola = (id, forma = 'M', clase = '', color = '') => { const h = A.bola(id, forma, clase, color); return J.tres.M.tipos.bola ? h.replace('<button ', `<button ${J.f3('bola', (forma === 'M' ? J.may(id) : J.min(id)) + '|' + (color || '#ff6b4a'))} `) : h; };
-  nuevas.pintarEscena = (el, n, o) => J.tres.pintarEscena(el, n, o);
+  nuevas.pintarEscena = (el, n, o) => J.tres.pintarEscena(el, o?.viva ? n + 5 : n, o); // viva: el mundo de fiesta, sin calmar (mundos/calma.js: del 5 al 9)
   /* palabras y pegatinas: la versión 3D del mismo dibujo (img/cosas, Fluent Emoji de Microsoft, MIT). Si una imagen no llega, sale el plano. */
   nuevas.dibujo = id => (J.dibujos[id] ? `<svg class="dib" viewBox="0 0 32 32" aria-hidden="true"><image href="img/cosas/${id}.webp" width="32" height="32" onerror="this.outerHTML=J.dibujos['${id}']"/></svg>` : A.dibujo(id));
   const traeCosas = l => { const k = l.pop(); if (!k) return; const i = new Image(); i.onload = i.onerror = () => traeCosas(l); i.src = `img/cosas/${k}.webp`; }; // de una en una, mientras mira la portada, para que ninguna aparezca tarde

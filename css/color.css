@@ -1,0 +1,88 @@
+/* Colores con papel fijo, en los dos ambientes. Va la última. Los mismos valores, para el lienzo, en tools/3d/src/paleta.js.
+   UNA REGLA PARA LA LETRA: la que se aprende o se busca, siempre en tinta sobre blanco.
+   Acción (jugar, seguir, altavoz): amarillo sol con dibujo en tinta; en «Rosita», frambuesa con blanco · tocar: el borde de lo que se toca, siempre el mismo
+   verde = bien y avance · gris = todavía no · lila: los tableros que solo se miran. */
+html { --t-tocar: #4330dc; --t-luz: #5a47ee; --t-borde: #26188f; --t-claro: #e4e0ff; --t-filo: #b5abe8; --t-sombra: #1d114540; --marco: #b6a4f7; --marco2: #8069d6; --hoja: #a892f8; --hoja2: #8f77ee;
+  --ac: #ffcb1f; --ac-luz: #ffdf52; --ac-borde: #cc7f00; --ac-t: #1d1145; --ac-br: #fff3b0;
+  --bien: #38dd84; --bien2: #0b8a4a; --casi: #ff9a33; --espera: #dedce9; --espera2: #a9a5c0; --espera-t: #5b5780; --hueco: #f1edff; --premio: #ffcb1f; --premio2: #d98a00; }
+html.rosita { --t-tocar: #dd1560; --t-luz: #ec2f77; --t-borde: #8f0a40; --t-claro: #ffe0ec; --t-filo: #eba9c6; --t-sombra: #3b0d4240; --marco: #b990f4; --marco2: #8d62d2; --hoja: #ff9dc4; --hoja2: #f780b0;
+  --ac: #dd1560; --ac-luz: #ec2f77; --ac-borde: #8f0a40; --ac-t: #fff; --ac-br: #ffc4da; --espera: #e6dde9; --espera2: #b5a6bd; --espera-t: #6b4c74; }
+html:root { --grueso: 6px; --tinta: #1d1145; --suave: 0 9px 14px -4px var(--t-sombra); --canto: var(--t-filo); --pieza: #fff; --relieve: inset 0 0 0 2px var(--t-claro); }
+html.rosita:root { --tinta: #3b0d42; --suave: 0 9px 14px -4px var(--t-sombra); --canto: var(--t-filo); --pieza: #fff; --relieve: inset 0 0 0 2px var(--t-claro); }
+
+/* :root va dos veces solo para pesar más que los arreglos sueltos de «Rosita». Todo vale igual con 3D y con la versión dibujada (?2d) */
+:where(html) em, html:root:root .letrero em:not(.hueco) { color: var(--t-tocar); } /* la letra aprendida dentro de su palabra */
+
+/* lo que se toca */
+html:root:root .btn, html:root:root :is(.codigo .otro, .panel .otro-codigo, .cierra, .codigo-b, .mayores-b, .niveles-b, .quien-b:not(.nuevo-p), .flecha-e), html:root:root #barra button { color: var(--tinta); background: #fff; text-shadow: none; box-shadow: var(--relieve), 0 5px 0 var(--t-filo), var(--suave); }
+html:root:root :is(.btn, .codigo-b, .quien-b, .mayores-b, .niveles-b) { --c-l: var(--tinta); }
+html:root:root .btn.si, html:root:root #barra #b-voz { color: var(--ac-t); background: linear-gradient(var(--ac-luz), var(--ac) 62%); text-shadow: none; box-shadow: inset 0 2px 0 var(--ac-br), 0 6px 0 var(--ac-borde), var(--suave); }
+html:root:root :is(.p-mapa .mayores-b, .p-mapa .niveles-b, #n) { color: var(--tinta); box-shadow: var(--relieve), 0 5px 0 var(--t-filo), var(--suave); } html:root:root :is(.p-mapa .mayores-b, .p-mapa .niveles-b, #n):active { box-shadow: var(--relieve), 0 1px 0 var(--t-filo); } /* #n no existe: solo da el peso que piden las reglas de «Rosita» */
+html:root:root #barra #b-voz { box-shadow: inset 0 2px 0 var(--ac-br), 0 5px 0 var(--ac-borde), var(--suave); }
+html:root:root :is(.btn, #barra button, .mayores-b, .niveles-b, .codigo-b):active { transform: translateY(4px); box-shadow: var(--relieve), 0 1px 0 var(--t-filo); } html:root:root :is(.btn.si, #barra #b-voz):active { box-shadow: inset 0 2px 0 var(--ac-br), 0 1px 0 var(--ac-borde); }
+html:root:root .quien { color: var(--tinta); background: #fff; box-shadow: 0 3px 0 var(--marco), 0 6px 10px -3px var(--t-sombra); }
+
+/* arriba: rayitos (premio) y pasos (avance) */
+html:root:root #rayitos { background: var(--tinta); text-shadow: none; box-shadow: 0 5px 0 #0000004d, var(--suave); }
+html:root:root .pasos { background: #fff; box-shadow: 0 0 0 3px #fff, 0 4px 0 3px var(--t-filo), var(--suave); }
+html:root:root .pasos i { background: var(--espera); box-shadow: none; } html:root:root .pasos .si { background: var(--bien); box-shadow: 0 2px 0 var(--bien2); } html:root:root .pasos .va { background: var(--t-tocar); box-shadow: 0 2px 0 var(--t-borde); } html:root:root .pasos i:last-child { background: none; box-shadow: none; }
+
+/* marcadores: la letra que se busca, siempre en tinta sobre blanco; el aro gris dice «todavía no», y lo conseguido se llena de verde */
+html:root:root .carrera .marcador { background: #fff; border: 0; box-shadow: 0 5px 0 var(--t-filo), var(--suave); }
+html:root:root .carrera .marcador i, html:root:root .carrera .marcador .si { background: #fff; box-shadow: inset 0 0 0 3px var(--espera2); } html:root:root .carrera .marcador i:not(.si) .gl-t, html:root:root .carrera .marcador .si .gl-t, html:not(.tres) .marcador .si .gl-t { stroke: var(--tinta); }
+html:not(.tres) .marcador i { box-shadow: inset 0 0 0 3px var(--espera2); } html:not(.tres) .marcador .si { background: var(--bien); box-shadow: inset 0 0 0 3px var(--bien2); }
+html:root:root .carrera .marcador .si::before { background: radial-gradient(circle at 36% 26%, #d9ffe8 0 9%, #6ff0a8 36%, var(--bien) 70%); box-shadow: 0 3px 0 var(--bien2), inset 0 0 0 2.5px #c9ffdf; }
+html:root:root :is(.motor, .vida):not([data-f3]) { background: var(--tinta); border-color: #fff; box-shadow: 0 4px 0 var(--t-filo), var(--suave); }
+html:root:root .vida i { background: linear-gradient(#ffffff8c 0 22%, #fff0 0), repeating-linear-gradient(90deg, #0000 0 calc(12.5% - 2px), #1d114547 calc(12.5% - 2px) 12.5%), #a855ff; box-shadow: none; }
+
+/* bandejas y tarjetas: hoja clara y lisa, tarjeta blanca con el borde de tocar */
+html:root:root :is(.hoja, .estante), html:root:root .p-abc .hoja, html:root:root .p-recreo .hoja, html:root:root .p-entrar .hoja, html:root:root .p-album .hoja { --m: var(--marco); --a: var(--hoja); --b: var(--hoja2); --canto: var(--t-tocar); background: linear-gradient(var(--a), var(--b)); box-shadow: 0 0 0 6px var(--m), 0 7px 0 6px var(--marco2), 0 18px 22px 4px var(--t-sombra); }
+html:root:root .p-niveles .hoja { --m: var(--marco); --a: var(--hoja); --b: var(--hoja2); background: linear-gradient(var(--a), var(--b)); box-shadow: 0 0 0 6px var(--m), 0 7px 0 6px var(--marco2), 0 18px 22px 4px var(--t-sombra); }
+html:root:root :is(.hoja > h2, .codigo h2, .puerta h2, .panel header h2, .p-niveles h3, #n) { color: #fff; text-shadow: none; background: var(--tinta); box-shadow: 0 4px 0 #0000003d; } html:root:root .hoja > h2 small { background: #ffffff2e; box-shadow: none; }
+html:root:root .juegos button:not(.no), html:root:root .carta-c:not(.vacia) { box-shadow: var(--relieve), 0 var(--grueso) 0 var(--t-tocar), var(--suave); }
+html:root:root :is(.dinos button:not(.ya), .juegos .no, .nivel.no) { color: var(--espera-t); background: var(--espera); box-shadow: 0 var(--grueso) 0 var(--espera2); } html:root:root .juegos .no :is(b, span, small) { opacity: 1; }
+html:root:root .nivel .letra-n .gl-t { stroke: var(--tinta); } html:root:root .nivel.no .letra-n .gl-t { stroke: var(--espera-t); }
+html:root:root .nivel.es { box-shadow: var(--relieve), 0 0 0 4px var(--premio), 0 6px 0 4px var(--premio2), var(--suave); }
+html:root:root .tabs .sel, html:root:root .cuentas button { color: #fff; text-shadow: none; background: var(--t-tocar); box-shadow: 0 4px 0 var(--t-borde), var(--suave); }
+
+/* las dos letras juntas, las dos en tinta */
+html:root:root :is(.duo, .grande-l, .pide, .letras-s) .gl:first-child .gl-t { stroke: var(--tinta); } html:root:root :is(.duo, .grande-l, .pide, .letras-s) .gl:last-child .gl-t { stroke: var(--tinta); }
+html:root:root .grande-l :is(.gl-l, .gl-b2) { display: none; } /* en tinta, los brillos de caramelo la dejaban hueca */
+/* ABC: todas las teclas iguales; la que suena, llena, y las aprendidas, con su punto verde */
+html:root:root .letras button { border-color: var(--t-filo); box-shadow: 0 4px 0 var(--t-filo), var(--suave); } html:root:root .letras .sel { border-color: var(--t-tocar); background: var(--t-claro); box-shadow: 0 4px 0 var(--t-borde), var(--suave); } html:root:root .letras .ya::after { background: var(--bien); box-shadow: 0 2px 0 var(--bien2); }
+html:root:root .grande-l { border-color: var(--marco); box-shadow: 0 6px 0 var(--marco2), var(--suave); }
+/* taller: lo elegido lleva el aro de tocar (además de su marca) */
+html:root:root .cosas-t button.sel { background: var(--t-claro); box-shadow: 0 0 0 4px var(--t-tocar), 0 6px 0 4px var(--t-borde), var(--suave); } html:root:root .cosas-t .caro { background: var(--espera); box-shadow: 0 var(--grueso) 0 var(--espera2); }
+@media (orientation: portrait) { html:root:root .taller { background: linear-gradient(#0000 42%, #a6bbff 54%); } html.rosita:root:root .taller { background: linear-gradient(#0000 42%, #c3a2f5 54%); } }
+
+html:root:root .cajon { background: linear-gradient(var(--hoja), var(--hoja2)); box-shadow: 0 0 0 6px var(--marco), 0 7px 0 6px var(--marco2), 0 16px 22px 4px var(--t-sombra); }
+
+/* vitrina de squishies: su rótulo, como todos, y la letra en tinta también en la elegida, que lleva el aro de tocar */
+html:root:root .palabra-s em { color: var(--t-tocar); }
+html:root:root .vitrina h2 { background: var(--tinta); text-shadow: none; box-shadow: 0 4px 0 #0000003d; } html:root:root .vitrina h2 small { background: #ffffff2e; }
+html:root:root .sq.ya .etiq { box-shadow: 0 3px 0 var(--t-tocar), 0 6px 6px #2b154038; } html:root:root .sq.oro .etiq { box-shadow: 0 3px 0 #c97a00, 0 0 0 2px #fff6c9, 0 6px 8px #c97a0066; } html:root:root .sq.sel .etiq { background: #fff; box-shadow: 0 0 0 4px var(--t-tocar), 0 5px 0 4px var(--t-borde); } html:root:root .sq.ya .etiq .gl-t { stroke: var(--tinta); } html:root:root .sq.aun .etiq { background: var(--espera); box-shadow: 0 3px 0 var(--espera2); } html:root:root .sq.aun .gl-t { stroke: var(--espera-t); }
+
+/* menú del mapa: los seis botones, iguales; los distingue su dibujo */
+html:root:root .menu button:nth-child(n) { --t: #fff; --canto: var(--t-filo); color: var(--tinta); background: #fff; text-shadow: none; box-shadow: var(--relieve), 0 6px 0 var(--canto), var(--suave); } html:root:root .menu button:nth-child(n):active { box-shadow: var(--relieve), 0 1px 0 var(--canto); }
+/* …y el marco de «aquí hay algo nuevo», que late */
+html:root:root .menu button.nuevo:nth-child(n) { box-shadow: var(--relieve), 0 0 0 4px var(--premio), 0 6px 0 4px var(--premio2), var(--suave); } html:root:root .menu button.nuevo:nth-child(n):active { box-shadow: var(--relieve), 0 0 0 4px var(--premio), 0 1px 0 4px var(--premio2); }
+html:root:root .menu svg { filter: none; }
+
+/* ---- la versión dibujada (sin 3D): fichas, globos, burbujas, cartas y tableros con los mismos papeles que en el lienzo ---- */
+html:not(.tres) :is(.bola, .ficha) { border-color: var(--t-tocar); box-shadow: 0 7px 0 var(--t-borde), var(--suave); }
+html:not(.tres) .bola.acierta { background: #c4fbdb; border-color: var(--bien); box-shadow: 0 7px 0 var(--bien2); } html:not(.tres) .bola.gastado { opacity: .75; background: var(--espera); border-color: var(--espera2); box-shadow: 0 3px 0 var(--espera2); } html:not(.tres) .bola.gastado .gl-t { stroke: var(--espera-t); }
+html:not(.tres) .flota .gl-t { stroke: var(--tinta); } html:not(.tres) .flota .gl { inset: 26%; width: 48%; height: 48%; }
+html:not(.tres) .flota:not(.burbuja)::before { background: radial-gradient(circle at 24% 18%, #fffc 0 5%, #fff0 9%), radial-gradient(circle, #fff 0 45%, #fff0 46.5%), var(--c); }
+html:not(.tres) .flota.palido::before { filter: grayscale(.9) brightness(1.1); }
+html:not(.tres) .burb::before { background: radial-gradient(circle at 34% 24%, #fff 0 7%, #fff0 20%), radial-gradient(circle at 50% 42%, #fff 58%, #e6e0f4 100%); box-shadow: 0 0 0 calc(var(--p) * .045) var(--c), 0 calc(var(--p) * .07) 0 calc(var(--p) * .03) #1d114533; } html:not(.tres) .burb .gl { filter: none; } html:not(.tres) .burb .gl-t { stroke: var(--tinta); }
+html:not(.tres) .popit:not(.gusto) .hundida::before { background: radial-gradient(circle at 50% 60%, #7df0b0 30%, var(--bien) 100%); box-shadow: 0 0 0 calc(var(--p) * .05) var(--bien2), inset 0 calc(var(--p) * .08) 0 #0b8a4a73; }
+html:not(.tres) .palida { opacity: 1; } html:not(.tres) .palida::before { background: var(--espera); } html:not(.tres) .palida .gl-t { stroke: var(--espera-t); }
+html:not(.tres) :is(.carta, .carta-m) .cara { box-shadow: inset 0 0 0 6px var(--t-tocar), 0 7px 0 var(--t-borde); } html:not(.tres) :is(.carta, .carta-m) .atras { background: linear-gradient(135deg, var(--t-luz), var(--t-tocar)); box-shadow: inset 0 0 0 6px #fff, 0 7px 0 var(--t-borde); }
+html:not(.tres) .carta-m.hecha .cara { background: #c4fbdb; box-shadow: inset 0 0 0 7px var(--bien), 0 7px 0 var(--bien2); } html:not(.tres) .carta-m:nth-child(n) .gl-t { stroke: var(--tinta); }
+html:not(.tres) .plato { box-shadow: inset 0 0 0 6px var(--t-tocar), 0 7px 0 var(--t-borde); } html:not(.tres) .plato.gastado { opacity: .7; background: var(--espera); box-shadow: inset 0 0 0 6px var(--espera2), 0 3px 0 var(--espera2); }
+html:not(.tres) :is(.duo, .pide) { border-color: var(--marco); box-shadow: 0 7px 0 var(--marco2); } html:not(.tres) :is(.pista-g, .letrero, .foto) { box-shadow: inset 0 0 0 7px var(--marco), 0 7px 0 var(--marco2); } html:not(.tres) .pista-g.nombre { background: linear-gradient(var(--ac-luz), var(--ac) 62%); box-shadow: inset 0 3px 0 var(--ac-br), 0 9px 0 var(--ac-borde); } html:not(.tres) .oye { color: var(--ac-t); } html:not(.tres) .pista-g .gl-t { stroke: var(--tinta); }
+html:not(.tres) .hueco { border-color: var(--marco2); background: var(--hueco); } /* aquí cae la letra: no se toca, así que no lleva el color de tocar */
+html:root:root:not(.tres) .tabla.puesta { background: #fff; } html:not(.tres) .tabla.espera { border-color: var(--premio2); }
+html:not(.tres) .nodo.ya .placa { border-color: var(--bien); box-shadow: 0 0 0 2px var(--bien2); } html:not(.tres) .nodo.va .placa { border-color: var(--t-tocar); } html:not(.tres) .nodo.no .placa { border-color: var(--espera2); } html:not(.tres) .nodo.no .gl-t { stroke: var(--espera-t); }
+html:not(.tres) :is(.hoja > h2, .codigo h2, .puerta h2, .panel header h2) { width: fit-content; margin: 2px auto 14px; padding: .2em .75em .3em; border-radius: .55em; } html:not(.tres) .hoja > h2 small { display: inline-block; margin-left: .35em; padding: .08em .6em; border-radius: 1em; font-size: .6em; vertical-align: .16em; }
+html:root:root:not(.tres) .p-titulo .play { color: var(--ac-t); background: var(--ac); box-shadow: 0 11px 0 var(--ac-borde), 0 0 0 10px #ffffff80; }

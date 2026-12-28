@@ -1,21 +1,17 @@
 import { T, porPartes } from '../piezas.js';
 import { plastico } from '../modelos.js';
 import { taller } from './mesa.js';
+import { papel } from '../paleta.js';
 /* Squishies y pop pop. El HTML manda (sitio, clases y toques); aquí se dibujan:
    repisas «mundo»: el mueble de juguetería, hecho a la medida de su caja (data-cols dice cuántos muñecos por balda) ·
    popit «figura|v/h»: la silicona con sus doce burbujas (la silueta sale de js/moldes.js).
    Los muñecos, con su letra en la panza, son la figura squishy (figuras/squishy.js). */
-const { tope, muelle, rebote, brinco, guarda, viva, honda, pasta, mate, mancha, velo, pinta, une, barre, canto, losa, comba, letraEn, malla, vacia, abc, deFrente, VERDE, GRIS } = taller;
+const { tope, muelle, rebote, brinco, guarda, viva, honda, pasta, mate, mancha, velo, pinta, une, barre, canto, losa, comba, letraEn, malla, vacia, abc, deFrente, VERDE } = taller;
 const PI = Math.PI, C = c => new T.Color(c), V2 = (x, y) => new T.Vector2(x, y), BLANCO = C('#ffffff');
 let M = null; export const inicia = m => { M = m; };
 const sombraDe = (g, o = .42, c = '#1a0c33') => { const m = new T.Mesh(g, velo(c, o, 0)); m.renderOrder = 2; return m; };
 
 /* ---------- el mueble ---------- */
-const ESTILO = [
-  { marco: '#ffab4a', tabla: '#ffc77d', fondo: '#fff9ea', toldo: ['#3fc95c', '#ffffff'] }, { marco: '#1fc0d0', tabla: '#7fe0e8', fondo: '#effcff', toldo: ['#ff7a6b', '#ffffff'] },
-  { marco: '#ff6fa8', tabla: '#ffa9cb', fondo: '#fff5fa', toldo: ['#ffb63f', '#ffffff'] }, { marco: '#5a8dff', tabla: '#a3c1ff', fondo: '#f3f7ff', toldo: ['#6fd0ff', '#ffffff'] },
-  { marco: '#8f55ff', tabla: '#bfa0ff', fondo: '#f5efff', toldo: ['#ff62cf', '#ffffff'] }, { marco: '#ff7eb8', tabla: '#ffb8d7', fondo: '#fff7fb', toldo: ['#ff9bcb', '#ffffff'] },
-];
 /* w, h: medidas en píxeles · s: lado de un muñeco · c, r: columnas y filas · f: alto de una balda */
 const TOLDO = .2; // lo que ocupa el toldo por arriba: el mismo que en css/tres-blandos.css
 function mueble({ w, h, s, c, r, f, q }) {
@@ -39,7 +35,7 @@ const repisas = {
   crea(par) {
     const o = new T.Group(), g = malla(null, mate(1)), atras = sombraDe(vacia, .4), pies = new T.Group(), en = []; g.frustumCulled = false; o.add(atras, g, pies); let k = '';
     const mide = el => {
-      const w = el.offsetWidth, h = el.offsetHeight, c = +el.dataset.cols || 2, tema = M.tema || globalThis.J.E.tema, n = [w, h, c, tema].join(); if (!w || n === k) return; k = n; const e = getComputedStyle(el), s = parseFloat(e.getPropertyValue('--s')), f = parseFloat(e.getPropertyValue('--f')), r = Math.ceil(el.children.length / c), q = ESTILO[tema === 'rosita' ? 5 : +par] || ESTILO[0], u = 1 / w;
+      const w = el.offsetWidth, h = el.offsetHeight, c = +el.dataset.cols || 2, tema = M.tema || globalThis.J.E.tema, n = [w, h, c, tema].join(); if (!w || n === k) return; k = n; const e = getComputedStyle(el), s = parseFloat(e.getPropertyValue('--s')), f = parseFloat(e.getPropertyValue('--f')), r = Math.ceil(el.children.length / c), [marco, tabla, fondo, lona] = papel('mueble'), q = { marco, tabla, fondo, toldo: [lona, '#ffffff'] }, u = 1 / w;
       for (const x of [g, atras]) if (x.geometry !== vacia) x.geometry.dispose(); g.geometry = mueble({ w, h, s, c, r, f, q }).scale(u, u, u); atras.geometry = mancha(w * 1.1, h * 1.04, s * .2, s * .16).translate(0, -s * .14, -s * .56); atras.geometry.scale(u, u, u); for (const x of atras.geometry.attributes.a.array.keys()) atras.geometry.attributes.a.array[x] *= u;
       pies.children.forEach(x => x.geometry.dispose()); pies.clear(); // sombra de cada muñeco en su balda
       for (let i = 0; i < el.children.length; i++) { const x = ((i % c + .5) / c - .5) * w, y = h / 2 - s * TOLDO - f * (Math.floor(i / c) + 1) + s * .124, m = sombraDe(mancha(s * .74, s * .46, s * .23, s * .13).rotateX(-PI / 2).translate(x, y, -s * .2).scale(u, u, u), .46, '#4a1238'), a = m.geometry.attributes.a.array; for (const j of a.keys()) a[j] *= u; pies.add(m); }
@@ -74,7 +70,7 @@ const mBurb = guarda(c => { const m = plastico({ color: c, vertexColors: true, r
 /* la burbuja hacia fuera y la misma, hundida */
 const D0 = .25, sube = comba(R0, D0, 2.3), hundida = (x, y) => -.05 - .72 * sube(x * 1.04, y * 1.04), torno = (l, colores) => { const g = new T.LatheGeometry(l, 32).rotateX(PI / 2), k = l.length, c = new Float32Array(g.attributes.position.count * 3); for (let i = 0; i < c.length / 3; i++) c.fill(colores[i % k], i * 3, i * 3 + 3); g.setAttribute('color', new T.BufferAttribute(c, 3)); return g; };
 const gFuera = guarda(() => { const l = [V2(R0 + .03, -.09)], c = [.6]; for (let i = 0; i <= 12; i++) { const a = i / 12 * PI / 2, r = i === 12 ? 0 : R0 * Math.pow(Math.cos(a), .75); l.push(V2(r, i === 12 ? D0 : sube(r, 0) - .02)); c.push(tope(.66 + i * .1)); } return torno(l, c); });
-const gDentro = guarda(() => { const l = [V2(R0 + .06, -.052), V2(R0 + .045, -.018), V2(R0 + .012, -.006), V2(R0 - .02, -.022)], c = [.9, 1.05, 1.1, .98]; for (let i = 1; i <= 11; i++) { const r = (R0 - .02) * (1 - i / 11); l.push(V2(r, hundida(r, 0))); c.push(.5 + .42 * Math.pow(i / 11, .7)); } return torno(l, c); });
+const gDentro = guarda(() => { const l = [V2(R0 + .06, -.052), V2(R0 + .045, -.018), V2(R0 + .012, -.006), V2(R0 - .02, -.022)], c = [.9, 1.05, 1.1, .98]; for (let i = 1; i <= 11; i++) { const r = (R0 - .02) * (1 - i / 11); l.push(V2(r, hundida(r, 0))); c.push(.7 + .26 * Math.pow(i / 11, .7)); } return torno(l, c); });
 const letraFuera = c => letraEn(c, 'pf', { alto: .50, ancho: .54, diag: .64, sup: sube, borde: .034 }), letraDentro = c => letraEn(c, 'pd', { alto: .47, ancho: .50, diag: .60, sup: hundida, borde: .028 });
 /* cara: ojos de botón, boca y mofletes */
 const cara = m => { const l = [], X = x => x - m.w / 2, Y = y => m.h / 2 - y, bola = (x, y, z, a, b, c, col) => l.push(pinta(new T.SphereGeometry(1, 20, 14).scale(a, b, c).translate(x, y, z), col));
@@ -94,7 +90,7 @@ const popit = {
     const m = moldeDe(par), clave = nombre(m), o = new T.Group(), g = new T.Group(), cuerpo = malla(cuerpoDe(clave), mSilicona(clave)), k = caraDe(clave), s = huella(clave).clone(); s.position.set(0, -.16, -G - .12); s.renderOrder = 2; g.add(s, cuerpo); if (k) g.add(malla(k, mate())); o.add(g);
     const bs = m.hoyos.map(([x, y]) => { const c = globalThis.J.colorMolde(m, y), e = new T.Group(), d = malla(gFuera(), mBurb(tono(c))), l = malla(null, pasta('#ffffff', 1)), b = malla(null, pasta(honda(c), 1)), z = malla(gBrillo(), mBrillo()); z.position.z = -.03; z.renderOrder = 3; z.visible = false; e.position.set(x - m.w / 2, m.h / 2 - y, 0); e.add(d, l, b, z); g.add(e); return { e, d, l, b, z, c, x: 0, v: 0, den: null, letra: '', mal: 0, t: 9 }; });
     /* x: 1 fuera … −1 hundida, con muelle. Se cambia de pieza al pasar por el plano */
-    const pinto = (q, dentro, gris, gusto) => { const n = `${dentro}${gris}${gusto}${q.letra}`; if (n === q.den) return; q.den = n; q.d.geometry = dentro ? gDentro() : gFuera(); const c = dentro && !gusto ? VERDE : gris ? GRIS : tono(q.c); q.d.material = mBurb(c); q.b.material = pasta(honda(dentro && !gusto ? VERDE : gris ? GRIS : q.c), 1); const r = q.letra && (dentro ? letraDentro : letraFuera)(q.letra); q.l.geometry = r ? r.l : vacia; q.b.geometry = r ? r.b : vacia; };
+    const pinto = (q, dentro, gris, gusto) => { const n = `${dentro}${gris}${gusto}${q.letra}`; if (n === q.den) return; q.den = n; q.d.geometry = dentro ? gDentro() : gFuera(); const c = dentro && !gusto ? VERDE : gris ? papel('no') : gusto && dentro ? tono(q.c) : '#ffffff'; q.d.material = mBurb(c); q.l.material = pasta(papel(gris ? 'noTinta' : 'tinta'), 1); q.b.material = pasta('#ffffff', 1); const r = q.letra && (dentro ? letraDentro : letraFuera)(q.letra); q.l.geometry = r ? r.l : vacia; q.b.geometry = r && (dentro || gris) ? r.b : vacia; }; // el borde blanco, solo donde hace falta: sobre la burbuja blanca no se ve y dejaba un hilo sucio alrededor de la letra
     return { o,
       cambia(_, nuevo) { if (nuevo) bs.forEach(q => { q.x = 1; q.v = 0; q.t = 9; q.mal = 0; }); },
       cuadro(dt, t, info, el) {

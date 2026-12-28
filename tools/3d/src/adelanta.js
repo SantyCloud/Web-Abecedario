@@ -33,12 +33,12 @@ const trae = async l => { for (const n of l) { if (hechas.has(n)) continue; awai
 
 /* ---------- piezas, figuras y programas ---------- */
 /* Cada paso se da una vez por ambiente y clase de material (los sencillos son otros programas). Primero lo del mapa y la lección siguiente, y al final lo que tarda más en llegar. */
-const dados = new Set(); let turno = 0;
+const dados = new Set(); let turno = 0; // al cambiar de ambiente se tira lo guardado (cada guion lo suyo, con alTema): hay que darlos otra vez, también a la vuelta
 const una = async (clave, f) => { const k = M.tema + !!M.sencilla + '|' + clave; if (dados.has(k)) return; dados.add(k); try { await f(); } catch (e) { console.warn('Sin preparar', clave, e); } };
 const figura = (tipo, par, clave = tipo) => una(clave, async () => { await libre(); const x = await M.prepara(tipo, par); if (!x) return; try { await compila(x.o); await M.pintaYa(x.o); } finally { x.guarda(); } });
 const piezas = (clave, x) => una(clave, async () => { for (const t of x.previas(M)) await haz(t); if (!x.ensaya) return; const l = await x.ensaya(M); await compila(...l); for (const o of l) if (!o.parent) await M.pintaYa(o); });
 async function prepara() {
-  const J = globalThis.J, sig = J.siguiente?.() || 'a', L = J.L[sig], n = L?.mundo ?? 0, mio = ++turno, sigue = () => mio === turno, color = ['#5cc94f', '#2fb8d6', '#ff8a3d', '#8f7bff', '#ff5fa2'][n]; // el del glotón de ese mundo (js/juegos.js)
+  const J = globalThis.J, sig = J.siguiente?.() || 'a', L = J.L[sig], n = L?.mundo ?? 0, mio = ++turno, sigue = () => mio === turno, color = J.GLOTON[n]; // el del glotón de ese mundo (js/nucleo.js)
   await piezas('mapa' + n, mapa);
   const w = await haz(M.haceMundo(n)); if (!sigue()) return; await una('mundo' + n, () => compila(w.g, w.lejos));
   await piezas('trazo', trazo); for (const [t, p, k] of [['pregunta', 'voz'], ['bola', 'a|#ff6b4a'], ['huevo', sig + '|0', 'huevo'], ['dino', sig, 'dino' + sig], ['borron', 'burlon|1.00|' + (J.mundos[n].disfraz || ''), 'borron' + n], ['gloton', color], ['plato', '0'], ['cartel', 'A|a'], ['tablero', ''], ['casilla', ''], ['globo', 'a|#7a4dff|globo'], ['marcador', 'A'], ['naipe', 'm|m'], ['rayito', '']]) { if (!sigue()) return; await figura(t, p, k); }
@@ -52,4 +52,4 @@ export async function adelanta() {
   const ahorra = navigator.connection?.saveData, c = [M.tema, !!M.sencilla, globalThis.J?.siguiente?.() || 'a', ahorra].join(); if (va || c === ultima) return; va = true;
   try { const l = lista(); if (!ahorra) await trae(l.slice(0, 4)); const p = prepara(); if (!ahorra) await trae(l); await p; ultima = M.adelantado = c; } catch (e) { console.warn('Sin adelantar', e); } finally { va = false; }
 }
-export const vigila = () => { M.trae('letras').catch(() => {}).then(() => setTimeout(adelanta, 800)); setInterval(() => { if (!parado()) adelanta(); }, 5000); };
+export const vigila = () => { M.alTema.push(() => dados.clear()); M.trae('letras').catch(() => {}).then(() => setTimeout(adelanta, 800)); setInterval(() => { if (!parado()) adelanta(); }, 5000); };

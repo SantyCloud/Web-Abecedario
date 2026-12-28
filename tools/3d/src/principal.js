@@ -6,6 +6,7 @@ import * as volcan from './mundos/volcan.js';
 import * as nieve from './mundos/nieve.js';
 import * as espacio from './mundos/espacio.js';
 import { rosita } from './mundos/rosita.js';
+import { conCalma } from './mundos/calma.js';
 import { estela } from './figuras/rapi.js';
 import { rapi } from './figuras/heroes.js';
 import { letra } from './figuras/letras.js';
@@ -27,7 +28,7 @@ import * as elige from './guiones/elige.js';
 import * as coleccion from './guiones/coleccion.js';
 import { vigila } from './adelanta.js';
 /* Aquí se apunta todo: mundos, figuras y guiones. El juego lo usa a través de J.tres. */
-M.temas.aventura = [selva, playa, volcan, nieve, espacio]; M.temas.rosita = rosita(M.temas.aventura); Object.assign(M.mundos, M.temas.aventura);
+{ const de = { aventura: [selva, playa, volcan, nieve, espacio] }; de.rosita = rosita(de.aventura); for (const k in de) M.temas[k] = conCalma(de[k], k); } Object.assign(M.mundos, M.temas.aventura);
 Object.assign(M.tipos, { rapi, estela, letra }, borron.tipos, dinos.tipos, cosas.tipos, squishy.tipos, prendas.tipos, ...[carrera, mapa, mesa, duelo, trazo, premios, blandos, elige].map(x => x.tipos || {})); letra.M = M;
 M.guiones.push(titulo.titulo, ...carrera.guiones, ...mapa.guiones, ...mesa.guiones, ...duelo.guiones, ...trazo.guiones, ...premios.guiones, ...papel.guiones, ...prendas.guiones, ...elige.guiones, ...coleccion.guiones);
 for (const x of [borron, dinos, cosas, squishy, titulo, carrera, mapa, mesa, duelo, trazo, premios, coleccion, elige, blandos]) x.inicia?.(M);

@@ -4,6 +4,7 @@ import { plastico } from '../modelos.js';
 import { creaEstela, posa, CENTRO } from '../figuras/rapi.js';
 import { traePuesto, protagonista } from '../figuras/heroes.js';
 import { esRosita, tira } from '../mundos/rosita.js';
+import { papel } from '../paleta.js';
 /* La carrera. Las reglas (posiciones, choques, puntos) siguen en js/juegos.js: aquí se lee cada cuadro dónde está cada objeto
    (su transform en píxeles) y se dibuja con volumen en el mismo sitio: pasarelas, fichas, rayos, rampa, rizo, trampolín, tinta
    y turbo. Rapi es uno solo y sigue a .corre y .giro. Lo repetido va en mallas instanciadas. */
@@ -47,7 +48,7 @@ const remate = q => mergeGeometries([en(bola(.15, q.r, 14, 10), 0, .30, 0), en(p
 
 /* ---------- la ficha de letra: moneda gorda con canto de color y cara clara ---------- */
 function moneda() { const g = new T.LatheGeometry([[0, -.13], [.76, -.13], [.80, -.15], [.84, -.215], [.90, -.24], [.96, -.21], [1, -.14], [1, .14], [.96, .21], [.90, .24], [.84, .215], [.80, .15], [.76, .13], [0, .13]].map(q => new T.Vector2(...q)), 44); g.rotateX(Math.PI / 2); const p = g.attributes.position, m = new Float32Array(p.count * 4); for (let i = 0; i < p.count; i++) m[i * 4] = (.815 - Math.hypot(p.getX(i), p.getY(i))) * 4; g.setAttribute('masc', new T.BufferAttribute(m, 4)); g.deleteAttribute('uv'); return g; }
-const cantos = new Map(), canto = c => { if (!cantos.has(c)) cantos.set(c, plastico({ color: c, zonas: ['#fffdf8'], sombra: false, roughness: .28, brillo: 1, filo: '#ffffff', fuerza: .6, calor: .62 })); return cantos.get(c); };
+const cantos = new Map(), canto = c => { if (!cantos.has(c)) cantos.set(c, plastico({ color: c, zonas: ['#ffffff'], sombra: false, roughness: .28, brillo: 1, filo: '#ffffff', fuerza: .5, calor: .75 })); return cantos.get(c); };
 
 /* ---------- rizo: cinta en espiral, un poco girada para que se vea por dentro ---------- */
 const PASO = .42, TORCE = .42, enRizo = (a, R) => { const x = Math.sin(a) * R / Math.cos(TORCE), z = PASO * (1 - a / Math.PI), s = Math.sin(TORCE), c = Math.cos(TORCE); return [x * c + z * s, z * c - x * s]; }; // ángulo → [x, z] desde el centro
@@ -81,7 +82,7 @@ const inst = (g, m, n, { som = true, rec = false, col = false } = {}) => { const
 const COL = new T.Color();
 const obra = porPartes(function* (M) { // una vez, y a ratos
   const VC = plastico({ color: '#ffffff', vertexColors: true, sombra: false, roughness: .55, filo: '#fff1d0', fuerza: .35 }), VB = plastico({ color: '#ffffff', vertexColors: true, sombra: false, roughness: .3, brillo: .9, filo: '#ffffff', fuerza: .5, calor: .10 }); yield;
-  const oro = plastico({ color: '#ffe03a', sombra: false, roughness: .25, brillo: 1, filo: '#fff6c0', fuerza: 1, calor: .5, emissive: '#8f6200' }), goma = plastico({ color: '#ffffff', sombra: false, roughness: .4, filo: '#ffffff', fuerza: .5, calor: .12 }), tinta = plastico({ color: '#5b22b4', sombra: false, roughness: .12, brillo: 1, filo: '#d49bff', fuerza: 1.5, calor: .5 }), letra = plastico({ color: '#31125e', roughness: .3, brillo: 1, filo: '#a27bff', fuerza: .5 }); yield;
+  const oro = plastico({ color: '#ffe03a', sombra: false, roughness: .25, brillo: 1, filo: '#fff6c0', fuerza: 1, calor: .5, emissive: '#8f6200' }), goma = plastico({ color: '#ffffff', sombra: false, roughness: .4, filo: '#ffffff', fuerza: .5, calor: .12 }), tinta = plastico({ color: '#5b22b4', sombra: false, roughness: .12, brillo: 1, filo: '#d49bff', fuerza: 1.5, calor: .5 }), letra = plastico({ color: papel('tinta'), roughness: .3, brillo: 1, filo: '#a27bff', fuerza: .5 }); yield;
   const luz = new T.MeshBasicMaterial({ color: '#ffffff' }), raya = new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .5, depthWrite: false, fog: false }), g = new T.Group(), suelto = (geo, m, som = true) => { const o = new T.Mesh(geo, m); o.visible = false; o.castShadow = som; o.receiveShadow = false; g.add(o); return o; }; yield;
   const I = { via: inst(new T.BufferGeometry(), VC, 64, { rec: true, col: true }), poste: inst(new T.BufferGeometry(), VC, 10, { rec: true }), remate: inst(new T.BufferGeometry(), VC, 20, { rec: true }), ray: inst(extr(silueta(RAYO, .05), .2, .055, '#fff'), oro, 40), gota: inst(new T.IcosahedronGeometry(1, 2), goma, 72, { som: false, col: true }), estrella: inst(extr(silueta(ESTRELLA, .06), .2, .06, '#fff', 2, 2), goma, 64, { som: false, col: true }), mancha: inst(mancha(), tinta, 8), ojos: inst(ojos(), VB, 8, { som: false }), flecha: inst(flecha(), luz, 3, { som: false, col: true }), raya: inst(new T.SphereGeometry(1, 6, 5), raya, 26, { som: false }) }; yield;
   for (const o of Object.values(I)) g.add(o); I.raya.renderOrder = 5;
@@ -119,7 +120,7 @@ const carrera = { sel: '.pantalla.carrera, .etapa.carrera', crea(el, M) {
 
   const letraDe = e => { const q = (e.dataset.par || '').split('|')[0]; return M.geos.abc['l_' + q] ? q : ''; };
   const nueva = e => { const c = e.classList, tipo = c.contains('ficha') ? 'ficha' : c.contains('ray') ? 'ray' : c.contains('manchita') ? 'mancha' : c.contains('trampolin') ? 'tramp' : c.contains('rizo') ? 'rizo' : c.contains('rampa') ? 'rampa' : c.contains('flechas') ? 'turbo' : '', o = { e, tipo, t: 0, f: Math.random() * 6, x: 0, y: 0 };
-    if (tipo === 'ficha') { const f = m.fichas.find(q => !q.el) || m.fichas[0]; f.el = e; o.f3 = f; const l = letraDe(e); f.d.material = canto(e.style.getPropertyValue('--c').trim() || '#ff6b4a'); f.le.visible = !!l; if (l) { const g = M.geos.abc['l_' + l]; g.boundingBox || g.computeBoundingBox(); const b = g.boundingBox, w = (b.max.x - b.min.x) / 2, h = (b.max.y - b.min.y) / 2, s = Math.min(1.25, .77 / Math.hypot(w, h * .97)); f.le.geometry = g; f.le.scale.set(s, s, s * .95); f.le.position.set(-(b.max.x + b.min.x) / 2 * s, -(b.max.y + b.min.y) / 2 * s, .17); } else e.classList.add('conletra'); }
+    if (tipo === 'ficha') { const f = m.fichas.find(q => !q.el) || m.fichas[0]; f.el = e; o.f3 = f; const l = letraDe(e); f.d.material = canto(papel('tocar')); f.le.visible = !!l; if (l) { const g = M.geos.abc['l_' + l]; g.boundingBox || g.computeBoundingBox(); const b = g.boundingBox, w = (b.max.x - b.min.x) / 2, h = (b.max.y - b.min.y) / 2, s = Math.min(1.25, .77 / Math.hypot(w, h * .97)); f.le.geometry = g; f.le.scale.set(s, s, s * .95); f.le.position.set(-(b.max.x + b.min.x) / 2 * s, -(b.max.y + b.min.y) / 2 * s, .17); } else e.classList.add('conletra'); }
     if (tipo === 'rizo') { const R = (parseFloat(e.style.width) - 40) / 2 * k, id = R.toFixed(3); if (m.rizo.userData.id !== id) { m.rizo.geometry.dispose(); m.rizo.geometry = rizo(R); m.rizo.userData.id = id; } o.R = R; } return o; };
   const suelta = o => { if (o.f3 && o.f3.el === o.e) { o.f3.el = null; o.f3.o.visible = false; } };
   /* el juego ha quitado un objeto: si Rapi estaba encima, se celebra */

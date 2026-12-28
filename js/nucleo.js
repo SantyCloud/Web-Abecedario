@@ -192,6 +192,7 @@ globalThis.J = globalThis.J || {};
   /* Ficha redonda con una letra. forma: 'M' mayúscula, 'm' minúscula. */
   J.bola = (id, forma = 'M', clase = '', color = '') =>
     `<button class="bola ${clase}" data-id="${id}" data-f="${forma}" aria-label="${forma === 'M' ? J.may(id) : J.min(id)}" ${color ? `style="--c:${color}"` : ''}>${J.glifo(forma === 'M' ? J.may(id) : J.min(id), { grosor: 18 })}</button>`;
+  J.GLOTON = ['#ff8a3d', '#5cc94f', '#2fb8d6', '#8f7bff', '#ffc233']; // el dino comilón de cada mundo, de un color que no sea el del paisaje
   J.COLOR = ['#ff6b4a', '#19c3b1', '#7a4dff', '#ff5fa2', '#ff9f1c', '#2f9bff'];
   J.bien = () => 'comun:bien' + (1 + Math.floor(Math.random() * 10));
   J.casi = () => 'comun:casi' + (1 + Math.floor(Math.random() * 4));

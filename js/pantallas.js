@@ -23,7 +23,7 @@ globalThis.J = globalThis.J || {};
       <button class="play" aria-label="Jugar">${J.ic.jugar}</button>
       <button class="mayores-b" aria-label="Zona de mayores">${J.ic.ajustes}<span>Mayores</span></button>${botonPersonajes()}${J.hayNube() && !J.E.codigo ? `<button class="codigo-b">Ya tengo código</button>` : ''}`;
     if (J.hayNube() && !J.E.codigo) p.al('.codigo-b', 'click', () => { J.fx.toque(); J.ir('entrar'); });
-    const esc = J.pintarEscena(p.el.querySelector('.paisaje'), n, { suelo: true, mueve: true }); let x = 0;
+    const esc = J.pintarEscena(p.el.querySelector('.paisaje'), n, { suelo: true, mueve: true, viva: true }); let x = 0;
     p.el.style.setProperty('--suelo', J.pista * 100 + '%');
     p.cuadro(dt => { x += dt * Math.min(innerWidth * 0.34, 400); esc.mover(x); });
     p.al('.play', 'click', async () => {
@@ -40,7 +40,7 @@ globalThis.J = globalThis.J || {};
     p.el.innerHTML = `<div class="paisaje"></div><div class="vineta"><div class="v-rapi">${J.heroe('quieto', { personaje: 'rapi' })}</div><div class="v-borron">${J.borron({ vida: 1, cara: 'burlon' })}</div>
       <div class="v-letras">${J.baraja(J.alfabeto).slice(0, 12).map((x, i) => `<i data-l="${J.may(x)}" style="--i:${i};--c:${J.COLOR[i % 6]}">${J.glifo(J.may(x), { grosor: 18 })}</i>`).join('')}</div></div>
       <button class="btn grande si" hidden>${J.ic.seguir}<span>¡Vamos!</span></button>`;
-    J.pintarEscena(p.el.querySelector('.paisaje'), 0, { suelo: true });
+    J.pintarEscena(p.el.querySelector('.paisaje'), 0, { suelo: true, viva: true });
     const b = p.el.querySelector('.btn'), v = p.el.querySelector('.vineta');
     p.al(b, 'click', () => { J.fx.turbo(); J.E.conocido = true; J.guarda(); J.ir(J.E.eligio ? conCodigo() : 'elige'); });
     p.despues(1500, () => { b.hidden = false; });
@@ -459,7 +459,7 @@ globalThis.J = globalThis.J || {};
     J.barra({ salir: () => J.ir('mapa', { recien: true }), repite: () => J.di('comun:mimundo') });
     p.el.innerHTML = `<div class="paisaje"></div><div class="tablero" data-vivo></div><div class="fondos">${J.mundos.map((m, n) => J.E.todo || !n || J.E.jefes[n - 1] ? `<button data-n="${n}" style="background:${J.escena[n].cielo}" aria-label="${m.nombre}"></button>` : '').join('')}</div><div class="cajon"></div>`;
     const tab = p.el.querySelector('.tablero'), cajon = p.el.querySelector('.cajon'), paisaje = p.el.querySelector('.paisaje');
-    const fondo = () => { paisaje.innerHTML = ''; J.pintarEscena(paisaje, J.E.fondoMundo, { suelo: true }); }; fondo();
+    const fondo = () => { paisaje.innerHTML = ''; J.pintarEscena(paisaje, J.E.fondoMundo, { suelo: true, viva: true }); }; fondo();
     const esS = k => k.startsWith('squishy:'), figura = k => k.startsWith('dino:') ? J.dino(k.slice(5)) : esS(k) ? J.squishy(k.slice(8)) : J.dibujo(k);
     const pintaCajon = () => {
       const usadas = {}; J.E.mundo.forEach(o => { usadas[o.k] = (usadas[o.k] || 0) + 1; });

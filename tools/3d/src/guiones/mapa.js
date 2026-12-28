@@ -4,7 +4,8 @@ import { creaKit } from '../mundos/base.js';
 import { caramelo } from '../figuras/letras.js';
 import { nube, NUBE } from '../mundos/superficies.js';
 import { basta, sencilla, sinDentro, sombraRala } from '../mundos/aligera.js';
-import { tono, tira } from '../mundos/rosita.js';
+import { esRosita, tira } from '../mundos/rosita.js';
+import { papel } from '../paleta.js';
 /* El mapa de aventura: una sola isla larga con los cinco mundos, vista desde arriba en ángulo. El suelo se curva hacia el fondo
    (como un rodillo), así siempre hay horizonte y solo se dibuja lo cercano. El HTML manda: el scroll mueve la cámara y cada botón
    .nodo se recoloca sobre su pedestal. a = a lo largo del viaje, b = a lo ancho; de pie el viaje viene hacia la cámara (a = z, b = x)
@@ -17,7 +18,7 @@ const TIERRA = [ // lo que un mundo no diga en su «tierra» sale de aquí
   { a: '#cfe9fb', b: '#ffffff', camino: '#86c5f4', borde: '#4d86d6', arena: '#ffffff', agua: '#3a9be0', hondo: '#1d5cb0', espuma: '#ffffff', nube: '#f2f8ff' },
   { a: '#6a3fc4', b: '#9b6bea', camino: '#43e6d4', borde: '#2a1a78', arena: '#ff8fdc', agua: '#2b1a72', hondo: '#120a3a', espuma: '#ff62d2', nube: '#b59cff', cosmos: 1 },
 ];
-const CLAVES = ['a', 'b', 'camino', 'borde', 'arena', 'agua', 'hondo', 'espuma', 'nube'], SOMBRIO = C('#7d79bd');
+const CLAVES = ['a', 'b', 'camino', 'borde', 'arena', 'agua', 'hondo', 'espuma', 'nube'], SOMBRIO = C('#c3c1d8');
 const VISTA = { true: { fi: 45 * RAD, fov: 30, hor: .885, foco: .52, lean: .36, med: .52 }, false: { fi: 35 * RAD, fov: 27, hor: .80, foco: .5, lean: .24, med: .40 } };
 /* ruido suave y azar con semilla */
 const h2 = (x, y) => { const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return n - Math.floor(n); }, rui = (x, y) => { const i = Math.floor(x), j = Math.floor(y), u = suave(x - i, 0, 1), v = suave(y - j, 0, 1); return (h2(i, j) * (1 - u) + h2(i + 1, j) * u) * (1 - v) + (h2(i, j + 1) * (1 - u) + h2(i + 1, j + 1) * u) * v; };
@@ -39,17 +40,18 @@ const mAgua = dobla(new T.MeshStandardMaterial({ vertexColors: true, roughness: 
   luz: 'vec2 ce = floor(vP.xz * 3.2), ff = fract(vP.xz * 3.2) - .5; float hh = hm(ce); float st = step(.72, hh) * smoothstep(.20 * hh, .0, length(ff + (vec2(hm(ce + 3.), hm(ce + 7.)) - .5) * .6)) * (.55 + .45 * sin(uT * 2. + hh * 40.)); totalEmissiveRadiance += vE.w * (vec3(1., .95, 1.) * st * 1.3 + vE.rgb * es * .7);' });
 
 /* ---------- piezas de los nodos (medidas para un nodo de ancho 1) ---------- */
-const COLOR = { ya: ['#19d3bd', '#0c8f88'], va: ['#ffc71c', '#e98a00'], no: ['#aaa1cc', '#6f6899'], jefe: ['#8a45ff', '#3a1766'], jefeno: ['#8f87b8', '#565080'], jefeya: ['#ffcf2b', '#7a35e8'] };
+/* verde: ya la sabe · color de tocar: la que toca ahora · gris: todavía no · oro: trofeo ganado */
+const COLOR = { ya: ['hecho', 'hecho2'], va: ['tocar', 'tocar2'], no: ['#d3d1e2', '#a19dbb'], jefe: ['#7c3df0', '#3a1766'], jefeno: ['#c4c1d8', '#928eae'], jefeya: ['#ffcb1f', '#d98a00'] };
 const torno = (pts, col, seg = 40) => tinta(new T.LatheGeometry(pts.map(q => new T.Vector2(...q)), seg), col), hechas = new Map(), una = (k, f) => { if (!hechas.has(k)) hechas.set(k, f()); return hechas.get(k); };
 const redondo = (r, y, b, n = 6) => Array.from({ length: n + 1 }, (_, i) => { const a = i / n * Math.PI / 2; return [r - b + Math.cos(a) * b, y - b + Math.sin(a) * b]; });
-const pedestal = (est, ap) => una('p' + est + ap, () => {
-  const [c, o] = COLOR[est].map(C), crema = C(est.endsWith('no') ? '#dcd7ea' : '#fff6e0'), g = [torno([[.455, -.6], [.45, .0], ...redondo(.45, .055, .035), [.40, .056], ...redondo(.395, .15, .045), [.325, .150], [.318, .132], [0, .132]], (p, n) => { const r = Math.hypot(p.x, p.z); return r < .321 ? crema : p.y < .057 ? o : mez(o, c, .25 + (p.y - .05) * 12); })];
-  if (!est.startsWith('jefe')) { const m = torno([[0, -.05], [.23, -.05], [.262, -.03], ...redondo(.272, .05, .035, 5), [.226, .05], [.220, .03], [0, .03]], p => Math.hypot(p.x, p.z) < .2235 && p.y > 0 ? new T.Color(1.5, 1.45, 1.4) : p.y < -.02 ? o : c); m.applyMatrix4(new T.Matrix4().makeRotationX(Math.PI / 2 - VISTA[ap].med)); m.translate(...MED(ap)); g.push(m); }
+const pedestal = (est, ap) => una('p' + est + ap + esRosita(), () => {
+  const [c, o] = COLOR[est].map(x => C(papel(x) || x)), crema = C(est.endsWith('no') ? '#eceaf3' : '#ffffff'), g = [torno([[.455, -.6], [.45, .0], ...redondo(.45, .055, .035), [.40, .056], ...redondo(.395, .15, .045), [.325, .150], [.318, .132], [0, .132]], (p, n) => { const r = Math.hypot(p.x, p.z); return r < .321 ? crema : p.y < .057 ? o : mez(o, c, .25 + (p.y - .05) * 12); })];
+  if (!est.startsWith('jefe')) { const m = torno([[0, -.05], [.23, -.05], [.262, -.03], ...redondo(.272, .05, .035, 5), [.226, .05], [.220, .03], [0, .03]], p => Math.hypot(p.x, p.z) < .2235 && p.y > 0 ? new T.Color(1.6, 1.6, 1.62) : p.y < -.02 ? o : c); m.applyMatrix4(new T.Matrix4().makeRotationX(Math.PI / 2 - VISTA[ap].med)); m.translate(...MED(ap)); g.push(m); }
   else for (let i = 0; i < 10; i++) { const a = i / 10 * TAU, s = new T.SphereGeometry(.034, 12, 9); s.translate(Math.cos(a) * .418, .075, Math.sin(a) * .418); g.push(tinta(s, () => est === 'jefeno' ? C('#cfc8e6') : C('#ffd23f'))); }
   return mergeGeometries(g); });
 const MED = ap => [0, .272 * Math.cos(VISTA[ap].med) + .035, .47];
 const sombraPedestal = ap => una('pedS' + ap, () => { const b = () => C('#fff'), m = torno([[0, -.05], [.262, -.03], [.272, .05], [0, .05]], b, 20); m.applyMatrix4(new T.Matrix4().makeRotationX(Math.PI / 2 - VISTA[ap].med)); m.translate(...MED(ap)); return mergeGeometries([torno([[.46, -.6], [.45, .055], [.395, .15], [0, .132]], b, 24), m]); });
-const mPed = plastico({ color: '#ffffff', vertexColors: true, roughness: .34, brillo: .9, sombra: false, filo: '#ffffff', fuerza: .4, calor: .1 }), mCartel = plastico({ color: '#3a1a66', roughness: .42, brillo: .6, sombra: false, filo: '#a67bff', fuerza: .5 }), mMarco = plastico({ color: '#ffc61f', roughness: .35, brillo: .8, sombra: false, filo: '#fff3b0', fuerza: .5, calor: .2 }), mPalo = plastico({ color: '#b86a35', roughness: .6, sombra: false, fuerza: .3 });
+const mPed = plastico({ color: '#ffffff', vertexColors: true, roughness: .34, brillo: .9, sombra: false, filo: '#ffffff', fuerza: .4, calor: .1 }), mCartel = plastico({ color: papel('tinta'), roughness: .42, brillo: .6, sombra: false, filo: '#a67bff', fuerza: .5 }), mMarco = plastico({ color: papel('marco'), roughness: .35, brillo: .8, sombra: false, filo: '#ffffff', fuerza: .5, calor: .2 }), mPalo = plastico({ color: '#ffffff', roughness: .6, sombra: false, fuerza: .3 });
 const luces = f => new T.MeshBasicMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, forceSinglePass: true, fog: false, vertexColors: true, ...f });
 const halo = () => una('halo', () => { const g = new T.RingGeometry(.40, .80, 48, 4); g.rotateX(-Math.PI / 2); return tinta(g, p => C('#ffb52e').multiplyScalar(.6 * Math.pow(Math.max(0, 1 - (Math.hypot(p.x, p.z) - .40) / .40), 1.7))); }), aro = () => una('aro', () => { const g = new T.RingGeometry(.46, .60, 56, 2); g.rotateX(-Math.PI / 2); return tinta(g, p => C('#ffc84a').multiplyScalar(Math.abs(Math.hypot(p.x, p.z) - .53) < .02 ? .8 : 0)); });
 /* figura apagada: mismo material, sin color */
@@ -72,7 +74,7 @@ const piezasDe = (M, n) => ADORNOS[n] ||= porPartes(function* () {
 /* ---------- la isla: camino, relieve, mar y adornos para unas medidas dadas ---------- */
 let guardada = null; // la última isla, para volver al mapa sin rehacerla
 /* al cambiar los colores de los mundos se hace todo de nuevo */
-export const inicia = M => M.alTema.push(() => { guardada?.suelta(); guardada = null; tira(ADORNOS.map(a => a?.olvida()?.l)); ADORNOS.length = 0; mCartel.color.set(tono('#3a1a66')); mMarco.color.set(tono('#ffc61f')); mPalo.color.set(tono('#b86a35')); });
+export const inicia = M => M.alTema.push(() => { guardada?.suelta(); guardada = null; tira(ADORNOS.map(a => a?.olvida()?.l)); ADORNOS.length = 0; mCartel.color.set(papel('tinta')); mMarco.color.set(papel('marco')); });
 /* lo que se puede ir haciendo antes de abrirlo (adelanta.js): los adornos del mundo que toca y las piezas de los nodos */
 const nodosYa = porPartes(function* () { for (const ap of [M0.H > M0.W, M0.H <= M0.W]) { for (const e in COLOR) { pedestal(e, ap); yield; } sombraPedestal(ap); yield; } halo(); aro(); yield; nubeGeo(); yield; nubeSom(); yield; nubeLejos(); yield; });
 let M0 = null; export const previas = M => { M0 = M; const n = globalThis.J.L[globalThis.J.siguiente() || 'a']?.mundo ?? 0; return [nodosYa, piezasDe(M, n), ...(n < 4 ? [piezasDe(M, n + 1)] : []), ...(n ? [piezasDe(M, n - 1)] : [])]; };
@@ -85,7 +87,7 @@ export const ensaya = async M => {
 };
 class Isla {
   constructor(M, d) {
-    Object.assign(this, d, { M, trozos: new Map(), g: new T.Group(), siembras: [] }); const { nodos, ap } = this; this.col = TIERRA.map((q, n) => { const o = { cosmos: q.cosmos || 0 }, t = { ...q, ...(M.mundos[n].tierra || {}) }; for (const k of CLAVES) { o[k] = C(t[k]); if (this.cerrado[n] && k !== 'nube') o[k].lerp(SOMBRIO, k === 'agua' || k === 'hondo' ? .3 : .40); } return o; });
+    Object.assign(this, d, { M, trozos: new Map(), g: new T.Group(), siembras: [] }); const { nodos, ap } = this; this.col = TIERRA.map((q, n) => { const o = { cosmos: q.cosmos || 0 }, t = { ...q, ...(M.mundos[n].tierra || {}) }; for (const k of CLAVES) { o[k] = C(t[k]); if (this.cerrado[n] && k !== 'nube') o[k].lerp(SOMBRIO, k === 'agua' || k === 'hondo' ? .45 : .62); } return o; });
     this.nu = nodos.map(n => [n.a, n.b, n.w]); this.k0 = [nodos[0].a - 2.6, ap ? 0 : nodos[0].b]; this.kn = [[...this.k0], ...this.nu.map(q => [q[0], q[1]])]; this.aF = this.nu.at(-1)[0]; this.ini = Math.min(this.limites[0] - 1.4, this.k0[0] - 1.2); this.fin = this.aF + 3.1;
     this.camino(); this.losas();
   }
@@ -138,7 +140,7 @@ class Isla {
   /* sombra: sí, no, o la pieza sencilla que la hace (en la capa 1, que solo ve la luz) */
   pon(geo, mat, sitios, { sombra = true, r, h }) { if (!sitios.length) return null; const o = new T.InstancedMesh(geo, mat, sitios.length), q = new T.Quaternion(), e = new T.Euler(), v = V3(), s = V3(); o.frustumCulled = false; o.userData.hondo = 3; o.count = 0; /* hasta que «cuadro» las coloque: si no, un instante salen todas amontonadas al principio de la isla */ o.castShadow = sombra === true; o.receiveShadow = true; for (const d of sitios) { this.xz(d.a, d.b, d.y, v); d.m = new T.Matrix4().compose(v, q.setFromEuler(e.set(d.rx || 0, d.ry, 0)), s.setScalar(d.e)); d.r = r * d.e; d.h = h * d.e; d.x = v.x; d.z = v.z; } o.instanceColor = new T.InstancedBufferAttribute(new Float32Array(sitios.length * 3).fill(1), 3); const x = { o, l: sitios }; if (sombra.isBufferGeometry) { const q = x.so = new T.InstancedMesh(sombra, mat.side === T.DoubleSide ? mSomD : mSom, 0); q.instanceMatrix = o.instanceMatrix; q.frustumCulled = false; q.castShadow = true; q.layers.set(1); this.g.add(q); } this.siembras.push(x); this.g.add(o); return x; }
   /* ¿algo de radio r y alto h en (a, b) taparía un nodo, un cartel o el camino? */
-  tapa(a, b, r, h, y = 0) { const { ap, tf } = this, x = ap ? b : a, z = ap ? a : b; for (const n of [...this.nodos, ...this.carteles]) { const nx = ap ? n.b : n.a, nz = ap ? n.a : n.b, w = n.w * .5; if (Math.abs(x - nx) < r + w * (n.ancho || .95) && z + r > nz - w * .9 && z - (y + h) / tf - r * .6 < nz + w * 1.4) return true; } return false; }
+  tapa(a, b, r, h, y = 0) { const { ap, tf } = this, x = ap ? b : a, z = ap ? a : b; for (const n of [...this.nodos, ...this.carteles]) { const nx = ap ? n.b : n.a, nz = ap ? n.a : n.b, w = n.w * .5; if (Math.abs(x - nx) < r + w * (n.ancho || .95) && z + r > nz - w * .9 && z - (y + h) / tf - r * .6 < nz + w * 2.1) return true; } return false; }
   /* los adornos de un mundo, cuando se acerca */
   *siembra(n) {
     (this.sembrados ||= new Set()).add(n); const { K, l } = piezasDe(this.M, n).ya(), z = dado(97 + n * 131), a0 = Math.max(this.ini, this.limites[n]), a1 = n < 4 ? this.limites[n + 1] : this.fin, [b0, b1] = this.ap ? [-this.medio, this.medio] : [-9, 3], area = (a1 - a0) * (b1 - b0) / 150, puestos = [], tono = this.cerrado[n] ? C('#b3add8') : C('#ffffff'), { ap, tf } = this; this.kits = [...(this.kits || []), K]; const carga = l.reduce((s, p) => s + p.tri * (p.n || 10) * (p.sombra === false ? .6 : 1), 0) * area / (a1 - a0), cabe = Math.min(1, (ap ? 4000 : 2500) / carga);
@@ -195,7 +197,7 @@ const mapa = { sel: '.p-mapa', suMundo: null, crea(el, M) {
   /* cámara, luces y cielo según por dónde vaya */
   function pon(todo) {
     if (M.niebla !== ni) luz = ''; /* otro ha vuelto a poner las luces (cambio de escalón) */ else if (!todo && F === F2) return; F2 = F; const x = ap ? 0 : F; x0 = ap ? F : 0; cam.position.set(x, V.alto, x0 + V.atras); cam.updateMatrixWorld(true); U.uDob.value.x = x0;
-    const [n, q] = isla.mundo(F, 3.2), c = n + '|' + q.toFixed(3); if (c !== luz) { luz = c; const p = M.mundos[n].ambiente, r = M.mundos[Math.min(4, n + 1)].ambiente; M.ambiente(p, r, q); ni = M.niebla = [T.MathUtils.lerp(4, 5, q), 30]; const u = mCielo.uniforms; u.uA.value.copy(M.E.fog.color); u.uB.value.set(p.entorno[2]).lerp(A1.set(r.entorno[2]), q); u.uG.value.copy(M.sol.color); u.uE.value = T.MathUtils.lerp(isla.col[n].cosmos, isla.col[Math.min(4, n + 1)].cosmos, q); sol = ''; const nu = isla.color('nube', [n, q], A1); lejanas.material.color.copy(nu); }
+    const [n, q] = isla.mundo(F, 3.2), c = n + '|' + q.toFixed(3); if (c !== luz) { luz = c; const p = M.mundos[n].ambiente, r = M.mundos[Math.min(4, n + 1)].ambiente; M.ambiente(p, r, q); ni = M.niebla = [5, 34]; const u = mCielo.uniforms; u.uA.value.copy(M.E.fog.color); u.uB.value.set(p.entorno[2]).lerp(A1.set(r.entorno[2]), q); u.uG.value.copy(M.sol.color); u.uE.value = T.MathUtils.lerp(isla.col[n].cosmos, isla.col[Math.min(4, n + 1)].cosmos, q); sol = ''; const nu = isla.color('nube', [n, q], A1); lejanas.material.color.copy(nu); }
     M.rayos.visible = false; M.polvo.position.set(x, 0, x0);
     const s = Math.round(F / 1.5) * 1.5, ks = s + luz; if (ks !== sol) { sol = ks; M.enc.centro = ap ? [0, 0, s - 2.2] : [s, 0, -1.5]; M.colocaSol(); }
     const [i, j] = tramo(); isla.mira(i, j); for (let m = 0; m < 5; m++) { const l = isla.limites, a = l[m], b = m < 4 ? l[m + 1] : isla.fin; if (!isla.sembrados?.has(m) && a < j + 5 && b > i - 5) { deUna(isla.siembra(m)); if (!todo) break; } }
@@ -205,7 +207,7 @@ const mapa = { sel: '.p-mapa', suMundo: null, crea(el, M) {
   /* pedestal, letra y luces de un nodo */
   function monta(n) {
     if (n.g) { raiz.remove(n.g); } const g = n.g = new T.Group(), p = new T.Mesh(pedestal(n.clave, ap), mPed); p.receiveShadow = true; p.castShadow = n.jefe; g.add(p); n.cuerpo = g; g.position.set(ap ? n.b : n.a, .03, ap ? n.a : n.b); n.z = g.position.z; n.x = g.position.x;
-    if (!n.jefe && abc) { const le = J.may(n.el.dataset.id), m = new T.Mesh(abc['l_' + le], caramelo(n.est === 'no' ? '#7a7299' : n.es ? '#ff4f2e' : '#2b1540')), [x, y, z] = MED(ap), f = vi.med; n.le = LETRA * (le === 'Ñ' ? .84 : 1); m.scale.setScalar(n.le); m.position.set(x, y - (le === 'Ñ' ? .022 : 0) + Math.sin(f) * .045, z + Math.cos(f) * .045); m.rotation.x = -f; g.add(m); n.letra = m; }
+    if (!n.jefe && abc) { const le = J.may(n.el.dataset.id), m = new T.Mesh(abc['l_' + le], caramelo(n.est === 'no' ? '#8d89aa' : papel('tinta'))), [x, y, z] = MED(ap), f = vi.med; n.le = LETRA * (le === 'Ñ' ? .84 : 1); m.scale.setScalar(n.le); m.position.set(x, y - (le === 'Ñ' ? .022 : 0) + Math.sin(f) * .045, z + Math.cos(f) * .045); m.rotation.x = -f; g.add(m); n.letra = m; }
     if (n.es) { n.aro?.material.dispose(); n.haz?.material.dispose(); n.aro = new T.Mesh(aro(), luces({})); n.haz = new T.Mesh(halo(), luces({})); n.haz.position.y = .05; n.aro.position.y = .06; g.add(n.aro, n.haz); }
     if (n.fig) g.add(n.fig.caja); raiz.add(g);
   }

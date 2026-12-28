@@ -486,7 +486,7 @@ globalThis.J = globalThis.J || {};
   };
   G.comilon = async (p, { id, rondas = 3 }) => {
     const l = J.L[id], usadas = [];
-    p.el.innerHTML = `<div class="comilon"><div class="pide">${J.glifo(l.may, { linea: true })}${J.glifo(l.min, { linea: true })}</div><div class="platos"></div><div class="dino-g">${gloton(['#5cc94f', '#2fb8d6', '#ff8a3d', '#8f7bff', '#ff5fa2'][l.mundo])}</div></div>`;
+    p.el.innerHTML = `<div class="comilon"><div class="pide">${J.glifo(l.may, { linea: true })}${J.glifo(l.min, { linea: true })}</div><div class="platos"></div><div class="dino-g">${gloton(J.GLOTON[l.mundo])}</div></div>`;
     const platos = p.el.querySelector('.platos'), dino = p.el.querySelector('.dino-g');
     const buenas = []; while (buenas.length < rondas) buenas.push(...J.baraja(l.palabras).slice(0, rondas - buenas.length));
     for (let r = 0; r < rondas; r++) {
