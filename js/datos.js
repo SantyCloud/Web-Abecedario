@@ -1,6 +1,8 @@
 /* Contenido pedagógico: letras, palabras, mundos, premios.
    Para cambiar una palabra: edita aquí, y vuelve a generar dibujos y voces (ver README). */
 globalThis.J = globalThis.J || {};
+/* Sello de la versión publicada (?v=…, lo pone tools/sella.mjs en index.html): así el navegador nunca mezcla archivos viejos y nuevos. */
+J.V = (globalThis.document?.currentScript?.src?.match(/\?v=\w+$/) || [''])[0];
 {
   /* Cada palabra: id: [texto, dibujo de Fluent Emoji] */
   J.palabras = {

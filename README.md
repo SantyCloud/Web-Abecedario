@@ -51,6 +51,8 @@ El progreso se guarda en el navegador de cada aparato; no se envía a ningún si
 
 Para cambiar una palabra: edita `js/datos.js`, ejecuta `node tools/dibujos.mjs <icons.json>` y `node tools/frases.mjs`, y vuelve a grabar con `tools/once.py` (necesita una cuenta de ElevenLabs; solo pide las frases que falten).
 
+Antes de publicar un cambio: `node tools/sella.mjs`. Pone en `index.html` el sello de la versión, para que nadie se quede con archivos viejos.
+
 ## Créditos
 
 - Personajes, mundos, música y efectos: originales de este proyecto.

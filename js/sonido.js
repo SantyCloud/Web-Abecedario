@@ -141,7 +141,7 @@ J.audio = J.audio || {};
   const packs = {}, bufs = new Map();
   const bajaPack = (voz, pack) => packs[voz + '/' + pack] ||= new Promise(ok => {
     const s = document.createElement('script');
-    s.src = `audio/${voz}/${pack}.js`; s.onload = () => ok(true);
+    s.src = `audio/${voz}/${pack}.js${J.V}`; s.onload = () => ok(true);
     s.onerror = () => { delete packs[voz + '/' + pack]; ok(false); };
     document.head.append(s);
   });

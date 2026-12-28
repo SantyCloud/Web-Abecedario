@@ -17,7 +17,7 @@ export const M = { tipos: {}, guiones: [], mundos: [], temas: {}, tema: 'aventur
 
 /* ---------- carga de esculturas (una vez cada archivo) ---------- la promesa lleva .hecho cuando ya está, para no esperar un cuadro */
 const traidos = new Map();
-M.trae = nombre => { if (!traidos.has(nombre)) traidos.set(nombre, carga(M.base + '3d/' + nombre + '.bin').then(g => { traidos.get(nombre).hecho = true; return M.geos[nombre] = g; }, e => { traidos.delete(nombre); throw e; })); return traidos.get(nombre); };
+M.trae = nombre => { if (!traidos.has(nombre)) traidos.set(nombre, carga(M.base + '3d/' + nombre + '.bin' + (globalThis.J?.V || '')).then(g => { traidos.get(nombre).hecho = true; return M.geos[nombre] = g; }, e => { traidos.delete(nombre); throw e; })); return traidos.get(nombre); };
 
 /* ---------- cielo, luces y entorno ---------- */
 const CIELO = q => new T.ShaderMaterial({ depthWrite: false, depthTest: false, uniforms: { uT: { value: 0 }, uA: { value: 1 }, uS: { value: new T.Vector2(...(q.posSol || [.8, .75])) }, uV: { value: 0 } }, vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 1., 1.); }',

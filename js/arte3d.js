@@ -2,7 +2,6 @@
    tamaño (un <svg data-f3>) y el motor (js/3d.js, código en tools/3d) pone ahí la figura. Sin 3D no cambia nada. */
 globalThis.J = globalThis.J || {};
 {
-  const EN_OBRAS = true; // mientras no esté entero, solo se ve con ?3d
   const A = {}; // las funciones originales, las dibujadas
   /* Hueco para una figura. foto: imagen fija para las listas (si no hay, el motor le hace una). dentro: dibujo de reserva. */
   J.hueco = (tipo, par, caja, { clase = '', foto = '', dentro = '', nombre = '' } = {}) => {
@@ -51,7 +50,7 @@ globalThis.J = globalThis.J || {};
   const CLAVE = 'rapi-graficos', lee = () => { try { return localStorage.getItem(CLAVE) || ''; } catch { return ''; } };
   J.graficos = (v, recarga) => { if (v === undefined) return lee() === 'dibujo' || lee() === 'lento' ? 'dibujo' : '3d'; try { localStorage.setItem(CLAVE, v); } catch { /* sin memoria: vale para esta vez */ } if (recarga) location.replace(location.pathname); };
   const puede = () => { try { const c = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }); c?.getExtension('WEBGL_lose_context')?.loseContext(); return !!c; } catch { return false; } };
-  J.quiere3d = () => /[?&]3d\b/.test(location.search) || (EN_OBRAS ? false : !/[?&]2d\b/.test(location.search) && J.graficos() === '3d' && puede());
+  J.quiere3d = () => /[?&]3d\b/.test(location.search) || (!/[?&]2d\b/.test(location.search) && J.graficos() === '3d' && puede());
   /* Carga el motor antes de la portada. Si algo falla o tarda demasiado, el juego sale dibujado. */
   J.arranca3d = async () => {
     if (!J.quiere3d()) return false;
@@ -59,7 +58,7 @@ globalThis.J = globalThis.J || {};
     try {
       const tope = new Promise((_, no) => setTimeout(() => no(Error('tarda demasiado')), 25000));
       const va = (async () => {
-        if (!J.tres) await new Promise((si, no) => { const s = document.createElement('script'); s.src = 'js/3d.js'; s.onload = si; s.onerror = () => no(Error('no carga')); document.head.append(s); });
+        if (!J.tres) await new Promise((si, no) => { const s = document.createElement('script'); s.src = 'js/3d.js' + J.V; s.onload = si; s.onerror = () => no(Error('no carga')); document.head.append(s); });
         await J.tres.arranca({ caja });
       })();
       await Promise.race([va, tope]); const vuelve = () => { J.pon3d(false); if (J.dondeEstoy) J.ir(['titulo', 'mapa'].includes(J.dondeEstoy) ? J.dondeEstoy : 'mapa', { recien: true }); }; J.tres.M.alMorir = vuelve; J.tres.M.alAtascarse = () => { J.graficos('lento'); vuelve(); }; J.pon3d(true); setTimeout(() => traeCosas([...new Set([...J.pegatinas, ...Object.values(J.palabras).map(p => p[1])])]), 6000); return true;
