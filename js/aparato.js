@@ -3,8 +3,8 @@
 globalThis.J = globalThis.J || {};
 {
   /* INTERRUPTOR de «sin internet». Con true, el juego se guarda en el aparato (tools/sella.mjs escribe sw.js). Con false no se registra nada y se publica como siempre.
-     Para quitarlo cuando ya esté publicado: false, sellar y publicar; sella.mjs cambia sw.js por el que lo apaga. No basta con borrar sw.js. */
-  const SIN_RED = false;
+     Para quitarlo: false, sellar y publicar; sella.mjs cambia sw.js por el que lo apaga. sw.js no se borra nunca: quien lo tenga se quedaría con la versión de ese día. */
+  const SIN_RED = true;
 
   const en = J.idioma === 'en', t = (es, ing, ...v) => (en ? ing : es).replace(/\{(\d)\}/g, (_, n) => v[n]), zz = ms => new Promise(ok => setTimeout(ok, ms));
   const CLAVE = J.clave || 'rapi-letras-v1', ANTES = CLAVE + '-antes', FECHA = CLAVE + '-copia', q = location.search;
@@ -83,7 +83,7 @@ globalThis.J = globalThis.J || {};
         <div class="ap-fila">${b('ap-guarda', t('Guardar copia', 'Save a copy'), 'disabled')}${b('ap-trae', t('Traer copia', 'Bring in a copy'))}${lee(ANTES) ? b('ap-deshaz', t('Deshacer el borrado', 'Undo erase')) : ''}</div>
         <textarea class="ap-caja" hidden spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="${t('Pega aquí el enlace o el código', 'Paste the link or code here')}" aria-label="${t('Pega aquí el enlace o el código', 'Paste the link or code here')}"></textarea>
         <p class="ap-dice" role="status"></p>${b('ap-si', t('Sí, juntar', 'Yes, add it'), 'hidden')}<p class="nota ap-fecha">${fecha()}</p></section>
-      ${red ? `<section class="aparato ap-red"><h3>${t('Jugar sin internet', 'Play offline')}</h3><p class="ap-estado" role="status"></p>${b('ap-viaje', t('Guardar todo para el viaje', 'Save everything for the trip'), 'hidden')}${J.eligeIdioma ? `<p>${t('Guarda el juego en español. Para llevar también el inglés, cambia de idioma en la portada y guárdalo otra vez desde aquí.', 'This saves the English game. To take the Spanish game too, switch languages on the title screen, then come back here and save again.')}</p>` : ''}<p class="nota">${t('En iPad y iPhone, hazlo desde el icono, con internet.', 'On iPad and iPhone, do this from the Home Screen icon while you’re online.')}</p></section>` : ''}
+      ${red ? `<section class="aparato ap-red"><h3>${t('Jugar sin internet', 'Play offline')}</h3><p class="ap-estado" role="status"></p>${b('ap-viaje', t('Guardar todo para el viaje', 'Save everything for the trip'), 'hidden')}${J.eligeIdioma ? `<p>${t('Se guarda el juego en español: unos 20 MB, mejor con wifi. Para llevar también el inglés, cambia de idioma en la portada y guárdalo desde aquí (ocupa menos).', 'This saves the English game: about 20 MB, so Wi-Fi is best. To take the Spanish game too, switch languages on the title screen, then come back here and save again (it takes less).')}</p>` : ''}<p class="nota">${t('En iPad y iPhone, hazlo desde el icono, con internet.', 'On iPad and iPhone, do this from the Home Screen icon while you’re online.')}</p></section>` : ''}
       ${J.V ? `<p class="nota ap-version">${t('Versión {0}', 'Version {0}', J.V.slice(3))}</p>` : ''}`,
     lista: d => {
       const $ = s => d.querySelector(s), caja = $('.ap-caja'), dice = x => { $('.ap-dice').textContent = x; }; let enlace = '', trae = null;
@@ -122,57 +122,104 @@ globalThis.J = globalThis.J || {};
   /* ============ Jugar sin internet ============
      sw.js guarda los archivos y los sirve; aquí se decide cuándo. Se registra cuando la portada ya está y la voz ha llegado, para no frenar la primera visita; el resto se pide de uno en
      uno mientras mira la portada o el mapa; y una versión nueva solo entra cuando nadie está jugando. Solo en https (o con ?consw, para probar), fuera de un marco y sin ?sinsw. */
-  const red = SIN_RED && top === self && (location.protocol === 'https:' || /[?&]consw\b/.test(q)) && !/[?&]sinsw\b/.test(q) && navigator.serviceWorker && globalThis.caches && globalThis.MessageChannel ? (() => {
+  const puede = () => { try { return SIN_RED && top === self && (location.protocol === 'https:' || /[?&]consw\b/.test(q)) && !/[?&]sinsw\b/.test(q) && navigator.serviceWorker && globalThis.caches && globalThis.MessageChannel; } catch { return false; } }; // con el guardado prohibido, preguntar puede dar error
+  const red = puede() ? (() => {
     const S = navigator.serviceWorker, habia = !!S.controller, BASE = new URL('.', location.href).href; let reg = null, tocado = false, nueva = false, deprisa = false, estado = '', pct = 0, sec = null, visto = Date.now();
     const pide = (w, m, ms = 9e4) => new Promise((ok, no) => { const c = new MessageChannel(), r = setTimeout(() => no(Error('sw.js no contesta')), ms); c.port1.onmessage = e => { clearTimeout(r); ok(e.data); }; w.postMessage(m, [c.port2]); });
     const llega = w => new Promise(ok => { const f = () => { if (!['installing', 'parsed'].includes(w.state)) ok(); }; w.addEventListener('statechange', f); f(); });
 
     /* Lo que este niño necesita además de lo de todos: las voces de su idioma y su personaje. sw.js lo lee al instalarse. */
-    const suyo = () => [...['comun0', 'comun', 'nombres'].map(k => `audio/${J.E.voz}/${k}.js`), `3d/letras${en ? '-en' : ''}.bin`, ...(J.E.puesto.personaje === 'rapi' ? [] : [`3d/heroe-${J.E.puesto.personaje}.bin`])];
-    const ajeno = r => (r.startsWith('audio/') ? !r.startsWith(`audio/${J.E.voz}/`) : en ? r === '3d/letras.bin' : /^3d\/(letras-en\.|(dinos|squishies)\/en-|fotos\/(en\/|(dino|squishy)-en-))/.test(r)); // lo del otro idioma no se baja
-    const falta = async w => { const r = await pide(w, 'falta', 3e4); if (!r) throw Error('sin sitio'); return { n: r.total.filter(x => !ajeno(x)).length, l: r.falta.filter(x => !ajeno(x)) }; };
-    const orden = l => { // primero lo suyo y las tres letras que vienen
-      const i = J.letras.findIndex(x => x.id === J.siguiente()), ya = [...suyo(), ...(i < 0 ? [] : J.letras.slice(i, i + 3)).flatMap(({ id }) => [`audio/${J.E.voz}/${id}.js`, `3d/dinos/${J.fig(id)}.bin`, `3d/squishies/${J.archivoSq(id)}.bin`])];
+    const suyo = () => [...['comun0', 'comun', 'nombres'].map(k => `audio/${J.E.voz}/${k}.js`), `3d/letras${en ? '-en' : ''}.bin`, ...(J.E.puesto.personaje === 'rapi' ? [] : [`3d/heroe-${J.E.puesto.personaje}.bin`]), ...(document.querySelector('script[src*="viejos.js"]') ? ['js/viejos.js'] : [])]; // el navegador viejo, sin eso, no arranca
+    const AJENO = RegExp(`^(audio/(?!${J.E.voz}/)|3d/${en ? 'letras\\.bin$' : '(letras-en\\.|(dinos|squishies)/en-|fotos/(en/|(dino|squishy)-en-))'})`); // lo del otro idioma no se baja
+    /* Si de este idioma no falta nada, se apunta: así la versión siguiente no estará lista hasta tener también lo que se le añada. */
+    const falta = async w => {
+      const r = await pide(w, 'falta', 3e4); if (!r) throw Error('sin sitio'); const l = r.falta.filter(x => !AJENO.test(x));
+      if (!l.length) await caches.open('rapi-suyo').then(c => c.put(`${BASE}@/todo-${J.idioma}`, new Response(JSON.stringify([AJENO.source])))).catch(() => {}); return { n: r.total.filter(x => !AJENO.test(x)).length, l };
+    };
+    const orden = l => { // primero lo suyo, las tres letras que vienen y la voz de las que ya sabe
+      const i = J.letras.findIndex(x => x.id === J.siguiente()), ya = [...suyo(), ...(i < 0 ? [] : J.letras.slice(i, i + 3)).flatMap(({ id }) => [`audio/${J.E.voz}/${id}.js`, `3d/dinos/${J.fig(id)}.bin`, `3d/squishies/${J.archivoSq(id)}.bin`]), ...Object.keys(J.E.letras).map(id => `audio/${J.E.voz}/${id}.js`)];
       const n = r => (ya.includes(r) ? ya.indexOf(r) : /^3d\/\w+\.bin$/.test(r) ? 100 : r.startsWith('audio/') ? 101 : 102); return l.sort((a, b) => n(a) - n(b));
     };
     const registra = async () => {
-      await (await caches.open('rapi-suyo')).put(BASE + '@/suyo', new Response(JSON.stringify(suyo()))); if (!reg) vigila(await S.register('sw.js', { updateViaCache: 'none' }));
+      await (await caches.open('rapi-suyo')).put(BASE + '@/suyo', new Response(JSON.stringify(suyo()))); const r = await S.register('sw.js', { updateViaCache: 'none' }); if (r !== reg) vigila(r); // cada vez: si la primera no llegó a guardarse, reg ya no vale
     };
+    const libre = () => !document.hidden && ['titulo', 'mapa'].includes(J.dondeEstoy);
     const resto = async () => {
       let mal = 0; for (const r of orden((await falta(reg.active)).l)) {
-        while (document.hidden || !['titulo', 'mapa'].includes(J.dondeEstoy) || navigator.connection?.saveData || navigator.onLine === false) await zz(2000);
+        while (!libre() || navigator.connection?.saveData || navigator.onLine === false) await zz(2000);
         if (deprisa || reg.waiting) return; if (!await pide(reg.active, { baja: r }) && ++mal > 2) return; await zz(150); // si no llega, ya se pedirá otro día; y si espera una versión nueva, lo de esta ya no sirve
       }
     };
-    /* «Guardar todo para el viaje»: sin esperar a nada, de cuatro en cuatro. Si hay una versión más nueva, se guarda esa. */
+    /* «Guardar todo para el viaje»: sin esperar a nada, de cuatro en cuatro. Si hay una versión más nueva, se guarda esa. Si pasan 40 segundos sin que llegue nada (un wifi que no
+       contesta), se dice y se devuelve el botón. */
     const todo = async () => {
-      if (deprisa) return; deprisa = true; estado = ''; pct = 0; pinta(); let reloj = 0; const cuenta = async w => { const { n, l } = await falta(w); pct = Math.max(pct, Math.floor(100 * (1 - l.length / n))); pinta(); return { n, l }; };
-      try {
-        navigator.storage?.persist?.().catch(() => {}); await registra(); await reg.update().catch(() => {});
-        if (reg.installing) { const w = reg.installing; reloj = setInterval(() => cuenta(w).catch(() => {}), 900); await llega(w); }
-        clearInterval(reloj); const w = reg.waiting || reg.active; let { n, l } = await cuenta(w);
-        for (let v = 0; v < 2 && l.length; v++) { let faltan = l.length; const c = orden(l); await Promise.all([0, 1, 2, 3].map(async () => { while (c.length) if (await pide(w, { baja: c.shift() })) { faltan--; pct = Math.max(pct, Math.floor(100 * (1 - faltan / n))); pinta(); } })); l = (await cuenta(w)).l; }
-        estado = l.length ? 'mal' : 'listo';
-      } catch (e) { console.warn('sin guardar', e); estado = 'mal'; }
-      clearInterval(reloj); deprisa = false; pinta();
+      if (deprisa) return; deprisa = true; estado = ''; pct = 0; pinta(); let parado = 0, quedan = -1, vigia = 0;
+      const sube = (n, l) => { if (l !== quedan) { quedan = l; parado = 0; } pct = Math.max(pct, Math.floor(100 * (1 - l / n))); pinta(); }, cuenta = async w => { const { n, l } = await falta(w); sube(n, l.length); return { n, l }; };
+      const guarda = async () => {
+        navigator.storage?.persist?.().catch(() => {}); if (!reg?.installing) { await registra(); if (!reg.installing) await reg.update().catch(() => {}); } // si ya se está instalando, pedirlo otra vez esperaría a que acabe, sin poder contar
+        if (reg.installing) { const w = reg.installing, reloj = setInterval(() => cuenta(w).catch(() => {}), 900); await llega(w); clearInterval(reloj); }
+        const w = reg.waiting || reg.active; let { n, l } = await cuenta(w);
+        for (let v = 0; v < 2 && l.length; v++) { let faltan = l.length; const c = orden(l); await Promise.all([0, 1, 2, 3].map(async () => { while (c.length) if (await pide(w, { baja: c.shift() })) sube(n, --faltan); })); l = (await cuenta(w)).l; }
+        return l.length ? 'mal' : 'listo';
+      };
+      try { estado = await Promise.race([guarda(), new Promise((_, no) => { vigia = setInterval(() => { if (++parado > 40) no(Error('no llega nada')); }, 1000); })]); } catch (e) { console.warn('sin guardar', e); estado = 'mal'; }
+      clearInterval(vigia); deprisa = false; pinta();
     };
     const pinta = () => {
       if (!sec?.isConnected) return; sec.querySelector('.ap-viaje').hidden = deprisa || estado === 'listo';
-      sec.querySelector('.ap-estado').textContent = deprisa ? t('Guardando… {0} %', 'Saving… {0}%', pct) : estado === 'listo' ? t('Listo para jugar sin internet', 'Ready to play offline') : estado === 'mal' ? t('No se pudo guardar todo. Prueba con buena conexión.', 'Couldn’t save everything. Try again on a good connection.') : '';
+      sec.querySelector('.ap-estado').textContent = deprisa ? t('Guardando… {0} %', 'Saving… {0}%', pct) : estado === 'listo' ? t('Listo para jugar sin internet en español', 'Ready to play offline in English') : estado === 'mal' ? t('No se pudo guardar todo. Prueba con buena conexión.', 'Couldn’t save everything. Try again on a good connection.') : '';
     };
 
-    /* Versión nueva: sw.js la prepara entera y espera. Entra en la portada si aún no se ha tocado nada, o con la pantalla oculta en la portada o en el mapa; si no, la próxima vez. */
-    const quieto = () => !traida && !deprisa && !document.querySelector('#mayores').open && (document.hidden ? ['titulo', 'mapa'].includes(J.dondeEstoy) : !tocado && (!J.dondeEstoy || J.dondeEstoy === 'titulo'));
-    const pasa = () => { if (!habia || !quieto()) return; if (nueva) location.reload(); else reg?.waiting?.postMessage('pasa'); };
+    /* Versión nueva: sw.js la prepara entera y espera. Entra mientras carga o en la portada, si aún no se ha tocado nada, o con la pantalla oculta en la portada o en el mapa; si no, la
+       próxima vez. Si ya ha entrado (nueva) y la página sigue siendo la de antes, no hay que alargarlo: basta con estar en la portada, o en el mapa sin haber tocado desde que volvió. */
+    const quieto = () => {
+      if (traida || deprisa || document.querySelector('#mayores').open) return false; const d = J.dondeEstoy, oculta = document.hidden;
+      return !d || (d === 'titulo' && (oculta || nueva || !tocado)) || (d === 'mapa' && (oculta || (nueva && !tocado)));
+    };
+    let yendo = false, ido = 0; addEventListener('pagehide', () => { yendo = true; }); addEventListener('pageshow', () => { yendo = false; }); // al recargar o cambiar de idioma, la página que se va no hace entrar la versión nueva: pillaría a la que viene a medio cargar
+    const pasa = () => { if (!habia || yendo || !quieto()) return; if (nueva) { if (Date.now() - ido < 6e4) return; ido = Date.now(); /* con la red lenta, pedirlo otra vez cortaría la recarga en marcha */ pon('rapi-arranques', null); /* no cuenta como arranque fallido: index.html */ location.reload(); } else reg?.waiting?.postMessage('pasa'); };
+    /* Si alguien publicara sin sw.js (al deshacer un cambio, por ejemplo), este aparato se quedaría con la versión de ese día para siempre. Si el juego está en internet y sw.js no,
+       dos veces con diez minutos por medio, se quita lo guardado. Sin internet no se toca. */
+    const deRed = r => fetch(`${r}?sinsw&${Date.now()}`, { cache: 'no-store' }), esJuego = async x => x.ok && (await x.text()).includes('js/principal.js');
+    const SOLO = 'rapi-sin-sw', huerfano = async () => {
+      const [w, x] = await Promise.all(['sw.js', 'index.html'].map(deRed)), vez = +lee(SOLO);
+      if (w.status !== 404 || !await esJuego(x)) return pon(SOLO, null);
+      if (!vez) return pon(SOLO, Date.now()); if (Date.now() - vez < 6e5) return;
+      pon(SOLO, null); await suelta();
+    };
+    const suelta = async () => { // queda el juego de internet, cuando nadie esté jugando o la próxima vez
+      await reg.unregister(); for (const k of ['rapi-archivos', 'rapi-suyo']) { const c = await caches.open(k); await Promise.all((await c.keys()).map(q => c.delete(q))); await caches.delete(k); } nueva = true; pasa(); // de uno en uno: borrar solo la caja no deja el sitio libre hasta más tarde
+    };
+    /* Si la versión nueva no cabe junto a la guardada, este aparato se quedaría con la vieja sin que nadie lo supiera. A la segunda vez que se abre y pasa, se suelta la guardada: sigue el
+       juego de internet, y lo nuevo se guarda después en el sitio que deja. Hay internet: acaba de bajar la nueva. */
+    let lleno = false; const noCabe = async () => { if (!habia || lleno || deprisa || !reg) return; lleno = true; if (!lee('rapi-lleno')) return pon('rapi-lleno', 1);
+      while (deprisa || document.querySelector('#mayores').open || (J.dondeEstoy !== 'titulo' && !quieto())) await zz(1000); pon('rapi-lleno', null); await suelta(); // nunca con un juego abierto
+    };
     const vigila = r => { if (!r) return; reg = r; const mira = () => { const w = r.installing; if (w) llega(w).then(pasa); }; r.addEventListener('updatefound', mira); mira(); };
     for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => { tocado = true; }, { capture: true });
     S.addEventListener('controllerchange', () => { nueva = true; pasa(); });
-    document.addEventListener('visibilitychange', () => { pasa(); if (!document.hidden && reg && Date.now() - visto > 216e5) { visto = Date.now(); reg.update().catch(() => {}); } }); // en el icono puede pasar días sin cerrarse
+    S.addEventListener('message', e => { if (e.data === 'vive' && J.dondeEstoy) e.ports[0].postMessage(true); /* lo pregunta tools/sw-apaga.js */ if (e.data === 'lleno') noCabe().catch(() => {}); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) tocado = false; pasa(); if (!document.hidden && reg && Date.now() - visto > 216e5) { visto = Date.now(); reg.update().catch(() => {}); } }); // en el icono puede pasar días sin cerrarse
+    /* El otro idioma, sin internet y sin guardar, se quedaría mudo, y el niño fallaría preguntas que no oye: entonces no se cambia, y se dice debajo del selector (js/pantallas.js). */
+    const hayVoz = async x => {
+      const k = x === 'en' ? 'en' : 'mx', suyas = Object.keys(JSON.parse(lee('rapi-letras-v1' + (x === 'en' ? '-en' : '')) || '{}').letras || {}), hay = (await Promise.race([caches.open('rapi-archivos').then(c => c.keys()), zz(2500)]) || []).map(r => r.url.split('/audio/')[1]);
+      const letras = hay.filter(u => RegExp(`^${k}/\\w\\w?\\.js$`).test(u)).length; // y tres más, que son las que vienen
+      return (['comun', ...suyas].every(id => hay.includes(`${k}/${id}.js`)) && letras >= Math.min(suyas.length + 3, 26)) || Promise.race([deRed('index.html').then(esJuego, () => false), zz(6000)]);
+    };
+    const cambia = J.ponIdioma; J.ponIdioma = async x => {
+      if (x === J.idioma || !J.audio[J.E.voz + '/comun']) return cambia(x); // del que ya está mudo siempre se puede salir
+      const va = await hayVoz(x).catch(() => true); if (J.dondeEstoy !== 'titulo') return; if (va) return cambia(x); // si mientras tanto se ha puesto a jugar, no se le saca
+      const a = document.querySelector('.idiomas .manten'); if (!a) return; for (const o of a.parentNode.querySelectorAll('button')) { o.classList.remove('va'); o.setAttribute('aria-pressed', o.dataset.idioma === J.idioma); }
+      const dice = a.textContent = t('Para el inglés hace falta internet', 'You need internet to switch to Spanish'); a.lang = J.idioma; await zz(5000); if (a.textContent === dice) a.textContent = '';
+    };
+    /* Safari puede sacar de su memoria la página de antes aunque ya mande un sw.js más nuevo, y entonces mezclaría las dos versiones: se nota y se trata como nueva, una vez por versión. */
+    const compara = async () => { const v = await pide(S.controller, 'quien', 3e4), k = 'rapi-otra'; if (!v || v === J.V.slice(3) || sessionStorage.getItem(k) === v) return; sessionStorage.setItem(k, v); nueva = true; pasa(); };
     (async () => {
-      if (habia) { vigila(await S.getRegistration()); pasa(); setInterval(pasa, 5000); } // antes que nada: si la versión guardada está rota, así entra la que la arregla
+      if (habia) { vigila(await S.getRegistration()); pasa(); setInterval(pasa, 5000); compara().catch(() => {}); } // antes que nada: si la versión guardada está rota, así entra la que la arregla
       while (!J.dondeEstoy) await zz(300); for (let i = 0; i < 100 && !J.audio[J.E.voz + '/comun']; i++) await zz(300); await zz(6000); // que el motor mida antes el aparato con la portada, sin nada más en marcha
-      await registra(); if (habia) reg.update().catch(() => {}); // el navegador también lo mira, pero cuando le parece
-      if (reg.installing) await llega(reg.installing); for (let i = 0; i < 100 && !reg.active; i++) await zz(300); await zz(3000); await resto();
+      while (!habia && !libre() && !deprisa) await zz(1000); // la primera vez es lo que más baja: mejor cuando no esté abriendo una letra
+      await registra().catch(e => { if (!reg) throw e; }); if (habia) reg.update().then(() => pon(SOLO, null), () => huerfano().catch(() => {})); // el navegador también lo mira, pero cuando le parece
+      if (reg.installing) await llega(reg.installing); for (let i = 0; i < 100 && !reg.active; i++) await zz(300); if (!reg.active) return; /* no se pudo: otro día */ await zz(3000); await resto();
     })().catch(e => console.warn('sin guardar', e));
     return { lista: d => { sec = d.querySelector('.ap-red'); sec.querySelector('.ap-viaje').onclick = todo; pinta(); const w = reg?.waiting || reg?.active; if (w && !deprisa) falta(w).then(({ l }) => { if (!deprisa) { estado = l.length ? '' : 'listo'; pinta(); } }).catch(() => {}); } };
   })() : null;

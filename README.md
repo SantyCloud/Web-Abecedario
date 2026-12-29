@@ -62,11 +62,14 @@ Antes de publicar un cambio, en este orden:
 
 ## Jugar sin internet
 
-Está hecho y probado, pero **apagado**: con `SIN_RED = false`, en `js/aparato.js`, no se registra nada y se publica como siempre.
+Está encendido: `SIN_RED = true`, en `js/aparato.js`. `tools/sella.mjs` escribe `sw.js` (a partir de `tools/sw-molde.js`) con la huella de cada archivo.
 
-- **Encenderlo:** `SIN_RED = true`, sellar y publicar. `tools/sella.mjs` escribe `sw.js` (a partir de `tools/sw-molde.js`) con la huella de cada archivo, y hay que publicarlo con lo demás. Desde entonces, sin sellar nadie recibe los cambios.
-- **Cómo va:** al abrir el juego se guarda lo necesario para la portada y el mapa; el resto llega poco a poco mientras se mira la portada o el mapa, o de una vez con «Guardar todo para el viaje», en la zona de mayores. De cada versión nueva solo baja lo que cambió. Entra en la portada, antes de tocar nada, nunca en mitad de un juego.
-- **Apagarlo cuando ya se ha publicado:** `SIN_RED = false`, sellar y publicar. `sw.js` pasa a ser `tools/sw-apaga.js`, que borra lo guardado en cada aparato y se quita. No basta con borrar `sw.js`: quien lo tuviera se quedaría con la versión vieja.
+- **`sw.js` se publica siempre, recién sellado, con lo demás.** Sin sellar, quien ya tiene el juego guardado no recibe los cambios. Y `sw.js` no se borra nunca, tampoco al deshacer un cambio: quien lo tenga seguiría con la versión de ese día hasta que el juego lo eche en falta dos veces, con diez minutos por medio, y quite lo guardado.
+- **Cómo va:** al abrir el juego se guarda lo necesario para la portada y el mapa; el resto llega poco a poco mientras se mira la portada o el mapa, o de una vez con «Guardar todo para el viaje», en la zona de mayores (solo el idioma en el que se está jugando; unos 20 MB el primero y menos de 10 el otro). De cada versión nueva solo baja lo que cambió, más lo que se haya añadido si ese idioma ya estaba entero. Se prepara mientras se juega y entra al abrir el juego la vez siguiente, o en la portada antes de tocar nada; nunca en mitad de un juego.
+- **Aparato casi lleno:** si una versión nueva no cabe junto a la guardada, la segunda vez que se abre con internet se suelta la guardada (nunca con un juego abierto) y se sigue con la de internet; se vuelve a guardar en el sitio que queda. El progreso no se toca.
+- **El otro idioma, sin internet:** solo se puede pasar a él si están guardadas sus voces (las frases generales y las letras que el niño ya sabe). Si no, el selector lo dice y no cambia: el juego se quedaría mudo.
+- **Antes de un viaje:** abrirlo con wifi desde el icono, «Guardar todo para el viaje» en cada idioma que se vaya a usar, y probarlo en modo avión. Mejor no publicar nada ese día.
+- **Apagarlo:** `SIN_RED = false`, sellar y publicar. `sw.js` pasa a ser `tools/sw-apaga.js`, que borra lo guardado en cada aparato y se quita.
 - **Si algo va mal en un aparato:** al tercer arranque seguido que no llega a la portada, y con internet, se quita solo. A mano, abriendo la dirección con `?limpia` al final. El progreso del niño no se toca.
 - **Para probar:** `?sinsw` no lo usa; `?consw` lo usa también sin https.
 

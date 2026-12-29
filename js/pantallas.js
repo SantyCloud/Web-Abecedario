@@ -18,7 +18,7 @@ globalThis.J = globalThis.J || {};
   const botonIdiomas = () => J.eligeIdioma ? `<div class="idiomas" role="group" aria-label="${J.t('Idioma del juego')}">${[['es', 'Español'], ['en', 'English']].map(([k, t]) => `<button lang="${k}" data-idioma="${k}" aria-pressed="${k === J.idioma}"${k === 'en' && J.quizaIngles && !J.E.conocido ? ' class="tuyo"' : ''}>${t}</button>`).join('')}<b class="manten" role="status"></b></div>` : '';
   const eligeIdioma = p => {
     const caja = p.el.querySelector('.idiomas'), aviso = caja.querySelector('.manten'), boton = e => e.target.closest('button'), puesto = b => b.getAttribute('aria-pressed') === 'true'; let va = null, quita = 0;
-    const cambia = b => { va = null; J.fx.toque(); caja.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); J.ponIdioma(b.dataset.idioma); };
+    const cambia = b => { va = null; p.cancela(quita); aviso.textContent = ''; J.fx.toque(); caja.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); J.ponIdioma(b.dataset.idioma); };
     const deja = () => { if (!va) return; const { b, t } = va; va = null; p.cancela(t); b.classList.remove('va'); aviso.lang = b.lang; aviso.textContent = { es: 'Mantén pulsado', en: 'Press and hold' }[b.lang]; p.cancela(quita); quita = p.despues(2600, () => { aviso.textContent = ''; }); };
     p.al(caja, 'pointerdown', e => { const b = boton(e); deja(); if (!b || puesto(b)) return; b.classList.add('va'); va = { b, t: p.despues(700, () => cambia(b)) }; });
     for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) p.al(caja, ev, deja);
